@@ -1,12 +1,11 @@
 import HoverableEntity from '@features/layers/hovercard/HoverableEntity';
+import PinButton from '@features/pagination/PinButton';
 import { SearchableField } from '@features/params/PageParamTypes';
 import EntityFieldDisplay from '@features/transforms/fields/EntityFieldDisplay';
 import Field from '@features/transforms/fields/Field';
 import EntityFieldHighlightedByPageSearch from '@features/transforms/search/EntityFieldHighlightedByPageSearch';
 
 import { EntityData } from '@entities/types/EntityTypes';
-
-import PinButton from '@shared/ui/PinButton';
 
 import TableColumn from './TableColumn';
 

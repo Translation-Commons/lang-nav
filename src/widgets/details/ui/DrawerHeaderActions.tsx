@@ -4,6 +4,7 @@ import React from 'react';
 import { LangNavPageName } from '@app/PageRoutes';
 
 import usePrevNextEntities from '@features/data/context/usePrevNextEntities';
+import PinButton from '@features/pagination/PinButton';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import usePageParams from '@features/params/usePageParams';
 
@@ -12,7 +13,6 @@ import { EntityData } from '@entities/types/EntityTypes';
 import { Button } from '@shared/ui/button';
 import { DrawerClose } from '@shared/ui/drawer';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card';
-import PinButton from '@shared/ui/PinButton';
 
 const DrawerHeaderActions: React.FC<{ ent?: EntityData }> = ({ ent }) => {
   const { entType, updatePageParams } = usePageParams();

@@ -18,6 +18,7 @@ import { ProfileType } from './Profiles';
 export enum View {
   CardList = 'Cards',
   Table = 'Table',
+  Compare = 'Compare',
   Hierarchy = 'Hierarchy',
   Map = 'Map',
   Chart = 'Chart',

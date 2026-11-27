@@ -6,8 +6,7 @@ import usePageParams from '@features/params/usePageParams';
 import { EntityData } from '@entities/types/EntityTypes';
 
 import { cn } from '@shared/lib/utils';
-
-import { Toggle } from './toggle';
+import { Toggle } from '@shared/ui/toggle';
 
 interface Props {
   className?: string;

@@ -1,10 +1,9 @@
 import React, { PropsWithChildren, useCallback } from 'react';
 
+import PinButton from '@features/pagination/PinButton';
 import usePageParams from '@features/params/usePageParams';
 
 import { EntityData } from '@entities/types/EntityTypes';
-
-import PinButton from '@shared/ui/PinButton';
 
 import LargeCard from './LargeCard';
 
