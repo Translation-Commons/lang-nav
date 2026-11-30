@@ -23,3 +23,9 @@ IG	Instagram	Product	Meta			3,000,000,000	https://en.wikipedia.org/wiki/List_of_
 igweb	Instagram for Web	App	Meta	IG		1,260,000,000	computed from stat 42% of IG users use the Desktop Web app
 igios	Instagram for iOS	App	Meta	IG	iOS	999,000,000	computed from stat 33.3% of IG users use the iOS app
 ig4a	Instagram for Android	App	Meta	IG	Android	1,859,000,000	computed from stat 62% of IG users use the iOS app
+Azure Speech	Azure Speech	AI	MS				
+Cohere Transcribe	Cohere Transcribe	AI	Cohere				
+Google Speech Recognition & Synthesis	Google Speech Recognition & Synthesis	AI	Google				
+IBM Watson	IBM Watson	AI	IBM				
+Khaya AI	Khaya AI	AI	Khaya AI				
+Vosk	Vosk	AI	Alpha Cephei				

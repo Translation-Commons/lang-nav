@@ -74,8 +74,9 @@ export function getDigitalSupportStatus(
     case DigitalSupportDimension.I18nFrameworks:
       return getI18nFrameworksStatus(lang);
     case DigitalSupportDimension.MachineTranslation:
+      return getMachineTranslationStatus(lang);
     case DigitalSupportDimension.AI:
-      return getGeneralTechSupportStatus(lang, dimension);
+      return getAIStatus(lang);
     default:
       enforceExhaustiveSwitch(dimension);
   }
@@ -96,7 +97,7 @@ export function getExpectedCountOfPlatforms(dimension: DigitalSupportDimension):
     case DigitalSupportDimension.MachineTranslation:
       return 2; // gtranslate, ms translator
     case DigitalSupportDimension.AI:
-      return 4; // claude, grammarly, languagetool, quillbot
+      return 10; // claude, grammar checkers, speech recognition
     default:
       enforceExhaustiveSwitch(dimension);
   }
@@ -208,16 +209,22 @@ function getI18nFrameworksStatus(lang: LanguageData): DigitalSupportStatusSummar
   }
 }
 
-function getGeneralTechSupportStatus(
-  lang: LanguageData,
-  dim: DigitalSupportDimension,
-): DigitalSupportStatusSummary {
+function getMachineTranslationStatus(lang: LanguageData): DigitalSupportStatusSummary {
+  const dim = DigitalSupportDimension.MachineTranslation;
   const techs = getTechsForLanguage(lang, getTechScopeForSupportDim(dim));
 
   return summarize(
     getSupportStatusByNumbers(techs.length, dim),
     joinOxfordComma(techs.map((t) => t.techShortName)) || 'Not supported',
   );
+}
+
+function getAIStatus(lang: LanguageData): DigitalSupportStatusSummary {
+  const dim = DigitalSupportDimension.AI;
+  const count = getTechsForLanguage(lang, getTechScopeForSupportDim(dim)).length;
+  const denom = getExpectedCountOfPlatforms(dim);
+
+  return summarize(getSupportStatusByNumbers(count, dim), `${count} of ${denom} tools`);
 }
 
 function getSupportStatusByNumbers(
