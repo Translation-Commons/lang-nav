@@ -1,0 +1,29 @@
+### Metadata ###			
+#tech	IBM Watson		
+#topic	Languages with Speech recognition		
+#url	https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-about#about		
+#dateAccessed	2026-06-15		
+#author	IBM		
+#notes			
+			
+Language Code	Language	Locale	Notes
+ara	Arabic 		(Modern Standard)
+cmn	Chinese 		(Mandarin)
+ces	Czech		
+nld	Dutch 	(Belgium)	
+nld	Dutch 	(Netherlands)	
+eng	English 	(United States)	
+eng	English 	(United Kingdom)	
+eng	English 	(Australia)	
+eng	English 	(India)	
+fra	French 	(Canada)	
+fra	French 	(France)	
+deu	German		
+hin	Hindi 	(Indian)	
+ita	Italian		
+jpn	Japanese		
+kor	Korean		
+por	Portuguese 	(Brazilian)	
+spa	Spanish 	(Spain)	
+spa	Spanish 	(Latin America)	
+swe	Swedish		
