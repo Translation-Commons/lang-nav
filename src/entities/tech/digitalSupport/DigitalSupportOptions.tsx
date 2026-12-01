@@ -1,6 +1,7 @@
 import { SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'lucide-react';
 import React from 'react';
 
+
 import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSelector';
 import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';

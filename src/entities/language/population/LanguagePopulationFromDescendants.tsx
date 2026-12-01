@@ -20,9 +20,14 @@ import type { LanguageData } from '../LanguageTypes';
 type Props = {
   lang: LanguageData;
   speakingOrWriting: 'speaking' | 'writing';
+  compact?: boolean;
 };
 
-const LanguagePopulationFromDescendants: React.FC<Props> = ({ lang, speakingOrWriting }) => {
+const LanguagePopulationFromDescendants: React.FC<Props> = ({
+  lang,
+  speakingOrWriting,
+  compact,
+}) => {
   const pop = lang.pop[speakingOrWriting];
   if (pop.estimate == null || pop.descendants == null) return null;
   return (
@@ -50,7 +55,7 @@ const LanguagePopulationFromDescendants: React.FC<Props> = ({ lang, speakingOrWr
           />
         }
       >
-        <CountOfPeople count={pop.descendants} />
+        <CountOfPeople count={pop.descendants} compact={compact} />
       </Hoverable>
     </>
   );

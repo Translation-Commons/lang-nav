@@ -33,8 +33,8 @@ const DigitalSupportTableHeader: React.FC = () => {
   return (
     <thead className="sticky top-0 bg-background z-10">
       <tr>
-        <th colSpan={2} className="sticky left-0 bg-transparent z-10">
-          <div className="h-full w-fit bg-background">Language</div>
+        <th colSpan={4} className="bg-transparent">
+          <div className="h-full w-fit">Language</div>
         </th>
         {Object.values(DigitalSupportTier)
           .filter((v) => typeof v === 'number')
@@ -45,6 +45,12 @@ const DigitalSupportTableHeader: React.FC = () => {
       <tr>
         <th className="pr-1 sticky left-0 bg-background z-15">Code</th>
         <th className="px-1">Name</th>
+        <th className="px-1" title="Population">
+          Pop
+        </th>
+        <th className="px-1" title="Percent of people that write in the Language">
+          Writing
+        </th>
         {Object.values(DigitalSupportTier)
           .filter((v) => typeof v === 'number')
           .flatMap((tier) => [
@@ -68,6 +74,8 @@ const DigitalSupportTableHeader: React.FC = () => {
       <tr>
         <th className="sticky left-0 bg-background z-15"></th>
         <th />
+        <th />
+        <th>{openTiers.length > 0 ? '%' : ''}</th>
         {visibleColumns.map((column, index) => (
           <FactorHeader key={index} {...column} />
         ))}
@@ -117,7 +125,7 @@ const CategoryHeader: React.FC<{
     <th colSpan={getFactorCount(cat) + 1} className={cn('font-medium')}>
       <div
         className={cn(
-          'w-full text-xs flex flex-row items-center truncate transition-all duration-1000 @container',
+          'w-full text-xs flex flex-row items-center truncate transition-all duration-1000 @container mx-auto',
           tierIsOpen
             ? isExpanded
               ? 'max-w-40'
@@ -207,7 +215,7 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
     <th>
       <div
         className={cn(
-          'text-xs font-medium truncate transition-all duration-1000 justify-items-center',
+          'text-xs font-medium truncate transition-all duration-1000 justify-items-center mx-auto',
           getColumnWidth(cellDesign, showValues, showData, cat, factor),
           tierIsOpen ? 'max-h-8' : 'max-h-0',
         )}

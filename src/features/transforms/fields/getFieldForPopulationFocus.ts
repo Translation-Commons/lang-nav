@@ -13,4 +13,19 @@ function getFieldForPopulationFocus(focus: PopulationFocus): Field {
   }
 }
 
+export function getPopulationFocusForField(
+  field: Field,
+  defaultFocus: PopulationFocus = PopulationFocus.Overall,
+): PopulationFocus {
+  switch (field) {
+    case Field.PopulationSpeaking:
+      return PopulationFocus.Speaking;
+    case Field.PopulationWriting:
+      return PopulationFocus.Writing;
+    case Field.Population:
+      return PopulationFocus.Overall;
+  }
+  return defaultFocus;
+}
+
 export default getFieldForPopulationFocus;
