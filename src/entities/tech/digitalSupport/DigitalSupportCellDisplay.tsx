@@ -1,6 +1,5 @@
 import React from 'react';
 
-
 import { LanguageData } from '@entities/language/LanguageTypes';
 
 import { sumBy } from '@shared/lib/setUtils';
