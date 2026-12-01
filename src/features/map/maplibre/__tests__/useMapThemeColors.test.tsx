@@ -1,0 +1,64 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+
+import useMapThemeColors from '@features/map/maplibre/style/useMapThemeColors';
+import usePageParams from '@features/params/usePageParams';
+
+import { PageBrightness } from '@shared/hooks/usePageBrightness';
+
+import { createMockUsePageParams } from '@tests/MockPageParams.test';
+
+vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
+
+function setTheme(pageBrightness: PageBrightness, background: string) {
+  document.documentElement.style.setProperty('--color-background', background);
+  (usePageParams as Mock).mockReturnValue(
+    createMockUsePageParams({
+      brightness: { preference: pageBrightness, setPreference: () => {}, pageBrightness },
+    }),
+  );
+}
+
+// The hook reads colours a frame after rendering; running that frame inside act() lets React apply
+// the result before the test looks at it.
+function waitForNextFrame() {
+  return act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+}
+
+describe('useMapThemeColors', () => {
+  beforeAll(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  });
+
+  beforeEach(() => setTheme('light', '#ffffff'));
+
+  afterEach(() => {
+    document.documentElement.style.removeProperty('--color-background');
+  });
+
+  it('starts with the colours of the current theme', () => {
+    const { result } = renderHook(() => useMapThemeColors());
+    expect(result.current.ocean).toBe('#ffffff');
+  });
+
+  it('recolours the ocean when the theme switches to dark', async () => {
+    const { result, rerender } = renderHook(() => useMapThemeColors());
+    await waitForNextFrame();
+
+    setTheme('dark', '#000000');
+    rerender();
+    await waitForNextFrame();
+
+    expect(result.current.ocean).toBe('#000000');
+  });
+
+  it('keeps the same colours object when the colours read back unchanged', async () => {
+    const { result, rerender } = renderHook(() => useMapThemeColors());
+    const first = result.current;
+
+    await waitForNextFrame();
+    rerender();
+
+    expect(result.current).toBe(first);
+  });
+});
