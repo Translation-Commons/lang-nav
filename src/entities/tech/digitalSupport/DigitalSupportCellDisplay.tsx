@@ -50,14 +50,14 @@ const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) 
     return (
       <div className="rounded w-full min-w-4 px-2 text-center relative">
         <div
-          className="h-full absolute top-0 left-0 -z-10 rounded transition-all"
+          className="h-full absolute top-0 left-0 rounded transition-all"
           style={{
             width: score + '%',
             backgroundColor: applyColorGradient(score / 100),
           }}
         />
         {showValues ? (
-          <div>
+          <div className="isolate">
             {score < 100 && <span className="opacity-0">0</span>}
             {score < 10 && <span className="opacity-0">0</span>}
             {score.toFixed(0)}

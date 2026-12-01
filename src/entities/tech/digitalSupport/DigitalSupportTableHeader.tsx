@@ -195,7 +195,6 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
           aria-label={getDigitalSupportFactorLabel(factor)}
         >
           <DigitalSupportFactorIcon factor={factor} />
-          {/* {DigitalSupportFactor[factor]} */}
         </HoverCardTrigger>
         <HoverCardContent className="w-fit">
           <strong>{getDigitalSupportFactorLabel(factor)}</strong>
