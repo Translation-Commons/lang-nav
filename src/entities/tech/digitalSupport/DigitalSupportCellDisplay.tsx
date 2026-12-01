@@ -16,6 +16,7 @@ import {
   DigitalSupportFactor,
   DigitalSupportTier,
   DigitalSupportTierCategories,
+  isCategoryAI,
 } from './DigitalSupportTypes';
 import getDigitalSupportFactorScore from './getDigitalSupportFactorScore';
 
@@ -25,9 +26,9 @@ type Props = DigitalSupportColumn & {
 
 const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) => {
   const { colorGradient } = usePageParams();
-  const { showValues, cellDesign } = useDigitalSupportContext();
+  const { showValues, cellDesign, includeAI } = useDigitalSupportContext();
   const applyColorGradient = getColorGradientFunction(colorGradient);
-  const score = getGroupedDigitalSupportFactorScore(ent, tier, cat, factor);
+  const score = getGroupedDigitalSupportFactorScore(ent, includeAI, tier, cat, factor);
 
   if (cellDesign === CellDesign.Meter) {
     return (
@@ -49,7 +50,7 @@ const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) 
     return (
       <div className="rounded w-full min-w-4 px-2 text-center relative">
         <div
-          className="h-full absolute top-0 left-0 -z-10 rounded"
+          className="h-full absolute top-0 left-0 -z-10 rounded transition-all"
           style={{
             width: score + '%',
             backgroundColor: applyColorGradient(score / 100),
@@ -70,7 +71,7 @@ const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) 
   if (cellDesign === CellDesign.FullRectangle) {
     return (
       <div
-        className="rounded w-full min-w-4 px-2 text-center"
+        className="rounded w-full min-w-4 px-2 text-center transition-all"
         style={{ backgroundColor: applyColorGradient(score / 100) }}
       >
         {showValues ? (
@@ -100,15 +101,19 @@ const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) 
 
 function getGroupedDigitalSupportFactorScore(
   ent: LanguageData,
+  includeAI: boolean,
   tier: DigitalSupportTier,
   cat?: DigitalSupportCategory,
   factor?: DigitalSupportFactor,
 ): number {
   if (cat == null) {
+    const categories = DigitalSupportTierCategories[tier].filter(
+      (cat) => includeAI || !isCategoryAI(cat),
+    );
     return (
-      sumBy(DigitalSupportTierCategories[tier], (c) =>
-        getGroupedDigitalSupportFactorScore(ent, tier, c),
-      ) / DigitalSupportTierCategories[tier].length
+      sumBy(categories, (cat) =>
+        getGroupedDigitalSupportFactorScore(ent, includeAI, tier, cat, undefined),
+      ) / categories.length
     );
   }
   if (factor == null) {

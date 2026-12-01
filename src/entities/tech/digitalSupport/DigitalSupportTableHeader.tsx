@@ -20,6 +20,7 @@ import {
   DigitalSupportColumn,
   DigitalSupportTier,
   DigitalSupportTierCategories,
+  isCategoryAI,
 } from './DigitalSupportTypes';
 
 const getFactorCount = (cat: DigitalSupportCategory) => {
@@ -107,8 +108,9 @@ const CategoryHeader: React.FC<{
   tier: DigitalSupportTier;
   cat: DigitalSupportCategory;
 }> = ({ tier, cat }) => {
-  const { openTiers, openCats, toggleCat, showValues, cellDesign } = useDigitalSupportContext();
-  const tierIsOpen = openTiers.includes(tier);
+  const { openTiers, openCats, toggleCat, showValues, cellDesign, includeAI } =
+    useDigitalSupportContext();
+  const tierIsOpen = openTiers.includes(tier) && (!isCategoryAI(cat) || includeAI);
   const isExpanded = tierIsOpen && openCats.includes(cat);
 
   return (
