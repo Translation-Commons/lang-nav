@@ -77,13 +77,10 @@ const useNormalizedValues = ({ ents, field, scale }: Props): NormalizingFunction
     [minValue, range, scale],
   );
 
-  return {
-    field,
-    getNormalizedValue,
-    getDenormalizedValue,
-    maxValue,
-    minValue,
-  };
+  return useMemo(
+    () => ({ field, getNormalizedValue, getDenormalizedValue, maxValue, minValue }),
+    [field, getNormalizedValue, getDenormalizedValue, maxValue, minValue],
+  );
 };
 
 export default useNormalizedValues;
