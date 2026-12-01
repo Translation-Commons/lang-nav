@@ -12,10 +12,10 @@ import {
 } from './DigitalSupportTypes';
 
 export enum CellDesign {
+  Pie = 'Pie / Harvey Ball',
+  PartialRectangle = 'Progress Bar',
+  FullRectangle = 'Solid Bar',
   Meter = 'Meter',
-  PartialRectangle = 'Partial Rectangle',
-  FullRectangle = 'Full Rectangle',
-  Pie = 'Pie',
 }
 
 type DigitalSupportContextType = {

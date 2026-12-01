@@ -17,8 +17,8 @@ const DigitalSupportScorecard = () => {
     <div className="flex flex-col gap-4 items-center">
       <DigitalSupportProvider>
         <div>
-          Everything is given a score of 0 to 100 -- most factors are binary but some have steps to
-          indicate partial support.
+          This table shows a summary of the digital support factors for each language. Use the
+          filter options to narrow down the languages displayed.
         </div>
         <div className="flex flex-row gap-2">
           <div>

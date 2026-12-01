@@ -6,7 +6,9 @@ import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSe
 import { Button } from '@shared/ui/button';
 import { Card, CardContent, CardHeader } from '@shared/ui/card';
 import EnumDropdown from '@shared/ui/EnumDropdown';
+import { Separator } from '@shared/ui/separator';
 
+import DigitalSupportCellIcon from './DigitalSupportCellIcon';
 import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
 import { AllDigitalSupportCategories, AllDigitalSupportTiers } from './DigitalSupportTypes';
 
@@ -27,7 +29,7 @@ const DigitalSupportOptions: React.FC = () => {
   return (
     <Card className="h-fit">
       <CardHeader>Options</CardHeader>
-      <CardContent className="flex flex-col gap-1 items-start">
+      <CardContent className="flex flex-col gap-1 items-start max-w-60">
         <Button
           variant="ghost"
           onClick={() =>
@@ -80,6 +82,7 @@ const DigitalSupportOptions: React.FC = () => {
           {includeAI ? <SquareCheckIcon /> : <SquareIcon />}
           {includeAI ? 'Including AI' : 'Excluding AI'}
         </Button>
+        <Separator />
         <div className="flex items-center gap-2">
           Icons:
           <EnumDropdown
@@ -92,6 +95,14 @@ const DigitalSupportOptions: React.FC = () => {
           Colors:
           <ColorGradientSelector />
         </div>
+        <div>Every value is given a score between 0 and 100.</div>
+        {[0, 25, 50, 75, 100].map((value) => (
+          <div key={value} className="flex items-center gap-2">
+            <div className="w-12 text-right">{value}</div>
+            <DigitalSupportCellIcon score={value} />
+          </div>
+        ))}
+        <div>Hover over the icons in the table to see a breakdown of the data.</div>
       </CardContent>
     </Card>
   );
