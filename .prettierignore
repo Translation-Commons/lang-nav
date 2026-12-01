@@ -3,3 +3,6 @@ test-coverage.md
 
 # Playwright MCP session artifacts
 .playwright-mcp/
+
+# One-line data file: formatting it puts every number on its own line and doubles its size
+public/data/naturalearth/countries.geojson
