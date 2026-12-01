@@ -8,13 +8,14 @@ import {
   DigitalSupportColumn,
   DigitalSupportTier,
   DigitalSupportTierCategories,
+  isCategoryAI,
 } from './DigitalSupportTypes';
 
 export enum CellDesign {
+  Pie = 'Pie / Harvey Ball',
+  PartialRectangle = 'Progress Bar',
+  FullRectangle = 'Solid Bar',
   Meter = 'Meter',
-  PartialRectangle = 'Partial Rectangle',
-  FullRectangle = 'Full Rectangle',
-  Pie = 'Pie',
 }
 
 type DigitalSupportContextType = {
@@ -32,6 +33,9 @@ type DigitalSupportContextType = {
   setShowValues: React.Dispatch<React.SetStateAction<boolean>>;
   cellDesign: CellDesign;
   setCellDesign: React.Dispatch<React.SetStateAction<CellDesign>>;
+
+  includeAI: boolean;
+  setIncludeAI: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
@@ -49,6 +53,8 @@ const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
   setShowValues: () => {},
   cellDesign: CellDesign.Pie,
   setCellDesign: () => {},
+  includeAI: false,
+  setIncludeAI: () => {},
 });
 
 export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -56,6 +62,7 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
   const [showValues, setShowValues] = useState(false);
   const [cellDesign, setCellDesign] = useState(CellDesign.Pie);
   const [openCats, setOpenCats] = useState<DigitalSupportCategory[]>(AllDigitalSupportCategories);
+  const [includeAI, setIncludeAI] = useState(false);
   const toggleTier = useCallback((tier: DigitalSupportTier) => {
     setOpenTiers((prev) =>
       prev.includes(tier) ? prev.filter((t) => t !== tier) : [...prev, tier],
@@ -71,16 +78,26 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
       .flatMap((tier) => [
         { tier, showData: !openTiers.includes(tier) },
         ...DigitalSupportTierCategories[tier].flatMap((cat) => [
-          { tier, cat, showData: openTiers.includes(tier) && !openCats.includes(cat) },
+          {
+            tier,
+            cat,
+            showData:
+              openTiers.includes(tier) &&
+              !openCats.includes(cat) &&
+              (!isCategoryAI(cat) || includeAI),
+          },
           ...DigitalSupportCategoryFactors[cat].map((factor) => ({
             tier,
             cat,
             factor,
-            showData: openTiers.includes(tier) && openCats.includes(cat),
+            showData:
+              openTiers.includes(tier) &&
+              openCats.includes(cat) &&
+              (!isCategoryAI(cat) || includeAI),
           })),
         ]),
       ]);
-  }, [openTiers, openCats]);
+  }, [openTiers, openCats, includeAI]);
 
   return (
     <DigitalSupportContext.Provider
@@ -99,6 +116,9 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
         setShowValues,
         cellDesign,
         setCellDesign,
+
+        includeAI,
+        setIncludeAI,
       }}
     >
       {children}

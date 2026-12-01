@@ -157,3 +157,14 @@ export type DigitalSupportColumn = {
   factor?: DigitalSupportFactor;
   showData?: boolean;
 };
+
+export function isCategoryAI(cat: DigitalSupportCategory): boolean {
+  switch (cat) {
+    case DigitalSupportCategory.AssistiveTools:
+    case DigitalSupportCategory.MachineTranslation:
+    case DigitalSupportCategory.AIKnowledgeTools:
+      return true;
+    default:
+      return false;
+  }
+}

@@ -11,6 +11,8 @@ import {
   UsersRoundCollaborationIcon,
 } from 'lucide-react';
 
+import usePageParams from '@features/params/usePageParams';
+
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
 import { DigitalSupportCategory, DigitalSupportFactor } from './DigitalSupportTypes';
@@ -46,6 +48,8 @@ export function DigitalSupportCategoryIcon({ cat }: { cat: DigitalSupportCategor
 }
 
 export function DigitalSupportFactorIcon({ factor }: { factor: DigitalSupportFactor }) {
+  const { brightness } = usePageParams();
+
   // Some don't have reasonable images, use Lucide icons instead
   if (factor === DigitalSupportFactor.BooksPublishedAnnually)
     return <BookIcon className="size-4" />;
@@ -58,7 +62,11 @@ export function DigitalSupportFactorIcon({ factor }: { factor: DigitalSupportFac
       className="size-4"
       src={getDigitalSupportFactorIconURL({ factor })}
       alt={DigitalSupportFactor[factor]}
-      style={shouldFlipIconDarkMode({ factor }) ? { filter: 'invert(1) hue-rotate(180deg)' } : {}}
+      style={
+        brightness.pageBrightness === 'dark' && shouldFlipIconDarkMode({ factor })
+          ? { filter: 'invert(1) hue-rotate(180deg)' }
+          : {}
+      }
     />
   );
 }
