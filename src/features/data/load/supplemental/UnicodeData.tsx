@@ -8,7 +8,7 @@ import { CensusCollectorType, CensusData } from '@entities/census/CensusTypes';
 import { setLanguageNames } from '@entities/language/identity/setLanguageNames';
 import { LanguageData, LanguageDictionary, LanguageScope } from '@entities/language/LanguageTypes';
 import type { LocaleData } from '@entities/locale/LocaleTypes';
-import type { CLDRCoverageImport } from '@entities/types/CLDRTypes';
+import { CLDRCoverageLevel, type CLDRCoverageImport } from '@entities/types/CLDRTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 import { parseCoverageLevel } from '@entities/ui/CLDRCoverageLevels';
 
@@ -237,6 +237,7 @@ export async function loadCLDRCoverage(
 function parseCLDRCoverageLine(line: string): CLDRCoverageImport {
   const parts = line.split('\t');
   const [languageCode, scriptCode] = parts[0].split('_');
+  const actualCoverageLevel = parseCoverageLevel(parts[8]) || CLDRCoverageLevel.Core;
 
   return {
     // Most of this data is not used yet
@@ -248,7 +249,7 @@ function parseCLDRCoverageLine(line: string): CLDRCoverageImport {
     territoryDefaultCode: parts[4],
     countOfCLDRLocales: Number.parseInt(parts[5]),
     targetCoverageLevel: parseCoverageLevel(parts[6]),
-    actualCoverageLevel: parseCoverageLevel(parts[8]),
+    actualCoverageLevel: actualCoverageLevel,
     inICU: parts[9] === 'ICU',
     percentOfValuesConfirmed: Number.parseFloat(parts[10]) * 100,
     percentOfModernValuesComplete: Number.parseFloat(parts[11]) * 100,

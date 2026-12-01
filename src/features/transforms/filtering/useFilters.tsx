@@ -14,6 +14,7 @@ import {
   buildFilterByWritingSystem,
 } from './filterByConnections';
 import {
+  buildFilterByCLDRCoverage,
   buildFilterByEndangerment,
   buildFilterByISOStatus,
   buildFilterByLanguageScope,
@@ -31,6 +32,7 @@ import { buildFilterByDigitalSupport, buildFilterByPopulation } from './filterBy
  */
 function useFilters(): Record<Field, FilterFunctionType> {
   const {
+    cldrCoverage,
     endangermentFilter,
     isoStatus,
     languageFilter,
@@ -88,6 +90,10 @@ function useFilters(): Record<Field, FilterFunctionType> {
     [endangermentFilter],
   );
   const filterByISOStatus = useMemo(() => buildFilterByISOStatus(isoStatus), [isoStatus]);
+  const filterByCLDRCoverage = useMemo(
+    () => buildFilterByCLDRCoverage(cldrCoverage),
+    [cldrCoverage],
+  );
 
   // Ranges
   const filterByPopulation = useMemo(
@@ -109,9 +115,10 @@ function useFilters(): Record<Field, FilterFunctionType> {
       [Field.TerritoryScope]: filterByTerritoryScope,
       [Field.Modality]: filterByModality,
 
-      // Vitality
+      // Vitality / Status
       [Field.Endangerment]: filterByEndangerment,
       [Field.ISOStatus]: filterByISOStatus,
+      [Field.CLDRCoverage]: filterByCLDRCoverage,
 
       // Connections
       [Field.LanguageList]: filterByLanguage,
@@ -140,7 +147,6 @@ function useFilters(): Record<Field, FilterFunctionType> {
       [Field.Description]: alwaysTrue,
       [Field.Characters]: alwaysTrue,
       [Field.UnicodeVersion]: alwaysTrue,
-      [Field.CLDRCoverage]: alwaysTrue,
       [Field.SourceType]: alwaysTrue,
       [Field.WritingSystemScope]: alwaysTrue,
       [Field.VariantType]: alwaysTrue,
@@ -188,6 +194,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
       filterByISOStatus,
       filterByPopulation,
       filterByEndangerment,
+      filterByCLDRCoverage,
     ],
   );
 

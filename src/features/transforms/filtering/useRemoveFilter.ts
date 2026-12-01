@@ -44,6 +44,8 @@ function getRemoveFilterParams(field: Field): Partial<PageParams> {
       return { languageSource: LanguageSource.Combined };
     case Field.DigitalSupport:
       return { digitalSupportMax: undefined, digitalSupportMin: undefined };
+    case Field.CLDRCoverage:
+      return { cldrCoverage: [] };
     default:
       return {};
   }

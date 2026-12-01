@@ -2,7 +2,9 @@ import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes'
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
-import { EntityData } from '@entities/types/EntityTypes';
+import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
+import { EntityData, EntityType } from '@entities/types/EntityTypes';
+import { getCLDRCoverageLevel } from '@entities/ui/CLDRCoverageLevels';
 
 import { getLanguageForEntity, getTerritoryForEntity } from '../fields/getEntityConnection';
 
@@ -43,6 +45,15 @@ export function buildFilterByISOStatus(isoStatuses: LanguageISOStatus[]): Filter
     const language = getLanguageForEntity(ent);
     if (!language) return true;
     return language.vitality?.iso != null && isoStatuses.includes(language.vitality.iso);
+  };
+}
+
+export function buildFilterByCLDRCoverage(cldrLevels: CLDRCoverageLevel[]): FilterFunctionType {
+  if (cldrLevels.length === 0) return () => true;
+
+  return (ent: EntityData): boolean => {
+    if (ent.type !== EntityType.Language && ent.type !== EntityType.Locale) return true;
+    return cldrLevels.includes(getCLDRCoverageLevel(ent));
   };
 }
 

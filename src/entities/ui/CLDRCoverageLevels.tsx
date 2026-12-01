@@ -1,6 +1,9 @@
 import React from 'react';
 
+import { getLanguageForEntity } from '@features/transforms/fields/getEntityConnection';
+
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
+import { EntityData } from '@entities/types/EntityTypes';
 
 export function parseCoverageLevel(level: string): CLDRCoverageLevel {
   switch (level.toLowerCase()) {
@@ -84,3 +87,11 @@ export const CoverageLevelsExplanation: React.FC = () => {
     </ul>
   );
 };
+
+export function getCLDRCoverageLevel(ent: EntityData): CLDRCoverageLevel {
+  const language = getLanguageForEntity(ent);
+  if (!language) return CLDRCoverageLevel.Unknown;
+  const level = language.CLDR.coverage?.actualCoverageLevel;
+  if (!level && language.CLDR.dataProvider) return getCLDRCoverageLevel(language.CLDR.dataProvider);
+  return level ?? CLDRCoverageLevel.Unknown;
+}

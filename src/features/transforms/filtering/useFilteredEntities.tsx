@@ -54,6 +54,7 @@ const useFilteredEntities = <T extends EntityData>({
     ? filters[Field.SourceForLanguage]
     : alwaysTrueFilter;
   const filterByDigitalSupport = filters[Field.DigitalSupport];
+  const filterByCLDRCoverage = filters[Field.CLDRCoverage];
   const sortFunction = useSortFunction();
   const allEntities = inputEnts ?? pageEntities;
   const filterFunction = useCallback(
@@ -66,7 +67,8 @@ const useFilteredEntities = <T extends EntityData>({
         (!useVitality || filterByVitality(ent)) &&
         filterByPopulation(ent) &&
         filterByLanguageSource(ent) &&
-        filterByDigitalSupport(ent)),
+        filterByDigitalSupport(ent) &&
+        filterByCLDRCoverage(ent)),
     [
       pinned,
       filterByScope,
@@ -76,6 +78,7 @@ const useFilteredEntities = <T extends EntityData>({
       filterByPopulation,
       filterByLanguageSource,
       filterByDigitalSupport,
+      filterByCLDRCoverage,
       useScope,
       useSubstring,
       useConnections,
