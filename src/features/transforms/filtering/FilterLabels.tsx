@@ -10,6 +10,7 @@ import {
   getLanguageISOStatusLabel,
 } from '@entities/language/vitality/VitalityStrings';
 import { EntityData, EntityType } from '@entities/types/EntityTypes';
+import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import { joinOxfordComma } from '@shared/lib/stringUtils';
@@ -42,6 +43,7 @@ export function useFilterLabels(): Record<FilterField, string> {
       [Field.Endangerment]: getEndangermentFilterLabel(params),
       [Field.Name]: getNameFilterLabel(params),
       [Field.DigitalSupport]: getDigitalSupportFilterLabel(params),
+      [Field.CLDRCoverage]: getCLDRCoverageFilterLabel(params),
     }),
     [params, getEntity],
   );
@@ -182,6 +184,11 @@ function getEndangermentFilterLabel({ endangermentFilter }: PageParamsContextSta
   return joinOxfordComma(endangermentFilter.map(getEndangermentLabel));
 }
 
+function getCLDRCoverageFilterLabel({ cldrCoverage }: PageParamsContextState): string {
+  if (!cldrCoverage?.length) return 'any CLDR coverage level';
+  return joinOxfordComma(cldrCoverage.map(getCoverageLevelName));
+}
+
 export function getFilterTitle(field: FilterField, entType?: EntityType): string {
   switch (field) {
     case Field.Modality:
@@ -216,6 +223,8 @@ export function getFilterTitle(field: FilterField, entType?: EntityType): string
       return 'Digital Support';
     case Field.Endangerment:
       return 'Endangerment (UNESCO)';
+    case Field.CLDRCoverage:
+      return 'CLDR Coverage';
     default:
       enforceExhaustiveSwitch(field);
   }

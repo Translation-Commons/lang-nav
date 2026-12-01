@@ -8,6 +8,7 @@ import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes'
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
+import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 import PopulationFocus from '@entities/types/PopulationFocus';
 
@@ -43,6 +44,7 @@ export type TableIDToBinarizedColumnVisibility = { [key: number]: bigint };
 export enum PageParamKey {
   chartX = 'chartX',
   chartY = 'chartY',
+  cldrCoverage = 'cldrCoverage',
   cmpID = 'cmpID',
   colorBy = 'colorBy',
   colorGradient = 'colorGradient',
@@ -98,6 +100,7 @@ export type PageParams = {
   view: View;
 
   // Filters
+  cldrCoverage: CLDRCoverageLevel[];
   isoStatus: LanguageISOStatus[];
   languageFilter: string;
   languageFamilyFilter: string;

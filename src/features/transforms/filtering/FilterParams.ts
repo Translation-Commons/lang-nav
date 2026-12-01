@@ -3,6 +3,7 @@ import { POPULATION_MAX } from '@features/params/Profiles';
 
 // Most filters are
 export const BLANK_FILTER_PARAMS: Partial<PageParams> = {
+  cldrCoverage: [],
   isoStatus: [],
   languageFilter: '',
   languageFamilyFilter: '',

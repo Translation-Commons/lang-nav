@@ -35,6 +35,7 @@ const filterOrder: FilterField[] = [
   Field.Endangerment,
   Field.Population,
   Field.DigitalSupport,
+  Field.CLDRCoverage,
   Field.Organization,
   Field.Name,
 ];

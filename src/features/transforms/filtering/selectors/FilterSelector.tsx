@@ -11,6 +11,8 @@ import {
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
+import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
+import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import EnumButtonsMultiSelect from '@shared/ui/EnumButtonsMultiSelect';
 
@@ -77,6 +79,14 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
           paramKey="isoStatus"
           options={Object.values(LanguageISOStatus).filter((v) => typeof v === 'number')}
           getLabel={(o) => getLanguageISOStatusLabel(o) ?? ''}
+        />
+      );
+    case Field.CLDRCoverage:
+      return (
+        <EnumButtonsMultiSelect
+          paramKey="cldrCoverage"
+          options={Object.values(CLDRCoverageLevel).filter((v) => typeof v === 'number')}
+          getLabel={(o) => getCoverageLevelName(o) ?? ''}
         />
       );
     case Field.Name:

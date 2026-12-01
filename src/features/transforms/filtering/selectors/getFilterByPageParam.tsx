@@ -43,6 +43,8 @@ export function getFilterFieldByPageParam(pageParameter: PageParamKey): Field {
       return Field.Endangerment;
     case PageParamKey.isoStatus:
       return Field.ISOStatus;
+    case PageParamKey.cldrCoverage:
+      return Field.CLDRCoverage;
 
     case PageParamKey.searchString:
       return Field.Name; // More complicated than this

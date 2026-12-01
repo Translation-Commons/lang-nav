@@ -8,6 +8,7 @@ import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 import { LanguageSource } from '@entities/language/LanguageTypes';
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
+import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 import PopulationFocus from '@entities/types/PopulationFocus';
 
@@ -91,6 +92,9 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
         break;
       case PageParamKey.endangermentFilter:
         params.endangermentFilter = parseNumericEnumArray(value, UNESCOEndangerment);
+        break;
+      case PageParamKey.cldrCoverage:
+        params.cldrCoverage = parseNumericEnumArray(value, CLDRCoverageLevel);
         break;
 
       // Object mapping (columns)

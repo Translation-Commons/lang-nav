@@ -10,6 +10,8 @@ import {
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
+import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
+import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import { Button } from '@shared/ui/button';
@@ -49,6 +51,7 @@ function FilterButton({ field }: Props) {
     updatePageParams,
     isoStatus,
     territoryScopes,
+    cldrCoverage,
   } = usePageParams();
 
   switch (field) {
@@ -101,6 +104,18 @@ function FilterButton({ field }: Props) {
           options={Object.values(UNESCOEndangerment).filter((s) => typeof s === 'number')}
           noneSelectedLabel="Any endangerment level"
           allSelectedLabel="Any defined endangerment level"
+          limitWidth={false}
+        />
+      );
+    case Field.CLDRCoverage:
+      return (
+        <EnumDropdownMultiSelect<CLDRCoverageLevel>
+          value={cldrCoverage}
+          onChange={(newValue: CLDRCoverageLevel[]) => updatePageParams({ cldrCoverage: newValue })}
+          getLabel={getCoverageLevelName}
+          options={Object.values(CLDRCoverageLevel).filter((s) => typeof s === 'number')}
+          noneSelectedLabel="Any CLDR coverage level"
+          allSelectedLabel="Any CLDR coverage level"
           limitWidth={false}
         />
       );

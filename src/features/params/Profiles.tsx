@@ -39,6 +39,7 @@ export const DIGITAL_SUPPORT_MAX = 10;
 const GLOBAL_DEFAULTS: PageParams = {
   chartX: Field.None,
   chartY: Field.None,
+  cldrCoverage: [],
   cmpID: '',
   colorBy: Field.None,
   colorGradient: ColorGradient.DivergingBlueToOrange,

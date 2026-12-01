@@ -7,6 +7,7 @@ import type {
 } from '@entities/language/vitality/VitalityTypes';
 import type { LanguageModality } from '@entities/language/writing/LanguageModality';
 import type { TerritoryScope } from '@entities/territory/TerritoryTypes';
+import type { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 
 import type { PageParams } from './PageParamTypes';
 
@@ -14,6 +15,7 @@ type GetNextParamArrays = (
   instantiatedParams: Partial<PageParams>,
   defaults: PageParams,
 ) => {
+  cldrCoverage: CLDRCoverageLevel[];
   endangermentFilter: UNESCOEndangerment[];
   isoStatus: LanguageISOStatus[];
   modalityFilter: LanguageModality[];
@@ -32,6 +34,7 @@ export function useStableParamArrays(): GetNextParamArrays {
         | 'territoryScopes'
         | 'pinned'
         | 'endangermentFilter'
+        | 'cldrCoverage'
       >
     | undefined
   >(undefined);
@@ -44,6 +47,7 @@ export function useStableParamArrays(): GetNextParamArrays {
       modalityFilter: instantiatedParams.modalityFilter ?? defaults.modalityFilter,
       languageScopes: instantiatedParams.languageScopes ?? defaults.languageScopes,
       territoryScopes: instantiatedParams.territoryScopes ?? defaults.territoryScopes,
+      cldrCoverage: instantiatedParams.cldrCoverage ?? defaults.cldrCoverage,
       pinned: instantiatedParams.pinned ?? defaults.pinned,
     };
     const filterArrays = {
@@ -52,6 +56,7 @@ export function useStableParamArrays(): GetNextParamArrays {
       modalityFilter: retainIfEqual(next.modalityFilter, prev?.modalityFilter),
       languageScopes: retainIfEqual(next.languageScopes, prev?.languageScopes),
       territoryScopes: retainIfEqual(next.territoryScopes, prev?.territoryScopes),
+      cldrCoverage: retainIfEqual(next.cldrCoverage, prev?.cldrCoverage),
       pinned: retainIfEqual(next.pinned, prev?.pinned),
     };
     stableFilterArrays.current = filterArrays;

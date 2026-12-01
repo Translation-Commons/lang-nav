@@ -5,7 +5,11 @@ import Field from '@features/transforms/fields/Field';
 
 import { EntityType } from '@entities/types/EntityTypes';
 import { EntityCLDRCoverageLevel, EntityCLDRLocaleCount } from '@entities/ui/CLDRCoverageInfo';
-import { CoverageLevelsExplanation } from '@entities/ui/CLDRCoverageLevels';
+import {
+  CoverageLevelsExplanation,
+  getCLDRCoverageLevel,
+  getCoverageLevelName,
+} from '@entities/ui/CLDRCoverageLevels';
 import CLDRWarningNotes from '@entities/ui/CLDRWarningNotes';
 import {
   WikipediaActiveUsers,
@@ -55,7 +59,12 @@ const columns: TableColumn<LanguageData>[] = [
         <CLDRWarningNotes ent={lang} />
       </>
     ),
-    exportValue: (lang) => lang.CLDR.coverage?.actualCoverageLevel,
+    exportValue: (lang) => {
+      const coverage = getCLDRCoverageLevel(lang);
+      if (coverage) return getCoverageLevelName(coverage);
+      return undefined;
+    },
+    field: Field.CLDRCoverage,
     isInitiallyVisible: (params) => params.languageSource === LanguageSource.CLDR,
   },
   {
