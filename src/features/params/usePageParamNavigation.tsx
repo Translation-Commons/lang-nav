@@ -17,7 +17,11 @@ const usePageParamNavigation = ({ keepOldParams = false, page = LangNavPageName.
 
   const updatePage = useCallback(
     (newParams: Partial<PageParams>) => {
-      const searchParams = getNewURLSearchParams(newParams, keepOldParams ? oldParams : undefined);
+      const searchParams = getNewURLSearchParams(
+        page ?? LangNavPageName.Data,
+        newParams,
+        keepOldParams ? oldParams : undefined,
+      );
       navigate({ pathname: '/' + page, search: searchParams.toString() });
     },
     [navigate, keepOldParams, oldParams],

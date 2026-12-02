@@ -1,6 +1,8 @@
 import React, { useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import { getNewURLSearchParams } from '@features/params/getNewURLSearchParams';
 import EntityFieldDisplay from '@features/transforms/fields/EntityFieldDisplay';
 import Field from '@features/transforms/fields/Field';
@@ -22,7 +24,7 @@ const MiniCard: React.FC<{ ent: EntityData; labelSource?: EntityNameLabelSource 
   const [oldParams] = useSearchParams({});
   const nav = useNavigate();
   const onClick = useCallback(
-    () => nav('/data?' + getNewURLSearchParams({ entID: ent.ID }, oldParams)),
+    () => nav('/data?' + getNewURLSearchParams(LangNavPageName.Data, { entID: ent.ID }, oldParams)),
     [nav, oldParams, ent.ID],
   );
   const showCode = !labelSource?.includes('code');

@@ -1,3 +1,5 @@
+import { LangNavPageName } from '@app/PageRoutes';
+
 import { stringifyColumnVisibilityBinaries } from '@features/table/useColumnVisibility';
 import Field from '@features/transforms/fields/Field';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
@@ -76,8 +78,9 @@ function buildNextURLSearchParams(
   return next;
 }
 
-function clearDefaultParams(next: URLSearchParams): URLSearchParams {
+function clearDefaultParams(pageName: LangNavPageName, next: URLSearchParams): URLSearchParams {
   const defaults = getDefaultParams(
+    pageName,
     next.get('entType') as EntityType,
     next.get('view') as View,
     next.get('profile') as ProfileType,
@@ -110,11 +113,13 @@ function clearDefaultParams(next: URLSearchParams): URLSearchParams {
 }
 
 function clearContextDependentParams(
+  pageName: LangNavPageName,
   newParams: Partial<PageParams>,
   next: URLSearchParams,
   prev?: URLSearchParams,
 ): URLSearchParams {
   const prevDefault = getDefaultParams(
+    pageName,
     prev?.get('entType') as EntityType,
     prev?.get('view') as View,
     prev?.get('profile') as ProfileType,
@@ -173,12 +178,13 @@ function clearContextDependentParams(
 }
 
 export function getNewURLSearchParams(
+  pageName: LangNavPageName,
   newParams: Partial<PageParams>,
   prev?: URLSearchParams,
 ): URLSearchParams {
   let next = new URLSearchParams(prev);
   next = buildNextURLSearchParams(newParams, next);
-  next = clearContextDependentParams(newParams, next, prev);
-  next = clearDefaultParams(next);
+  next = clearContextDependentParams(pageName, newParams, next, prev);
+  next = clearDefaultParams(pageName, next);
   return next;
 }

@@ -4,6 +4,6 @@ import { getNewURLSearchParams } from './getNewURLSearchParams';
 import type { PageParams } from './PageParamTypes';
 
 export function getDataPageURL(params: Partial<PageParams>): string {
-  const query = getNewURLSearchParams(params).toString();
+  const query = getNewURLSearchParams(LangNavPageName.Data, params).toString();
   return '/' + LangNavPageName.Data + (query ? '?' + query : '');
 }

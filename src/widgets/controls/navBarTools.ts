@@ -49,7 +49,7 @@ export const NAV_BAR_TOOLS: NavBarTool[] = [
 ];
 
 export function getToolURL({ page, params }: NavBarTool): string {
-  const query = getNewURLSearchParams(params).toString();
+  const query = getNewURLSearchParams(page, params).toString();
   return '/' + page + (query ? '?' + query : '');
 }
 

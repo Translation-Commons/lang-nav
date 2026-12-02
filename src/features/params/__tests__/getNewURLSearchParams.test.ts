@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import { getNewURLSearchParams } from '@features/params/getNewURLSearchParams';
 import { View } from '@features/params/PageParamTypes';
 import Field from '@features/transforms/fields/Field';
@@ -8,13 +10,15 @@ import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 describe('getNewURLSearchParams', () => {
+  const PAGE = LangNavPageName.Data;
+
   it('migrates searchString to languageFilter when switching from Language', () => {
     const prev = new URLSearchParams({
       entType: EntityType.Language,
       searchString: 'chinese',
     });
 
-    const result = getNewURLSearchParams({ entType: EntityType.Territory }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Territory }, prev);
 
     expect(result.get('searchString')).toBeNull();
     expect(result.get('languageFilter')).toBe('chinese');
@@ -25,7 +29,7 @@ describe('getNewURLSearchParams', () => {
       entType: EntityType.Territory,
       searchString: 'China',
     });
-    const result = getNewURLSearchParams({ entType: EntityType.Language }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Language }, prev);
     expect(result.get('searchString')).toBeNull();
     expect(result.get('territoryFilter')).toBe('China');
   });
@@ -35,7 +39,7 @@ describe('getNewURLSearchParams', () => {
       entType: EntityType.WritingSystem,
       searchString: 'Latin',
     });
-    const result = getNewURLSearchParams({ entType: EntityType.Territory }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Territory }, prev);
     expect(result.get('searchString')).toBeNull();
     expect(result.get('writingSystemFilter')).toBe('Latin');
   });
@@ -46,7 +50,7 @@ describe('getNewURLSearchParams', () => {
       searchString: 'chinese',
       entID: '123',
     });
-    const result = getNewURLSearchParams({ entType: EntityType.Territory }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Territory }, prev);
     expect(result.get('entID')).toBe('123');
   });
 
@@ -56,7 +60,7 @@ describe('getNewURLSearchParams', () => {
       page: '3',
     });
 
-    const result = getNewURLSearchParams({ view: View.Map }, prev);
+    const result = getNewURLSearchParams(PAGE, { view: View.Map }, prev);
 
     expect(result.get('page')).toBeNull();
   });
@@ -67,7 +71,7 @@ describe('getNewURLSearchParams', () => {
       searchString: 'English',
     });
 
-    const result = getNewURLSearchParams({ entType: EntityType.Language }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Language }, prev);
 
     expect(result.get('searchString')).toBe('English');
     expect(result.get('languageFilter')).toBeNull();
@@ -78,7 +82,7 @@ describe('getNewURLSearchParams', () => {
       entType: EntityType.Language,
     });
 
-    const result = getNewURLSearchParams({ entType: EntityType.Territory }, prev);
+    const result = getNewURLSearchParams(PAGE, { entType: EntityType.Territory }, prev);
 
     expect(result.get('searchString')).toBeNull();
     expect(result.get('languageFilter')).toBeNull();
@@ -89,7 +93,7 @@ describe('getNewURLSearchParams', () => {
       sortBy: Field.Population,
     });
 
-    const result = getNewURLSearchParams({ sortBy: Field.VitalityMetascore }, prev);
+    const result = getNewURLSearchParams(PAGE, { sortBy: Field.VitalityMetascore }, prev);
 
     expect(result.get('sortBy')).toBe(Field.VitalityMetascore);
     expect(result.get('secondarySortBy')).toBe(Field.Population);
@@ -101,14 +105,14 @@ describe('getNewURLSearchParams', () => {
       sortBehavior: SortBehavior.Reverse.toString(),
     });
 
-    const result = getNewURLSearchParams({ sortBy: Field.VitalityMetascore }, prev);
+    const result = getNewURLSearchParams(PAGE, { sortBy: Field.VitalityMetascore }, prev);
 
     expect(result.get('sortBy')).toBe(Field.VitalityMetascore);
     expect(result.get('sortBehavior')).toBeNull(); // default is unspecified
     expect(result.get('secondarySortBy')).toBe(Field.Population);
     expect(result.get('secondarySortBehavior')).toBe(SortBehavior.Reverse.toString());
 
-    const newResult = getNewURLSearchParams({ sortBy: Field.Population }, result);
+    const newResult = getNewURLSearchParams(PAGE, { sortBy: Field.Population }, result);
     expect(newResult.get('sortBy')).toBeNull(); // default is unspecified
     expect(newResult.get('sortBehavior')).toBeNull(); // default is unspecified
     expect(newResult.get('secondarySortBy')).toBe(Field.VitalityMetascore);
@@ -121,7 +125,7 @@ describe('getNewURLSearchParams', () => {
       secondarySortBy: Field.VitalityMetascore, // B
     });
 
-    const result = getNewURLSearchParams({ sortBy: Field.VitalityMetascore }, prev);
+    const result = getNewURLSearchParams(PAGE, { sortBy: Field.VitalityMetascore }, prev);
 
     expect(result.get('sortBy')).toBe(Field.VitalityMetascore); // B
     expect(result.get('secondarySortBy')).toBe(Field.Population); // A (old primary), not B
@@ -132,7 +136,7 @@ describe('getNewURLSearchParams', () => {
       sortBy: Field.Population,
     });
 
-    const result = getNewURLSearchParams({ sortBy: Field.Population }, prev);
+    const result = getNewURLSearchParams(PAGE, { sortBy: Field.Population }, prev);
 
     // sortBy may be removed when it equals default (Population); we only assert we did not promote to secondary
     expect(result.get('secondarySortBy')).toBeNull();
@@ -144,7 +148,7 @@ describe('getNewURLSearchParams', () => {
       secondarySortBy: Field.VitalityMetascore,
     });
 
-    const result = getNewURLSearchParams({ secondarySortBy: Field.None }, prev);
+    const result = getNewURLSearchParams(PAGE, { secondarySortBy: Field.None }, prev);
 
     expect(result.get('sortBy')).toBe(Field.Name);
     // None is default so it is removed from URL
@@ -158,6 +162,7 @@ describe('getNewURLSearchParams', () => {
     });
 
     const result = getNewURLSearchParams(
+      PAGE,
       { sortBy: Field.VitalityMetascore, secondarySortBy: Field.None },
       prev,
     );

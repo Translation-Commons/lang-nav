@@ -1,15 +1,12 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
-
 import HoverableButton from '@features/layers/hovercard/HoverableButton';
 import Modal from '@features/layers/modal/ModalButton';
-import { getNewURL } from '@features/params/getNewURL';
+import InternalLinkButton from '@features/params/InternalLinkButton';
 
 import { Button } from '@shared/ui/button';
 import { ButtonGroup } from '@shared/ui/button-group';
 import EnumDropdown from '@shared/ui/EnumDropdown';
-import LinkButton from '@shared/ui/LinkButton';
 
 import DocsCard from './DocsCard';
 import DocsCardGrid from './DocsCardGrid';
@@ -88,9 +85,9 @@ const LayerComponents: React.FC = () => {
           secondary to the main content and can be temporarily hidden. Right now the only available
           panel is the entity details.
           <div>
-            <LinkButton href={LangNavPageName.Data + getNewURL({ entID: '1' })}>
+            <InternalLinkButton params={{ entID: '1' }} newWindow={true}>
               Open data page with a right-hand panel open
-            </LinkButton>
+            </InternalLinkButton>
           </div>
         </DocsCard>
       </DocsSection>
