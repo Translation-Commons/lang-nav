@@ -1,7 +1,6 @@
 import { SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'lucide-react';
 import React from 'react';
 
-
 import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSelector';
 import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
@@ -27,6 +26,10 @@ const DigitalSupportOptions: React.FC = () => {
     setCellDesign,
     includeAI,
     setIncludeAI,
+    showPop,
+    setShowPop,
+    showLiteracy,
+    setShowLiteracy,
   } = useDigitalSupportContext();
 
   return (
@@ -35,6 +38,10 @@ const DigitalSupportOptions: React.FC = () => {
       <CardContent className="flex flex-col gap-1 items-start max-w-60">
         <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
         <SortPopupCard showActive={false} />
+        <Button variant="ghost" onClick={() => setIncludeAI((prev) => !prev)}>
+          {includeAI ? <SquareCheckIcon /> : <SquareIcon />}
+          Include AI products
+        </Button>
         <Button
           variant="ghost"
           onClick={() =>
@@ -50,11 +57,7 @@ const DigitalSupportOptions: React.FC = () => {
           ) : (
             <SquareMinusIcon />
           )}
-          {openTiers.length === AllDigitalSupportTiers.length
-            ? 'All tiers expanded'
-            : openTiers.length === 0
-              ? 'All tiers collapsed'
-              : 'Some tiers expanded'}
+          Expand all tiers
         </Button>
         <Button
           variant="ghost"
@@ -72,20 +75,19 @@ const DigitalSupportOptions: React.FC = () => {
           ) : (
             <SquareMinusIcon />
           )}
-
-          {openCats.length === AllDigitalSupportCategories.length
-            ? 'All categories expanded'
-            : openCats.length === 0
-              ? 'All categories collapsed'
-              : 'Some categories expanded'}
+          Expand all categories
         </Button>
         <Button variant="ghost" onClick={() => setShowValues((prev) => !prev)}>
           {showValues ? <SquareCheckIcon /> : <SquareIcon />}
-          {showValues ? 'Showing numbers' : 'Hiding numbers'}
+          Show numbers
         </Button>
-        <Button variant="ghost" onClick={() => setIncludeAI((prev) => !prev)}>
-          {includeAI ? <SquareCheckIcon /> : <SquareIcon />}
-          {includeAI ? 'Including AI' : 'Excluding AI'}
+        <Button variant="ghost" onClick={() => setShowPop((prev) => !prev)}>
+          {showPop ? <SquareCheckIcon /> : <SquareIcon />}
+          Show population est.
+        </Button>
+        <Button variant="ghost" onClick={() => setShowLiteracy((prev) => !prev)}>
+          {showLiteracy ? <SquareCheckIcon /> : <SquareIcon />}
+          Show literacy est.
         </Button>
         <Separator />
         <div className="flex items-center gap-2">

@@ -28,7 +28,8 @@ const getFactorCount = (cat: DigitalSupportCategory) => {
 };
 
 const DigitalSupportTableHeader: React.FC = () => {
-  const { openTiers, toggleTier, visibleColumns } = useDigitalSupportContext();
+  const { openTiers, toggleTier, visibleColumns, showPop, showLiteracy } =
+    useDigitalSupportContext();
 
   return (
     <thead className="sticky top-0 bg-background z-10">
@@ -46,10 +47,12 @@ const DigitalSupportTableHeader: React.FC = () => {
         <th className="pr-1 sticky left-0 bg-background z-15">Code</th>
         <th className="px-1">Name</th>
         <th className="px-1" title="Population">
-          Pop
+          <div className={cn('transition-all truncate', showPop ? 'max-w-20' : 'max-w-0')}>Pop</div>
         </th>
         <th className="px-1" title="Percent of people that write in the Language">
-          Writing
+          <div className={cn('transition-all truncate', showLiteracy ? 'max-w-20' : 'max-w-0')}>
+            Writing
+          </div>
         </th>
         {Object.values(DigitalSupportTier)
           .filter((v) => typeof v === 'number')
@@ -75,7 +78,13 @@ const DigitalSupportTableHeader: React.FC = () => {
         <th className="sticky left-0 bg-background z-15"></th>
         <th />
         <th />
-        <th>{openTiers.length > 0 ? '%' : ''}</th>
+        <th>
+          <div
+            className={cn('transition-all truncate mx-auto', showLiteracy ? 'max-w-8' : 'max-w-0')}
+          >
+            {openTiers.length > 0 ? '%' : ''}
+          </div>
+        </th>
         {visibleColumns.map((column, index) => (
           <FactorHeader key={index} {...column} />
         ))}

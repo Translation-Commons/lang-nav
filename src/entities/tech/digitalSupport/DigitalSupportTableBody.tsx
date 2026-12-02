@@ -23,7 +23,8 @@ type Props = {
 
 const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
   const { limit, sortBy } = usePageParams();
-  const { visibleColumns, showValues, cellDesign } = useDigitalSupportContext();
+  const { visibleColumns, showValues, cellDesign, showPop, showLiteracy } =
+    useDigitalSupportContext();
   const populationFocus = getPopulationFocusForField(sortBy);
 
   return (
@@ -37,10 +38,19 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
             </div>
           </td>
           <td className="pr-1 text-right">
-            <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact={true} />
+            <div className={cn('transition-all truncate', showPop ? 'max-w-20' : 'max-w-0')}>
+              <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact={true} />
+            </div>
           </td>
           <td className="pr-1 text-center w-full">
-            <DigitalSupportCellIcon score={getEntityLiteracy(ent) ?? 0} />
+            <div
+              className={cn(
+                'transition-all truncate mx-auto',
+                showLiteracy ? 'max-w-20' : 'max-w-0',
+              )}
+            >
+              <DigitalSupportCellIcon score={getEntityLiteracy(ent) ?? 0} />
+            </div>
           </td>
           {visibleColumns.map((column, index) => (
             <td key={index}>
