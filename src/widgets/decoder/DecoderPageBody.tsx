@@ -9,23 +9,18 @@ import { DecoderOptionsProvider } from './options/DecoderOptionsContext';
 
 const DecoderPageBody = () => {
   return (
-    <div className="px-4 py-4 overflow-auto flex-1">
-      <DecoderOptionsProvider>
-        <DecoderDataProvider>
-          <div className="min-w-[600px]">
-            <div className="text-3xl">Language Tag Decoder</div>
-            <DecoderExplanation />
-            <DecoderOptions />
+    <DecoderOptionsProvider>
+      <DecoderDataProvider>
+        <DecoderExplanation />
+        <DecoderOptions />
 
-            <div className="flex flex-row gap-4">
-              <DecoderInput />
-              <DecoderTable />
-            </div>
-            <LoadingStageDisplay />
-          </div>
-        </DecoderDataProvider>
-      </DecoderOptionsProvider>
-    </div>
+        <div className="flex flex-row gap-4">
+          <DecoderInput />
+          <DecoderTable />
+        </div>
+        <LoadingStageDisplay />
+      </DecoderDataProvider>
+    </DecoderOptionsProvider>
   );
 };
 

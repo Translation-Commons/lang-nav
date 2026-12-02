@@ -1,18 +1,19 @@
 import React from 'react';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import MainPageBody from '@shared/containers/MainPageBody';
 
 const DecoderPageBody = React.lazy(() => import('@widgets/decoder/DecoderPageBody'));
 const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityDetailsDrawer'));
 
 const DecoderPage: React.FC = () => {
   return (
-    <ContainErrorsAndSuspense>
-      <div className="flex items-start h-full">
+    <MainPageBody title="Language Tag Decoder">
+      <ContainErrorsAndSuspense>
         <DecoderPageBody />
         <EntityDetailsDrawer />
-      </div>
-    </ContainErrorsAndSuspense>
+      </ContainErrorsAndSuspense>
+    </MainPageBody>
   );
 };
 

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import MainPageBody from '@shared/containers/MainPageBody';
 
 const DigitalSupportScorecard = React.lazy(
   () => import('@entities/tech/digitalSupport/DigitalSupportScorecard'),
@@ -9,12 +10,12 @@ const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityD
 
 const DigitalPage: React.FC = () => {
   return (
-    <ContainErrorsAndSuspense>
-      <main className="flex-1 w-full h-full overflow-auto p-4 relative text-sm">
+    <MainPageBody title="Digital Support Scorecard">
+      <ContainErrorsAndSuspense>
         <DigitalSupportScorecard />
         <EntityDetailsDrawer />
-      </main>
-    </ContainErrorsAndSuspense>
+      </ContainErrorsAndSuspense>
+    </MainPageBody>
   );
 };
 

@@ -5,6 +5,7 @@ import { LangNavPageName } from '@app/PageRoutes';
 import InternalLink from '@features/params/InternalLink';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import MainPageBody from '@shared/containers/MainPageBody';
 
 import LargeLangNavLogo from './LargeLangNavLogo';
 
@@ -17,9 +18,8 @@ type Props = React.PropsWithChildren<{
 
 function DocsPageContainer({ children, title, showDocsLink = true }: Props) {
   return (
-    <main className="mx-auto my-8 max-w-[800px] px-4 text-start text-sm">
+    <MainPageBody title={<TitleWithLogo title={title} />}>
       <div className="flex flex-col gap-4">
-        <TitleWithLogo title={title} />
         {showDocsLink && (
           <InternalLink page={LangNavPageName.About}>◀ Documentation Hub</InternalLink>
         )}
@@ -28,13 +28,13 @@ function DocsPageContainer({ children, title, showDocsLink = true }: Props) {
       <ContainErrorsAndSuspense>
         <EntityDetailsDrawer />
       </ContainErrorsAndSuspense>
-    </main>
+    </MainPageBody>
   );
 }
 
 function TitleWithLogo({ title }: { title?: ReactNode }) {
   return (
-    <div className="mb-1 flex items-center gap-2 p-1 text-[2em]">
+    <div className="flex items-center gap-2">
       <LargeLangNavLogo />
       <span>{title}</span>
     </div>
