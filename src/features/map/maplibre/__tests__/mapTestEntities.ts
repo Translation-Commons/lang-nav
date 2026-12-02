@@ -1,3 +1,5 @@
+import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
+
 import type { LanguageData } from '@entities/language/LanguageTypes';
 import type { LocaleData } from '@entities/locale/LocaleTypes';
 import { TerritoryData, TerritoryScope } from '@entities/territory/TerritoryTypes';
@@ -30,3 +32,12 @@ export function makeLocale(ID: string, territory?: TerritoryData): LocaleData {
 export function makeLanguage(ID: string, fields: PlaceFields = {}): LanguageData {
   return { type: EntityType.Language, ID, nameDisplay: ID, ...fields } as LanguageData;
 }
+
+export const testThemeColors: MapThemeColors = {
+  ocean: '#ffffff',
+  land: '#bcbcbc',
+  border: '#ffffff',
+  primary: '#0000ff',
+  secondary: '#cccccc',
+  text: '#000000',
+};
