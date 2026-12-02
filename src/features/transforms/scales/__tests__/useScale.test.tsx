@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import usePageParams from '@features/params/usePageParams';
 import Field from '@features/transforms/fields/Field';
 
 import { getBaseLanguageData } from '@entities/language/LanguageTypes';
@@ -9,11 +10,13 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 import useScale from '../useScale';
 
-vi.mock('@features/params/usePageParams', () => ({
-  default: vi.fn().mockReturnValue(createMockUsePageParams({})),
-}));
+vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
 describe('useScale', () => {
+  beforeEach(() => {
+    vi.mocked(usePageParams).mockReturnValue(createMockUsePageParams({}));
+  });
+
   it('returns default multiplier when scaleBy is undefined or "None"', () => {
     const lang = getBaseLanguageData('eng', 'English');
     const { result: r1 } = renderHook(() => useScale({ ents: [lang], scaleBy: undefined }));

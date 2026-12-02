@@ -49,7 +49,7 @@ describe('PageNavBar', () => {
     await renderAt('/about');
 
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Data' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Explore' })).not.toHaveAttribute('aria-current');
   });
 
   it('opens the tools menu with links to the decoder and notable reports', async () => {
