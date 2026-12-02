@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import { LocaleSeparator } from '@features/params/LocalStorageParams';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import { PageParams, View } from '@features/params/PageParamTypes';
@@ -9,16 +11,15 @@ import Field from '@features/transforms/fields/Field';
 import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
-const mockUpdatePageParams = vi.fn();
-
 export const createMockUsePageParams = (
   overrides: Partial<PageParamsContextState> = {},
 ): PageParamsContextState => {
   return {
     ...getDefaultParams(),
-    updatePageParams: mockUpdatePageParams,
+    updatePageParams: vi.fn(),
     brightness: { preference: 'light', setPreference: () => {}, pageBrightness: 'light' },
     paramsLevel: 'global',
+    pageName: LangNavPageName.Data,
     localeSeparator: LocaleSeparator.Underscore,
     languageCodeFormat: LanguageCodeFormat.Unset,
     setLocaleSeparator: () => {},

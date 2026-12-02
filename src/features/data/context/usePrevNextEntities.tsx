@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+
+import { LangNavPageName } from '@app/PageRoutes';
 
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
@@ -8,8 +9,7 @@ import useFilteredEntities from '@features/transforms/filtering/useFilteredEntit
 import { EntityData } from '@entities/types/EntityTypes';
 
 const usePrevNextEntities = ({ ent }: { ent?: EntityData }) => {
-  const { entType, view } = usePageParams();
-  const location = useLocation();
+  const { entType, view, pageName } = usePageParams();
   const { filteredEntities } = useFilteredEntities({});
   const index = useMemo(
     () => filteredEntities.findIndex((e) => e.ID === ent?.ID),
@@ -17,7 +17,7 @@ const usePrevNextEntities = ({ ent }: { ent?: EntityData }) => {
   );
 
   // Many pages don't follow the prev/next pattern, so don't show them there.
-  if (location.pathname !== '/explore' || view === View.Reports || view === View.Hierarchy)
+  if (pageName !== LangNavPageName.Explore || view === View.Reports || view === View.Hierarchy)
     return { prev: undefined, next: undefined };
 
   // Only show if the main page data matches the entity type.

@@ -66,6 +66,7 @@ const PageParamsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updatePageParams,
       languageCodeFormat,
       paramsLevel: 'global',
+      pageName,
     };
   }, [urlPageParams, updatePageParams, localStorageParams, pageName]);
 
