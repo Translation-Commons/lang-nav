@@ -8,7 +8,11 @@ import TransformOptionsPopup from '../TransformOptionsPopup';
 import FieldDropdown from './FieldDropdown';
 import SortDirectionSelector from './SortDirectionSelector';
 
-const SortPopupCard: React.FC = () => {
+type Props = {
+  showActive?: boolean;
+};
+
+const SortPopupCard: React.FC<Props> = ({ showActive = true }) => {
   const { sortBy } = usePageParams();
 
   return (
@@ -25,6 +29,7 @@ const SortPopupCard: React.FC = () => {
         'Secondary Sort By': <FieldDropdown pageParam="secondarySortBy" />,
         'Secondary Sort Direction': <SortDirectionSelector pageParam="secondarySortBehavior" />,
       }}
+      isActive={showActive ? true : false}
     />
   );
 };

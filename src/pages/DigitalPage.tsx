@@ -10,16 +10,10 @@ const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityD
 const DigitalPage: React.FC = () => {
   return (
     <ContainErrorsAndSuspense>
-      <div className="flex items-start h-full">
-        <div className="flex-1 w-full h-full overflow-auto">
-          <main className="px-4 py-2">
-            <div className="max-w-5xl mx-auto p-4 text-center">
-              <DigitalSupportScorecard />
-              <EntityDetailsDrawer />
-            </div>
-          </main>
-        </div>
-      </div>
+      <main className="flex-1 w-full h-full overflow-auto p-4 relative text-sm">
+        <DigitalSupportScorecard />
+        <EntityDetailsDrawer />
+      </main>
     </ContainErrorsAndSuspense>
   );
 };
