@@ -47,11 +47,11 @@ async function dismissConsentBanner(page: Page) {
   });
 }
 
-/** Wait for the data page to finish loading. */
+/** Wait for the explore page to finish loading. */
 async function loadPage(page: Page, paramString: string) {
   await disableAnimations(page);
   await dismissConsentBanner(page);
-  await page.goto(`./data?${paramString}`);
+  await page.goto(`./explore?${paramString}`);
   // await expect(page.locator('.LoadingStageDisplay')).toBeHidden();
   await expect(page.locator('.LoadingStageDisplay')).toHaveText(
     'Loading stage: 6 of 6, filtering complete',

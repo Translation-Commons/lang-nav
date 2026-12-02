@@ -41,7 +41,7 @@ function renderHero() {
     <MemoryRouter initialEntries={['/intro']}>
       <Routes>
         <Route path="/intro" element={<IntroHeroSearch />} />
-        <Route path="/data" element={<LocationProbe />} />
+        <Route path="/explore" element={<LocationProbe />} />
         <Route path="/lucky" element={<LocationProbe />} />
       </Routes>
     </MemoryRouter>,
@@ -74,7 +74,7 @@ describe('IntroHeroSearch', () => {
     await userEvent.type(screen.getByRole('combobox'), 'ind');
     await userEvent.click(await screen.findByRole('option', { name: 'Indonesian ind' }));
 
-    expect(await screen.findByRole('status')).toHaveTextContent('/data?entID=ind');
+    expect(await screen.findByRole('status')).toHaveTextContent('/explore?entID=ind');
   });
 
   it('opens the locale table for a picked country', async () => {
@@ -84,7 +84,7 @@ describe('IntroHeroSearch', () => {
     await userEvent.click(await screen.findByRole('option', { name: 'Indonesia ID' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent(
-      '/data?entType=Locale&view=Table&territoryFilter=ID',
+      '/explore?entType=Locale&view=Table&territoryFilter=ID',
     );
   });
 

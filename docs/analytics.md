@@ -23,7 +23,7 @@ It fires when the page path changes from the one most recently tracked, so navig
 
 It exists to answer "how many visits did we get", not "who visited" or "what did they do". Properties:
 
-- `pathname`: the route path (e.g., `/data`, `/about`)
+- `pathname`: the route path (e.g., `/explore`, `/about`)
 - `referrer`: the origin of the referring site (e.g., `https://example.com`), if the browser reports one. Truncated to scheme and host inside `trackEssentialVisit`, so the referrer's path and query string are never sent
 
 That is the whole payload. No search params, no filter/sort/view state, no entity IDs, no interaction data.
@@ -40,7 +40,7 @@ Be accurate about what this does and does not claim. Amplitude's SDK still attac
 Every route change fires a `page_viewed` event with:
 
 - `page`: full path + query string
-- `pathname`: the route path (e.g., `/data`, `/about`)
+- `pathname`: the route path (e.g., `/explore`, `/about`)
 - `params`: a JSON object of all URL search params as key-value pairs
 
 Since the app's UI state (filters, sort, view, object type, etc.) is driven by URL params, this single event captures the full context of what the user is looking at. Autocapture page views are disabled in favor of this manual approach so that params are sent as structured data rather than a raw URL string.

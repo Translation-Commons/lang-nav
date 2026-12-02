@@ -15,9 +15,6 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 import PageNavBar from '../PageNavBar';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
-vi.mock('@features/transforms/search/SearchCombobox', () => ({
-  default: () => <input aria-label="search stub" />,
-}));
 vi.mock('@features/feedback/FeedbackForm', () => ({ FeedbackForm: () => null }));
 vi.mock('@widgets/controls/SettingsButton', () => ({ default: () => null }));
 
@@ -28,7 +25,7 @@ const CENSUS_VALIDATION: Partial<PageParams> = {
 };
 
 const DECODER_HREF = '/decoder';
-const CENSUS_VALIDATION_HREF = '/data?entType=Census&view=Reports&reportID=2';
+const CENSUS_VALIDATION_HREF = '/explore?entType=Census&view=Reports&reportID=2';
 
 async function renderAt(path: string, params: Partial<PageParams> = {}) {
   (usePageParams as Mock).mockReturnValue(createMockUsePageParams(params));
@@ -37,14 +34,13 @@ async function renderAt(path: string, params: Partial<PageParams> = {}) {
       <PageNavBar />
     </MemoryRouter>,
   );
-  await screen.findByRole('textbox', { name: 'search stub' });
 }
 
 describe('PageNavBar', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('links the brand to the intro page', async () => {
-    await renderAt('/data');
+    await renderAt('/explore');
 
     expect(screen.getByRole('link', { name: /LangNav Logo/ })).toHaveAttribute('href', '/intro');
   });
@@ -57,7 +53,7 @@ describe('PageNavBar', () => {
   });
 
   it('opens the tools menu with links to the decoder and notable reports', async () => {
-    await renderAt('/data');
+    await renderAt('/explore');
 
     await userEvent.click(screen.getByRole('button', { name: 'Tools' }));
 
@@ -73,13 +69,12 @@ describe('PageNavBar', () => {
       'Language Decoder',
       'Census Validation',
       'Plural Forms',
-      'Digital Support Scorecard',
     ]);
     expect(screen.queryByText('Reports')).toBeNull();
   });
 
   it('marks the tools trigger current while a tools page is open', async () => {
-    await renderAt('/data', CENSUS_VALIDATION);
+    await renderAt('/explore', CENSUS_VALIDATION);
 
     expect(screen.getByRole('button', { name: 'Tools' })).toHaveAttribute('aria-current', 'page');
   });
@@ -90,21 +85,14 @@ describe('PageNavBar', () => {
     expect(screen.getByRole('button', { name: 'Tools' })).not.toHaveAttribute('aria-current');
   });
 
-  it('opens the search from a labelled button on narrow screens', async () => {
-    await renderAt('/data');
-
-    await userEvent.click(screen.getByRole('button', { name: 'Search' }));
-
-    expect(await screen.findAllByRole('textbox', { name: 'search stub' })).toHaveLength(2);
-  });
-
   it('opens a menu drawer listing the pages and tools', async () => {
-    await renderAt('/data');
+    await renderAt('/explore');
 
     await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
 
     const menu = within(await screen.findByRole('dialog', { name: 'Menu' }));
-    expect(menu.getByRole('link', { name: 'Data' })).toHaveAttribute('href', '/data');
+    expect(menu.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/explore');
+    expect(menu.getByRole('link', { name: 'Digital Support' })).toHaveAttribute('href', '/digital');
     expect(menu.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(menu.getByRole('link', { name: 'Language Decoder' })).toHaveAttribute(
       'href',
@@ -115,17 +103,17 @@ describe('PageNavBar', () => {
       CENSUS_VALIDATION_HREF,
     );
     expect(menu.getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'Data',
+      'Explore',
+      'Digital Support',
       'Language Decoder',
       'Census Validation',
       'Plural Forms',
-      'Digital Support Scorecard',
       'About',
     ]);
   });
 
   it('closes the menu drawer after choosing a page', async () => {
-    await renderAt('/data');
+    await renderAt('/explore');
     await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const menu = within(await screen.findByRole('dialog', { name: 'Menu' }));
 

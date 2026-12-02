@@ -50,7 +50,7 @@ test.describe('screenshot tests', () => {
   });
 
   async function snapshotTable(page: Page, urlParams: string, tableID?: TableID) {
-    await page.goto(`./data?${urlParams}&limit=10`);
+    await page.goto(`./explore?${urlParams}&limit=10`);
 
     // First wait to finish loading
     await expect(page.locator('.LoadingStageDisplay')).toHaveText(

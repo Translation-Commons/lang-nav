@@ -46,12 +46,12 @@ describe('trackEssentialVisit', () => {
   it('sends one event per pathname, ignoring repeat calls for the same pathname', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', 'https://example.com');
-    trackEssentialVisit('/data', 'https://example.com');
+    trackEssentialVisit('/explore', 'https://example.com');
+    trackEssentialVisit('/explore', 'https://example.com');
 
     expect(mocks.essential.track).toHaveBeenCalledTimes(1);
     expect(mocks.essential.track).toHaveBeenCalledWith('essential_visit', {
-      pathname: '/data',
+      pathname: '/explore',
       referrer: 'https://example.com',
     });
   });
@@ -59,7 +59,7 @@ describe('trackEssentialVisit', () => {
   it('sends a second event when the pathname changes', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
     trackEssentialVisit('/about', '');
 
     expect(mocks.essential.track).toHaveBeenCalledTimes(2);
@@ -71,7 +71,7 @@ describe('trackEssentialVisit', () => {
     setConsent('denied');
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
 
     expect(mocks.essential.track).toHaveBeenCalledTimes(1);
   });
@@ -79,7 +79,7 @@ describe('trackEssentialVisit', () => {
   it('fires when no consent decision has been recorded yet', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
 
     expect(mocks.essential.track).toHaveBeenCalledTimes(1);
   });
@@ -87,7 +87,7 @@ describe('trackEssentialVisit', () => {
   it('never routes the event through the consent-gated main instance', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
 
     expect(mocks.main.track).not.toHaveBeenCalled();
     expect(mocks.main.initAll).not.toHaveBeenCalled();
@@ -96,7 +96,7 @@ describe('trackEssentialVisit', () => {
   it('initializes its own instance once, without persisted identity or autocapture', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
     trackEssentialVisit('/about', '');
 
     expect(mocks.essential.init).toHaveBeenCalledTimes(1);
@@ -110,7 +110,7 @@ describe('trackEssentialVisit', () => {
     vi.stubEnv('VITE_AMPLITUDE_API_KEY', '');
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', '');
+    trackEssentialVisit('/explore', '');
 
     expect(mocks.essential.track).not.toHaveBeenCalled();
     expect(mocks.essential.init).not.toHaveBeenCalled();
@@ -119,10 +119,10 @@ describe('trackEssentialVisit', () => {
   it('truncates the referrer to its origin, dropping path and query string', async () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    trackEssentialVisit('/data', 'https://example.com/search?q=secret&page=2');
+    trackEssentialVisit('/explore', 'https://example.com/search?q=secret&page=2');
 
     expect(mocks.essential.track).toHaveBeenCalledWith('essential_visit', {
-      pathname: '/data',
+      pathname: '/explore',
       referrer: 'https://example.com',
     });
   });
@@ -133,9 +133,9 @@ describe('trackEssentialVisit', () => {
   ])('reports no referrer for %s', async (_label, referrer) => {
     const { trackEssentialVisit } = await loadEssentialTracking();
 
-    expect(() => trackEssentialVisit('/data', referrer)).not.toThrow();
+    expect(() => trackEssentialVisit('/explore', referrer)).not.toThrow();
     expect(mocks.essential.track).toHaveBeenCalledWith('essential_visit', {
-      pathname: '/data',
+      pathname: '/explore',
       referrer: '',
     });
   });
@@ -145,8 +145,8 @@ describe('trackEssentialVisit', () => {
     const { trackEssentialVisit } = await loadEssentialTracking();
     const { trackPageView } = await import('../amplitude');
 
-    trackEssentialVisit('/data', '');
-    trackPageView('/data', '?view=Table');
+    trackEssentialVisit('/explore', '');
+    trackPageView('/explore', '?view=Table');
 
     expect(mocks.essential.track).toHaveBeenCalledTimes(1);
     expect(mocks.main.track).toHaveBeenCalledTimes(1);

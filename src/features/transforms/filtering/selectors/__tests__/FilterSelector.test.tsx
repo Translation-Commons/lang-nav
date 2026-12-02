@@ -25,7 +25,7 @@ vi.mock('react-router-dom', () => ({
   Navigate: vi.fn(),
   Route: vi.fn(),
   Routes: vi.fn(),
-  useLocation: vi.fn(() => ({ pathname: '/data' })),
+  useLocation: vi.fn(() => ({ pathname: '/explore' })),
 }));
 vi.mock('@features/data/context/useDataContext', () => ({
   useDataContext: vi.fn(),
