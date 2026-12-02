@@ -68,7 +68,12 @@ const EntityTypeTabs: React.FC = () => {
   );
   const getNavTo = useCallback(
     (option: TabOption) => {
-      return '/' + LangNavPageName.Data + '?' + getNewURLSearchParams(option.urlParams, oldParams);
+      return (
+        '/' +
+        LangNavPageName.Explore +
+        '?' +
+        getNewURLSearchParams(LangNavPageName.Explore, option.urlParams, oldParams)
+      );
     },
     [oldParams],
   );

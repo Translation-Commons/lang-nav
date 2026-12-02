@@ -2,6 +2,8 @@ import { SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'lucide-react';
 import React from 'react';
 
 import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSelector';
+import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
+import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
 import { Button } from '@shared/ui/button';
 import { Card, CardContent, CardHeader } from '@shared/ui/card';
@@ -30,6 +32,8 @@ const DigitalSupportOptions: React.FC = () => {
     <Card className="h-fit">
       <CardHeader>Options</CardHeader>
       <CardContent className="flex flex-col gap-1 items-start max-w-60">
+        <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
+        <SortPopupCard showActive={false} />
         <Button
           variant="ghost"
           onClick={() =>

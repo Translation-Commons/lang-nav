@@ -15,7 +15,7 @@ import LanguageFilterSelector from '../LanguageFilterSelector';
 const mockUpdatePageParams = vi.fn();
 
 vi.mock('react-router-dom', () => ({
-  useLocation: vi.fn().mockReturnValue({ pathname: '/data' }),
+  useLocation: vi.fn().mockReturnValue({ pathname: '/explore' }),
 }));
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 vi.mock('@features/layers/hovercard/useHoverCard', () => ({

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import {
   trackDetailSwitched,
   trackDetailViewed,
@@ -31,6 +33,7 @@ import { getDefaultParams } from './Profiles';
 export default function useAmplitudeParamEvents() {
   const location = useLocation();
   const [urlParams] = useSearchParams();
+  const pageName = location.pathname.split('/')[1] as LangNavPageName;
 
   const prevParamsRef = useRef<Partial<PageParams> | null>(null);
   const prevPathnameRef = useRef<string>(location.pathname);
@@ -48,8 +51,18 @@ export default function useAmplitudeParamEvents() {
 
     // Defaults never appear in the URL; resolve per profile/entity so entity,
     // view, sort, and the previous_* values are always populated correctly.
-    const currentDefaults = getDefaultParams(current.entType, current.view, current.profile);
-    const previousDefaults = getDefaultParams(previous.entType, previous.view, previous.profile);
+    const currentDefaults = getDefaultParams(
+      pageName,
+      current.entType,
+      current.view,
+      current.profile,
+    );
+    const previousDefaults = getDefaultParams(
+      pageName,
+      previous.entType,
+      previous.view,
+      previous.profile,
+    );
 
     const base = {
       path: location.pathname,

@@ -113,7 +113,7 @@ describe('IntroLandscapeSidePanel', () => {
 
     expect(screen.getByRole('link', { name: 'View all languages in Brazil' })).toHaveAttribute(
       'href',
-      '/data?entType=Locale&territoryFilter=BR',
+      '/explore?entType=Locale&territoryFilter=BR',
     );
   });
 

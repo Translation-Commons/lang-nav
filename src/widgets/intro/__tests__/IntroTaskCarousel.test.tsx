@@ -14,28 +14,28 @@ function renderCarousel() {
 }
 
 describe('IntroTaskCarousel', () => {
-  it('links each task to the data page with the matching language focus preset', () => {
+  it('links each task to the explore page with the matching language focus preset', () => {
     renderCarousel();
 
     const hrefs = screen
       .getAllByRole('link', { hidden: true })
       .map((link) => [link.textContent, decodeURIComponent(link.getAttribute('href') ?? '')]);
     expect(hrefs).toEqual([
-      ['Browse Languages', '/data'],
+      ['Browse Languages', '/explore'],
       [
         'Explore Regions',
-        '/data?languageScopes=3&modalityFilter=2,1,0,3&populationFocus=speaking&entType=Locale&territoryFilter=India+[IN]',
+        '/explore?languageScopes=3&modalityFilter=2,1,0,3&populationFocus=speaking&entType=Locale&territoryFilter=India+[IN]',
       ],
-      ['View Digital Support', '/data?languageSource=CLDR&populationFocus=writing&view=Chart'],
+      ['View Digital Support', '/explore?languageSource=CLDR&populationFocus=writing&view=Chart'],
       [
         'Browse Writing Systems',
-        '/data?languageSource=ISO&modalityFilter=-2,-1,0&populationFocus=writing&entType=Writing+System',
+        '/explore?languageSource=ISO&modalityFilter=-2,-1,0&populationFocus=writing&entType=Writing+System',
       ],
       [
         'Find Supported Languages',
-        '/data?languageSource=CLDR&populationFocus=writing&entType=Locale&view=Table',
+        '/explore?languageSource=CLDR&populationFocus=writing&entType=Locale&view=Table',
       ],
-      ['Explore Language Families', '/data?languageScopes=[]&view=Hierarchy'],
+      ['Explore Language Families', '/explore?languageScopes=[]&view=Hierarchy'],
     ]);
   });
 

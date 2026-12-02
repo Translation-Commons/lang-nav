@@ -17,7 +17,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLink: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Data,
+  page = LangNavPageName.Explore,
   params,
   children,
   style,
@@ -26,7 +26,7 @@ const InternalLink: React.FC<Props> = ({
 }) => {
   const [oldParams] = useSearchParams({});
   const paramsStr = params
-    ? '?' + getNewURLSearchParams(params, keepOldParams ? oldParams : undefined)
+    ? '?' + getNewURLSearchParams(page, params, keepOldParams ? oldParams : undefined)
     : '';
   const to = ['/', page, paramsStr].join('');
   return (

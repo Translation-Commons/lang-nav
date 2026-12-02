@@ -18,7 +18,7 @@ const usePrevNextEntities = ({ ent }: { ent?: EntityData }) => {
 
   // Many pages don't follow the prev/next pattern, so don't show them there.
   if (
-    location.pathname !== '/data' ||
+    location.pathname !== '/explore' ||
     view === View.Details ||
     view === View.Reports ||
     view === View.Hierarchy

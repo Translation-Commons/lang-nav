@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import usePageParams from '@features/params/usePageParams';
+
 import { getBaseLanguageData } from '@entities/language/LanguageTypes';
 
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
@@ -9,17 +11,17 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 import { CodeColumn, NameColumn } from '../CommonColumns';
 import TableExport from '../TableExport';
 
-vi.mock('@features/params/usePageParams', () => ({
-  default: vi.fn().mockReturnValue(createMockUsePageParams()),
-}));
 vi.mock('@features/layers/hovercard/useHoverCard', () => ({
   default: () => ({ hideHoverCard: vi.fn(), showHoverCard: vi.fn() }),
 }));
 vi.mock('@shared/hooks/useClickOutside', () => ({ useClickOutside: () => React.createRef() }));
 
+vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
+
 describe('TableExport', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(usePageParams).mockReturnValue(createMockUsePageParams({}));
   });
 
   const columns = [CodeColumn, NameColumn];

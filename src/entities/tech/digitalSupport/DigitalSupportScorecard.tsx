@@ -1,3 +1,4 @@
+import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
 import usePagination from '@features/pagination/usePagination';
 import VisibleItemsMeter from '@features/pagination/VisibleItemsMeter';
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
@@ -28,6 +29,7 @@ const DigitalSupportScorecard = () => {
           <DigitalSupportOptions />
         </div>
       </DigitalSupportProvider>
+      <LoadingStageDisplay />
     </div>
   );
 };

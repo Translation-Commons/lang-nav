@@ -25,31 +25,22 @@ export const NAV_BAR_TOOLS: NavBarTool[] = [
   },
   {
     label: 'Census Validation',
-    page: LangNavPageName.Data,
+    page: LangNavPageName.Explore,
     params: { entType: EntityType.Census, view: View.Reports, reportID: ReportID.CensusInputTool },
   },
   {
     label: 'Plural Forms',
-    page: LangNavPageName.Data,
+    page: LangNavPageName.Explore,
     params: {
       entType: EntityType.Language,
       view: View.Reports,
       reportID: ReportID.LanguagePlurals,
     },
   },
-  {
-    label: 'Digital Support Scorecard',
-    page: LangNavPageName.Data,
-    params: {
-      entType: EntityType.Language,
-      view: View.Reports,
-      reportID: ReportID.DigitalSupportScorecard,
-    },
-  },
 ];
 
 export function getToolURL({ page, params }: NavBarTool): string {
-  const query = getNewURLSearchParams(params).toString();
+  const query = getNewURLSearchParams(page, params).toString();
   return '/' + page + (query ? '?' + query : '');
 }
 

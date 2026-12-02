@@ -54,7 +54,7 @@ function setConsent(analytics: ConsentChoice | null) {
       : { analytics, version: CONSENT_VERSION, timestamp: new Date().toISOString() };
 }
 
-function renderTracker(url = '/data?view=Table') {
+function renderTracker(url = '/explore?view=Table') {
   return render(
     <MemoryRouter initialEntries={[url]}>
       <AmplitudeTracker />
@@ -72,7 +72,7 @@ describe('AmplitudeTracker', () => {
     setConsent('denied');
     renderTracker();
 
-    expect(trackers.essential).toHaveBeenCalledWith('/data', document.referrer);
+    expect(trackers.essential).toHaveBeenCalledWith('/explore', document.referrer);
     expect(trackers.optOut).toHaveBeenCalled();
     expect(trackers.init).not.toHaveBeenCalled();
     expect(trackers.pageView).not.toHaveBeenCalled();
@@ -81,7 +81,7 @@ describe('AmplitudeTracker', () => {
   it('tracks an essential visit while the user has not yet decided', () => {
     renderTracker();
 
-    expect(trackers.essential).toHaveBeenCalledWith('/data', document.referrer);
+    expect(trackers.essential).toHaveBeenCalledWith('/explore', document.referrer);
     expect(trackers.init).not.toHaveBeenCalled();
     expect(trackers.pageView).not.toHaveBeenCalled();
   });
@@ -91,7 +91,7 @@ describe('AmplitudeTracker', () => {
     renderTracker();
 
     expect(trackers.init).toHaveBeenCalled();
-    expect(trackers.pageView).toHaveBeenCalledWith('/data', '?view=Table');
+    expect(trackers.pageView).toHaveBeenCalledWith('/explore', '?view=Table');
     expect(trackers.essential).not.toHaveBeenCalled();
     expect(trackers.optOut).not.toHaveBeenCalled();
   });
@@ -102,11 +102,11 @@ describe('AmplitudeTracker', () => {
 
     setConsent('granted');
     rerender(
-      <MemoryRouter initialEntries={['/data?view=Table']}>
+      <MemoryRouter initialEntries={['/explore?view=Table']}>
         <AmplitudeTracker />
       </MemoryRouter>,
     );
 
-    expect(trackers.pageView).toHaveBeenCalledWith('/data', '?view=Table');
+    expect(trackers.pageView).toHaveBeenCalledWith('/explore', '?view=Table');
   });
 });

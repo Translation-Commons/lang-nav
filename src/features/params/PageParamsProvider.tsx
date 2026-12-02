@@ -1,5 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+
+import { LangNavPageName } from '@app/PageRoutes';
 
 import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
 
@@ -18,18 +20,23 @@ const PageParamsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [urlPageParams, setURLPageParams] = useSearchParams({});
   const localStorageParams = useLocalStorageParams();
   const getNextParamArrays = useStableParamArrays();
+  const location = useLocation();
+  const pathName = location.pathname.split('/')[1];
+  // Allow old URLs that use 'data' as the path segment for the Data page
+  const pageName = pathName === 'data' ? LangNavPageName.Explore : (pathName as LangNavPageName);
 
   const updatePageParams = useCallback(
     (newParams: Partial<PageParams>) => {
-      setURLPageParams((prev) => getNewURLSearchParams(newParams, prev));
+      setURLPageParams((prev) => getNewURLSearchParams(pageName, newParams, prev));
     },
-    [setURLPageParams],
+    [setURLPageParams, pageName],
   );
 
   const providerValue: PageParamsContextState = useMemo(() => {
     const instantiatedParams = getParamsFromURL(urlPageParams);
 
     const defaults = getDefaultParams(
+      pageName,
       instantiatedParams.entType,
       instantiatedParams.view,
       instantiatedParams.profile,
@@ -60,7 +67,7 @@ const PageParamsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       languageCodeFormat,
       paramsLevel: 'global',
     };
-  }, [urlPageParams, updatePageParams, localStorageParams]);
+  }, [urlPageParams, updatePageParams, localStorageParams, pageName]);
 
   return <PageParamsContext.Provider value={providerValue}>{children}</PageParamsContext.Provider>;
 };

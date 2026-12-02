@@ -23,7 +23,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLinkButton: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Data,
+  page = LangNavPageName.Explore,
   params,
   children,
   newWindow,
@@ -33,7 +33,9 @@ const InternalLinkButton: React.FC<Props> = ({
   showWindowIcon = true,
 }) => {
   const [oldParams] = useSearchParams({});
-  const query = params ? getNewURLSearchParams(params, keepOldParams ? oldParams : undefined) : '';
+  const query = params
+    ? getNewURLSearchParams(page, params, keepOldParams ? oldParams : undefined)
+    : '';
   const url = useMemo(() => '/' + page + (query ? '?' + query : ''), [query, page]);
 
   return (

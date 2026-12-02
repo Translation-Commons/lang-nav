@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { ReactNode } from 'react';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import ReportID from '@widgets/reports/ReportID';
 
 import { ColorGradient } from '@features/transforms/coloring/ColorTypes';
@@ -110,6 +112,7 @@ export const DEFAULTS_BY_PROFILE: Record<ProfileType, Partial<PageParams>> = {
 };
 
 export function getDefaultParams(
+  pageName: LangNavPageName = LangNavPageName.Explore,
   entType?: EntityType,
   view?: View | undefined,
   profile?: ProfileType | undefined,
@@ -167,9 +170,8 @@ export function getDefaultParams(
       break;
     case View.Reports:
       // Reports easily become too dense, so we limit them more aggressively by default
-      params.limit = 20;
+      params.limit = 10;
       params.fieldFocus = Field.Code;
-      params.colorGradient = ColorGradient.StopLightSunriseOkLab;
       break;
     case View.Chart:
       params.chartX = Field.Population;
@@ -208,6 +210,13 @@ export function getDefaultParams(
         params.sortBy = getFieldForPopulationFocus(populationFocus);
       // Note: Secondary sort by remains as population (overall) for tie-breaking
     }
+  }
+
+  // Page specific overrides
+  if (pageName === LangNavPageName.Digital) {
+    params.limit = 20;
+    params.colorGradient = ColorGradient.StopLightSunriseOkLab;
+    params.sortBy = Field.PopulationWriting;
   }
 
   return params;

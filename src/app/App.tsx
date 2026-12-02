@@ -11,9 +11,9 @@ import PageParamsProvider from '@features/params/PageParamsProvider';
 // import { AmplitudeTracker } from './AmplitudeTracker';
 import PageRoutes, { LangNavPageName } from './PageRoutes';
 
-// Intro and Data are meant to fit within the viewport, scrolling their own content
+// Intro and Explore are meant to fit within the viewport, scrolling their own content
 // internally, rather than growing the whole document like a normal page of text.
-const VIEWPORT_FITTED_PAGES = [LangNavPageName.Intro, LangNavPageName.Data];
+const VIEWPORT_FITTED_PAGES = [LangNavPageName.Intro, LangNavPageName.Explore];
 
 const AmplitudeTracker = React.lazy(() => import('./AmplitudeTracker'));
 
@@ -36,7 +36,7 @@ function App() {
           </div>
 
           {/* Footer is in the data content on the data page (rather than being globally set here) */}
-          {!location.pathname.includes(LangNavPageName.Data) && <PageFooter />}
+          {!location.pathname.includes(LangNavPageName.Explore) && <PageFooter />}
           <ConsentBanner />
         </HoverCardProvider>
       </DeferredDataProvider>
