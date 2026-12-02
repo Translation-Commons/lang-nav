@@ -88,10 +88,13 @@ export const CoverageLevelsExplanation: React.FC = () => {
   );
 };
 
-export function getCLDRCoverageLevel(ent: EntityData): CLDRCoverageLevel {
+export function getCLDRCoverageLevel(ent: EntityData, depth = 0): CLDRCoverageLevel {
+  if (depth == 5) return CLDRCoverageLevel.Unknown; // prevent infinite recursion
+
   const language = getLanguageForEntity(ent);
   if (!language) return CLDRCoverageLevel.Unknown;
   const level = language.CLDR.coverage?.actualCoverageLevel;
-  if (!level && language.CLDR.dataProvider) return getCLDRCoverageLevel(language.CLDR.dataProvider);
+  if (!level && language.CLDR.dataProvider)
+    return getCLDRCoverageLevel(language.CLDR.dataProvider, depth + 1);
   return level ?? CLDRCoverageLevel.Unknown;
 }

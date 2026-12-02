@@ -1,10 +1,11 @@
-import { SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'lucide-react';
+import { ChevronDownIcon, SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'lucide-react';
 import React from 'react';
 
 import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSelector';
 import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
+import { cn } from '@shared/lib/utils';
 import { Button } from '@shared/ui/button';
 import { Card, CardContent, CardHeader } from '@shared/ui/card';
 import EnumDropdown from '@shared/ui/EnumDropdown';
@@ -15,6 +16,8 @@ import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
 import { AllDigitalSupportCategories, AllDigitalSupportTiers } from './DigitalSupportTypes';
 
 const DigitalSupportOptions: React.FC = () => {
+  const [showOptions, setShowOptions] = React.useState(true);
+
   const {
     openTiers,
     setOpenTiers,
@@ -33,9 +36,27 @@ const DigitalSupportOptions: React.FC = () => {
   } = useDigitalSupportContext();
 
   return (
-    <Card className="h-fit">
-      <CardHeader>Options</CardHeader>
-      <CardContent className="flex flex-col gap-1 items-start max-w-60">
+    <Card className={cn('h-fit min-h-30', showOptions ? 'max-w-60' : 'max-w-10')}>
+      <CardHeader className="items-start justify-start">
+        <Button
+          onClick={() => setShowOptions((prev) => !prev)}
+          className={cn(
+            'text-sm transition-all duration-300 left-0',
+            !showOptions
+              ? 'rotate-[-90deg] translate-x-[-40px] translate-y-[30px]'
+              : 'justify-between',
+          )}
+          variant="ghost"
+        >
+          Options <ChevronDownIcon />
+        </Button>
+      </CardHeader>
+      <CardContent
+        className={cn(
+          'flex flex-col gap-1 items-start max-w-60 truncate transition-[max-height]',
+          showOptions ? 'max-h-120' : 'max-h-0',
+        )}
+      >
         <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
         <SortPopupCard showActive={false} />
         <Button variant="ghost" onClick={() => setIncludeAI((prev) => !prev)}>
