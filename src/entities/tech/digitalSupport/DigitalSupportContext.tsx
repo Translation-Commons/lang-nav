@@ -36,6 +36,11 @@ type DigitalSupportContextType = {
 
   includeAI: boolean;
   setIncludeAI: React.Dispatch<React.SetStateAction<boolean>>;
+
+  showPop: boolean;
+  setShowPop: React.Dispatch<React.SetStateAction<boolean>>;
+  showLiteracy: boolean;
+  setShowLiteracy: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
@@ -55,6 +60,11 @@ const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
   setCellDesign: () => {},
   includeAI: false,
   setIncludeAI: () => {},
+
+  showPop: false,
+  setShowPop: () => {},
+  showLiteracy: false,
+  setShowLiteracy: () => {},
 });
 
 export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -63,6 +73,8 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
   const [cellDesign, setCellDesign] = useState(CellDesign.Pie);
   const [openCats, setOpenCats] = useState<DigitalSupportCategory[]>(AllDigitalSupportCategories);
   const [includeAI, setIncludeAI] = useState(false);
+  const [showPop, setShowPop] = useState(false);
+  const [showLiteracy, setShowLiteracy] = useState(false);
   const toggleTier = useCallback((tier: DigitalSupportTier) => {
     setOpenTiers((prev) =>
       prev.includes(tier) ? prev.filter((t) => t !== tier) : [...prev, tier],
@@ -119,6 +131,11 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
 
         includeAI,
         setIncludeAI,
+
+        showPop,
+        setShowPop,
+        showLiteracy,
+        setShowLiteracy,
       }}
     >
       {children}

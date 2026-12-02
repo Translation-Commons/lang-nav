@@ -18,7 +18,8 @@ import LanguagePopulationFromLocales from './LanguagePopulationFromLocales';
 export const LanguagePopulationEstimate: React.FC<{
   lang?: LanguageData;
   focus: PopulationFocus;
-}> = ({ lang, focus }) => {
+  compact?: boolean;
+}> = ({ lang, focus, compact = false }) => {
   if (!lang) return <Skeleton className="h-4 w-full" />;
 
   const speakingOrWriting = getSpeakingOrWritingFocus(lang, focus);
@@ -28,19 +29,31 @@ export const LanguagePopulationEstimate: React.FC<{
 
   switch (pop.source ?? PopulationSourceCategory.Other) {
     case PopulationSourceCategory.AggregatedFromTerritories:
-      return <LanguagePopulationFromLocales lang={lang} speakingOrWriting={speakingOrWriting} />;
+      return (
+        <LanguagePopulationFromLocales
+          lang={lang}
+          speakingOrWriting={speakingOrWriting}
+          compact={compact}
+        />
+      );
     case PopulationSourceCategory.AggregatedFromLanguages:
-      return <LanguagePopulationOfDescendants lang={lang} speakingOrWriting={speakingOrWriting} />;
+      return (
+        <LanguagePopulationOfDescendants
+          lang={lang}
+          speakingOrWriting={speakingOrWriting}
+          compact={compact}
+        />
+      );
     case PopulationSourceCategory.Algorithmic:
       return (
         <Hoverable hoverContent="Algorithmically derived estimate based on various data sources.">
-          <CountOfPeople count={pop.estimate} />
+          <CountOfPeople count={pop.estimate} compact={compact} />
         </Hoverable>
       );
     case PopulationSourceCategory.Other:
       return (
         <Hoverable hoverContent="From various internet databases, working to get more citations">
-          <CountOfPeople count={pop.estimate} />
+          <CountOfPeople count={pop.estimate} compact={compact} />
         </Hoverable>
       );
   }

@@ -28,7 +28,7 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
             max={100} // Fully supported
             value={score}
             className="w-full min-w-4"
-          ></meter>
+          />
           {showValues && <div className="mt-[-4px] text-xs opacity-30">{score.toFixed(0)}</div>}
         </>
       );

@@ -18,9 +18,10 @@ import type { LanguageData } from '../LanguageTypes';
 type Props = {
   lang: LanguageData;
   speakingOrWriting: 'speaking' | 'writing';
+  compact?: boolean;
 };
 
-const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWriting }) => {
+const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWriting, compact }) => {
   const { updatePageParams } = usePageParams();
   if (!lang.pop[speakingOrWriting].fromLocales) return null;
   const onClick = useCallback(() => {
@@ -38,7 +39,7 @@ const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWritin
       }
       onClick={onClick}
     >
-      <CountOfPeople count={lang.pop[speakingOrWriting].fromLocales} />
+      <CountOfPeople count={lang.pop[speakingOrWriting].fromLocales} compact={compact} />
     </Hoverable>
   );
 };

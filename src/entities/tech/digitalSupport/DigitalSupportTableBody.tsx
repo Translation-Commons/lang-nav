@@ -2,12 +2,16 @@ import React from 'react';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import usePageParams from '@features/params/usePageParams';
+import { getPopulationFocusForField } from '@features/transforms/fields/getFieldForPopulationFocus';
 
 import { LanguageData } from '@entities/language/LanguageTypes';
+import { LanguagePopulationEstimate } from '@entities/language/population/LanguagePopulationEstimate';
+import { getEntityLiteracy } from '@entities/lib/getEntityMiscFields';
 
 import { cn } from '@shared/lib/utils';
 import { Skeleton } from '@shared/ui/skeleton';
 
+import DigitalSupportCellIcon from './DigitalSupportCellIcon';
 import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
 import DigitalSupportHoverableCell from './DigitalSupportHoverableCell';
 import { DigitalSupportCategory, DigitalSupportFactor } from './DigitalSupportTypes';
@@ -18,8 +22,10 @@ type Props = {
 };
 
 const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
-  const { limit } = usePageParams();
-  const { visibleColumns, showValues, cellDesign } = useDigitalSupportContext();
+  const { limit, sortBy } = usePageParams();
+  const { visibleColumns, showValues, cellDesign, showPop, showLiteracy } =
+    useDigitalSupportContext();
+  const populationFocus = getPopulationFocusForField(sortBy);
 
   return (
     <tbody>
@@ -31,11 +37,26 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
               <HoverableEntityName ent={ent} />
             </div>
           </td>
+          <td className="pr-1 text-right">
+            <div className={cn('transition-all truncate', showPop ? 'max-w-20' : 'max-w-0')}>
+              <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact={true} />
+            </div>
+          </td>
+          <td className="pr-1 text-center w-full">
+            <div
+              className={cn(
+                'transition-all truncate mx-auto',
+                showLiteracy ? 'max-w-20' : 'max-w-0',
+              )}
+            >
+              <DigitalSupportCellIcon score={getEntityLiteracy(ent) ?? 0} />
+            </div>
+          </td>
           {visibleColumns.map((column, index) => (
             <td key={index}>
               <div
                 className={cn(
-                  'truncate transition-[width] duration-1000',
+                  'truncate transition-[width] duration-1000 mx-auto',
                   getColumnWidth(
                     cellDesign,
                     showValues,
