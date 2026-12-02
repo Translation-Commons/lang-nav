@@ -11,14 +11,17 @@ type Props = {
   page?: LangNavPageName;
 };
 
-const usePageParamNavigation = ({ keepOldParams = false, page = LangNavPageName.Data }: Props) => {
+const usePageParamNavigation = ({
+  keepOldParams = false,
+  page = LangNavPageName.Explore,
+}: Props) => {
   const navigate = useNavigate();
   const [oldParams] = useSearchParams({});
 
   const updatePage = useCallback(
     (newParams: Partial<PageParams>) => {
       const searchParams = getNewURLSearchParams(
-        page ?? LangNavPageName.Data,
+        page ?? LangNavPageName.Explore,
         newParams,
         keepOldParams ? oldParams : undefined,
       );

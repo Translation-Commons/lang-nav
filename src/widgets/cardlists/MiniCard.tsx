@@ -24,7 +24,13 @@ const MiniCard: React.FC<{ ent: EntityData; labelSource?: EntityNameLabelSource 
   const [oldParams] = useSearchParams({});
   const nav = useNavigate();
   const onClick = useCallback(
-    () => nav('/data?' + getNewURLSearchParams(LangNavPageName.Data, { entID: ent.ID }, oldParams)),
+    () =>
+      nav(
+        '/' +
+          LangNavPageName.Explore +
+          '?' +
+          getNewURLSearchParams(LangNavPageName.Explore, { entID: ent.ID }, oldParams),
+      ),
     [nav, oldParams, ent.ID],
   );
   const showCode = !labelSource?.includes('code');

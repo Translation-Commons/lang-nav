@@ -70,9 +70,9 @@ const EntityTypeTabs: React.FC = () => {
     (option: TabOption) => {
       return (
         '/' +
-        LangNavPageName.Data +
+        LangNavPageName.Explore +
         '?' +
-        getNewURLSearchParams(LangNavPageName.Data, option.urlParams, oldParams)
+        getNewURLSearchParams(LangNavPageName.Explore, option.urlParams, oldParams)
       );
     },
     [oldParams],

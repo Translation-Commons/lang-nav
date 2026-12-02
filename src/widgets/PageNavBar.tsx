@@ -23,7 +23,7 @@ const PageNavBar: React.FC = () => {
         className="mx-1.5 hidden h-5 sm:block data-vertical:self-center"
       />
       <div className="hidden items-center gap-0.5 sm:flex">
-        <NavBarLink page={LangNavPageName.Data}>Explore</NavBarLink>
+        <NavBarLink page={LangNavPageName.Explore}>Explore</NavBarLink>
         <NavBarLink page={LangNavPageName.Digital}>Digital Support</NavBarLink>
         <NavBarToolsMenu />
         <NavBarLink page={LangNavPageName.About}>About</NavBarLink>

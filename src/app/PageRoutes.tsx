@@ -22,8 +22,8 @@ export default function PageRoutes() {
         <Route path="*" element={<div>Page not found</div>} />
         <Route path="/" element={<Navigate to={LangNavPageName.Intro} replace />} />
         <Route path={LangNavPageName.Intro} element={<IntroPage />} />
-        <Route path={'data'} element={<DataPage />} /> {/* backwards compatible */}
-        <Route path={LangNavPageName.Data} element={<DataPage />} />
+        <Route path="data" element={<DataPage />} /> {/* backwards compatible */}
+        <Route path={LangNavPageName.Explore} element={<DataPage />} />
         <Route path={LangNavPageName.Digital} element={<DigitalPage />} />
         <Route path={LangNavPageName.Lucky} element={<LuckySearchPage />} />
         <Route path={LangNavPageName.About} element={<AboutPage />} />
@@ -60,7 +60,7 @@ const RemoveTrailingSlash = ({ ...rest }) => {
 
 export enum LangNavPageName {
   Intro = 'intro',
-  Data = 'explore',
+  Explore = 'explore', // Formerly "Data"
   Lucky = 'lucky',
   Decoder = 'decoder',
   Digital = 'digital',

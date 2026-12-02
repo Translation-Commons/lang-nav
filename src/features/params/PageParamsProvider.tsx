@@ -23,7 +23,7 @@ const PageParamsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const location = useLocation();
   const pathName = location.pathname.split('/')[1];
   // Allow old URLs that use 'data' as the path segment for the Data page
-  const pageName = pathName === 'data' ? LangNavPageName.Data : (pathName as LangNavPageName);
+  const pageName = pathName === 'data' ? LangNavPageName.Explore : (pathName as LangNavPageName);
 
   const updatePageParams = useCallback(
     (newParams: Partial<PageParams>) => {

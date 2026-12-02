@@ -44,7 +44,7 @@ const NavMenuDrawer: React.FC = () => {
           />
         </DrawerHeader>
         <nav className="flex flex-col gap-1 p-3">
-          <PageLink page={LangNavPageName.Data} onNavigate={close}>
+          <PageLink page={LangNavPageName.Explore} onNavigate={close}>
             Data
           </PageLink>
           <ToolsGroup onNavigate={close} />

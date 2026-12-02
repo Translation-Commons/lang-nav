@@ -10,7 +10,7 @@ import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 describe('getNewURLSearchParams', () => {
-  const PAGE = LangNavPageName.Data;
+  const PAGE = LangNavPageName.Explore;
 
   it('migrates searchString to languageFilter when switching from Language', () => {
     const prev = new URLSearchParams({

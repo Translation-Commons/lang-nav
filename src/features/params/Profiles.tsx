@@ -112,7 +112,7 @@ export const DEFAULTS_BY_PROFILE: Record<ProfileType, Partial<PageParams>> = {
 };
 
 export function getDefaultParams(
-  pageName: LangNavPageName = LangNavPageName.Data,
+  pageName: LangNavPageName = LangNavPageName.Explore,
   entType?: EntityType,
   view?: View | undefined,
   profile?: ProfileType | undefined,

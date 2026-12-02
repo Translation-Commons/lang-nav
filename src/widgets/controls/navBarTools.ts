@@ -25,12 +25,12 @@ export const NAV_BAR_TOOLS: NavBarTool[] = [
   },
   {
     label: 'Census Validation',
-    page: LangNavPageName.Data,
+    page: LangNavPageName.Explore,
     params: { entType: EntityType.Census, view: View.Reports, reportID: ReportID.CensusInputTool },
   },
   {
     label: 'Plural Forms',
-    page: LangNavPageName.Data,
+    page: LangNavPageName.Explore,
     params: {
       entType: EntityType.Language,
       view: View.Reports,

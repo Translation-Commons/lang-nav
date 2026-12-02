@@ -23,7 +23,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLinkButton: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Data,
+  page = LangNavPageName.Explore,
   params,
   children,
   newWindow,

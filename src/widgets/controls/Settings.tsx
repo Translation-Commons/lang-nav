@@ -14,7 +14,7 @@ import ProfileSelector from './selectors/ProfileSelector';
 
 const Settings = (): React.ReactNode => {
   const location = useLocation();
-  const isDataPage = location.pathname === '/' + LangNavPageName.Data;
+  const isDataPage = location.pathname === '/' + LangNavPageName.Explore;
 
   return (
     <div className="grid grid-cols-2 gap-2 items-center">

@@ -17,7 +17,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLink: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Data,
+  page = LangNavPageName.Explore,
   params,
   children,
   style,
