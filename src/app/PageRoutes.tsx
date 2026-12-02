@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import DataPage from '@pages/DataPage';
 import DecoderPage from '@pages/DecoderPage';
+import DigitalPage from '@pages/DigitalPage';
 import AboutPage from '@pages/docs/AboutPage';
 import CodeStylePage from '@pages/docs/CodeStylePage';
 import DataCoveragePage from '@pages/docs/DataCoveragePage';
@@ -21,9 +22,10 @@ export default function PageRoutes() {
         <Route path="*" element={<div>Page not found</div>} />
         <Route path="/" element={<Navigate to={LangNavPageName.Intro} replace />} />
         <Route path={LangNavPageName.Intro} element={<IntroPage />} />
+        <Route path={'data'} element={<DataPage />} /> {/* backwards compatible */}
         <Route path={LangNavPageName.Data} element={<DataPage />} />
+        <Route path={LangNavPageName.Digital} element={<DigitalPage />} />
         <Route path={LangNavPageName.Lucky} element={<LuckySearchPage />} />
-
         <Route path={LangNavPageName.About} element={<AboutPage />} />
         <Route path={LangNavPageName.Team} element={<TeamPage />} />
         <Route path={LangNavPageName.PrivacyPolicy} element={<PrivacyPolicyPage />} />
@@ -58,9 +60,10 @@ const RemoveTrailingSlash = ({ ...rest }) => {
 
 export enum LangNavPageName {
   Intro = 'intro',
-  Data = 'data',
+  Data = 'explore',
   Lucky = 'lucky',
   Decoder = 'decoder',
+  Digital = 'digital',
 
   About = 'about',
   Team = 'team',

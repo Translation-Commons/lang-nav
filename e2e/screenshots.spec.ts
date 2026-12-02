@@ -57,101 +57,101 @@ test.describe('screenshot tests', () => {
     await expect(page).toHaveScreenshot('intro-page.png');
   });
 
-  test('data page: Card List', async ({ page }) => {
+  test('explore page: Card List', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Cards');
+    await page.goto('./explore?view=Cards');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page.png');
+    await expect(page).toHaveScreenshot('explore-page.png');
   });
 
-  test('data page: Details', async ({ page }) => {
+  test('explore page: Details', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Details');
+    await page.goto('./explore?view=Details');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-details.png');
+    await expect(page).toHaveScreenshot('explore-page-details.png');
   });
 
-  test('data page: Details: Language', async ({ page }) => {
+  test('explore page: Details: Language', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Details&cmpID=zho');
+    await page.goto('./explore?view=Details&cmpID=zho');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-details-language.png');
+    await expect(page).toHaveScreenshot('explore-page-details-language.png');
   });
 
-  test('data page: Drawer: Language', async ({ page }) => {
+  test('explore page: Drawer: Language', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?entID=zho&searchString=Chinese');
+    await page.goto('./explore?entID=zho&searchString=Chinese');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-drawer-language.png');
+    await expect(page).toHaveScreenshot('explore-page-drawer-language.png');
   });
 
-  test('data page: Drawer: Locale', async ({ page }) => {
+  test('explore page: Drawer: Locale', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?entID=eng_IN&searchString=English&entType=Locale');
+    await page.goto('./explore?entID=eng_IN&searchString=English&entType=Locale');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-drawer-locale.png');
+    await expect(page).toHaveScreenshot('explore-page-drawer-locale.png');
   });
 
-  test('data page: Drawer: Territory', async ({ page }) => {
+  test('explore page: Drawer: Territory', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?entID=ID&searchString=Ind&entType=Territory');
+    await page.goto('./explore?entID=ID&searchString=Ind&entType=Territory');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-drawer-territory.png');
+    await expect(page).toHaveScreenshot('explore-page-drawer-territory.png');
   });
 
-  test('data page: Table', async ({ page }) => {
+  test('explore page: Table', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Table');
+    await page.goto('./explore?view=Table');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-table.png');
+    await expect(page).toHaveScreenshot('explore-page-table.png');
   });
 
-  test('data page: Tree List', async ({ page }) => {
+  test('explore page: Tree List', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Hierarchy');
+    await page.goto('./explore?view=Hierarchy');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-treelist.png');
+    await expect(page).toHaveScreenshot('explore-page-treelist.png');
   });
 
-  test('data page: Map', async ({ page }) => {
+  test('explore page: Map', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Map');
+    await page.goto('./explore?view=Map');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-map.png');
+    await expect(page).toHaveScreenshot('explore-page-map.png');
   });
 
-  test('data page: Map Selection', async ({ page }) => {
+  test('explore page: Map Selection', async ({ page }) => {
     await seedDeclinedConsent(page);
     await page.goto(
-      './data?view=Map&entType=Territory&territoryFilter=Africa+%5B002%5D&colorBy=%23+of+Languages&pinned=NG%2CBJ%2CTG%2CGH%2CCI&colorGradient=33',
+      './explore?view=Map&entType=Territory&territoryFilter=Africa+%5B002%5D&colorBy=%23+of+Languages&pinned=NG%2CBJ%2CTG%2CGH%2CCI&colorGradient=33',
     );
     await waitToFinishLoadingData(page);
     const mapComponent = page.locator('.EntityMap');
     await mapComponent.waitFor({ state: 'visible' });
-    await expect(mapComponent).toHaveScreenshot('data-page-map-selection.png');
+    await expect(mapComponent).toHaveScreenshot('explore-page-map-selection.png');
   });
 
-  test('data page: Reports', async ({ page }) => {
+  test('explore page: Reports', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Reports');
+    await page.goto('./explore?view=Reports');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-reports.png');
+    await expect(page).toHaveScreenshot('explore-page-reports.png');
   });
 
-  test('data page: Filters', async ({ page }) => {
+  test('explore page: Filters', async ({ page }) => {
     await seedDeclinedConsent(page);
     await page.goto(
-      './data?view=Cards&searchBy=ISO+Code&modalityFilter=-2%2C-1%2C0%2C1%2C2%2C3&writingSystemFilter=Simplified+Han+%5BHans%5D&territoryFilter=China+%5BCN%5D&isoStatus=9%2C3%2C1%2C0&populationMin=1&populationMax=6300000000&languageSource=Glottolog&languageScopes=3%2C4%2C5%2C6%2C7%2C2&languageFilter=Mandarin+Chinese+%5Bcmn%5D&languageFamilyFilter=Sino-Tibetan+%5Bsit%5D&searchString=m',
+      './explore?view=Cards&searchBy=ISO+Code&modalityFilter=-2%2C-1%2C0%2C1%2C2%2C3&writingSystemFilter=Simplified+Han+%5BHans%5D&territoryFilter=China+%5BCN%5D&isoStatus=9%2C3%2C1%2C0&populationMin=1&populationMax=6300000000&languageSource=Glottolog&languageScopes=3%2C4%2C5%2C6%2C7%2C2&languageFilter=Mandarin+Chinese+%5Bcmn%5D&languageFamilyFilter=Sino-Tibetan+%5Bsit%5D&searchString=m',
     );
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-filters.png');
+    await expect(page).toHaveScreenshot('explore-page-filters.png');
   });
 
-  test('data page: Digital Support Scorecard', async ({ page }) => {
+  test('Digital Page Scorecard', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./data?view=Reports&reportID=17');
+    await page.goto('./digital');
     await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('data-page-digital-support-scorecard.png');
+    await expect(page).toHaveScreenshot('digital-page-scorecard.png');
   });
 
   test('decoder page', async ({ page }) => {

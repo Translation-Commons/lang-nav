@@ -1,4 +1,5 @@
 import { FilterIcon } from 'lucide-react';
+import React from 'react';
 
 import { useDataVizParams } from '@features/params/DataVizParamsProvider';
 import usePageParams from '@features/params/usePageParams';
@@ -15,7 +16,11 @@ import FilterBreakdown from './FilterBreakdown';
 import isFilterActive from './isFilterActive';
 import useFilteredEntities from './useFilteredEntities';
 
-const FiltersPopover: React.FC = () => {
+type Props = {
+  label?: string;
+};
+
+const FiltersPopover: React.FC<Props> = ({ label = 'filters' }) => {
   const params = usePageParams();
   const { allEntities } = useFilteredEntities({});
   const { isFilterPanelOpen, toggleFilterPanel } = useDataVizParams();
@@ -29,7 +34,7 @@ const FiltersPopover: React.FC = () => {
         render={
           <Button variant="outline">
             <FilterIcon />
-            filters
+            {label}
             <Badge variant={activeFilters.length > 0 ? 'default' : 'outline'}>
               {activeFilters.length.toLocaleString()}
             </Badge>
