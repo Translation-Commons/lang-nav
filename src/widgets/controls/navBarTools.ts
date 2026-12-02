@@ -37,15 +37,6 @@ export const NAV_BAR_TOOLS: NavBarTool[] = [
       reportID: ReportID.LanguagePlurals,
     },
   },
-  {
-    label: 'Digital Support Scorecard',
-    page: LangNavPageName.Data,
-    params: {
-      entType: EntityType.Language,
-      view: View.Reports,
-      reportID: ReportID.DigitalSupportScorecard,
-    },
-  },
 ];
 
 export function getToolURL({ page, params }: NavBarTool): string {
