@@ -21,7 +21,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
       <PopoverTrigger
         render={
           <Button
-            className="py-2 max-w-60 rounded-md flex items-center text-sm gap-2 cursor-pointer"
+            className="py-2 max-w-60 rounded-md flex items-center gap-2 cursor-pointer"
             variant={isActive ? 'default' : 'outline'}
           >
             {label}

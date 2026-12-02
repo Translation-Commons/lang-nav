@@ -32,7 +32,7 @@ const DigitalSupportOptions: React.FC = () => {
     <Card className="h-fit">
       <CardHeader>Options</CardHeader>
       <CardContent className="flex flex-col gap-1 items-start max-w-60">
-        <FiltersPopover label="Language filters" />
+        <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
         <SortPopupCard showActive={false} />
         <Button
           variant="ghost"

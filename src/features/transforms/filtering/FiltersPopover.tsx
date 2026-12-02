@@ -18,9 +18,13 @@ import useFilteredEntities from './useFilteredEntities';
 
 type Props = {
   label?: string;
+  enableShowInSidebarButton?: boolean;
 };
 
-const FiltersPopover: React.FC<Props> = ({ label = 'filters' }) => {
+const FiltersPopover: React.FC<Props> = ({
+  label = 'filters',
+  enableShowInSidebarButton = true,
+}) => {
   const params = usePageParams();
   const { allEntities } = useFilteredEntities({});
   const { isFilterPanelOpen, toggleFilterPanel } = useDataVizParams();
@@ -42,7 +46,7 @@ const FiltersPopover: React.FC<Props> = ({ label = 'filters' }) => {
         }
       />
       <PopoverContent className="w-fit">
-        {params.paramsLevel === 'global' && (
+        {params.paramsLevel === 'global' && enableShowInSidebarButton && (
           <Toggle pressed={isFilterPanelOpen} onPressedChange={toggleFilterPanel}>
             <FilterIcon />
             show in sidebar
