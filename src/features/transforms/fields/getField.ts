@@ -103,6 +103,8 @@ function getField(ent: EntityData | undefined, field: Field): string | number | 
       return ent.type === EntityType.Language ? ent.digitalSupportScore?.overall : undefined;
     case Field.UnicodeVersion:
       return ent.type === EntityType.WritingSystem ? ent.unicodeVersion : undefined;
+    case Field.BooksPublished:
+      return ent.type === EntityType.Language ? ent.booksEst : undefined;
     case Field.CLDRCoverage:
       return ent.type === EntityType.Language ? ent.CLDR.coverage?.actualCoverageLevel : undefined; // Not yet defined
 

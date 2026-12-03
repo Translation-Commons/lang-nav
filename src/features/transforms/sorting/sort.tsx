@@ -157,6 +157,7 @@ export function getNormalSortDirection(sortBy: Field): SortDirection {
     case Field.ECRMLProtection:
     case Field.LanguageFormedHere:
     case Field.HistoricPresence:
+    case Field.BooksPublished:
       return SortDirection.Descending; // High to Low, most recent to least
     default:
       enforceExhaustiveSwitch(sortBy);

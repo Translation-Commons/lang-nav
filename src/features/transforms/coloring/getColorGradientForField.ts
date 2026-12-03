@@ -19,7 +19,6 @@ function getColorGradientForField(colorBy: Field): ColorGradient {
 
     case Field.DigitalSupport:
     case Field.CLDRCoverage:
-    case Field.UnicodeVersion:
     case Field.Literacy:
     case Field.Indigeneity:
     case Field.LanguageFormedHere:
@@ -39,7 +38,9 @@ function getColorGradientForField(colorBy: Field): ColorGradient {
     case Field.CountOfChildTerritories:
     case Field.CountOfCensuses:
     case Field.CountOfVariants:
+    case Field.UnicodeVersion:
     case Field.Depth:
+    case Field.BooksPublished:
     case Field.LanguageScope:
     case Field.WritingSystemScope:
     case Field.TerritoryScope:

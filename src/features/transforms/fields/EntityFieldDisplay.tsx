@@ -103,6 +103,7 @@ const EntityFieldDisplay: React.FC<Props> = ({ ent, field }) => {
     case Field.CountOfCensuses:
     case Field.CountOfVariants:
     case Field.Area:
+    case Field.BooksPublished:
       if (typeof fieldValue === 'number') return fieldValue.toLocaleString();
       return <>{fieldValue}</>;
 
