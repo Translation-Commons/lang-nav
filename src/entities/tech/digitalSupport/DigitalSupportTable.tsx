@@ -16,10 +16,10 @@ const DigitalSupportTable: React.FC<Props> = ({ ents, isPending }) => {
   return (
     <table>
       <colgroup>
-        <col className="sticky left-0 w-16 bg-background z-15" /> {/* ID */}
-        <col /> {/* Name */}
-        <col /> {/* Population */}
-        <col /> {/* Literacy */}
+        <col id="col-code" className="sticky left-0 w-16 bg-background z-15" />
+        <col id="col-name" />
+        <col id="col-population" />
+        <col id="col-literacy" />
         {visibleColumns.map(({ cat }, index) => (
           <col key={index} className={cat == null ? 'border-l-2' : ''} />
         ))}
