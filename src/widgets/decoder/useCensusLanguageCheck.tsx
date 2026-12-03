@@ -193,8 +193,8 @@ function checkMacrolanguage(l: CensusLanguageNotes, foundLanguage?: LanguageData
 
   l.issues.push(
     <>
-      Code may be <code>{codeWithMacro}</code>
-      . <HoverableEntityName ent={matchingLang} /> is contained by language
+      Code may be <code>{codeWithMacro}</code>. <HoverableEntityName ent={matchingLang} /> is
+      contained by language
       {parentLangs.length > 1 ? ' categories ' : ' category '}
       <CommaSeparated>
         {parentLangs.map((p) => (

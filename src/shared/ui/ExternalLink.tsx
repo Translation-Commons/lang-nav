@@ -1,12 +1,11 @@
 import { MailIcon } from 'lucide-react';
-import React from 'react';
+import { PropsWithChildren } from 'react';
 
-type Props = {
+type Props = PropsWithChildren<{
   className?: string;
   href: string;
-  children?: React.ReactNode;
   showDomainOnly?: boolean;
-};
+}>;
 
 const ExternalLink = ({ href, children, showDomainOnly = false, className }: Props) => {
   const displayText = showDomainOnly ? new URL(href).hostname : (children ?? href);
