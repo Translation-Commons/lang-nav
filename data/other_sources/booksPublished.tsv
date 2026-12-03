@@ -1,12 +1,13 @@
 #quantity	Annual book production	
 #author	Tomasz Kamusella	
+#url	https://en.wikipedia.org/wiki/Books_published_per_language_per_annum	
 #datePublished	2023	
 #dateAccessed	2026-10-31	
 #documentName	Global Book-Title Output by Language: Estimated average annual production by country and language: Recent evidence, principally 2019–2023	
 #citation	Kamusella, T. (2026). Global Book-Title Output by Language: Estimated average annual production by country and languag: Recent evidence, principally 2019–2023.	
 Code	Language	Titles Annually
 eng	English	547,732
-zho	Chinese	439,358
+zho/cmn	Chinese	439,358
 spa	Spanish	166,775
 por	Portuguese	162,066
 tur	Turkish	145,947
@@ -15,7 +16,7 @@ ita	Italian	125,193
 ind	Indonesian	122,945
 rus	Russian	93,919
 deu	German	87,952
-fas	Persian	81,116
+fas/pes	Persian	81,116
 kor	Korean	71,202
 jpn	Japanese	68,125
 ara	Arabic	58,440
@@ -76,7 +77,7 @@ bos	Bosnian	1,374
 khm	Khmer	1,339
 uzb	Uzbek	1,265
 pan	Punjabi	1,242
-ori	Odia	1,140
+ori/ory	Odia	1,140
 isl	Icelandic	1,132
 mkd	Macedonian	1,024
 sun	Sundanese	908
@@ -140,7 +141,7 @@ luri1252	Luri	180
 tsn	Setswana	180
 sot	Sesotho	159
 mul	Ethnic-minority languages	158
-orm	Oromo	155
+orm/gaz	Oromo	155
 fur	Friulian	154
 grn	Guaraní	153
 lug	Luganda	151
@@ -404,7 +405,7 @@ mul	Lingala and Kituba	12
 smj	Lule Sami	12
 mah	Marshallese	12
 mtq	Muong	12
-nep	Nepali and other languages	12
+nep/npi	Nepali and other languages	12
 mul	Other Nigerian languages	12
 pli	Pali	12
 como1260	Shikomori	12
@@ -534,3 +535,13 @@ cri	Forro and other languages	1
 acf	French Creole and other languages	1
 tig	Tigre and other languages	1
 tkl	Tokelauan	1
+##Added rows	Inferred from regional data (not copied over)	
+uzn	Uzbek (Northern, Uzbekistan)	1100
+uzs	Uzbek (Southern, Afghanistan)	50
+lah/pnb	Panjabi (Pakistan)	200
+swh	Coastal Swahili	1187
+swc	Congo Swahili	12
+azj	Azerbaijani (North)	5564
+azb	Azerbaijani (South)	1800
+kmr	Kurdish (Turkey & Syria)	3128
+ckb	Kurdish (Iran & Iraq)	1800
