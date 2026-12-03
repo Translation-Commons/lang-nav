@@ -1,0 +1,42 @@
+import {
+  ArchiveIcon,
+  BlocksIcon,
+  FlameIcon,
+  LandmarkIcon,
+  MessagesSquareIcon,
+  TreeDeciduousIcon,
+} from 'lucide-react';
+
+import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
+
+import { getLanguageUseColor } from '@strings/LanguageUseStrings';
+
+import LanguageUse from './LanguageUse';
+
+type Props = {
+  use: LanguageUse;
+  colored?: boolean;
+};
+
+const LanguageUseIcon = ({ use, colored }: Props) => {
+  const style = colored ? { color: `var(--${getLanguageUseColor(use)})` } : undefined;
+
+  switch (use) {
+    case LanguageUse.Institutional:
+      return <LandmarkIcon style={style} />;
+    case LanguageUse.Vernacular:
+      return <MessagesSquareIcon style={style} />;
+    case LanguageUse.Heritage:
+      return <TreeDeciduousIcon style={style} />;
+    case LanguageUse.Liturgical:
+      return <FlameIcon style={style} />;
+    case LanguageUse.Archival:
+      return <ArchiveIcon style={style} />;
+    case LanguageUse.Constructed:
+      return <BlocksIcon style={style} />;
+    default:
+      enforceExhaustiveSwitch(use);
+  }
+};
+
+export default LanguageUseIcon;

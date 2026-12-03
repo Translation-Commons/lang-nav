@@ -23,6 +23,7 @@ enum TableID {
   Technologies, // 17
   Orthographies, // 18
   Characters, // 19
+  LanguageUsage, // 20
 }
 
 export default TableID;

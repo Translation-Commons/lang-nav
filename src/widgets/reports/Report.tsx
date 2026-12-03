@@ -6,6 +6,9 @@ import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import ReportID from './ReportID';
 import ReportSelector from './ReportSelector';
 
+const LanguageUsageReport = React.lazy(
+  () => import('@entities/language/usage/LanguageUsageReport'),
+);
 const LocaleIndigeneityReport = React.lazy(
   () => import('@entities/locale/localstatus/LocaleIndigeneityReport'),
 );
@@ -78,6 +81,8 @@ const SpecificReport: React.FC<{ reportID: ReportID }> = ({ reportID }) => {
       return <ReportVariantsAnnotationTool />;
     case ReportID.CharacterInventory:
       return <ReportCharacterInventory />;
+    case ReportID.LanguageUsage:
+      return <LanguageUsageReport />;
     default:
       enforceExhaustiveSwitch(reportID);
   }

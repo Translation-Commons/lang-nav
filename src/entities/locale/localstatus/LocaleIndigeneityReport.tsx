@@ -1,4 +1,3 @@
-import { CopyIcon } from 'lucide-react';
 import React, { useCallback, useMemo } from 'react';
 
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
@@ -6,7 +5,7 @@ import useFilteredEntities from '@features/transforms/filtering/useFilteredEntit
 import type { LocaleData } from '@entities/locale/LocaleTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
-import useCopyToClipboard from '@shared/hooks/useCopyToClipboard';
+import CopyButton from '@shared/ui/CopyButton';
 import EnumDropdown from '@shared/ui/EnumDropdown';
 import ExternalLink from '@shared/ui/ExternalLink';
 
@@ -41,10 +40,15 @@ const LocaleIndigeneityReport: React.FC = () => {
     setChangedLocales((prev) => (prev.includes(locale) ? [...prev] : [...prev, locale]));
   }, []);
 
-  const { copy } = useCopyToClipboard();
-  const copyChangedLocales = useCallback(() => {
-    const clipboardText = changedLocales
-      .filter((locale) => locale.langFormedHere != null || locale.historicPresence != null)
+  const actuallyChangedLocales = useMemo(
+    () =>
+      changedLocales.filter(
+        (locale) => locale.langFormedHere != null || locale.historicPresence != null,
+      ),
+    [changedLocales],
+  );
+  const getTextToCopy = useCallback(() => {
+    return actuallyChangedLocales
       .map((locale) =>
         [
           locale.languageCode,
@@ -54,8 +58,7 @@ const LocaleIndigeneityReport: React.FC = () => {
         ].join('\t'),
       )
       .join('\n');
-    copy(clipboardText);
-  }, [changedLocales, copy]);
+  }, [actuallyChangedLocales]);
 
   return (
     <>
@@ -80,13 +83,12 @@ const LocaleIndigeneityReport: React.FC = () => {
         />
       </div>
       <LocaleIndigeneityTable locales={viewedLocales} addToChangedLocales={addToChangedLocales} />
-      <button
-        onClick={copyChangedLocales}
-        style={{ display: 'flex', alignItems: 'center', gap: '0.5em' }}
+      <CopyButton
+        getTextToCopy={getTextToCopy}
+        variant={actuallyChangedLocales.length > 0 ? 'default' : 'secondary'}
       >
-        <CopyIcon size="1em" />
-        Copy changed locales ({changedLocales.length})
-      </button>
+        Copy changed locales ({actuallyChangedLocales.length})
+      </CopyButton>
     </>
   );
 };
