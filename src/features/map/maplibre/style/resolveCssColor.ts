@@ -1,3 +1,6 @@
+// Gradients put unrounded numbers in their colours, so nearly every value is a new key.
+const MAX_REMEMBERED_COLORS = 2000;
+const resolvedColors = new Map<string, string>();
 let canvasContext: CanvasRenderingContext2D | null | undefined;
 
 function getCanvasContext() {
@@ -12,6 +15,9 @@ function getCanvasContext() {
 // MapLibre only parses hex, rgb(), hsl() and named colours, not var() or newer CSS colour
 // functions, so round-trip the colour through a 1px canvas to get rgba().
 export function resolveCssColor(color: string): string {
+  const cached = resolvedColors.get(color);
+  if (cached) return cached;
+
   const variableName = color.match(/^var\((--[\w-]+)\)$/)?.[1];
   const value = variableName
     ? getComputedStyle(document.documentElement).getPropertyValue(variableName).trim()
@@ -26,5 +32,13 @@ export function resolveCssColor(color: string): string {
   context.fillStyle = value;
   context.fillRect(0, 0, 1, 1);
   const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
-  return `rgba(${red}, ${green}, ${blue}, ${(alpha / 255).toFixed(3)})`;
+  const resolved = `rgba(${red}, ${green}, ${blue}, ${(alpha / 255).toFixed(3)})`;
+
+  // Every dot resolves its colour, so remember literal colours. Variables change with the theme,
+  // and a transparent result may be a colour that failed to parse, so those are read every time.
+  if (!variableName && alpha > 0) {
+    if (resolvedColors.size >= MAX_REMEMBERED_COLORS) resolvedColors.clear();
+    resolvedColors.set(color, resolved);
+  }
+  return resolved;
 }

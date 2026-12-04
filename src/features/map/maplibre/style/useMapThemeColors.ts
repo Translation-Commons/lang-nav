@@ -7,6 +7,9 @@ export type MapThemeColors = {
   ocean: string;
   land: string;
   border: string;
+  primary: string;
+  secondary: string;
+  text: string;
 };
 
 function readThemeColors(isDark: boolean): MapThemeColors {
@@ -16,6 +19,9 @@ function readThemeColors(isDark: boolean): MapThemeColors {
     // Neutral grey land; dark mode uses its inverse.
     land: isDark ? '#434343' : '#bcbcbc',
     border: background,
+    primary: resolveCssColor('var(--color-button-primary)'),
+    secondary: resolveCssColor('var(--color-button-secondary)'),
+    text: resolveCssColor('var(--color-foreground)'),
   };
 }
 

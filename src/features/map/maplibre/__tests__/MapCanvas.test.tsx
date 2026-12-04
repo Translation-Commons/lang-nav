@@ -6,6 +6,8 @@ import { describe, expect, it, vi } from 'vitest';
 import MapCanvas from '@features/map/maplibre/MapCanvas';
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 
+import { testThemeColors as colors } from './mapTestEntities';
+
 type MapStubProps = React.PropsWithChildren<{ mapStyle: StyleSpecification }>;
 
 let receivedStyle: StyleSpecification | undefined;
@@ -18,8 +20,6 @@ vi.mock('react-map-gl/maplibre', () => ({
     return <div data-testid="map">{children}</div>;
   },
 }));
-
-const colors = { ocean: '#ffffff', land: '#bcbcbc', border: '#ffffff' };
 
 describe('MapCanvas', () => {
   it('draws the base map style for the theme colours', () => {

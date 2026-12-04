@@ -5,3 +5,8 @@ export const LAND_LAYER_ID = 'land';
 export const BORDERS_LAYER_ID = 'borders';
 // An empty layer marking where the page's own layers go, above the base map.
 export const OVERLAYS_START_LAYER_ID = 'overlays-start';
+export const TERRITORIES_LAYER_ID = 'territories';
+export const TERRITORY_HIGHLIGHT_LAYER_ID = 'territory-highlight';
+export const DOTS_SOURCE_ID = 'dots';
+export const DOTS_LAYER_ID = 'dots';
+export const DOT_LABELS_LAYER_ID = 'dot-labels';

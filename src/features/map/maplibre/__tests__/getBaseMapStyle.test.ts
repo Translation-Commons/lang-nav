@@ -9,7 +9,7 @@ import {
 } from '@features/map/maplibre/mapLayerIds';
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 
-const colors = { ocean: 'rgba(1, 1, 1, 1)', land: '#bcbcbc', border: 'rgba(2, 2, 2, 1)' };
+import { testThemeColors as colors } from './mapTestEntities';
 
 describe('getBaseMapStyle', () => {
   const style = getBaseMapStyle(colors);

@@ -41,6 +41,24 @@ describe('useMapThemeColors', () => {
     expect(result.current.ocean).toBe('#ffffff');
   });
 
+  it('reads the button and text colours from the theme', () => {
+    const style = document.documentElement.style;
+    style.setProperty('--color-button-primary', '#007bff');
+    style.setProperty('--color-button-secondary', '#cccccc');
+    style.setProperty('--color-foreground', '#171717');
+
+    const { result } = renderHook(() => useMapThemeColors());
+
+    expect(result.current).toMatchObject({
+      primary: '#007bff',
+      secondary: '#cccccc',
+      text: '#171717',
+    });
+    ['--color-button-primary', '--color-button-secondary', '--color-foreground'].forEach((name) =>
+      style.removeProperty(name),
+    );
+  });
+
   it('recolours the ocean when the theme switches to dark', async () => {
     const { result, rerender } = renderHook(() => useMapThemeColors());
     await waitForNextFrame();
