@@ -147,6 +147,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
       [Field.Description]: alwaysTrue,
       [Field.Characters]: alwaysTrue,
       [Field.UnicodeVersion]: alwaysTrue,
+      [Field.BooksPublished]: alwaysTrue,
       [Field.SourceType]: alwaysTrue,
       [Field.WritingSystemScope]: alwaysTrue,
       [Field.VariantType]: alwaysTrue,

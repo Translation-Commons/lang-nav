@@ -18,6 +18,7 @@ enum Field {
   DigitalSupport = 'Digital Support',
   CLDRCoverage = 'CLDR Coverage',
   UnicodeVersion = 'Unicode Version',
+  BooksPublished = 'Books Published',
 
   Indigeneity = 'Indigeneity',
   GovernmentStatus = 'Government Status',

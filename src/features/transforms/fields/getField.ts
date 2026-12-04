@@ -30,6 +30,7 @@ import {
 } from '@entities/lib/getEntityRelatedTerritories';
 import getEntityCharacters from '@entities/orthography/getEntityCharacters';
 import { EntityData, EntityType } from '@entities/types/EntityTypes';
+import { getCLDRCoverageLevel } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
@@ -103,8 +104,10 @@ function getField(ent: EntityData | undefined, field: Field): string | number | 
       return ent.type === EntityType.Language ? ent.digitalSupportScore?.overall : undefined;
     case Field.UnicodeVersion:
       return ent.type === EntityType.WritingSystem ? ent.unicodeVersion : undefined;
+    case Field.BooksPublished:
+      return ent.type === EntityType.Language ? ent.booksEst : undefined;
     case Field.CLDRCoverage:
-      return ent.type === EntityType.Language ? ent.CLDR.coverage?.actualCoverageLevel : undefined; // Not yet defined
+      return ent.type === EntityType.Language ? getCLDRCoverageLevel(ent) : undefined; // Not yet defined
 
     case Field.Indigeneity:
       return undefined; // Not yet defined

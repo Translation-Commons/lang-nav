@@ -143,6 +143,7 @@ function getSpecificFieldsForEntityType(entType: EntityType): Field[] {
 
         Field.DigitalSupport,
         Field.CLDRCoverage,
+        Field.BooksPublished,
 
         Field.VitalityMetascore,
         Field.Endangerment,
@@ -331,6 +332,7 @@ function getFieldsForTransform(transform: Transform): Field[] {
         Field.DigitalSupport,
         Field.CLDRCoverage,
         Field.UnicodeVersion,
+        Field.BooksPublished,
 
         Field.VitalityMetascore,
         Field.Endangerment,
@@ -388,6 +390,8 @@ function getFieldsForTransform(transform: Transform): Field[] {
         Field.PopulationSpeaking,
         Field.PopulationWriting,
         Field.PercentOfOverallLanguageSpeakers,
+
+        Field.BooksPublished,
       ];
     case Transform.Search:
       // TODO integrate search better with field types and/or merge with searching

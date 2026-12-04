@@ -12,6 +12,9 @@ import {
 } from '@strings/DigitalSupportStrings';
 
 import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
+import DigitalSupportFactorButtons from './DigitalSupportFactorButtons';
+import { getDigitalSupportFactorDescription } from './DigitalSupportFactorDescription';
+import DigitalSupportFactorSource from './DigitalSupportFactorSource';
 import { DigitalSupportCategoryIcon, DigitalSupportFactorIcon } from './DigitalSupportIcons';
 import { getColumnWidth } from './DigitalSupportTableBody';
 import {
@@ -210,11 +213,17 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
         <HoverCardTrigger
           className="px-1 flex items-center gap-1 cursor-help"
           aria-label={getDigitalSupportFactorLabel(factor)}
+          title="" // Already covered by the hover card content
         >
           <DigitalSupportFactorIcon factor={factor} />
         </HoverCardTrigger>
-        <HoverCardContent className="w-fit">
-          <strong>{getDigitalSupportFactorLabel(factor)}</strong>
+        <HoverCardContent className="w-fit max-w-60">
+          <div className="flex flex-col gap-2">
+            <strong>{getDigitalSupportFactorLabel(factor)}</strong>
+            {getDigitalSupportFactorDescription(factor)}
+            <DigitalSupportFactorButtons factor={factor} />
+            <DigitalSupportFactorSource factor={factor} />
+          </div>
         </HoverCardContent>
       </HoverCard>
     );

@@ -49,6 +49,7 @@ export function getMinimumValue(ents: EntityData[], field?: Field, populationMin
     case Field.Area:
     case Field.Depth:
     case Field.None:
+    case Field.BooksPublished:
       return 0;
     case Field.UnicodeVersion:
       return 1.1;
@@ -141,6 +142,7 @@ export function getMaximumValue(ents: EntityData[], field?: Field): number {
     case Field.Area:
     case Field.Depth:
     case Field.UnicodeVersion:
+    case Field.BooksPublished:
       return maxOf(ents, (ent) => (getField(ent, field) as number) || 0) || 0;
     case Field.Name:
     case Field.Endonym:

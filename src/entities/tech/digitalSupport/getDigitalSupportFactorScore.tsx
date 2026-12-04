@@ -1,6 +1,7 @@
 import type { LanguageData } from '@entities/language/LanguageTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { EntityType } from '@entities/types/EntityTypes';
+import { getCLDRCoverageLevel } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import { sumBy } from '@shared/lib/setUtils';
@@ -91,18 +92,11 @@ function getTechSupportScore(ent: LanguageData, techShortName: string): number {
 }
 
 export function computeCLDRScore(lang: LanguageData): number {
-  const {
-    CLDR: { coverage, dataProvider },
-  } = lang;
-  if (coverage == null) {
-    if (dataProvider?.type == EntityType.Language && dataProvider.CLDR.coverage != null)
-      return computeCLDRScore(dataProvider);
-    return 0;
-  }
-  if (coverage.actualCoverageLevel === CLDRCoverageLevel.Modern) return 100;
-  if (coverage.actualCoverageLevel === CLDRCoverageLevel.Moderate) return 75;
-  if (coverage.actualCoverageLevel === CLDRCoverageLevel.Basic) return 50;
-  if (coverage.actualCoverageLevel === CLDRCoverageLevel.Core) return 25;
+  const coverageLevel = getCLDRCoverageLevel(lang);
+  if (coverageLevel === CLDRCoverageLevel.Modern) return 100;
+  if (coverageLevel === CLDRCoverageLevel.Moderate) return 75;
+  if (coverageLevel === CLDRCoverageLevel.Basic) return 50;
+  if (coverageLevel === CLDRCoverageLevel.Core) return 25;
   return 0;
 }
 

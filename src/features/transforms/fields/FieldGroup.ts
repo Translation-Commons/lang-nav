@@ -73,6 +73,7 @@ export function getFieldGroup(field: Field): FieldGroup {
     case Field.Latitude:
     case Field.Longitude:
     case Field.Literacy:
+    case Field.BooksPublished:
       return FieldGroup.Quantity;
 
     case Field.Population:

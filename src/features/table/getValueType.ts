@@ -38,6 +38,7 @@ export function getFieldValueType(field?: Field): TableValueType {
     case Field.CountOfCensuses:
     case Field.CountOfVariants:
     case Field.Depth: // # of nodes
+    case Field.BooksPublished: // technically could have decimals but our source isn't precise enough
       return TableValueType.Count;
 
     case Field.Name:

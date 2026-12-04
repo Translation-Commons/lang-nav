@@ -2,6 +2,7 @@ import {
   ActivityIcon,
   BabyIcon,
   BlocksIcon,
+  BookIcon,
   BookOpenCheckIcon,
   BracketsIcon,
   BuildingIcon,
@@ -77,6 +78,8 @@ export function getFieldIcon(field: Field): LucideIcon {
       return FileCodeIcon;
     case Field.UnicodeVersion:
       return FileDigitIcon;
+    case Field.BooksPublished:
+      return BookIcon;
 
     case Field.Indigeneity:
     case Field.LanguageFormedHere:

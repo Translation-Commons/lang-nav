@@ -49,6 +49,8 @@ export function getFieldLabel(field: Field, entType: EntityType): string {
       return 'CLDR Coverage';
     case Field.UnicodeVersion:
       return 'Unicode Version';
+    case Field.BooksPublished:
+      return 'Books Published';
 
     case Field.VitalityMetascore:
       return 'Vitality Metascore';
@@ -220,6 +222,8 @@ export function getFieldDescription(field: Field, entType: EntityType): string |
       return 'A level corresponding to how many translations are available for this language in the CLDR (Common Locale Data Repository).';
     case Field.UnicodeVersion:
       return 'The version of the Unicode text encoding standard that this writing system was added.';
+    case Field.BooksPublished:
+      return 'The number of books published in this language annually.';
 
     case Field.VitalityMetascore:
       return 'An aggregated score representing the vitality of the language, based on multiple factors.';
