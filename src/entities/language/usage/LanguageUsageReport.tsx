@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
+
+import CopyButton from '@shared/ui/CopyButton';
+
+import { getLanguageUseExportKey } from '@strings/LanguageUseStrings';
 
 import { LanguageData } from '../LanguageTypes';
 
@@ -9,6 +13,17 @@ import LanguageUsageTable from './LanguageUsageTable';
 
 const LanguageUsageReport: React.FC = () => {
   const { filteredEntities: langs } = useFilteredEntities<LanguageData>({});
+  const getTextToCopy = useCallback(
+    () =>
+      langs
+        .map((lang) =>
+          lang.primaryUse != null
+            ? lang.ID + '\t' + getLanguageUseExportKey(lang.primaryUse) + '\n'
+            : '',
+        )
+        .join(''),
+    [langs],
+  );
 
   return (
     <div>
@@ -19,6 +34,9 @@ const LanguageUsageReport: React.FC = () => {
         <LanguageUsageMethodology />
       </details>
       <LanguageUsageTable langs={langs} />
+      <CopyButton getTextToCopy={getTextToCopy}>
+        Copy data to update <span className="font-mono text-[10px]">languageUse.tsv</span>
+      </CopyButton>
     </div>
   );
 };

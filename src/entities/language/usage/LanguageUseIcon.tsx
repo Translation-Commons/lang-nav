@@ -1,6 +1,7 @@
 import {
   ArchiveIcon,
   BlocksIcon,
+  CircleQuestionMarkIcon,
   FlameIcon,
   LandmarkIcon,
   MessagesSquareIcon,
@@ -34,6 +35,8 @@ const LanguageUseIcon = ({ use, colored }: Props) => {
       return <ArchiveIcon style={style} />;
     case LanguageUse.Constructed:
       return <BlocksIcon style={style} />;
+    case LanguageUse.Undetermined:
+      return <CircleQuestionMarkIcon style={style} />;
     default:
       enforceExhaustiveSwitch(use);
   }

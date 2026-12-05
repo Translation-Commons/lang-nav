@@ -12,7 +12,7 @@ import LanguageUseIcon from './LanguageUseIcon';
 const NODES: { prompt: string; answer: LanguageUse; examples: string[] }[] = [
   {
     prompt:
-      'Is the language widely used in official or formal contexts (business, school, work, government)?',
+      'Is the language widely used in official or formal contexts (work, school, books, government)?',
     answer: LanguageUse.Institutional,
     examples: ['eng', 'cmn', 'arb'],
   },
@@ -51,6 +51,12 @@ const NODES: { prompt: string; answer: LanguageUse; examples: string[] }[] = [
 const LanguageUsageMethodology = () => {
   return (
     <div className="rounded-lg border p-4 grid grid-cols-[10fr_1fr_3fr_2fr] gap-0 text-center max-w-200 mx-auto">
+      <div className="col-span-4">
+        Languages are labeled by their most prominent usage type since that is the most direct way
+        to categorize them for practical purposes. Understandably, languages may be used in an
+        variety of ways: most institutional languages are vernaculars, any language can be used in a
+        religion.
+      </div>
       <div className="font-bold">Criteria</div>
       <div />
       <div className="font-bold">Result</div>
