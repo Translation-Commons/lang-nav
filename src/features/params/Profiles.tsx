@@ -57,6 +57,7 @@ const GLOBAL_DEFAULTS: PageParams = {
   languageFilter: '',
   languageScopes: [LanguageScope.Macrolanguage, LanguageScope.Language],
   languageSource: LanguageSource.Combined,
+  languageUses: [],
   limit: 20,
   modalityFilter: [],
   orgFilter: '',

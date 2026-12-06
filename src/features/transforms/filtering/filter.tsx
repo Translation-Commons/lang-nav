@@ -17,7 +17,8 @@ export function useScopeFilter(): FilterFunctionType {
     (ent: EntityData) =>
       filterBy[Field.TerritoryScope](ent) &&
       filterBy[Field.LanguageScope](ent) &&
-      filterBy[Field.Modality](ent),
+      filterBy[Field.Modality](ent) &&
+      filterBy[Field.LanguageUse](ent),
     [filterBy],
   );
 }

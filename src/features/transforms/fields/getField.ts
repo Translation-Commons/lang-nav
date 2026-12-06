@@ -207,8 +207,10 @@ function getField(ent: EntityData | undefined, field: Field): string | number | 
     case Field.ISOStatus:
       return getLanguageForEntity(ent)?.vitality?.iso;
     case Field.Modality:
-      if (ent.type === EntityType.Census) return getCensusLanguageUse(ent);
       return getLanguageForEntity(ent)?.modality;
+    case Field.LanguageUse:
+      if (ent.type === EntityType.Census) return getCensusLanguageUse(ent);
+      return getLanguageForEntity(ent)?.primaryUse;
 
     case Field.Date:
       return getEntityDateAsNumber(ent);

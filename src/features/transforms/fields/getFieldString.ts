@@ -2,6 +2,7 @@ import { getFieldValueType } from '@features/table/getValueType';
 import TableValueType from '@features/table/TableValueType';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -13,6 +14,7 @@ import { EntityData } from '@entities/types/EntityTypes';
 
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { getTerritoryScopeLabel } from '@strings/TerritoryScopeStrings';
 
 import Field from './Field';
@@ -54,6 +56,8 @@ function getFieldEnumLabel(value: string | number | undefined, field: Field): st
       return getLanguageScopeLabel(value as LanguageScope);
     case Field.Modality:
       return getModalityLabel(value as LanguageModality);
+    case Field.LanguageUse:
+      return getLanguageUseLabel(value as LanguageUse);
     case Field.TerritoryScope:
       return getTerritoryScopeLabel(value as TerritoryScope);
     case Field.WritingSystemScope:

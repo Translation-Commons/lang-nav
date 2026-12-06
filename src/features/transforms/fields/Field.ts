@@ -15,6 +15,7 @@ enum Field {
 
   // Status
   Modality = 'Modality',
+  LanguageUse = 'Language Use',
   DigitalSupport = 'Digital Support',
   CLDRCoverage = 'CLDR Coverage',
   UnicodeVersion = 'Unicode Version',

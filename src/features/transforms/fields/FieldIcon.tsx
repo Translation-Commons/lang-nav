@@ -38,6 +38,7 @@ import {
   UserCheckIcon,
   UserPenIcon,
   UsersIcon,
+  WandIcon,
   WholeWordIcon,
 } from 'lucide-react';
 import React from 'react';
@@ -71,6 +72,8 @@ export function getFieldIcon(field: Field): LucideIcon {
     // Status
     case Field.Modality:
       return MessageCircleIcon;
+    case Field.LanguageUse:
+      return WandIcon;
 
     case Field.DigitalSupport:
       return MonitorCheckIcon;

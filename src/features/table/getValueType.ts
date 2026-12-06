@@ -66,6 +66,7 @@ export function getFieldValueType(field?: Field): TableValueType {
     case Field.Endangerment:
     case Field.ISOStatus:
     case Field.Modality:
+    case Field.LanguageUse:
     case Field.LanguageScope:
     case Field.WritingSystemScope:
     case Field.TerritoryScope:

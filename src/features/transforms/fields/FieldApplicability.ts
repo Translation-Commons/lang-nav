@@ -57,6 +57,7 @@ function getSpecificFieldsForEntityType(entType: EntityType): Field[] {
         Field.SourceType,
 
         Field.Modality,
+        Field.LanguageUse,
 
         Field.DigitalSupport, // indirectly supported, from languages
         // Field.CLDRCoverage, // Currently broken
@@ -140,6 +141,7 @@ function getSpecificFieldsForEntityType(entType: EntityType): Field[] {
         Field.LanguageScope,
 
         Field.Modality,
+        Field.LanguageUse,
 
         Field.DigitalSupport,
         Field.CLDRCoverage,
@@ -186,7 +188,7 @@ function getSpecificFieldsForEntityType(entType: EntityType): Field[] {
       return [
         Field.TerritoryScope,
         Field.SourceType,
-        Field.Modality,
+        Field.LanguageUse,
 
         Field.TerritoryPrimary,
         Field.Region,
@@ -258,7 +260,7 @@ function getSpecificFieldsForEntityType(entType: EntityType): Field[] {
         Field.WritingSystemScope, // Technically possible but uninteresting
         Field.TerritoryScope,
 
-        // Field.Modality, // the Language's modality
+        // Field.LanguageUse,
         // Field.VitalityMetascore,
         // Field.ISOStatus, // TODO get the highest ISO status for the languages associated with this keyboard
 
@@ -328,6 +330,7 @@ function getFieldsForTransform(transform: Transform): Field[] {
         Field.Literacy,
 
         Field.Modality,
+        Field.LanguageUse,
 
         Field.DigitalSupport,
         Field.CLDRCoverage,
@@ -413,6 +416,7 @@ export type FilterField = Extract<
   | Field.WritingSystem
   | Field.Organization
   | Field.Modality
+  | Field.LanguageUse
   | Field.LanguageScope
   | Field.TerritoryScope
   | Field.Endangerment
@@ -434,6 +438,7 @@ export function getFilterFields(): FilterField[] {
     Field.WritingSystem,
     Field.Organization,
     Field.Modality,
+    Field.LanguageUse,
     Field.LanguageScope,
     Field.TerritoryScope,
     Field.Endangerment,

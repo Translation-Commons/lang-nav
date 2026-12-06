@@ -7,6 +7,8 @@ import HoverableEnumeration from '@features/layers/hovercard/HoverableEnumeratio
 import { getCensusLanguageUse } from '@entities/census/getCensusLanguageUse';
 import LanguageDigitalSupportMeter from '@entities/language/digitalsupport/DigitalSupportMeter';
 import { getRootLanguageFamilyForEntity } from '@entities/language/relations/LanguageFamilyUtils';
+import LanguageUse from '@entities/language/usage/LanguageUse';
+import LanguageUseIcon from '@entities/language/usage/LanguageUseIcon';
 import LanguageVitalityMeter from '@entities/language/vitality/VitalityMeter';
 import { VitalitySource } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
@@ -199,9 +201,11 @@ const EntityFieldDisplay: React.FC<Props> = ({ ent, field }) => {
       return <VitalityField ent={ent} field={field} />;
 
     case Field.Modality:
+      return <LanguageModalityIcon modality={fieldValue as LanguageModality} />;
+    case Field.LanguageUse:
       if (ent.type === EntityType.Census)
         return getCensusLanguageUse(ent) ?? <Deemphasized>Unspecified</Deemphasized>;
-      return <LanguageModalityIcon modality={fieldValue as LanguageModality} />;
+      return <LanguageUseIcon use={fieldValue as LanguageUse} />;
 
     case Field.Date:
       if (ent.type === EntityType.Census)

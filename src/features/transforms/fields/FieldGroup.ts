@@ -27,6 +27,7 @@ export function getFieldGroup(field: Field): FieldGroup {
       return FieldGroup.Identity; // Scope
 
     case Field.Modality: // Status
+    case Field.LanguageUse:
       return FieldGroup.Status; // Status
     case Field.Indigeneity:
     case Field.HistoricPresence:

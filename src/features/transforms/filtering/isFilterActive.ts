@@ -27,6 +27,8 @@ function isFilterActive(field: FilterField, params: PageParams) {
       return params.searchString !== '';
     case Field.Modality:
       return params.modalityFilter.length > 0;
+    case Field.LanguageUse:
+      return params.languageUses.length > 0;
     case Field.SourceForLanguage:
       return params.languageSource !== LanguageSource.Combined;
     case Field.LanguageScope:

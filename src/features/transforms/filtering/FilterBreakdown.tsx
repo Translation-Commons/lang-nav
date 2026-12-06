@@ -26,6 +26,7 @@ const filterOrder: FilterField[] = [
   Field.SourceForLanguage,
   Field.LanguageScope,
   Field.Modality,
+  Field.LanguageUse,
   Field.TerritoryScope,
   Field.TerritoryList,
   Field.WritingSystem,

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 
 import type { LanguageScope } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import type {
   LanguageISOStatus,
   UNESCOEndangerment,
@@ -19,6 +20,7 @@ type GetNextParamArrays = (
   endangermentFilter: UNESCOEndangerment[];
   isoStatus: LanguageISOStatus[];
   modalityFilter: LanguageModality[];
+  languageUses: LanguageUse[];
   languageScopes: LanguageScope[];
   territoryScopes: TerritoryScope[];
   pinned: string[];
@@ -33,6 +35,7 @@ export function useStableParamArrays(): GetNextParamArrays {
         | 'languageScopes'
         | 'territoryScopes'
         | 'pinned'
+        | 'languageUses'
         | 'endangermentFilter'
         | 'cldrCoverage'
       >
@@ -45,6 +48,7 @@ export function useStableParamArrays(): GetNextParamArrays {
       endangermentFilter: instantiatedParams.endangermentFilter ?? defaults.endangermentFilter,
       isoStatus: instantiatedParams.isoStatus ?? defaults.isoStatus,
       modalityFilter: instantiatedParams.modalityFilter ?? defaults.modalityFilter,
+      languageUses: instantiatedParams.languageUses ?? defaults.languageUses,
       languageScopes: instantiatedParams.languageScopes ?? defaults.languageScopes,
       territoryScopes: instantiatedParams.territoryScopes ?? defaults.territoryScopes,
       cldrCoverage: instantiatedParams.cldrCoverage ?? defaults.cldrCoverage,
@@ -54,6 +58,7 @@ export function useStableParamArrays(): GetNextParamArrays {
       endangermentFilter: retainIfEqual(next.endangermentFilter, prev?.endangermentFilter),
       isoStatus: retainIfEqual(next.isoStatus, prev?.isoStatus),
       modalityFilter: retainIfEqual(next.modalityFilter, prev?.modalityFilter),
+      languageUses: retainIfEqual(next.languageUses, prev?.languageUses),
       languageScopes: retainIfEqual(next.languageScopes, prev?.languageScopes),
       territoryScopes: retainIfEqual(next.territoryScopes, prev?.territoryScopes),
       cldrCoverage: retainIfEqual(next.cldrCoverage, prev?.cldrCoverage),

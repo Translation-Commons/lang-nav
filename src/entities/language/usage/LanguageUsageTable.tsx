@@ -147,6 +147,7 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
               ))}
             </div>
           ),
+          field: Field.LanguageUse,
         },
       ]}
     />

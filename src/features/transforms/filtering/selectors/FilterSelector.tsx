@@ -4,6 +4,7 @@ import Field from '@features/transforms/fields/Field';
 import LanguageSourceSelector from '@features/transforms/filtering/selectors/LanguageSourceSelector';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -18,6 +19,7 @@ import EnumButtonsMultiSelect from '@shared/ui/EnumButtonsMultiSelect';
 
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { getTerritoryScopeLabel } from '@strings/TerritoryScopeStrings';
 
 import DigitalSupportFilterSelector from './DigitalSupportFilterSelector';
@@ -47,6 +49,14 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
           paramKey="modalityFilter"
           options={Object.values(LanguageModality).filter((v) => typeof v === 'number')}
           getLabel={(o) => getModalityLabel(o) ?? ''}
+        />
+      );
+    case Field.LanguageUse:
+      return (
+        <EnumButtonsMultiSelect
+          paramKey="languageUses"
+          options={Object.values(LanguageUse).filter((v) => typeof v === 'number')}
+          getLabel={(o) => getLanguageUseLabel(o) ?? ''}
         />
       );
     case Field.LanguageScope:

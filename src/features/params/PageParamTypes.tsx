@@ -5,6 +5,7 @@ import Field from '@features/transforms/fields/Field';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
 import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
@@ -60,6 +61,7 @@ export enum PageParamKey {
   languageFilter = 'languageFilter',
   languageScopes = 'languageScopes',
   languageSource = 'languageSource',
+  languageUses = 'languageUses',
   limit = 'limit',
   modalityFilter = 'modalityFilter',
   orgFilter = 'orgFilter',
@@ -107,6 +109,7 @@ export type PageParams = {
   languageScopes: LanguageScope[];
   languageSource: LanguageSource;
   modalityFilter: LanguageModality[];
+  languageUses: LanguageUse[];
   endangermentFilter: UNESCOEndangerment[];
   orgFilter: string;
   populationMax: number;

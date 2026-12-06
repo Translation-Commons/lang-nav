@@ -20,6 +20,8 @@ function getRemoveFilterParams(field: Field): Partial<PageParams> {
       return { languageScopes: [] };
     case Field.Modality:
       return { modalityFilter: [] };
+    case Field.LanguageUse:
+      return { languageUses: [] };
     case Field.TerritoryScope:
       return { territoryScopes: [] };
     case Field.Endangerment:
