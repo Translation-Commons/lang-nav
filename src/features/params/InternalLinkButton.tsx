@@ -14,6 +14,8 @@ type Props = React.PropsWithChildren<{
   className?: string;
   page?: LangNavPageName;
   params?: Partial<PageParams>;
+  /** Element ID on the destination page to jump to, without the leading `#` */
+  hash?: string;
   keepOldParams?: boolean;
   newWindow?: boolean;
   variant?: 'outline' | 'secondary' | 'default' | 'ghost' | 'active';
@@ -25,6 +27,7 @@ const InternalLinkButton: React.FC<Props> = ({
   className,
   page = LangNavPageName.Explore,
   params,
+  hash,
   children,
   newWindow,
   keepOldParams = false, // Assuming internal link should reset old page parameters by default
@@ -36,7 +39,10 @@ const InternalLinkButton: React.FC<Props> = ({
   const query = params
     ? getNewURLSearchParams(page, params, keepOldParams ? oldParams : undefined)
     : '';
-  const url = useMemo(() => '/' + page + (query ? '?' + query : ''), [query, page]);
+  const url = useMemo(
+    () => '/' + page + (query ? '?' + query : '') + (hash ? '#' + hash : ''),
+    [query, page, hash],
+  );
 
   return (
     <Link

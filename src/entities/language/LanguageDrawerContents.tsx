@@ -58,9 +58,9 @@ const LanguageDrawerContents: React.FC<Props> = ({ lang }) => {
             <CLDRWarningNotes ent={lang} /> <EntityCLDRCoverageLevel ent={lang} />
           </DrawerDetailsField>
         )}
-
-        <LanguageDrawerDigitalSupport lang={lang} />
       </DrawerDetailsSection>
+
+      <LanguageDrawerDigitalSupport lang={lang} />
     </div>
   );
 };

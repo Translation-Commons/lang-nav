@@ -1,56 +1,50 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
+import { getDetailsSectionAnchorID } from '@widgets/details/ui/DetailsSection';
 import DrawerDetailsField from '@widgets/details/ui/DrawerDetailsField';
+import DrawerDetailsSection from '@widgets/details/ui/DrawerDetailsSection';
 
-import { numberToSigFigs } from '@shared/lib/numberUtils';
+import InternalLinkButton from '@features/params/InternalLinkButton';
+import { View } from '@features/params/PageParamTypes';
 
-import { getDigitalSupportDimensionLabel } from '@strings/DigitalSupportStrings';
+import { getDigitalSupportScorecard } from '@entities/tech/digitalSupport/getDigitalSupportScorecard';
+import { EntityType } from '@entities/types/EntityTypes';
+
+import {
+  DIGITAL_SUPPORT_SECTION_TITLE,
+  getDigitalSupportTierLabel,
+} from '@strings/DigitalSupportStrings';
 
 import type { LanguageData } from '../LanguageTypes';
 
-import LanguageDigitalSupportMeter from './DigitalSupportMeter';
-import { DigitalSupportDimension } from './DigitalSupportTypes';
+import DigitalSupportScore from './DigitalSupportScore';
 
 type Props = {
   lang: LanguageData;
 };
 
-const LanguageDrawerContents: React.FC<Props> = ({ lang }) => {
-  const digitalSupport = lang.digitalSupportScore;
+/** A one-line-per-tier overview, the full breakdown lives in the Language Details view. */
+const LanguageDrawerDigitalSupport: React.FC<Props> = ({ lang }) => {
+  const scorecard = useMemo(() => getDigitalSupportScorecard(lang), [lang]);
 
   return (
-    <DrawerDetailsField
-      label="Digital support"
-      hasData={!!lang.digitalSupportScore}
-      expandedContent={
-        <table>
-          <tbody>
-            {Object.values(DigitalSupportDimension)
-              .filter(
-                (dimension) =>
-                  digitalSupport?.[dimension] != null &&
-                  dimension !== DigitalSupportDimension.Overall,
-              )
-              .map((dimension) => (
-                <tr key={dimension}>
-                  <td>{getDigitalSupportDimensionLabel(dimension)}</td>
-                  <td>{numberToSigFigs(digitalSupport?.[dimension] ?? 0, 2)}/10</td>
-                  <td>
-                    <LanguageDigitalSupportMeter lang={lang} dim={dimension} />
-                  </td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
-      }
-    >
-      <div className="flex flex-row gap-1 items-center">
-        {digitalSupport?.[DigitalSupportDimension.Overall] != null &&
-          `${numberToSigFigs(digitalSupport?.[DigitalSupportDimension.Overall], 2)}/10`}
-        <LanguageDigitalSupportMeter lang={lang} dim={DigitalSupportDimension.Overall} />
+    <DrawerDetailsSection title={DIGITAL_SUPPORT_SECTION_TITLE}>
+      {scorecard.map(({ tier, score }) => (
+        <DrawerDetailsField key={tier} label={getDigitalSupportTierLabel(tier)}>
+          <DigitalSupportScore score={score} />
+        </DrawerDetailsField>
+      ))}
+      <div className="px-2 py-2">
+        <InternalLinkButton
+          params={{ cmpID: lang.ID, entType: EntityType.Language, view: View.Details }}
+          hash={getDetailsSectionAnchorID(DIGITAL_SUPPORT_SECTION_TITLE)}
+          variant="ghost"
+        >
+          View Digital Support details
+        </InternalLinkButton>
       </div>
-    </DrawerDetailsField>
+    </DrawerDetailsSection>
   );
 };
 
-export default LanguageDrawerContents;
+export default LanguageDrawerDigitalSupport;

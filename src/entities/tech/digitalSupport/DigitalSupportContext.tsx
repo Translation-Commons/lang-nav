@@ -3,6 +3,7 @@ import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react'
 import {
   AllDigitalSupportCategories,
   AllDigitalSupportTiers,
+  DIGITAL_SUPPORT_INCLUDE_AI_BY_DEFAULT,
   DigitalSupportCategory,
   DigitalSupportCategoryFactors,
   DigitalSupportColumn,
@@ -72,7 +73,7 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
   const [showValues, setShowValues] = useState(false);
   const [cellDesign, setCellDesign] = useState(CellDesign.Pie);
   const [openCats, setOpenCats] = useState<DigitalSupportCategory[]>(AllDigitalSupportCategories);
-  const [includeAI, setIncludeAI] = useState(false);
+  const [includeAI, setIncludeAI] = useState(DIGITAL_SUPPORT_INCLUDE_AI_BY_DEFAULT);
   const [showPop, setShowPop] = useState(false);
   const [showLiteracy, setShowLiteracy] = useState(false);
   const toggleTier = useCallback((tier: DigitalSupportTier) => {

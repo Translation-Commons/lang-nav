@@ -23,6 +23,8 @@ const SubstringFilterSelector = () => {
     setLocalString(searchString);
   }, [searchString]);
   useEffect(() => {
+    // Navigating when nothing changed would add a history entry and drop the URL hash
+    if (localString === searchString) return;
     // debounce
     const handler = setTimeout(() => {
       updatePageParams({ searchString: localString });
