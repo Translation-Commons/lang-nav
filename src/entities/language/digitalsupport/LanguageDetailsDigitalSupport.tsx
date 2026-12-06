@@ -23,6 +23,7 @@ import {
   getDigitalSupportScorecard,
 } from '@entities/tech/digitalSupport/getDigitalSupportScorecard';
 
+import ContextIcon from '@shared/ui/ContextIcon';
 import { Tabs, TabsList, TabsTrigger } from '@shared/ui/tabs';
 
 import {
@@ -49,15 +50,24 @@ const LanguageDetailsDigitalSupport: React.FC<Props> = ({ lang }) => {
       startCollapsed={true}
       title={DIGITAL_SUPPORT_SECTION_TITLE}
       headerOptions={
-        <Tabs value={sectionView} onValueChange={setSectionView}>
-          <TabsList>
-            {['support', 'locales'].map((v) => (
-              <TabsTrigger key={v} value={v} className="cursor-pointer">
-                {v === 'support' ? 'Support' : 'Locales'}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <div className="flex items-center gap-1">
+          <ContextIcon>
+            Scores range from 0 to 100, measured as on the{' '}
+            <InternalLink page={LangNavPageName.Digital} className="underline">
+              Digital Support Scorecard
+            </InternalLink>
+            . AI products are shown but not counted in group scores.
+          </ContextIcon>
+          <Tabs value={sectionView} onValueChange={setSectionView}>
+            <TabsList>
+              {['support', 'locales'].map((v) => (
+                <TabsTrigger key={v} value={v} className="cursor-pointer">
+                  {v === 'support' ? 'Support' : 'Locales'}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
       }
     >
       {sectionView === 'locales' && <Locales lang={lang} />}
@@ -70,31 +80,22 @@ const DigitalSupportScorecardBreakdown: React.FC<Props> = ({ lang }) => {
   const scorecard = useMemo(() => getDigitalSupportScorecard(lang), [lang]);
 
   return (
-    <>
-      <p className="px-2 pb-2 text-muted-foreground">
-        Scores range from 0 to 100, measured as on the{' '}
-        <InternalLink page={LangNavPageName.Digital} className="underline">
-          Digital Support Scorecard
-        </InternalLink>
-        . AI products are shown but not counted in group scores.
-      </p>
-      <ul className="@container divide-y divide-border">
-        {scorecard.map(({ tier, score, categories }) => (
-          <DigitalSupportScoreRow
-            key={tier}
-            title={getDigitalSupportTierLabel(tier)}
-            score={score}
-            defaultExpanded={true}
-          >
-            <ul className="pb-2 pl-6">
-              {categories.map((category) => (
-                <CategoryRow key={category.cat} lang={lang} category={category} />
-              ))}
-            </ul>
-          </DigitalSupportScoreRow>
-        ))}
-      </ul>
-    </>
+    <ul className="@container divide-y divide-border">
+      {scorecard.map(({ tier, score, categories }) => (
+        <DigitalSupportScoreRow
+          key={tier}
+          title={getDigitalSupportTierLabel(tier)}
+          score={score}
+          defaultExpanded={true}
+        >
+          <ul className="pb-2 pl-6">
+            {categories.map((category) => (
+              <CategoryRow key={category.cat} lang={lang} category={category} />
+            ))}
+          </ul>
+        </DigitalSupportScoreRow>
+      ))}
+    </ul>
   );
 };
 
