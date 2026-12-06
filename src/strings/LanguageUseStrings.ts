@@ -4,6 +4,8 @@ import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
 export function getLanguageUseLabel(use: LanguageUse) {
   switch (use) {
+    case LanguageUse.Standard:
+      return 'Standard';
     case LanguageUse.Institutional:
       return 'Institutional';
     case LanguageUse.Vernacular:
@@ -25,18 +27,20 @@ export function getLanguageUseLabel(use: LanguageUse) {
 
 export function getLanguageUseDescription(use: LanguageUse) {
   switch (use) {
+    case LanguageUse.Standard:
+      return 'An established language of general formal communication, routinely used in government, professional settings, and higher education.';
     case LanguageUse.Institutional:
-      return 'Used in official or formal contexts. It is accepted at the standard variety.';
+      return 'A community language with established use in formal institutions, but for which another language generally fulfills higher-level administrative, professional, or educational functions..';
     case LanguageUse.Vernacular:
-      return 'Used in everyday spoken contexts, particularly among families and friends, but rarely in formal contexts. There are L1 speakers and it is self-sustaining.';
+      return 'An established language of everyday community communication, sustained through native speakers or community transmission, with limited institutional usage.';
     case LanguageUse.Heritage:
-      return 'Used by communities to maintain a connection with their cultural or ancestral roots, but not in everyday spoken contexts. There are few or no L1 speakers.';
+      return 'A language maintained or reclaimed through cultural identity, education, and revitalization, but no longer sustained through widespread everyday communication.';
     case LanguageUse.Liturgical:
-      return 'Used in religious texts and ceremonies, not for interpersonal communication.';
+      return 'A language maintained primarily through active religious, ritual, or sacred textual practices.';
     case LanguageUse.Archival:
-      return 'A language that was used in the past but preserved primarily in documents rather than used for communication.';
+      return 'A language preserved primarily through historical records, documentation, and scholarship, without an established contemporary communicative or cultural practice.';
     case LanguageUse.Constructed:
-      return 'A language that was created intentionally for artistic or auxiliary purposes.';
+      return 'A deliberately created language whose contemporary use is primarily driven by auxiliary, artistic, or experimental purposes.';
     case LanguageUse.Undetermined:
       return 'Usage of the language is undetermined.';
     default:
@@ -47,16 +51,18 @@ export function getLanguageUseDescription(use: LanguageUse) {
 // Tailwind color classes for language use types
 export function getLanguageUseColor(use: LanguageUse) {
   switch (use) {
-    case LanguageUse.Institutional:
+    case LanguageUse.Standard:
       return 'color-blue';
-    case LanguageUse.Vernacular:
+    case LanguageUse.Institutional:
       return 'color-green';
-    case LanguageUse.Heritage:
+    case LanguageUse.Vernacular:
       return 'color-yellow';
-    case LanguageUse.Liturgical:
+    case LanguageUse.Heritage:
       return 'color-orange';
-    case LanguageUse.Archival:
+    case LanguageUse.Liturgical:
       return 'color-red';
+    case LanguageUse.Archival:
+      return 'muted-secondary';
     case LanguageUse.Constructed:
       return 'color-purple';
     case LanguageUse.Undetermined:
@@ -68,6 +74,8 @@ export function getLanguageUseColor(use: LanguageUse) {
 
 export function parseLanguageUse(value: string): LanguageUse {
   switch (value) {
+    case 'S':
+      return LanguageUse.Standard;
     case 'I':
       return LanguageUse.Institutional;
     case 'V':
@@ -89,6 +97,8 @@ export function parseLanguageUse(value: string): LanguageUse {
 
 export function getLanguageUseExportKey(use: LanguageUse) {
   switch (use) {
+    case LanguageUse.Standard:
+      return 'S';
     case LanguageUse.Institutional:
       return 'I';
     case LanguageUse.Vernacular:

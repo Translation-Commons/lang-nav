@@ -12,17 +12,21 @@ import LanguageUsageMethodology from './LanguageUsageMethodology';
 import LanguageUsageTable from './LanguageUsageTable';
 
 const LanguageUsageReport: React.FC = () => {
-  const { filteredEntities: langs } = useFilteredEntities<LanguageData>({});
+  const { filteredEntities: langs, allEntities } = useFilteredEntities<LanguageData>({});
   const getTextToCopy = useCallback(
     () =>
-      langs
+      'ID\tPrimaryUse\n' +
+      '#lastUpdated\t' +
+      new Date().toISOString() +
+      '\n' +
+      allEntities
         .map((lang) =>
           lang.primaryUse != null
             ? lang.ID + '\t' + getLanguageUseExportKey(lang.primaryUse) + '\n'
             : '',
         )
         .join(''),
-    [langs],
+    [allEntities],
   );
 
   return (

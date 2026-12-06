@@ -1,5 +1,6 @@
 enum LanguageUse {
-  Institutional = 6, // Used in official or formal contexts
+  Standard = 7, // Used in official or formal contexts
+  Institutional = 6, // Officially supported and frequently used, but not necessarily the primary language
   Vernacular = 5, // Used in everyday spoken contexts, particularly among families and friends
   Heritage = 4, // Used by communities to maintain a connection with their cultural or ancestral roots
   Liturgical = 3, // Used in religious or ceremonial contexts
@@ -13,14 +14,8 @@ enum LanguageUse {
   // Cultural, // Used in religious or cultural events, part of a revitalization movement but not widely used in everyday contexts
 }
 
-export const AllLanguageUses = [
-  LanguageUse.Undetermined,
-  LanguageUse.Institutional,
-  LanguageUse.Vernacular,
-  LanguageUse.Heritage,
-  LanguageUse.Liturgical,
-  LanguageUse.Archival,
-  LanguageUse.Constructed,
-];
+export const AllLanguageUses = Object.values(LanguageUse).filter(
+  (value) => typeof value === 'number',
+) as LanguageUse[];
 
 export default LanguageUse;

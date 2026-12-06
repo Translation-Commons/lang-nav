@@ -3,7 +3,7 @@ import { ChevronDownIcon, XIcon } from 'lucide-react';
 import usePageParams from '@features/params/usePageParams';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
-import LanguageUse from '@entities/language/usage/LanguageUse';
+import LanguageUse, { AllLanguageUses } from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -78,7 +78,7 @@ function FilterButton({ field }: Props) {
           value={languageUses}
           onChange={(newValue: LanguageUse[]) => updatePageParams({ languageUses: newValue })}
           getLabel={(v) => getLanguageUseLabel(v) ?? ''}
-          options={Object.values(LanguageUse).filter((s) => typeof s === 'number')}
+          options={AllLanguageUses}
           noneSelectedLabel="Any language use or unknown"
           allSelectedLabel="Any defined language use"
           limitWidth={false}

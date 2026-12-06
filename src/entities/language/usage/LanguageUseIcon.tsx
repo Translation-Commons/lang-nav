@@ -3,6 +3,7 @@ import {
   BlocksIcon,
   CircleQuestionMarkIcon,
   FlameIcon,
+  GraduationCapIcon,
   LandmarkIcon,
   MessagesSquareIcon,
   TreeDeciduousIcon,
@@ -23,6 +24,8 @@ const LanguageUseIcon = ({ use, colored }: Props) => {
   const style = colored ? { color: `var(--${getLanguageUseColor(use)})` } : undefined;
 
   switch (use) {
+    case LanguageUse.Standard:
+      return <GraduationCapIcon style={style} />;
     case LanguageUse.Institutional:
       return <LandmarkIcon style={style} />;
     case LanguageUse.Vernacular:

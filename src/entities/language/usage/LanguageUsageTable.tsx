@@ -45,6 +45,18 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
         CodeColumn,
         NameColumn,
         {
+          key: 'Speakers',
+          render: (lang: LanguageData) => lang.pop.speaking.estimate,
+          field: Field.PopulationSpeaking,
+          columnGroup: 'Demographics',
+        },
+        {
+          key: 'Writers',
+          render: (lang: LanguageData) => lang.pop.writing.estimate,
+          field: Field.PopulationWriting,
+          columnGroup: 'Demographics',
+        },
+        {
           key: 'Official',
           render: (lang: LanguageData) => (
             <HoverableEnumeration
@@ -124,7 +136,7 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
         {
           key: 'Medium',
           render: (lang: LanguageData) => <LanguageModalityIcon modality={lang.modality} />,
-          columnGroup: 'Contributing Factors',
+          columnGroup: 'Usage',
           field: Field.Modality,
         },
         {
@@ -147,6 +159,9 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
               ))}
             </div>
           ),
+          exportValue: (lang: LanguageData) =>
+            lang.primaryUse && getLanguageUseLabel(lang.primaryUse),
+          columnGroup: 'Usage',
           field: Field.LanguageUse,
         },
       ]}

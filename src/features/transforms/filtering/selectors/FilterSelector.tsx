@@ -4,7 +4,7 @@ import Field from '@features/transforms/fields/Field';
 import LanguageSourceSelector from '@features/transforms/filtering/selectors/LanguageSourceSelector';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
-import LanguageUse from '@entities/language/usage/LanguageUse';
+import { AllLanguageUses } from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -55,7 +55,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="languageUses"
-          options={Object.values(LanguageUse).filter((v) => typeof v === 'number')}
+          options={AllLanguageUses}
           getLabel={(o) => getLanguageUseLabel(o) ?? ''}
         />
       );
