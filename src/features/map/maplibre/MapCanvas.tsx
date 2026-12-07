@@ -1,31 +1,64 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-import React, { PropsWithChildren, useMemo } from 'react';
+import type { Map as MapLibreMapInstance } from 'maplibre-gl';
+import React, { useMemo } from 'react';
 import MapLibreMap from 'react-map-gl/maplibre';
 
+import MapContentLayers from '@features/map/maplibre/MapContentLayers';
 import '@features/map/maplibre/style/setUpMapLibre';
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
-import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
+import useMapErrors, { type MapName } from '@features/map/maplibre/useMapErrors';
+import markMapIdle from '@features/map/maplibre/view/markMapIdle';
+import type { MapPointer } from '@features/map/maplibre/view/useMapPointer';
+import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
 
 // Screen readers announce the canvas by this name.
 const MAP_LABELS = { 'Map.Title': 'World map' };
+const INITIAL_VIEW = { bounds: WORLD_BOUNDS };
+const NO_TILT_OR_ATTRIBUTION = {
+  dragRotate: false,
+  pitchWithRotate: false,
+  touchPitch: false,
+  attributionControl: false,
+} as const;
 
-type Props = PropsWithChildren<{ colors: MapThemeColors }>;
+type Props = { mapName: MapName; onLoad: (map: MapLibreMapInstance) => void } & MapPointer &
+  React.ComponentProps<typeof MapContentLayers>;
 
-const MapCanvas: React.FC<Props> = ({ colors, children }) => {
+const MapCanvas: React.FC<Props> = ({
+  mapName,
+  onLoad,
+  colors,
+  content,
+  pinnedIds,
+  pinnedTerritoryIds,
+  ...pointer
+}) => {
   // A new style object makes react-map-gl diff and restyle the map, so only build one when the
   // theme changes.
   const mapStyle = useMemo(() => getBaseMapStyle(colors), [colors]);
+  const { onError, watchContext } = useMapErrors(mapName);
 
   return (
     <MapLibreMap
+      initialViewState={INITIAL_VIEW}
       mapStyle={mapStyle}
+      onLoad={(event) => {
+        markMapIdle(event.target);
+        watchContext(event.target);
+        onLoad(event.target);
+      }}
+      onError={onError}
       locale={MAP_LABELS}
-      dragRotate={false}
-      pitchWithRotate={false}
-      touchPitch={false}
-      attributionControl={false}
+      interactiveLayerIds={content.interactiveLayerIds}
+      {...pointer}
+      {...NO_TILT_OR_ATTRIBUTION}
     >
-      {children}
+      <MapContentLayers
+        colors={colors}
+        content={content}
+        pinnedIds={pinnedIds}
+        pinnedTerritoryIds={pinnedTerritoryIds}
+      />
     </MapLibreMap>
   );
 };

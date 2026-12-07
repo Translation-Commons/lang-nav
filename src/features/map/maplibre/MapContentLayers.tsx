@@ -1,0 +1,34 @@
+import React from 'react';
+
+import MapDotLayers from '@features/map/maplibre/dots/MapDotLayers';
+import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
+import MapTerritoryLayers from '@features/map/maplibre/territories/MapTerritoryLayers';
+import type useMapContent from '@features/map/maplibre/useMapContent';
+
+type Props = {
+  colors: MapThemeColors;
+  content: ReturnType<typeof useMapContent>;
+  pinnedIds: string[];
+  pinnedTerritoryIds: string[];
+};
+
+const MapContentLayers: React.FC<Props> = ({ colors, content, pinnedIds, pinnedTerritoryIds }) => (
+  <>
+    {content.showTerritories && (
+      <MapTerritoryLayers
+        territoryIds={content.territoryIds}
+        fill={content.territoryFill}
+        pinnedTerritoryIds={pinnedTerritoryIds}
+        outlineColor={colors.text}
+      />
+    )}
+    <MapDotLayers
+      dots={content.dots}
+      pinnedIds={pinnedIds}
+      colors={colors}
+      showLabels={content.showLabels}
+    />
+  </>
+);
+
+export default MapContentLayers;
