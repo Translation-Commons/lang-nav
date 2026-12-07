@@ -3,14 +3,11 @@ import { useMemo } from 'react';
 import { useDataContext } from '@features/data/context/useDataContext';
 import DrawableData from '@features/map/DrawableData';
 import { getPlacedEntity } from '@features/map/maplibre/getEntityPosition';
-import { resolveCssColor } from '@features/map/maplibre/style/resolveCssColor';
 import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
-import getTerritoryFill from '@features/map/maplibre/territories/getTerritoryFill';
-import usePageParams from '@features/params/usePageParams';
-import { getColorGradientFunction } from '@features/transforms/coloring/getColorGradientFunction';
+import useTerritoryFill from '@features/map/maplibre/territories/useTerritoryFill';
+import useTerritoryLookup from '@features/map/maplibre/territories/useTerritoryLookup';
 
 import { isTerritoryGroup } from '@entities/territory/TerritoryTypes';
-import { EntityType } from '@entities/types/EntityTypes';
 
 import { groupBy } from '@shared/lib/setUtils';
 
@@ -21,7 +18,6 @@ type Options = {
 };
 
 function useTerritoryContent({ drawableEntities, getColor, colors }: Options) {
-  const { entType, colorGradient } = usePageParams();
   const { territories } = useDataContext();
 
   const entitiesByTerritory = useMemo(
@@ -36,30 +32,10 @@ function useTerritoryContent({ drawableEntities, getColor, colors }: Options) {
         .map((territory) => territory.ID),
     [territories],
   );
+  const territoryFill = useTerritoryFill({ territoryIds, entitiesByTerritory, getColor, colors });
+  const getTerritoryEntity = useTerritoryLookup(territories, entitiesByTerritory);
 
-  const { primary, secondary, land } = colors;
-  const territoryFill = useMemo(() => {
-    // In the locale view, a country without the locale is the bottom of the colour scale.
-    const noData =
-      entType === EntityType.Locale ? getColorGradientFunction(colorGradient)(0) : land;
-    return getTerritoryFill({
-      territoryIds,
-      entitiesByTerritory,
-      getColor,
-      colors: { primary, secondary, noData: resolveCssColor(noData) },
-    });
-  }, [
-    territoryIds,
-    entitiesByTerritory,
-    getColor,
-    primary,
-    secondary,
-    land,
-    entType,
-    colorGradient,
-  ]);
-
-  return { territoryIds, territoryFill };
+  return { territoryIds, territoryFill, getTerritoryEntity };
 }
 
 export default useTerritoryContent;

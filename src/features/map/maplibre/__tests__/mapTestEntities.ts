@@ -26,11 +26,23 @@ export function makeTerritory(ID: string, fields: PlaceFields = {}): TerritoryDa
 }
 
 export function makeLocale(ID: string, territory?: TerritoryData): LocaleData {
-  return { type: EntityType.Locale, ID, nameDisplay: ID, territory } as LocaleData;
+  return {
+    type: EntityType.Locale,
+    ID,
+    nameDisplay: ID,
+    territory,
+    pop: { speaking: { adjusted: 0 }, writing: { adjusted: 0 } },
+  } as LocaleData;
 }
 
 export function makeLanguage(ID: string, fields: PlaceFields = {}): LanguageData {
-  return { type: EntityType.Language, ID, nameDisplay: ID, ...fields } as LanguageData;
+  return {
+    type: EntityType.Language,
+    ID,
+    nameDisplay: ID,
+    pop: { overall: 0 },
+    ...fields,
+  } as LanguageData;
 }
 
 export const testThemeColors: MapThemeColors = {

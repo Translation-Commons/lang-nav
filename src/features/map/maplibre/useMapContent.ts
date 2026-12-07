@@ -1,15 +1,19 @@
 import { useMemo } from 'react';
 
 import DrawableData from '@features/map/DrawableData';
-import buildDotFeatures from '@features/map/maplibre/dots/buildDotFeatures';
+import useDotFeatures from '@features/map/maplibre/dots/useDotFeatures';
+import { DOTS_LAYER_ID, TERRITORIES_LAYER_ID } from '@features/map/maplibre/mapLayerIds';
 import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
 import useTerritoryContent from '@features/map/maplibre/territories/useTerritoryContent';
+import useFeatureEntityLookup from '@features/map/maplibre/useFeatureEntityLookup';
 import usePageParams from '@features/params/usePageParams';
 import { ColoringFunctions } from '@features/transforms/coloring/useColors';
 import Field from '@features/transforms/fields/Field';
-import useScale from '@features/transforms/scales/useScale';
 
 import { EntityType } from '@entities/types/EntityTypes';
+
+const DOT_LAYERS = [DOTS_LAYER_ID];
+const DOT_AND_TERRITORY_LAYERS = [DOTS_LAYER_ID, TERRITORIES_LAYER_ID];
 
 type Options = {
   drawableEntities: DrawableData[];
@@ -20,47 +24,35 @@ type Options = {
 };
 
 // The layers restyle whenever this changes, so it only changes when its inputs do.
-function useMapContent({
-  drawableEntities,
-  coloringFunctions: { colorBy, getColor },
-  colors,
-  mapWidthPx,
-  sizeScalar,
-}: Options) {
-  const { entType, scaleBy, fieldFocus } = usePageParams();
-  const { getScale } = useScale({ ents: drawableEntities, scaleBy });
+function useMapContent({ drawableEntities, coloringFunctions, colors, ...dotSizes }: Options) {
+  const { entType, fieldFocus } = usePageParams();
+  const { colorBy, getColor } = coloringFunctions;
   const colorFunction = colorBy === Field.None ? null : getColor;
-  const { territoryIds, territoryFill } = useTerritoryContent({
+  const { territoryIds, territoryFill, getTerritoryEntity } = useTerritoryContent({
     drawableEntities,
     getColor: colorFunction,
     colors,
   });
+  const dots = useDotFeatures({
+    drawableEntities,
+    getColor: colorFunction,
+    outlineColor: colors.primary,
+    ...dotSizes,
+  });
+  const getFeatureEntity = useFeatureEntityLookup(drawableEntities, getTerritoryEntity);
 
-  // The dots only use the primary colour, so a theme change that keeps it doesn't rebuild them.
-  const primaryColor = colors.primary;
-  const dots = useMemo(
-    () =>
-      buildDotFeatures(drawableEntities, {
-        mapUnitPx: mapWidthPx / 360,
-        sizeScalar,
-        getScale,
-        getColor: colorFunction,
-        outlineColor: primaryColor,
-        labelField: fieldFocus,
-      }),
-    [drawableEntities, mapWidthPx, sizeScalar, getScale, colorFunction, primaryColor, fieldFocus],
-  );
-
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const showTerritories = entType !== EntityType.Language;
+    return {
       dots,
-      showTerritories: entType !== EntityType.Language,
+      showTerritories,
+      interactiveLayerIds: showTerritories ? DOT_AND_TERRITORY_LAYERS : DOT_LAYERS,
       showLabels: fieldFocus !== Field.None,
       territoryIds,
       territoryFill,
-    }),
-    [dots, entType, fieldFocus, territoryIds, territoryFill],
-  );
+      getFeatureEntity,
+    };
+  }, [dots, entType, fieldFocus, territoryIds, territoryFill, getFeatureEntity]);
 }
 
 export default useMapContent;
