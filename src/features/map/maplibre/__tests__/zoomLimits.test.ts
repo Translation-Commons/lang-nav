@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  applyZoomLimits,
+  getWorldCamera,
+  showWholeWorld,
+  WORLD_BOUNDS,
+} from '@features/map/maplibre/view/zoomLimits';
+
+import { createFakeMap } from './fakeMap';
+
+describe('getWorldCamera', () => {
+  it('frames the inhabited world', () => {
+    const fake = createFakeMap({ worldZoom: 1.3 });
+    expect(getWorldCamera(fake.map)).toEqual({ center: [11, 10], zoom: 1.3 });
+    expect(fake.mocks.cameraForBounds).toHaveBeenCalledWith(WORLD_BOUNDS);
+  });
+
+  it('returns an empty camera when the world cannot fit', () => {
+    const fake = createFakeMap({ width: 0, height: 0, worldZoom: undefined });
+    expect(getWorldCamera(fake.map)).toEqual({});
+  });
+});
+
+describe('applyZoomLimits', () => {
+  it('stops zooming out at the whole world and allows 16x in', () => {
+    const fake = createFakeMap({ worldZoom: 1.3 });
+    applyZoomLimits(fake.map);
+    expect(fake.mocks.setMinZoom).toHaveBeenCalledWith(1.3);
+    expect(fake.mocks.setMaxZoom).toHaveBeenCalledWith(5.3);
+  });
+
+  // A map in a closed drawer or hidden tab has no size yet.
+  it('keeps finite limits when the map has no size yet', () => {
+    const fake = createFakeMap({ width: 0, height: 0, worldZoom: undefined });
+    applyZoomLimits(fake.map);
+    expect(fake.mocks.setMinZoom).toHaveBeenCalledWith(-2);
+    expect(fake.mocks.setMaxZoom).toHaveBeenCalledWith(2);
+  });
+
+  it('falls back to the lowest zoom when the world zoom is NaN', () => {
+    const fake = createFakeMap({ worldZoom: NaN });
+    applyZoomLimits(fake.map);
+    expect(fake.mocks.setMinZoom).toHaveBeenCalledWith(-2);
+    expect(fake.mocks.setMaxZoom).toHaveBeenCalledWith(2);
+  });
+
+  it('never sets a minimum below what MapLibre accepts', () => {
+    const fake = createFakeMap({ worldZoom: -3.5 });
+    applyZoomLimits(fake.map);
+    expect(fake.mocks.setMinZoom).toHaveBeenCalledWith(-2);
+  });
+});
+
+// MapLibre throws when a new minimum is above the current maximum, or the reverse.
+describe('applyZoomLimits on a resized map', () => {
+  it('raises both limits past the old maximum without throwing', () => {
+    const fake = createFakeMap({ worldZoom: 2.5 });
+    fake.state.minZoom = -2;
+    fake.state.maxZoom = 2;
+    expect(() => applyZoomLimits(fake.map)).not.toThrow();
+    expect([fake.state.minZoom, fake.state.maxZoom]).toEqual([2.5, 6.5]);
+  });
+
+  it('lowers both limits below the old minimum without throwing', () => {
+    const fake = createFakeMap({ worldZoom: -1 });
+    fake.state.minZoom = 4;
+    fake.state.maxZoom = 8;
+    expect(() => applyZoomLimits(fake.map)).not.toThrow();
+    expect([fake.state.minZoom, fake.state.maxZoom]).toEqual([-1, 3]);
+  });
+});
+
+describe('showWholeWorld', () => {
+  it('moves to the world camera over the given time', () => {
+    const fake = createFakeMap({ worldZoom: 1.3 });
+    showWholeWorld(fake.map, 300);
+    expect(fake.mocks.easeTo).toHaveBeenCalledWith({ center: [11, 10], zoom: 1.3, duration: 300 });
+  });
+});
