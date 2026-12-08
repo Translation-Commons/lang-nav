@@ -67,8 +67,8 @@ function FilterButton({ field }: Props) {
           }
           getLabel={(v) => getModalityLabel(v) ?? ''}
           options={Object.values(LanguageModality).filter((s) => typeof s === 'number')}
-          noneSelectedLabel="Any language use or unknown"
-          allSelectedLabel="Any defined language use"
+          noneSelectedLabel="Any medium or unknown"
+          allSelectedLabel="Any defined medium"
           limitWidth={false}
         />
       );

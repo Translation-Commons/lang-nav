@@ -13,49 +13,43 @@ const NODES: {
   prompt: string;
   answer: LanguageUse;
   examples: string[];
-  additionalCriteria?: string[];
+  notes?: string[];
 }[] = [
   {
     answer: LanguageUse.Standard,
     prompt:
-      'Are university courses and national government deliberations conducted in this language?',
-    additionalCriteria: [
-      'Government deliberations and legal proceedings are conducted in this language.',
-      'Office work is conducted in this language.',
-      'University courses are conducted in this language.',
-    ],
+      'Is it the de-facto language for official proceedings, office work, and instruction in higher education?',
     examples: ['eng', 'cmn', 'arb'],
+    notes: [
+      'A language is not considered standard if it is official but not the actual operating language.',
+      'A good predictor is that university students take most of their courses in this language.',
+    ],
   },
   {
     answer: LanguageUse.Institutional,
     prompt:
-      'Is school instruction, regional government use, and office work conducted in this language?',
-    additionalCriteria: [
-      'Officially supported by the government.',
-      'Regional governments used this language but national standards may not.',
+      'Used as an established working language or medium of instruction, but not generally across all formal domains of society.?',
+    notes: [
+      'Regional or local governments use this language but national bodies do not.',
       'High school instruction is conducted in this language, but not necessarily at the university level.',
-      'Books are commonly published in this language.',
     ],
-    examples: ['pcm', 'hak', 'arz'],
+    examples: ['pcm', 'nan', 'arz'],
   },
   {
     answer: LanguageUse.Vernacular,
     prompt: 'Is it commonly used in everyday spoken contexts among families and friends?',
-    additionalCriteria: [
-      'Used in everyday spoken contexts among families and friends.',
+    notes: [
+      'It should have L1 (native) speakers still.',
+      'It may be taught in elementary schools but not in higher education.',
       'People by default use a different language in public and/or formal contexts.',
-      'When encountering a stranger, speakers may switch to a different language.',
-      'Not used in university to teach subjects.',
-      'Still has a notable L1 (first language learners) community.',
     ],
-    examples: ['jam', 'fos', 'ary'],
+    examples: ['jam', 'hak', 'ary'],
   },
   {
     answer: LanguageUse.Liturgical,
     prompt: 'Is the language used in religious texts and ceremonies?',
-    additionalCriteria: [
-      'Not used in everyday spoken contexts.',
-      'May be used in other contexts but is primarily known for its use in religious contexts.',
+    notes: [
+      'These languages may have native speakers or government support, it is largely used just for religious purposes.',
     ],
     examples: ['lat', 'xct', 'ave'],
   },
@@ -63,10 +57,9 @@ const NODES: {
     answer: LanguageUse.Heritage,
     prompt:
       'Is the language used by communities to maintain a connection with their cultural or ancestral roots?',
-    additionalCriteria: [
-      'Not used in everyday spoken contexts.',
-      'Subject to active revitalization efforts.',
-      'Recognized by the community or local government.',
+    notes: [
+      'Typically subject to active revitalization efforts.',
+      'Language learners usually do not use this to communicate in everyday contexts.',
     ],
     examples: ['gla', 'fos', 'cop'],
   },
@@ -74,11 +67,9 @@ const NODES: {
     answer: LanguageUse.Constructed,
     prompt:
       'Was the language recently created intentionally as an auxiliary communication system or artistic exercise?',
-    additionalCriteria: [
-      'Created by a single author or small group.',
-      'Did not evolve naturally, rather was intentionally created.',
-      'Used as an auxiliary communication system, (eg. Esperanto).',
-      'Used as an artistic exercise (eg. Klingon).',
+    notes: [
+      'May be used as an auxiliary language -- acting as a supplemental language to bridge linguistic divides.',
+      'Alternatively, may be a philosophical or artistic exploration in language design.',
     ],
     examples: ['epo', 'zbl', 'tok'],
   },
@@ -114,7 +105,14 @@ const LanguageUsageMethodology = () => {
       {NODES.map((node, index) => (
         <Fragment key={index}>
           {index >= 3 && <div className="row-span-2">{/* No L1 note */}</div>}
-          <Box>{node.prompt}</Box>
+          <Box className="text-left">
+            {node.prompt}
+            <ul className="list-disc list-inside text-xs text-muted-foreground">
+              {node.notes?.map((note, i) => (
+                <li key={i}>{note}</li>
+              ))}
+            </ul>
+          </Box>
           <Affirmation />
           <Box
             className={'flex flex-col gap-2 items-center justify-center'}
@@ -168,11 +166,11 @@ function Examples({ examples }: { examples: string[] }) {
 function Affirmation() {
   return (
     <div className="h-full flex flex-col items-center justify-center">
-      Yes
-      <svg viewBox="0 0 25 12">
-        <path d="M0 6 H 24" stroke="var(--muted-foreground)" />
-        <path d="M21 3 L24 6 L21 9" stroke="var(--muted-foreground)" fill="none" />
-      </svg>
+      <div className="mb-1">Yes</div>
+      <div className="w-[90%] border-t-2 border-muted-foreground" />
+      <div className="w-full flex flex-row items-center justify-end translate-y-[-5px]">
+        <div className="h-2 w-2 border-r-2 border-t-2 border-muted-foreground rotate-45 translate-x-[-2px]" />
+      </div>
     </div>
   );
 }
@@ -180,26 +178,26 @@ function Affirmation() {
 function Negation() {
   return (
     <div className="w-full flex flex-row items-center justify-center">
-      No
-      <svg className="size-6" viewBox="0 0 12 13">
-        <path d="M6 0 V 11" stroke="var(--muted-foreground)" />
-        <path d="M3.5 8 L6 11 L8.5 8" stroke="var(--muted-foreground)" fill="none" />
-      </svg>
+      <div className="mr-2">No</div>
+      <div className="h-[90%] w-0 border-l-2 border-muted-foreground" />
+      <div className="h-full flex flex-col items-center justify-end translate-x-[3px]">
+        <div className="h-2 w-2 border-r-2 border-b-2 border-muted-foreground rotate-45 translate-x-[-100%] -translate-y-[2px]" />
+      </div>
     </div>
   );
 }
 
 function L1Bracket() {
   return (
-    <div className="row-span-3 flex flex-row items-center justify-center">
-      <div className="flex flex-col items-center justify-center h-full">
-        <div>Has</div>
-        <div>L1 (First</div>
-        <div>Language)</div>
+    <div className="flex flex-row items-center justify-center h-full">
+      <div className="flex flex-col items-end justify-center h-full">
+        <div>Has L1</div>
+        <div>(Native)</div>
         <div>Speakers</div>
       </div>
       {/* a giant bracket */}
-      <div className="h-full w-6 border-secondary border-r-0"> </div>
+      <div className="h-0 w-2 border-b-2 border-muted-foreground"> </div>
+      <div className="h-[90%] w-2 border-2 border-muted-foreground border-r-0"> </div>
       {/* A giant curly brace */}
       {/* <svg className="h-full w-6" viewBox="0 0 6 100">
         <path d="M3 0 C0 25, 0 75, 3 100" stroke="var(--muted-foreground)" fill="none" />
