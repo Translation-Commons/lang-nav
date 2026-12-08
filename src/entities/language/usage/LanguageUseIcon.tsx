@@ -1,12 +1,12 @@
 import {
   ArchiveIcon,
-  BlocksIcon,
   CircleQuestionMarkIcon,
   FlameIcon,
   GraduationCapIcon,
   LandmarkIcon,
   MessagesSquareIcon,
-  TreeDeciduousIcon,
+  PencilRulerIcon,
+  TreeDeciduousIcon
 } from 'lucide-react';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
@@ -37,7 +37,7 @@ const LanguageUseIcon = ({ use, colored }: Props) => {
     case LanguageUse.Archival:
       return <ArchiveIcon style={style} />;
     case LanguageUse.Constructed:
-      return <BlocksIcon style={style} />;
+      return <PencilRulerIcon style={style} />;
     case LanguageUse.Undetermined:
       return <CircleQuestionMarkIcon style={style} />;
     default:

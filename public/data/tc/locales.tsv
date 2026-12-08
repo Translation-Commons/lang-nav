@@ -174,7 +174,7 @@ nds_DE	Low German (Germany)	Plattdütsch	CLDR	10,094,292
 swe_SE	Swedish (Sweden)	Svenska	CLDR	10,060,310	official
 pnb_PK	Punjabi, Western (Pakistan)	ਪੰਜਾਬੀ	Other	10,000,000	
 arb_EG	Arabic, Standard (Egypt)	العربية الفصحى	Other	10,000,000	
-pes_IR	Persian, Iranian (Iran)	فارسی	Other	10,000,000	
+pes_IR	Persian, Iranian (Iran)	فارسی	Other	10,000,000	official
 hau_NG	Hausa (Nigeria)	Hausa	Other	10,000,000	
 swh_TZ	Swahili (individual language) (Tanzania)	kiswahili	Other	10,000,000	
 cjy_CN	Chinese, Jinyu (China)	晋语	Other	10,000,000	
@@ -191,7 +191,7 @@ eng_ZA	English (South Africa)	English	Other	10,000,000	official
 zha_CN	Zhuang (China)	Vahcuengh	Other	10,000,000	official_regional
 arb_MA	Arabic, Standard (Morocco)	العربية الفصحى	Other	10,000,000	
 nso_ZA	Northern Sotho (South Africa)	Sesotho sa Leboa	Other	10,000,000	official_regional
-zsm_MY	Malay (Malaysia)	bahasa Melayu Standard	Other	10,000,000	
+zsm_MY	Malay (Malaysia)	bahasa Melayu Standard	Other	10,000,000	official
 ctg_BD	Chittagonian (Bangladesh)	চাঁটগাঁইয়া	Other	10,000,000	
 wes_CM	Cameroon Pidgin (Cameroon)		Other	10,000,000	
 tsn_ZA	Tswana (South Africa)	Setswana	Other	10,000,000	official_regional
@@ -699,7 +699,7 @@ apc_LB	Levantine Arabic (Lebanon)	‫العامية‬	Other	1,000,000
 tso_ZA	Tsonga (South Africa)	Xitsonga	Other	1,000,000	official_regional
 gpe_GH	Ghanaian Pidgin English (Ghana)		Other	1,000,000	
 kab_DZ	Kabyle (Algeria)	Taqbaylit	Other	1,000,000	
-ktu_CD	Kituba (Democratic Republic of Congo) (Congo - Kinshasa)		Other	1,000,000	
+ktu_CD	Kituba (Democratic Republic of Congo) (Congo - Kinshasa)		Other	1,000,000	recognized
 zsm_ID	Standard Malay (Indonesia)		Other	1,000,000	
 zlm_ID	Riau Malay (Indonesia)		Other	1,000,000	
 czh_CN	Chinese, Huizhou (China)	徽州话	Other	1,000,000	
@@ -8716,7 +8716,7 @@ aju_IL	Judeo-Moroccan Arabic (Israel)
 ajw_NG	Ajawa (Nigeria)				
 ake_GY	Akawaio (Guyana)				
 akk_IQ	Akkadian (Iraq)	𒀝 𒅗 𒁺 𒌑			
-als_AL	Tosk Albanian (Albania)	Toskë			
+als_AL	Tosk Albanian (Albania)	Toskë			official
 alu_SB	Are'are (Solomon Islands)				
 ami_TW	Amis (Taiwan)	Amis			
 ams_JP	Southern Amami-Oshima (Japan)				
@@ -8751,7 +8751,7 @@ ayp_IQ	North Mesopotamian Arabic (Iraq)
 ayp_SY	North Mesopotamian Arabic (Syria)				
 ayr_BO	Central Aymara (Bolivia)				
 ayy_PH	Ayta, Tayabas (Philippines)				
-azj_AZ	North Azerbaijani (Azerbaijan)		Official	9431757	
+azj_AZ	North Azerbaijani (Azerbaijan)		Official	9431757	official
 baa_SB	Babatana (Solomon Islands)				
 bab_GW	Bainouk-Gunyuño (Guinea-Bissau)				
 bae_VE	Baré (Venezuela)				
@@ -9114,7 +9114,7 @@ kdn_ZW	Kunda (Zimbabwe)
 keh_PG	Keak (Papua New Guinea)				
 keo_UG	Kakwa (Uganda)				
 kgy_NP	Kyerung (Nepal)				
-khk_MN	Halh Mongolian (Mongolia)	Халх аялгуу			
+khk_MN	Halh Mongolian (Mongolia)	Халх аялгуу			official
 kho_IR	Khotanese (Iran)				
 kib_SD	Koalib (Sudan)				
 kif_NP	Eastern Parbate Kham (Nepal)				
@@ -9216,7 +9216,7 @@ lum_AO	Luimbi (Angola)
 lup_GA	Lumbu (Gabon)				
 luu_NP	Lumba-Yakkha (Nepal)				
 lvl_CD	Lwel (Congo - Kinshasa)				
-lvs_LV	Standard Latvian (Latvia)				
+lvs_LV	Standard Latvian (Latvia)				official
 lwg_KE	Wanga (Kenya)				
 lws_MW	Malawian Sign Language (Malawi)				
 lww_VU	Lewo (Vanuatu)				
@@ -10493,7 +10493,7 @@ hbs_RS	Serbo-Croatian (Serbia)		Official	5770235
 lgg_UG	Lugbara (Uganda)			2226356	
 nyo_UG	Nyoro (Uganda)			2226356	
 kau_TD	Kanuri (Chad)			1860420	
-mkw_CG	Kituba (Congo - Brazzaville)			1704780	
+mkw_CG	Kituba (Congo - Brazzaville)			1704780	recognized
 ajg_BJ	Aja (Benin)			1783250	
 gux_BF	Gourmanchéma (Burkina Faso)			1400560	
 man_SN	Mandingo (Senegal)			1402428	
@@ -10511,7 +10511,7 @@ man_ML	Mandingo (Mali)			1194767
 kbp_TG	Kabiyè (Togo)			1163630	
 myk_ML	Mamara Senoufo (Mali)			1121618	
 bfa_SS	Bari (South Sudan)			537000	
-ekk_EE	Standard Estonian (Estonia)		Official	895493	
+ekk_EE	Standard Estonian (Estonia)		Official	895493	official
 est_LV	Estonian (Latvia)			18952	
 rkm_BF	Marka (Burkina Faso)			895440	
 tsc_MZ	Tswa (Mozambique)			883575	
@@ -10953,7 +10953,7 @@ udm_UZ	Udmurt (Uzbekistan)			4100
 lbe_UZ	Lak (Uzbekistan)			3700	
 dng_UZ	Dungan (Uzbekistan)			1700	
 fas_UZ	Persian (Uzbekistan)			1637100	
-uzn_UZ	Northern Uzbek (Uzbekistan)			27365000	
+uzn_UZ	Northern Uzbek (Uzbekistan)			27365000	official
 fas_BH	Persian (Bahrain)			213000	
 pes_BH	Iranian Persian (Bahrain)			213000	
 afb_BH	Gulf Arabic (Bahrain)			158000	

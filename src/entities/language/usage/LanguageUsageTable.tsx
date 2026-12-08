@@ -1,17 +1,10 @@
 import React, { useCallback } from 'react';
 
-import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
-import HoverableEnumeration from '@features/layers/hovercard/HoverableEnumeration';
 import { CodeColumn, NameColumn } from '@features/table/CommonColumns';
 import InteractiveEntityTable from '@features/table/InteractiveEntityTable';
 import TableID from '@features/table/TableID';
-import TableValueType from '@features/table/TableValueType';
 import Field from '@features/transforms/fields/Field';
-import { sortByPopulation } from '@features/transforms/sorting/sort';
 
-import { OfficialStatus } from '@entities/locale/LocaleTypes';
-
-import { uniqueBy } from '@shared/lib/setUtils';
 import { Button } from '@shared/ui/button';
 
 import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
@@ -19,6 +12,9 @@ import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { LanguageData } from '../LanguageTypes';
 import LanguageModalityIcon from '../writing/LanguageModalityIcon';
 
+import getPredictedLanguageUsage from './getPredictedLanguageUsage';
+import LanguageUsageBooksColumns from './LanguageUsageBooksColumns';
+import LanguageUsageOfficialColumns from './LanguageUsageOfficialColumns';
 import LanguageUse, { AllLanguageUses } from './LanguageUse';
 import LanguageUseIcon from './LanguageUseIcon';
 
@@ -56,83 +52,8 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
           field: Field.PopulationWriting,
           columnGroup: 'Demographics',
         },
-        {
-          key: 'Official',
-          render: (lang: LanguageData) => (
-            <HoverableEnumeration
-              items={uniqueBy(
-                lang.locales
-                  .filter(
-                    (l) =>
-                      l.territoryCode &&
-                      (l.officialStatus === OfficialStatus.Official ||
-                        l.officialStatus === OfficialStatus.DeFactoOfficial),
-                  )
-                  .sort(sortByPopulation),
-                (l) => l.territoryCode ?? '',
-              ).map((l) => (
-                <HoverableEntityName key={l.ID} ent={l} labelSource="territory" />
-              ))}
-            />
-          ),
-          columnGroup: 'Contributing Factors',
-        },
-        {
-          key: 'Regionally Official',
-          label: (
-            <>
-              Regionally
-              <br />
-              Official
-            </>
-          ),
-          render: (lang: LanguageData) => (
-            <HoverableEnumeration
-              items={uniqueBy(
-                lang.locales
-                  .filter(
-                    (l) =>
-                      l.territoryCode && l.officialStatus === OfficialStatus.OfficialRegionally,
-                  )
-                  .sort(sortByPopulation),
-                (l) => l.territoryCode ?? '',
-              ).map((l) => (
-                <HoverableEntityName key={l.ID} ent={l} labelSource="territory" />
-              ))}
-            />
-          ),
-          columnGroup: 'Contributing Factors',
-        },
-        {
-          key: 'Recognized',
-          description:
-            'Languages that are officially recognized either nationally or regionally. Hover over to see the countries.',
-          render: (lang: LanguageData) => (
-            <HoverableEnumeration
-              items={uniqueBy(
-                lang.locales
-                  .filter(
-                    (l) =>
-                      l.territoryCode &&
-                      (l.officialStatus === OfficialStatus.Recognized ||
-                        l.officialStatus === OfficialStatus.RecognizedRegionally),
-                  )
-                  .sort(sortByPopulation),
-                (l) => l.territoryCode ?? '',
-              ).map((l) => (
-                <HoverableEntityName key={l.ID} ent={l} labelSource="territory" />
-              ))}
-            />
-          ),
-          columnGroup: 'Contributing Factors',
-        },
-        {
-          key: 'Books Published Annually',
-          render: (lang: LanguageData) => lang.booksEst,
-          valueType: TableValueType.Count,
-          columnGroup: 'Contributing Factors',
-          field: Field.BooksPublished,
-        },
+        ...LanguageUsageOfficialColumns,
+        ...LanguageUsageBooksColumns,
         {
           key: 'Medium',
           render: (lang: LanguageData) => <LanguageModalityIcon modality={lang.modality} />,
@@ -140,7 +61,39 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
           field: Field.Modality,
         },
         {
+          key: 'Primary use (predicted)',
+          description: 'Predicted primary use of the language based on various factors.',
+          render: (lang: LanguageData) => {
+            const primaryUse = getPredictedLanguageUsage(lang);
+            return (
+              <Button
+                onClick={() => onTogglePrimaryUse(lang, primaryUse)}
+                variant={(changes[lang.ID] ?? lang.primaryUse) === primaryUse ? 'outline' : 'ghost'}
+                size="icon"
+              >
+                <LanguageUseIcon
+                  use={primaryUse}
+                  colored={(changes[lang.ID] ?? lang.primaryUse) === primaryUse}
+                />
+              </Button>
+            );
+          },
+          exportValue: (lang: LanguageData) => getLanguageUseLabel(getPredictedLanguageUsage(lang)),
+          columnGroup: 'Usage',
+          field: Field.LanguageUse,
+        },
+        {
           key: 'Primary use',
+          render: (lang: LanguageData) => (
+            <Button variant="ghost" size="icon">
+              <LanguageUseIcon use={lang.primaryUse ?? LanguageUse.Undetermined} colored={true} />
+            </Button>
+          ),
+          columnGroup: 'Usage',
+          field: Field.LanguageUse,
+        },
+        {
+          key: 'Primary use buttons',
           render: (lang: LanguageData) => (
             <div className="flex text-muted-foreground">
               {AllLanguageUses.filter((use) => use !== LanguageUse.Undetermined).map((use) => (
