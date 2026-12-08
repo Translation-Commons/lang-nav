@@ -6,6 +6,7 @@ import { getColorGradientFunction } from '@features/transforms/coloring/getColor
 import Pie from '@shared/ui/Pie';
 
 import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
+import DigitalSupportScoreMeter from './DigitalSupportScoreMeter';
 
 type Props = {
   score: number;
@@ -20,15 +21,7 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
     case CellDesign.Meter:
       return (
         <>
-          <meter
-            min={0} // Extinct
-            low={30} // Rarely supported -- below this, the meter is colored red
-            high={75} // -- below this, the meter is colored yellow
-            optimum={85} // Functional just not always fully supported -- tells the renderer that high and above is green
-            max={100} // Fully supported
-            value={score}
-            className="w-full min-w-4"
-          />
+          <DigitalSupportScoreMeter score={score} />
           {showValues && <div className="mt-[-4px] text-xs opacity-30">{score.toFixed(0)}</div>}
         </>
       );

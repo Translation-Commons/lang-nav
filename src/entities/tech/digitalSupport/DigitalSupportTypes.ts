@@ -158,6 +158,9 @@ export type DigitalSupportColumn = {
   showData?: boolean;
 };
 
+/** Whether AI product categories count toward tier scores unless the user opts in. */
+export const DIGITAL_SUPPORT_INCLUDE_AI_BY_DEFAULT = false;
+
 export function isCategoryAI(cat: DigitalSupportCategory): boolean {
   switch (cat) {
     case DigitalSupportCategory.AssistiveTools:

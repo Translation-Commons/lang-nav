@@ -15,7 +15,7 @@ const DigitalSupportFactorSource: React.FC<{ factor: DigitalSupportFactor }> = (
   return source;
 };
 
-function getDigitalSupportFactorSource(factor: DigitalSupportFactor): string {
+export function getDigitalSupportFactorSource(factor: DigitalSupportFactor): string {
   switch (factor) {
     // Communication
     case DigitalSupportFactor.UnicodeEncoding:

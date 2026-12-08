@@ -1,191 +1,158 @@
 import React, { useMemo } from 'react';
 
-import DetailsField from '@widgets/details/ui/DetailsField';
+import { LangNavPageName } from '@app/PageRoutes';
+
 import DetailsSection from '@widgets/details/ui/DetailsSection';
 
-import { useDataContext } from '@features/data/context/useDataContext';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
+import InternalLink from '@features/params/InternalLink';
 import Field from '@features/transforms/fields/Field';
 import useFilters from '@features/transforms/filtering/useFilters';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
-import { TechScope } from '@entities/tech/TechnologyTypes';
-import CLDRWarningNotes from '@entities/ui/CLDRWarningNotes';
-import ICUSupportStatus from '@entities/ui/ICUSupportStatus';
+import { getDigitalSupportFactorDescription } from '@entities/tech/digitalSupport/DigitalSupportFactorDescription';
+import DigitalSupportFactorExplanation from '@entities/tech/digitalSupport/DigitalSupportFactorExplanation';
+import DigitalSupportFactorSource, {
+  getDigitalSupportFactorSource,
+} from '@entities/tech/digitalSupport/DigitalSupportFactorSource';
+import { DigitalSupportCategoryIcon } from '@entities/tech/digitalSupport/DigitalSupportIcons';
+import { DigitalSupportFactor } from '@entities/tech/digitalSupport/DigitalSupportTypes';
+import { getDigitalSupportFactorStatus } from '@entities/tech/digitalSupport/getDigitalSupportFactorStatus';
+import {
+  DigitalSupportCategoryScore,
+  getDigitalSupportScorecard,
+} from '@entities/tech/digitalSupport/getDigitalSupportScorecard';
 
-import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
-import { numberToSigFigs } from '@shared/lib/numberUtils';
-import CommaSeparated from '@shared/ui/CommaSeparated';
-import Deemphasized from '@shared/ui/Deemphasized';
-import LinkButton from '@shared/ui/LinkButton';
+import ContextIcon from '@shared/ui/ContextIcon';
 import { Tabs, TabsList, TabsTrigger } from '@shared/ui/tabs';
 
-import { getDigitalSupportDimensionLabel } from '@strings/DigitalSupportStrings';
+import {
+  DIGITAL_SUPPORT_SECTION_TITLE,
+  getDigitalSupportCategoryLabel,
+  getDigitalSupportFactorLabel,
+  getDigitalSupportTierLabel,
+} from '@strings/DigitalSupportStrings';
 
-import { EntityCLDRCoverageLevel, EntityCLDRLocaleCount } from '../../ui/CLDRCoverageInfo';
-import EntityWikipediaInfo from '../../ui/EntityWikipediaInfo';
 import type { LanguageData } from '../LanguageTypes';
 
-import {
-  DIGITAL_SUPPORT_CATEGORIES,
-  getDigitalSupportStatus,
-  getTechsForLanguage,
-} from './computeLanguageDigitalSupportStatus';
-import DigitalSupportCategoryRow from './DigitalSupportCategoryRow';
-import LanguageDigitalSupportMeter from './DigitalSupportMeter';
+import DigitalSupportScoreRow from './DigitalSupportScoreRow';
 import DigitalSupportStatusIcon from './DigitalSupportStatusIcon';
-import {
-  DigitalSupportCategory,
-  DigitalSupportDimension,
-  getTechScopeForSupportDim,
-} from './DigitalSupportTypes';
-import LanguageUDHRInfo, { LanguageUDHRDescription } from './LanguageUDHRInfo';
 
 type Props = { lang: LanguageData };
 
 type SectionView = 'support' | 'locales';
 
 const LanguageDetailsDigitalSupport: React.FC<Props> = ({ lang }) => {
-  const { digitalSupportScore } = lang;
   const [sectionView, setSectionView] = React.useState<SectionView>('support');
-
-  if (!digitalSupportScore) return null; // Withhold the section
 
   return (
     <DetailsSection
       startCollapsed={true}
-      title="Digital Support"
-      score={numberToSigFigs(digitalSupportScore.overall, 2) + '/10'}
+      title={DIGITAL_SUPPORT_SECTION_TITLE}
       headerOptions={
-        <Tabs value={sectionView} onValueChange={setSectionView}>
-          <TabsList>
-            {['support', 'locales'].map((v) => (
-              <TabsTrigger key={v} value={v} className="cursor-pointer">
-                {v === 'support' ? 'Support' : 'Locales'}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <div className="flex items-center gap-1">
+          <ContextIcon>
+            Scores range from 0 to 100, measured as on the{' '}
+            <InternalLink page={LangNavPageName.Digital} className="underline">
+              Digital Support Scorecard
+            </InternalLink>
+            . AI products are shown but not counted in group scores.
+          </ContextIcon>
+          <Tabs value={sectionView} onValueChange={setSectionView}>
+            <TabsList>
+              {['support', 'locales'].map((v) => (
+                <TabsTrigger key={v} value={v} className="cursor-pointer">
+                  {v === 'support' ? 'Support' : 'Locales'}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
       }
     >
       {sectionView === 'locales' && <Locales lang={lang} />}
-      {sectionView === 'support' && (
-        <>
-          <DigitalSupportOverview lang={lang} />
-          <ul className="flex flex-col">
-            {DIGITAL_SUPPORT_CATEGORIES.map((dimension) => (
-              <DigitalSupportCategoryRow
-                key={dimension}
-                summary={getDigitalSupportStatus(lang, dimension)}
-                title={getDigitalSupportDimensionLabel(dimension)}
-              >
-                <DigitalSupportDimensionBreakdown lang={lang} dimension={dimension} />
-              </DigitalSupportCategoryRow>
-            ))}
-          </ul>
-        </>
-      )}
+      {sectionView === 'support' && <DigitalSupportScorecardBreakdown lang={lang} />}
     </DetailsSection>
   );
 };
 
-const DigitalSupportOverview: React.FC<Props> = ({ lang }) => {
-  const summary = getDigitalSupportStatus(lang, DigitalSupportDimension.Overall);
+const DigitalSupportScorecardBreakdown: React.FC<Props> = ({ lang }) => {
+  const scorecard = useMemo(() => getDigitalSupportScorecard(lang), [lang]);
 
   return (
-    <div className="flex flex-row flex-wrap items-center gap-2 px-2 pb-2 text-sm">
-      <DigitalSupportStatusIcon status={summary.status} />
-      <span className="flex-1 min-w-0">{summary.label}</span>
-      <div className="max-w-40 grow">
-        <LanguageDigitalSupportMeter lang={lang} dim={DigitalSupportDimension.Overall} />
-      </div>
-    </div>
+    <ul className="@container divide-y divide-border">
+      {scorecard.map(({ tier, score, categories }) => (
+        <DigitalSupportScoreRow
+          key={tier}
+          title={getDigitalSupportTierLabel(tier)}
+          score={score}
+          defaultExpanded={true}
+        >
+          <ul className="pb-2 pl-6">
+            {categories.map((category) => (
+              <CategoryRow key={category.cat} lang={lang} category={category} />
+            ))}
+          </ul>
+        </DigitalSupportScoreRow>
+      ))}
+    </ul>
   );
 };
 
-type DimProps = { lang: LanguageData; dimension: DigitalSupportCategory };
+const CategoryRow: React.FC<{ lang: LanguageData; category: DigitalSupportCategoryScore }> = ({
+  lang,
+  category: { cat, score, isCountedInTier, factors },
+}) => (
+  <DigitalSupportScoreRow
+    icon={<DigitalSupportCategoryIcon cat={cat} />}
+    title={getDigitalSupportCategoryLabel(cat)}
+    label={isCountedInTier ? undefined : 'Not in group score'}
+    score={score}
+  >
+    <ul className="pb-1 pl-6">
+      {factors.map(({ factor, score }) => (
+        <FactorRow key={factor} lang={lang} factor={factor} score={score} />
+      ))}
+    </ul>
+  </DigitalSupportScoreRow>
+);
 
-const DigitalSupportDimensionBreakdown: React.FC<DimProps> = ({ lang, dimension }) => {
-  const { getTechnology } = useDataContext();
-  const TechName = ({ shortName }: { shortName: string }) => {
-    const tech = getTechnology(shortName);
-    if (!tech) return shortName;
-    return <HoverableEntityName ent={getTechnology(shortName)} />;
-  };
+type FactorProps = { lang: LanguageData; factor: DigitalSupportFactor };
 
-  switch (dimension) {
-    case DigitalSupportDimension.Keyboards:
-      return lang.keyboards?.length ? (
-        <CommaSeparated>
-          {lang.keyboards.map((keyboard) => (
-            <HoverableEntityName key={keyboard.ID} ent={keyboard} />
-          ))}
-        </CommaSeparated>
-      ) : (
-        'No known keyboards are available on Keyman or GBoard'
-      );
-    case DigitalSupportDimension.Documentation:
-      return (
-        <>
-          <DetailsField
-            title="Wikipedia"
-            endContent={
-              lang.wikipedias &&
-              lang.wikipedias.length > 0 && (
-                <LinkButton href={lang.wikipedias[0].url}>{lang.wikipedias[0].url}</LinkButton>
-              )
-            }
-          >
-            <EntityWikipediaInfo ent={lang} />
-          </DetailsField>
-          <DetailsField title="UDHR" description={LanguageUDHRDescription}>
-            <div className="inline-block">
-              <LanguageUDHRInfo lang={lang} size="long" />
-            </div>
-          </DetailsField>
-        </>
-      );
-    case DigitalSupportDimension.I18nFrameworks:
-      return (
-        <>
-          <DetailsField title="CLDR Coverage">
-            <div style={{ display: 'inline-flex', flexDirection: 'row', gap: '0.5em' }}>
-              <CLDRWarningNotes ent={lang} />
-              <EntityCLDRCoverageLevel ent={lang} />
-              <EntityCLDRLocaleCount ent={lang} verbose={true} />
-            </div>
-          </DetailsField>
-          <DetailsField title="ICU Support">
-            <div className="inline-block align-middle">
-              <ICUSupportStatus ent={lang} />
-            </div>
-          </DetailsField>
-        </>
-      );
-    case DigitalSupportDimension.MachineTranslation:
-    case DigitalSupportDimension.AI:
-      return getTechsForLanguage(lang, getTechScopeForSupportDim(dimension)).map(
-        ({ techShortName, entries }) => (
-          <DetailsField key={techShortName} title={<TechName shortName={techShortName} />}>
-            {entries.length > 0 ? 'Available' : <Deemphasized>Not available</Deemphasized>}
-          </DetailsField>
-        ),
-      );
-    case DigitalSupportDimension.Interfaces:
-      return getTechsForLanguage(lang, TechScope.OperatingSystem).map(
-        ({ techShortName, entries }) => (
-          <DetailsField key={techShortName} title={<TechName shortName={techShortName} />}>
-            {entries.length > 0 ? (
-              `${entries.length} language pack${entries.length > 1 ? 's' : ''}`
-            ) : (
-              <Deemphasized>Not available</Deemphasized>
-            )}
-          </DetailsField>
-        ),
-      );
-    default:
-      enforceExhaustiveSwitch(dimension);
-  }
+const FactorRow: React.FC<FactorProps & { score: number }> = ({ lang, factor, score }) => {
+  const { status, label } = getDigitalSupportFactorStatus(lang, factor);
+
+  return (
+    <DigitalSupportScoreRow
+      icon={status != null ? <DigitalSupportStatusIcon status={status} /> : null}
+      title={getDigitalSupportFactorLabel(factor)}
+      label={label}
+      score={score}
+    >
+      <FactorDetails lang={lang} factor={factor} />
+    </DigitalSupportScoreRow>
+  );
+};
+
+/** What the factor measures, the evidence behind this language's score, and where it comes from */
+const FactorDetails: React.FC<FactorProps> = ({ lang, factor }) => {
+  const description = getDigitalSupportFactorDescription(factor);
+  const source = getDigitalSupportFactorSource(factor);
+
+  return (
+    <div className="flex flex-col gap-2 pb-3 pl-14 pr-2">
+      {description && <p className="text-muted-foreground">{description}</p>}
+      <div>
+        <DigitalSupportFactorExplanation ent={lang} factor={factor} />
+      </div>
+      {source && (
+        <div className="text-muted-foreground">
+          {source.startsWith('http') && 'Source: '}
+          <DigitalSupportFactorSource factor={factor} />
+        </div>
+      )}
+    </div>
+  );
 };
 
 function Locales({ lang }: { lang: LanguageData }) {

@@ -19,7 +19,7 @@ export function computeWikipediaScore(lang: LanguageData): number {
   return 10; // deleted (WikipediaStatus.Closed)
 }
 
-function getBestWikipedia(wikipedias?: WikipediaData[]): WikipediaData | undefined {
+export function getBestWikipedia(wikipedias?: WikipediaData[]): WikipediaData | undefined {
   return wikipedias
     ?.sort((a, b) => b.articles - a.articles)
     .sort((a, b) => getWikipediaStatusRank(b.status) - getWikipediaStatusRank(a.status))?.[0];

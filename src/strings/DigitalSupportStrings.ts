@@ -5,9 +5,17 @@ import {
 import {
   DigitalSupportCategory,
   DigitalSupportFactor,
+  DigitalSupportTier,
 } from '@entities/tech/digitalSupport/DigitalSupportTypes';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
+
+/** Shared by the Language Details section and links that jump to it. */
+export const DIGITAL_SUPPORT_SECTION_TITLE = 'Digital Support';
+
+export function getDigitalSupportTierLabel(tier: DigitalSupportTier): string {
+  return DigitalSupportTier[tier];
+}
 
 export function getDigitalSupportDimensionLabel(dimension: DigitalSupportDimension): string {
   switch (dimension) {

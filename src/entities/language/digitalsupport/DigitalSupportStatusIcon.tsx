@@ -16,6 +16,7 @@ const DigitalSupportStatusIcon: React.FC<Props> = ({ status }) => {
   const Icon = getIcon(status);
   return (
     <Icon
+      role="img"
       aria-label={getDigitalSupportStatusLabel(status)}
       size="1em"
       style={{ color: getDigitalSupportStatusColor(status) }}
