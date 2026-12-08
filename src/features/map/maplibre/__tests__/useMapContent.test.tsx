@@ -1,12 +1,15 @@
 import { renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+import type { MapGeoJSONFeature } from 'maplibre-gl';
+import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
 import DrawableData from '@features/map/DrawableData';
+import { COUNTRIES_SOURCE_ID, DOTS_SOURCE_ID } from '@features/map/maplibre/mapLayerIds';
 import useMapContent from '@features/map/maplibre/useMapContent';
 import usePageParams from '@features/params/usePageParams';
 import { ColoringFunctions } from '@features/transforms/coloring/useColors';
 import Field from '@features/transforms/fields/Field';
 
+import type { TerritoryData } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
@@ -20,7 +23,7 @@ import {
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 // Like the real context, the same data object comes back on every render.
-const dataContext = { territories: [] };
+const dataContext: { territories: TerritoryData[] } = { territories: [] };
 vi.mock('@features/data/context/useDataContext', () => ({ useDataContext: () => dataContext }));
 // jsdom has no canvas to resolve colours with, so pass them through.
 vi.mock('@features/map/maplibre/style/resolveCssColor', () => ({
@@ -87,5 +90,35 @@ describe('useMapContent', () => {
     rerender({ themeColors: { ...colors, ocean: '#000000', text: '#ffffff' } });
 
     expect(result.current.dots).toBe(firstDots);
+  });
+});
+
+function makeFeature(source: string, id: string) {
+  return { source, id } as unknown as MapGeoJSONFeature;
+}
+
+describe('useMapContent getFeatureEntity', () => {
+  beforeEach(() => (dataContext.territories = [france]));
+  afterEach(() => (dataContext.territories = []));
+
+  it('finds the language behind a dot', () => {
+    const { result } = renderMapContent(EntityType.Language, languages);
+    expect(result.current.getFeatureEntity(makeFeature(DOTS_SOURCE_ID, 'fra'))).toEqual({
+      ent: languages[0],
+      showData: true,
+    });
+  });
+
+  it('finds the territory behind a country shape', () => {
+    const { result } = renderMapContent(EntityType.Territory, [france]);
+    expect(result.current.getFeatureEntity(makeFeature(COUNTRIES_SOURCE_ID, 'FR'))).toEqual({
+      ent: france,
+      showData: true,
+    });
+  });
+
+  it('finds nothing for a dot that is no longer drawn', () => {
+    const { result } = renderMapContent(EntityType.Language, languages);
+    expect(result.current.getFeatureEntity(makeFeature(DOTS_SOURCE_ID, 'deu'))).toBeUndefined();
   });
 });

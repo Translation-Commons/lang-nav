@@ -10,7 +10,7 @@ import { EntityType } from '@entities/types/EntityTypes';
 
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
-import { makeTerritory, testThemeColors as colors } from './mapTestEntities';
+import { makeLocale, makeTerritory, testThemeColors as colors } from './mapTestEntities';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 vi.mock('@features/data/context/useDataContext', () => ({ useDataContext: vi.fn() }));
@@ -57,5 +57,55 @@ describe('useTerritoryContent', () => {
       useTerritoryContent({ drawableEntities: [france], getColor: null, colors }),
     );
     expect(result.current.territoryFill).toEqual({ color: colors.land, opacity: 0.8 });
+  });
+});
+
+describe('useTerritoryContent getTerritoryEntity', () => {
+  const germany = makeTerritory('DE');
+  const frenchInFrance = makeLocale('fra_FR', france);
+
+  function renderLookup(entType: EntityType) {
+    (usePageParams as Mock).mockReturnValue(createMockUsePageParams({ entType }));
+    (useDataContext as Mock).mockReturnValue({ territories: [france, germany, africa] });
+    const drawableEntities = entType === EntityType.Locale ? [frenchInFrance] : [france];
+    const { result } = renderHook(() =>
+      useTerritoryContent({ drawableEntities, getColor: null, colors }),
+    );
+    return result.current.getTerritoryEntity;
+  }
+
+  it('gives the locale drawn on a country in the locale view', () => {
+    expect(renderLookup(EntityType.Locale)('FR')).toEqual({ ent: frenchInFrance, showData: true });
+  });
+
+  it('gives the bare country, without data, when no locale is drawn there', () => {
+    expect(renderLookup(EntityType.Locale)('DE')).toEqual({ ent: germany, showData: false });
+  });
+
+  it('gives the country itself in the territory view', () => {
+    expect(renderLookup(EntityType.Territory)('FR')).toEqual({ ent: france, showData: true });
+  });
+
+  it('gives a country outside the results, with its data, in the territory view', () => {
+    expect(renderLookup(EntityType.Territory)('DE')).toEqual({ ent: germany, showData: true });
+  });
+
+  it('colours no country for a locale that has no territory', () => {
+    (usePageParams as Mock).mockReturnValue(
+      createMockUsePageParams({ entType: EntityType.Locale }),
+    );
+    (useDataContext as Mock).mockReturnValue({ territories: [france] });
+    const { result } = renderHook(() =>
+      useTerritoryContent({ drawableEntities: [makeLocale('fra_XX')], getColor: null, colors }),
+    );
+    expect(JSON.stringify(result.current.territoryFill.color)).not.toContain('FR');
+    expect(result.current.getTerritoryEntity('FR')).toEqual({ ent: france, showData: false });
+  });
+
+  // The Siachen Glacier shape has an empty iso, and other shapes may have no territory row.
+  it('gives nothing for a shape with no known territory', () => {
+    const getTerritoryEntity = renderLookup(EntityType.Territory);
+    expect(getTerritoryEntity('')).toBeUndefined();
+    expect(getTerritoryEntity('XX')).toBeUndefined();
   });
 });
