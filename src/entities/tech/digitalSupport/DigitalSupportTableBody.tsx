@@ -6,6 +6,8 @@ import { getPopulationFocusForField } from '@features/transforms/fields/getField
 
 import { LanguageData } from '@entities/language/LanguageTypes';
 import { LanguagePopulationEstimate } from '@entities/language/population/LanguagePopulationEstimate';
+import LanguageUse from '@entities/language/usage/LanguageUse';
+import LanguageUseIcon from '@entities/language/usage/LanguageUseIcon';
 import { getEntityLiteracy } from '@entities/lib/getEntityMiscFields';
 
 import { cn } from '@shared/lib/utils';
@@ -23,8 +25,7 @@ type Props = {
 
 const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
   const { limit, sortBy } = usePageParams();
-  const { visibleColumns, showValues, cellDesign, showPop, showLiteracy } =
-    useDigitalSupportContext();
+  const { visibleColumns, visible, cellDesign } = useDigitalSupportContext();
   const populationFocus = getPopulationFocusForField(sortBy);
 
   return (
@@ -38,7 +39,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
             </div>
           </td>
           <td className="pr-1 text-right">
-            <div className={cn('transition-all truncate', showPop ? 'max-w-20' : 'max-w-0')}>
+            <div className={cn('transition-all truncate', visible.pop ? 'max-w-20' : 'max-w-0')}>
               <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact={true} />
             </div>
           </td>
@@ -46,10 +47,20 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
             <div
               className={cn(
                 'transition-all truncate mx-auto',
-                showLiteracy ? 'max-w-20' : 'max-w-0',
+                visible.literacy ? 'max-w-20' : 'max-w-0',
               )}
             >
               <DigitalSupportCellIcon score={getEntityLiteracy(ent) ?? 0} />
+            </div>
+          </td>
+          <td className="pr-1 text-center w-full">
+            <div
+              className={cn(
+                'transition-all truncate mx-auto',
+                visible.use ? 'max-w-20' : 'max-w-0',
+              )}
+            >
+              <LanguageUseIcon use={ent.primaryUse ?? LanguageUse.Undetermined} colored={true} />
             </div>
           </td>
           {visibleColumns.map((column, index) => (
@@ -59,7 +70,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
                   'truncate transition-[width] duration-1000 mx-auto',
                   getColumnWidth(
                     cellDesign,
-                    showValues,
+                    visible.numbers,
                     column.showData,
                     column.cat,
                     column.factor,

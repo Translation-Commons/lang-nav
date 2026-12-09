@@ -23,16 +23,10 @@ const DigitalSupportOptions: React.FC = () => {
     setOpenTiers,
     openCats,
     setOpenCats,
-    showValues,
-    setShowValues,
     cellDesign,
     setCellDesign,
-    includeAI,
-    setIncludeAI,
-    showPop,
-    setShowPop,
-    showLiteracy,
-    setShowLiteracy,
+    visible,
+    toggleVisible,
   } = useDigitalSupportContext();
 
   return (
@@ -59,8 +53,8 @@ const DigitalSupportOptions: React.FC = () => {
       >
         <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
         <SortPopupCard showActive={false} />
-        <Button variant="ghost" onClick={() => setIncludeAI((prev) => !prev)}>
-          {includeAI ? <SquareCheckIcon /> : <SquareIcon />}
+        <Button variant="ghost" onClick={() => toggleVisible('ai')}>
+          {visible.ai ? <SquareCheckIcon /> : <SquareIcon />}
           Include AI products
         </Button>
         <Button
@@ -98,17 +92,21 @@ const DigitalSupportOptions: React.FC = () => {
           )}
           Expand all categories
         </Button>
-        <Button variant="ghost" onClick={() => setShowValues((prev) => !prev)}>
-          {showValues ? <SquareCheckIcon /> : <SquareIcon />}
+        <Button variant="ghost" onClick={() => toggleVisible('numbers')}>
+          {visible.numbers ? <SquareCheckIcon /> : <SquareIcon />}
           Show numbers
         </Button>
-        <Button variant="ghost" onClick={() => setShowPop((prev) => !prev)}>
-          {showPop ? <SquareCheckIcon /> : <SquareIcon />}
+        <Button variant="ghost" onClick={() => toggleVisible('pop')}>
+          {visible.pop ? <SquareCheckIcon /> : <SquareIcon />}
           Show population est.
         </Button>
-        <Button variant="ghost" onClick={() => setShowLiteracy((prev) => !prev)}>
-          {showLiteracy ? <SquareCheckIcon /> : <SquareIcon />}
+        <Button variant="ghost" onClick={() => toggleVisible('literacy')}>
+          {visible.literacy ? <SquareCheckIcon /> : <SquareIcon />}
           Show literacy est.
+        </Button>
+        <Button variant="ghost" onClick={() => toggleVisible('use')}>
+          {visible.use ? <SquareCheckIcon /> : <SquareIcon />}
+          Show language use
         </Button>
         <Separator />
         <div className="flex items-center gap-2">
