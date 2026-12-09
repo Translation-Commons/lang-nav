@@ -36,7 +36,6 @@ const MapDotLayers: React.FC<Props> = ({ dots, mapUnitPx, pinnedIds, colors, sho
         id={DOTS_LAYER_ID}
         type="circle"
         filter={['get', 'hasDot']}
-        layout={{ 'circle-sort-key': ['get', 'order'] }}
         paint={{
           'circle-radius': [
             '*',

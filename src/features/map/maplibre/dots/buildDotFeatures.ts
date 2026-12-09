@@ -37,7 +37,9 @@ export type DotOptions = {
   labelField: Field;
 };
 
-// Entities come most important first, and `order` keeps that ranking so they're drawn on top.
+// Entities come most important first, and `order` keeps that ranking. The features come out in
+// reverse, least important first: MapLibre draws a tile's dots in that order, so the most important
+// end up on top without a sort key, which would cost one draw call per dot.
 function buildDotFeatures(
   entities: DrawableData[],
   options: DotOptions,
@@ -54,7 +56,7 @@ function buildDotFeatures(
       },
     ];
   });
-  return { type: 'FeatureCollection', features };
+  return { type: 'FeatureCollection', features: features.reverse() };
 }
 
 function getDotProperties(ent: DrawableData, options: DotOptions): Omit<DotProperties, 'order'> {

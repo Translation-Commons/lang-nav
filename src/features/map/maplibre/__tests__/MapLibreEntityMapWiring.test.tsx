@@ -117,12 +117,12 @@ describe('MapLibreEntityMap hover', () => {
 describe('MapLibreEntityMap dots', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('draws the most important entity on top, in the sort order', async () => {
+  it('draws the most important entity last, on top, in the sort order', async () => {
     const small = makeLanguage('small', { latitude: 1, longitude: 1 });
     const big = makeLanguage('big', { latitude: 2, longitude: 2 });
     big.pop = { overall: 1000 } as typeof big.pop;
     await renderMap([small, big]);
-    expect(getDots().features.map((dot) => dot.properties.id)).toEqual(['big', 'small']);
+    expect(getDots().features.map((dot) => dot.properties.id)).toEqual(['small', 'big']);
   });
 
   it('resizes the dots by repainting them, without sending their data again', async () => {

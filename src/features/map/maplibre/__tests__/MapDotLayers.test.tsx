@@ -32,6 +32,15 @@ describe('MapDotLayers', () => {
     expect(evaluateExpression(layout['text-size'], dot)).toBe(12);
   });
 
+  // A sort key gives every dot its own draw call; the data's order already puts the biggest on top.
+  it('draws the dots without a sort key', () => {
+    const { container } = render(
+      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels={false} />,
+    );
+    const layout = getLayerAttribute(container, DOTS_LAYER_ID, 'data-layout');
+    expect(layout?.['circle-sort-key']).toBeUndefined();
+  });
+
   it('draws only the dots when no label field is chosen', () => {
     const { container } = render(
       <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels={false} />,
