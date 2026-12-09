@@ -34,7 +34,7 @@ export function FeedbackEmailForm() {
             padding: '0.5em',
             border: '1px solid var(--color-border)',
             borderRadius: '0.5em',
-            color: 'var(--color-text)',
+            color: 'var(--color-foreground)',
             backgroundColor: 'var(--color-background)',
           }}
         >

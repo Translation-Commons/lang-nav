@@ -42,7 +42,7 @@ button:not([data-slot]),
   font-family: inherit;
   cursor: pointer;
   transition: border-color 0.25s;
-  color: var(--color-text);
+  color: var(--color-foreground);
   background-color: var(--color-secondary);
 }
 
@@ -90,7 +90,7 @@ code {
 
 button:hover .highlighted,
 .option:hover .highlighted {
-  color: var(--color-text);
+  color: var(--color-foreground);
 }
 
 .subtitle {

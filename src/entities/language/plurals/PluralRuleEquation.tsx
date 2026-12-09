@@ -55,7 +55,7 @@ const FormattedConditions: React.FC<{ conditions: string; exampleNum?: string | 
         <div key={index} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25em' }}>
           <div
             style={{
-              border: '1px solid var(--color-text)',
+              border: '1px solid var(--color-foreground)',
               height: '100%',
               borderRadius: '0.25em',
               borderTop: 0,

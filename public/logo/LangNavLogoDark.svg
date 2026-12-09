@@ -5,7 +5,7 @@
   xmlns:svg="http://www.w3.org/2000/svg">
   <style>
     :root {
-      --color-text: #f1f1f1;
+      --color-foreground: #f1f1f1;
       --color-pointer: #fb8c00;
     }
 
@@ -18,10 +18,10 @@
       transform-origin: center;
     }
     #logoImage text, #logoImage #compass {
-      fill: var(--color-text);
+      fill: var(--color-foreground);
     }
     #logoImage #outerCircle {
-      stroke: var(--color-text);
+      stroke: var(--color-foreground);
     }
     #logoImage #pointerLarge {
       fill: var(--color-pointer);

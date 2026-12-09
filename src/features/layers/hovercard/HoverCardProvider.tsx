@@ -127,7 +127,7 @@ const HoverCardProvider: React.FC<{ children: React.ReactNode; zIndex?: number }
             transition: 'opacity 0.6s, top 0.3s, left 0.3s',
             opacity: hoverCard.visible ? 1 : 0,
             pointerEvents: hoverCard.visible ? 'auto' : 'none',
-            color: 'var(--color-text)',
+            color: 'var(--color-foreground)',
             top: hoverCard.y + 5,
             left: hoverCard.x + 5,
           }}
