@@ -149,10 +149,10 @@ const IdentityTable: React.FC<React.PropsWithChildren> = ({ children }) => {
   const visibleChildren = isExpanded ? children : childrenArray.slice(0, 3);
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-[color-mix(in_srgb,var(--color-button-secondary)_70%,transparent)]">
+    <div className="overflow-x-auto rounded-xl border border-[color-mix(in_srgb,var(--color-secondary)_70%,transparent)]">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-        <thead className="bg-[color-mix(in_srgb,var(--color-button-secondary)_14%,transparent)]">
-          <tr className="border-b border-[color-mix(in_srgb,var(--color-button-secondary)_70%,transparent)]">
+        <thead className="bg-[color-mix(in_srgb,var(--color-secondary)_14%,transparent)]">
+          <tr className="border-b border-[color-mix(in_srgb,var(--color-secondary)_70%,transparent)]">
             <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
               Source
             </th>

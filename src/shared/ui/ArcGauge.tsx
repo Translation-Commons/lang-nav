@@ -67,7 +67,7 @@ const ArcGauge: React.FC<Props> = ({ value, max, label, sublabel, size = 80 }) =
           <path
             d={bgArc}
             fill="none"
-            stroke="var(--color-button-secondary)"
+            stroke="var(--color-secondary)"
             strokeWidth={stroke}
             strokeLinecap="round"
           />

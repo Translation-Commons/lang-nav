@@ -26,7 +26,7 @@
 
 .pluralRule-count-other {
   color: var(--color-text) !important;
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
 }
 
 /* Components */

@@ -43,8 +43,8 @@ describe('useMapThemeColors', () => {
 
   it('reads the button and text colours from the theme', () => {
     const style = document.documentElement.style;
-    style.setProperty('--color-button-primary', '#007bff');
-    style.setProperty('--color-button-secondary', '#cccccc');
+    style.setProperty('--color-primary', '#007bff');
+    style.setProperty('--color-secondary', '#cccccc');
     style.setProperty('--color-foreground', '#171717');
 
     const { result } = renderHook(() => useMapThemeColors());
@@ -54,7 +54,7 @@ describe('useMapThemeColors', () => {
       secondary: '#cccccc',
       text: '#171717',
     });
-    ['--color-button-primary', '--color-button-secondary', '--color-foreground'].forEach((name) =>
+    ['--color-primary', '--color-secondary', '--color-foreground'].forEach((name) =>
       style.removeProperty(name),
     );
   });

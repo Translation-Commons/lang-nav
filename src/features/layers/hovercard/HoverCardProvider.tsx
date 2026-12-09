@@ -119,7 +119,7 @@ const HoverCardProvider: React.FC<{ children: React.ReactNode; zIndex?: number }
             padding: '0.8em 1em',
             margin: '0.5em',
             position: 'fixed',
-            border: '1px solid var(--color-button-secondary)',
+            border: '1px solid var(--color-secondary)',
             boxShadow: '0 4px 12px var(--color-border)',
             zIndex,
             maxWidth: '30%',

@@ -43,7 +43,7 @@ button:not([data-slot]),
   cursor: pointer;
   transition: border-color 0.25s;
   color: var(--color-text);
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
 }
 
 .button-inline-icon {
@@ -60,7 +60,7 @@ button.flat {
 button.primary:not([data-slot]),
 .option.primary {
   color: var(--color-primary-foreground);
-  background-color: var(--color-button-primary);
+  background-color: var(--color-primary);
 }
 
 button:not([data-slot]):hover,
@@ -79,13 +79,13 @@ button:not([data-slot]):focus,
 }
 
 code {
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
   border-radius: 0.25em;
   padding: 0.25em;
 }
 
 .highlighted {
-  background: var(--color-text-highlight);
+  background: var(--color-highlight);
 }
 
 button:hover .highlighted,
@@ -113,7 +113,7 @@ div h3:first-child {
 
 .collapsible-report>summary {
   width: 100%;
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
   padding: 0.5em;
   border-radius: 0.5em;
   cursor: pointer;
@@ -132,7 +132,7 @@ div h3:first-child {
 }
 
 .hoverableText:hover {
-  color: var(--color-button-primary);
+  color: var(--color-primary);
 }
 
 tbody tr:hover {

@@ -24,7 +24,4 @@
 :root {
   --color-text: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
-  --color-text-highlight: var(--highlight);
-  --color-button-primary: var(--primary);
-  --color-button-secondary: var(--secondary);
 }

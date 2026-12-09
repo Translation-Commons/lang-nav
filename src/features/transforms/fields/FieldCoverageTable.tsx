@@ -28,9 +28,9 @@ const FieldCoverageTable: React.FC = () => {
       <table>
         <colgroup>
           <col span={2} />
-          <col style={{ borderRight: '2px solid var(--color-button-secondary)' }} />
+          <col style={{ borderRight: '2px solid var(--color-secondary)' }} />
           <col span={transforms.length - 1} style={{ borderRight: '2px solid transparent' }} />
-          <col style={{ borderRight: '2px solid var(--color-button-secondary)' }} />
+          <col style={{ borderRight: '2px solid var(--color-secondary)' }} />
           <col span={entTypes.length} style={{ borderRight: '2px solid transparent' }} />
         </colgroup>
         <thead className="sticky top-0 bg-background z-10">
@@ -75,7 +75,7 @@ const FieldCoverageTable: React.FC = () => {
                     key={field}
                     style={
                       fieldIndex === 0
-                        ? { borderTop: '2px solid var(--color-button-secondary)' }
+                        ? { borderTop: '2px solid var(--color-secondary)' }
                         : {}
                     }
                   >

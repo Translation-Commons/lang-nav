@@ -19,7 +19,7 @@ const IdentityRow: React.FC<{
 }> = ({ sourceLabel, name, code, codeAlt, codeDescription, codeWarning, link, scope }) => {
   if (sourceLabel === 'Other names') {
     return (
-      <tr className="border-b border-[color-mix(in_srgb,var(--color-button-secondary)_45%,transparent)] last:border-b-0">
+      <tr className="border-b border-[color-mix(in_srgb,var(--color-secondary)_45%,transparent)] last:border-b-0">
         <td className="px-1 py-1 align-top">
           <div className="font-semibold">{sourceLabel}</div>
         </td>
@@ -31,7 +31,7 @@ const IdentityRow: React.FC<{
   }
 
   return (
-    <tr className="border-b border-[color-mix(in_srgb,var(--color-button-secondary)_45%,transparent)] last:border-b-0">
+    <tr className="border-b border-[color-mix(in_srgb,var(--color-secondary)_45%,transparent)] last:border-b-0">
       <td className="px-1 py-1 align-top">
         <div className="font-semibold">{sourceLabel}</div>
       </td>
@@ -47,11 +47,11 @@ const IdentityRow: React.FC<{
       <td className="px-1 py-1 align-top">
         {code && (
           <div className="inline-flex items-center gap-1.5 text-sm">
-            <code className="rounded bg-[color-mix(in_srgb,var(--color-button-secondary)_14%,transparent)] px-1.5 py-0.5 text-xs">
+            <code className="rounded bg-[color-mix(in_srgb,var(--color-secondary)_14%,transparent)] px-1.5 py-0.5 text-xs">
               {code}
             </code>
             {codeAlt && (
-              <code className="rounded bg-[color-mix(in_srgb,var(--color-button-secondary)_14%,transparent)] px-1.5 py-0.5 text-xs">
+              <code className="rounded bg-[color-mix(in_srgb,var(--color-secondary)_14%,transparent)] px-1.5 py-0.5 text-xs">
                 {codeAlt}
               </code>
             )}

@@ -29,7 +29,7 @@ const ColorStyles: React.FC = () => {
             description="For text shown on colored backgrounds, such as buttons or colored hoverables"
           />
           <ColorSwatch
-            variable="--color-text-highlight"
+            variable="--color-highlight"
             description="To highlight the background of text like when searching"
           />
         </SwatchesGrid>
@@ -37,14 +37,14 @@ const ColorStyles: React.FC = () => {
       <DocsCard title="Buttons">
         <SwatchesGrid>
           <ColorSwatch
-            variable="--color-button-primary"
+            variable="--color-primary"
             description="Bright, clickable call to actions. Also used to show selected values or some headers"
           />
           <ColorSwatch
             variable="--color-primary-hover"
             description="Buttons when hovered over or active"
           />
-          <ColorSwatch variable="--color-button-secondary" description="Less important buttons" />
+          <ColorSwatch variable="--color-secondary" description="Less important buttons" />
         </SwatchesGrid>
       </DocsCard>
       <DocsCard title="Other">
