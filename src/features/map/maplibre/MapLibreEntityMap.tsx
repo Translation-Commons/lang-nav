@@ -33,8 +33,8 @@ const MapLibreEntityMap: React.FC<Props> = ({
   mapName = 'details',
 }) => {
   const { colorBy } = usePageParams();
-  const { drawableEntities, coloringFunctions, colors, container, camera, content } =
-    useEntityMapModel(entities, maxWidth);
+  const { drawableEntities, coloringFunctions, colors, container, camera, content, onLoad } =
+    useEntityMapModel(entities, maxWidth, mapName);
   const interaction = useMapInteraction({ content, drawableEntities, allowSidebar });
 
   return (
@@ -48,7 +48,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
                 mapName={mapName}
                 colors={colors}
                 content={content}
-                onLoad={camera.onLoad}
+                onLoad={onLoad}
                 {...interaction}
               />
             </Suspense>

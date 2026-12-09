@@ -43,6 +43,9 @@ vi.mock('@features/map/MapHoverCard', () => ({
   default: ({ ent }: { ent: EntityData }) => <span>{ent.nameDisplay}</span>,
 }));
 
+// Entities get a place unless a test is about missing ones, since the map logs those.
+const place = { latitude: 46, longitude: 2 };
+
 const hoverCard = {
   showHoverCard: vi.fn(),
   hideHoverCard: vi.fn(),
@@ -108,12 +111,12 @@ describe('MapLibreEntityMap hover', () => {
   });
 
   it('only listens to the dots on a language map', async () => {
-    await renderMap([makeLanguage('fra')]);
+    await renderMap([makeLanguage('fra', place)]);
     expect(renderedMap.props?.interactiveLayerIds).toEqual([DOTS_LAYER_ID]);
   });
 
   it('listens to the dots and the countries on a territory map', async () => {
-    await renderMap([makeTerritory('FR')], { entType: EntityType.Territory });
+    await renderMap([makeTerritory('FR', place)], { entType: EntityType.Territory });
     expect(renderedMap.props?.interactiveLayerIds).toEqual([DOTS_LAYER_ID, TERRITORIES_LAYER_ID]);
   });
 });
@@ -170,7 +173,7 @@ describe('MapLibreEntityMap logging', () => {
     [{ mapName: 'main' as const }, 'main'],
   ])('names the map in its logs, given %o', async (props, name) => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    await renderMap([makeLanguage('fra')], {}, props);
+    await renderMap([makeLanguage('fra', place)], {}, props);
     const error = new Error('Could not load tile');
     act(() => renderedMap.props?.onError({ target: createFakeMap().map, error }));
     expect(console.error).toHaveBeenCalledWith('[map]', name, 'map error', error);
@@ -181,7 +184,7 @@ describe('MapLibreEntityMap camera wiring', () => {
   afterEach(() => (dataContext.loadingStage = LoadingStage.AlgorithmsFinished));
 
   it('starts on the whole world before the camera takes over', async () => {
-    await renderMap([makeLanguage('fra')]);
+    await renderMap([makeLanguage('fra', place)]);
     expect(renderedMap.props?.initialViewState).toEqual({ bounds: WORLD_BOUNDS });
   });
 

@@ -1,9 +1,13 @@
+import type { Map as MapLibreMap } from 'maplibre-gl';
 import { useMemo } from 'react';
 
 import { useDataContext } from '@features/data/context/useDataContext';
+import useDroppedEntityLog from '@features/map/maplibre/debug/useDroppedEntityLog';
+import useMapDebugging from '@features/map/maplibre/debug/useMapDebugging';
 import getDrawableEntities from '@features/map/maplibre/getDrawableEntities';
 import useMapThemeColors from '@features/map/maplibre/style/useMapThemeColors';
 import useMapContent from '@features/map/maplibre/useMapContent';
+import type { MapName } from '@features/map/maplibre/useMapErrors';
 import getEntityBounds from '@features/map/maplibre/view/getEntityBounds';
 import useContainerWidth from '@features/map/maplibre/view/useContainerWidth';
 import useMapCamera from '@features/map/maplibre/view/useMapCamera';
@@ -16,7 +20,7 @@ import { EntityData } from '@entities/types/EntityTypes';
 // The dot sizes were tuned on a 1200px-wide map.
 const DOT_SIZE_REFERENCE_WIDTH_PX = 1200;
 
-function useEntityMapModel(entities: EntityData[], maxWidth: number) {
+function useEntityMapModel(entities: EntityData[], maxWidth: number, mapName: MapName) {
   const { entType } = usePageParams();
   const sortFunction = useSortFunction();
   const colors = useMapThemeColors();
@@ -40,7 +44,14 @@ function useEntityMapModel(entities: EntityData[], maxWidth: number) {
     sizeScalar: DOT_SIZE_REFERENCE_WIDTH_PX / maxWidth,
   });
 
-  return { drawableEntities, coloringFunctions, colors, container, camera, content };
+  const debugging = useMapDebugging(mapName);
+  useDroppedEntityLog(mapName, { entities, drawableEntities, shapeIds: debugging.shapeIds });
+  const onLoad = (map: MapLibreMap) => {
+    camera.onLoad(map);
+    debugging.onLoad(map);
+  };
+
+  return { drawableEntities, coloringFunctions, colors, container, camera, content, onLoad };
 }
 
 export default useEntityMapModel;
