@@ -50,6 +50,8 @@ export function getLanguageUseDescription(use: LanguageUse) {
 
 // Tailwind color classes for language use types
 export function getLanguageUseColor(use: LanguageUse) {
+  if (use == null) return getLanguageUseColor(LanguageUse.Undetermined);
+
   switch (use) {
     case LanguageUse.Standard:
       return 'color-blue';

@@ -108,7 +108,7 @@ export function getMaximumValue(ents: EntityData[], field?: Field): number {
     case Field.Modality:
       return LanguageModality.Sign;
     case Field.LanguageUse:
-      return LanguageUse.Undetermined;
+      return LanguageUse.Standard;
     case Field.CLDRCoverage:
       return CLDRCoverageLevel.Modern;
     case Field.VitalityMetascore:

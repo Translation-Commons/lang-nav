@@ -91,6 +91,7 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
           ),
           columnGroup: 'Usage',
           field: Field.LanguageUse,
+          isInitiallyVisible: false,
         },
         {
           key: 'Primary use buttons',

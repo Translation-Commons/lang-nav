@@ -6,7 +6,7 @@ import {
   LandmarkIcon,
   MessagesSquareIcon,
   PencilRulerIcon,
-  TreeDeciduousIcon
+  TreeDeciduousIcon,
 } from 'lucide-react';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
@@ -20,7 +20,7 @@ type Props = {
   colored?: boolean;
 };
 
-const LanguageUseIcon = ({ use, colored }: Props) => {
+const LanguageUseIcon = ({ use = LanguageUse.Undetermined, colored }: Props) => {
   const style = colored ? { color: `var(--${getLanguageUseColor(use)})` } : undefined;
 
   switch (use) {
