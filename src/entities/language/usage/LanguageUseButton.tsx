@@ -15,7 +15,12 @@ type Props = {
   colored: boolean;
 };
 
-const LanguageUseButton: React.FC<Props> = ({ use, onToggle, variant = 'ghost', colored }) => {
+const LanguageUseButton: React.FC<Props> = ({
+  use = LanguageUse.Undetermined,
+  onToggle,
+  variant = 'ghost',
+  colored,
+}) => {
   return (
     <HoverCard>
       <HoverCardTrigger
@@ -25,7 +30,7 @@ const LanguageUseButton: React.FC<Props> = ({ use, onToggle, variant = 'ghost', 
             title={getLanguageUseLabel(use)}
             onClick={() => onToggle && onToggle()}
             className={onToggle ? 'cursor-pointer' : 'cursor-help'}
-            size="icon"
+            size="icon-sm"
           >
             <LanguageUseIcon use={use} colored={colored} />
           </Button>

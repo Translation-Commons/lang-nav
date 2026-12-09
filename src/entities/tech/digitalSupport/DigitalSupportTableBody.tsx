@@ -46,7 +46,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
           <td className="pr-1 text-center w-full">
             <div
               className={cn(
-                'transition-all truncate mx-auto max-h-1',
+                'transition-all truncate mx-auto',
                 visible.literacy ? 'max-w-20' : 'max-w-0',
               )}
             >
