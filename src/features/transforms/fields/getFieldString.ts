@@ -57,6 +57,7 @@ function getFieldEnumLabel(value: string | number | undefined, field: Field): st
     case Field.Modality:
       return getModalityLabel(value as LanguageModality);
     case Field.LanguageUse:
+      if (typeof value === 'string') return value; // like for the Census version. The enum is numeric
       return getLanguageUseLabel(value as LanguageUse);
     case Field.TerritoryScope:
       return getTerritoryScopeLabel(value as TerritoryScope);

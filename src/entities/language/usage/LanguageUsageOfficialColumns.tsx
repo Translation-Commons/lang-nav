@@ -30,6 +30,7 @@ const LanguageUsageOfficialColumns: TableColumn<LanguageData>[] = [
       const color = getColorGradientFunction(ColorGradient.StopLightSunriseOkLab)(score / 3);
       return <Pie fraction={score / 3} size={16} color={color} />;
     },
+    exportValue: (lang: LanguageData) => getBestOfficialStatus(lang),
     columnGroup: 'Official Status',
   },
   {

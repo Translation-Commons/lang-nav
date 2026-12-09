@@ -20,5 +20,6 @@ export async function loadLanguageUse(
         if (!lang || parts.length < 2) return;
         lang.primaryUse = parseLanguageUse(parts[1].trim());
       }),
-    );
+    )
+    .catch((err) => console.error('Error loading language use data:', err));
 }

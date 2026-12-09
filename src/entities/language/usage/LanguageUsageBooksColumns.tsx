@@ -18,6 +18,8 @@ const LanguageUsageBooksColumns: TableColumn<LanguageData>[] = [
       const color = getColorGradientFunction(ColorGradient.StopLightSunriseOkLab)(score / 100);
       return <Pie fraction={score / 100} size={16} color={color} />;
     },
+    exportValue: (lang: LanguageData) =>
+      computeBooksPublishedScores(lang.booksEst, lang.pop.overall).score,
     columnGroup: 'Books',
   },
   {
