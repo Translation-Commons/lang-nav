@@ -12,8 +12,8 @@ type Props = DigitalSupportColumn & {
 };
 
 const DigitalSupportCellDisplay: React.FC<Props> = ({ ent, tier, cat, factor }) => {
-  const { includeAI } = useDigitalSupportContext();
-  const score = getDigitalSupportGroupScore(ent, includeAI, tier, cat, factor);
+  const { visible } = useDigitalSupportContext();
+  const score = getDigitalSupportGroupScore(ent, visible.ai, tier, cat, factor);
 
   return <DigitalSupportCellIcon score={score} />;
 };

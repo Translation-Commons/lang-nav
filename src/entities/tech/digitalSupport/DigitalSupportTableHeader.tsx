@@ -31,13 +31,12 @@ const getFactorCount = (cat: DigitalSupportCategory) => {
 };
 
 const DigitalSupportTableHeader: React.FC = () => {
-  const { openTiers, toggleTier, visibleColumns, showPop, showLiteracy } =
-    useDigitalSupportContext();
+  const { openTiers, toggleTier, visibleColumns, visible } = useDigitalSupportContext();
 
   return (
     <thead className="sticky top-0 bg-background z-10">
       <tr>
-        <th colSpan={4} className="bg-transparent">
+        <th colSpan={5} className="bg-transparent">
           <div className="h-full w-fit">Language</div>
         </th>
         {Object.values(DigitalSupportTier)
@@ -50,11 +49,18 @@ const DigitalSupportTableHeader: React.FC = () => {
         <th className="pr-1 sticky left-0 bg-background z-15">Code</th>
         <th className="px-1">Name</th>
         <th className="px-1" title="Population">
-          <div className={cn('transition-all truncate', showPop ? 'max-w-20' : 'max-w-0')}>Pop</div>
+          <div className={cn('transition-all truncate', visible.pop ? 'max-w-20' : 'max-w-0')}>
+            Pop
+          </div>
         </th>
-        <th className="px-1" title="Percent of people that write in the Language">
-          <div className={cn('transition-all truncate', showLiteracy ? 'max-w-20' : 'max-w-0')}>
+        <th className="px-1" title="Percent of people that write in the language">
+          <div className={cn('transition-all truncate', visible.literacy ? 'max-w-20' : 'max-w-0')}>
             Writing
+          </div>
+        </th>
+        <th className="px-1" title="The primary modern use of the language">
+          <div className={cn('transition-all truncate', visible.use ? 'max-w-20' : 'max-w-0')}>
+            Use
           </div>
         </th>
         {Object.values(DigitalSupportTier)
@@ -83,11 +89,15 @@ const DigitalSupportTableHeader: React.FC = () => {
         <th />
         <th>
           <div
-            className={cn('transition-all truncate mx-auto', showLiteracy ? 'max-w-8' : 'max-w-0')}
+            className={cn(
+              'transition-all truncate mx-auto',
+              visible.literacy ? 'max-w-8' : 'max-w-0',
+            )}
           >
             {openTiers.length > 0 ? '%' : ''}
           </div>
         </th>
+        <th />
         {visibleColumns.map((column, index) => (
           <FactorHeader key={index} {...column} />
         ))}
@@ -128,9 +138,8 @@ const CategoryHeader: React.FC<{
   tier: DigitalSupportTier;
   cat: DigitalSupportCategory;
 }> = ({ tier, cat }) => {
-  const { openTiers, openCats, toggleCat, showValues, cellDesign, includeAI } =
-    useDigitalSupportContext();
-  const tierIsOpen = openTiers.includes(tier) && (!isCategoryAI(cat) || includeAI);
+  const { openTiers, openCats, toggleCat, visible, cellDesign } = useDigitalSupportContext();
+  const tierIsOpen = openTiers.includes(tier) && (!isCategoryAI(cat) || visible.ai);
   const isExpanded = tierIsOpen && openCats.includes(cat);
 
   return (
@@ -141,7 +150,7 @@ const CategoryHeader: React.FC<{
           tierIsOpen
             ? isExpanded
               ? 'max-w-40'
-              : getColumnWidth(cellDesign, showValues, tierIsOpen, cat)
+              : getColumnWidth(cellDesign, visible.numbers, tierIsOpen, cat)
             : 'w-0',
         )}
       >
@@ -179,7 +188,7 @@ const CategoryHeader: React.FC<{
 };
 
 const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showData }) => {
-  const { openTiers, toggleCat, showValues, cellDesign } = useDigitalSupportContext();
+  const { openTiers, toggleCat, visible, cellDesign } = useDigitalSupportContext();
   const tierIsOpen = openTiers.includes(tier);
 
   let contents: ReactNode = '';
@@ -195,7 +204,7 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
           render={
             <Button variant="ghost" onClick={() => toggleCat(cat)}>
               {cellDesign === CellDesign.Pie && <ExpandIcon />}
-              {showValues && cellDesign != CellDesign.Pie && factorCount > 1 && 'All '}
+              {visible.numbers && cellDesign != CellDesign.Pie && factorCount > 1 && 'All '}
               {factorCount}
               {cellDesign != CellDesign.Pie && (factorCount > 1 ? ' factors' : ' factor')}
             </Button>
@@ -234,7 +243,7 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
       <div
         className={cn(
           'text-xs font-medium truncate transition-all duration-1000 justify-items-center mx-auto',
-          getColumnWidth(cellDesign, showValues, showData, cat, factor),
+          getColumnWidth(cellDesign, visible.numbers, showData, cat, factor),
           tierIsOpen ? 'max-h-8' : 'max-h-0',
         )}
         title={

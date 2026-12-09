@@ -28,18 +28,18 @@ gboard_amh_Ethi	Amharic	amh		Ethi	Ethi
 gboard_ami_Latn	Amis	ami		Latn	Latn	
 gboard_anp_Deva	Angika	anp		Deva	Deva	
 gboard_anw_Latn	Anaang	anw		Latn	Latn	
-gboard_apc_Arab	Arabic (Levant)	apc		Arab	Arab	
-gboard_apd_Arab_SD	Arabic (Sudan)	apd	SD	Arab	Arab	
-gboard_ara_Arab_IQ	Arabic (Iraq)	ara	IQ	Arab	Arab	
-gboard_ara_Arab_LY	Arabic (Libya)	ara	LY	Arab	Arab	
-gboard_ara_Arab_OM	Arabic (Oman)	ara	OM	Arab	Arab	
-gboard_ara_Arab_SA	Arabic (Saudi Arabia)	ara	SA	Arab	Arab	
-gboard_ara_Arab_TN	Arabic (Tunisia)	ara	TN	Arab	Arab	
-gboard_ara_Arab_YE	Arabic (Yemen)	ara	YE	Arab	Arab	
+gboard_apc_Arab	Arabic (Levant)	ara/apc		Arab	Arab	
+gboard_apd_Arab_SD	Arabic (Sudan)	ara/apd	SD	Arab	Arab	
+gboard_ara_Arab_IQ	Arabic (Iraq)	ara/acm	IQ	Arab	Arab	
+gboard_ara_Arab_LY	Arabic (Libya)	ara/ayl	LY	Arab	Arab	
+gboard_ara_Arab_OM	Arabic (Oman)	ara/acx	OM	Arab	Arab	
+gboard_ara_Arab_SA	Arabic (Saudi Arabia)	ara/arb	SA	Arab	Arab	
+gboard_ara_Arab_TN	Arabic (Tunisia)	ara/aeb	TN	Arab	Arab	
+gboard_ara_Arab_YE	Arabic (Yemen)	ara/ayn	YE	Arab	Arab	
 gboard_arg_Latn	Aragonese	arg		Latn	Latn	
-gboard_arq_Arab_DZ	Arabic (Algeria)	arq	DZ	Arab	Arab	
-gboard_ary_Arab_MA	Arabic (Morocco)	ary	MA	Arab	Arab	
-gboard_arz_Arab_EG	Arabic (Egypt)	arz	EG	Arab	Arab	
+gboard_arq_Arab_DZ	Arabic (Algeria)	ara/arq	DZ	Arab	Arab	
+gboard_ary_Arab_MA	Arabic (Morocco)	ara/ary	MA	Arab	Arab	
+gboard_arz_Arab_EG	Arabic (Egypt)	ara/arz	EG	Arab	Arab	
 gboard_asm_Beng	Assamese, Assamese	asm		Beng	Beng	
 gboard_asm_Beng_t_k0_Latn	Assamese, Transliteration	asm		Latn	Beng	
 gboard_asm_Latn	Assamese, Latin	asm		Latn	Latn	
@@ -49,9 +49,9 @@ gboard_awa_Deva	Awadhi	awa		Deva	Deva
 gboard_awa_Deva_t_k0_Latn	Awadhi, Transliteration	awa		Latn	Deva	
 gboard_aym_Latn_PE	Aymara (Peru)	aym	PE	Latn	Latn	
 gboard_ayr_Latn_BO	Aymara (Bolivia)	ayr	BO	Latn	Latn	
-gboard_aze_Arab_IR	Azerbaijani (Iran)	aze	IR	Arab	Arab	
-gboard_aze_Cyrl_RU	Azerbaijani (Russia)	aze	RU	Cyrl	Cyrl	
-gboard_aze_Latn_AZ	Azerbaijani (Azerbaijan)	aze	AZ	Latn	Latn	
+gboard_aze_Arab_IR	Azerbaijani (Iran)	aze/azb	IR	Arab	Arab	
+gboard_aze_Cyrl_RU	Azerbaijani (Russia)	aze/azj	RU	Cyrl	Cyrl	
+gboard_aze_Latn_AZ	Azerbaijani (Azerbaijan)	aze/azj	AZ	Latn	Latn	
 gboard_bah_Latn	Bahamian Creole	bah		Latn	Latn	
 gboard_bak_Cyrl	Bashkir	bak		Cyrl	Cyrl	
 gboard_bal_Arab	Balochi	bal		Arab	Arab	
@@ -77,8 +77,8 @@ gboard_ben_Beng_BD	Bangla (Bangladesh)	ben	BD	Beng	Beng
 gboard_ben_Beng_IN	Bangla (India), Bengali	ben	IN	Beng	Beng	
 gboard_ben_Beng_IN_t_k0_Latn	Bangla (India), Transliteration	ben	IN	Latn	Beng	
 gboard_ben_Latn_IN	Bangla (India), Latin	ben	IN	Latn	Latn	
-gboard_ber_Latn	Tamazight, Latin	ber		Latn	Latn	
-gboard_ber_Tfng	Tamazight, Tifinagh	ber		Tfng	Tfng	
+gboard_ber_Latn	Tamazight, Latin	zgh		Latn	Latn	
+gboard_ber_Tfng	Tamazight, Tifinagh	zgh		Tfng	Tfng	
 gboard_bew_Latn	Betawi	bew		Latn	Latn	
 gboard_bft_Arab	Balti	bft		Arab	Arab	
 gboard_bft_Arab_t_k0_Latn	Balti, Transliteration	bft		Latn	Arab	
@@ -203,11 +203,11 @@ gboard_div_Thaa	Dhivehi	div		Thaa	Thaa
 gboard_dje_Latn	Zarma	dje		Latn	Latn	
 gboard_dng_Cyrl	Dungan	dng		Cyrl	Cyrl	
 gboard_dnj_Latn	Dan	dnj		Latn	Latn	
-gboard_doi_Arab	Dogri, Arabic	doi		Arab	Arab	
-gboard_doi_Arab_t_k0_Latn	Dogri, Arabic, Transliteration	doi		Latn	Arab	
-gboard_doi_Deva	Dogri, Devanagari	doi		Deva	Deva	
-gboard_doi_Deva_t_k0_Latn	Dogri, Devanagari, Transliteration	doi		Latn	Deva	
-gboard_doi_Latn	Dogri, Latin	doi		Latn	Latn	
+gboard_doi_Arab	Dogri, Arabic	doi/dgo		Arab	Arab	
+gboard_doi_Arab_t_k0_Latn	Dogri, Arabic, Transliteration	doi/dgo		Latn	Arab	
+gboard_doi_Deva	Dogri, Devanagari	doi/dgo		Deva	Deva	
+gboard_doi_Deva_t_k0_Latn	Dogri, Devanagari, Transliteration	doi/dgo		Latn	Deva	
+gboard_doi_Latn	Dogri, Latin	doi/dgo		Latn	Latn	
 gboard_drs_Latn	Gedeo	drs		Latn	Latn	
 gboard_dsb_Latn	Lower Sorbian	dsb		Latn	Latn	
 gboard_dtp_Latn	Kadazandusun	dtp		Latn	Latn	
@@ -231,19 +231,19 @@ gboard_eng_Latn_PH	English (Philippines)	eng	PH	Latn	Latn
 gboard_eng_Latn_US	English (US)	eng	US	Latn	Latn	
 gboard_eng_Latn_ZA	English (South Africa)	eng	ZA	Latn	Latn	
 gboard_epo_Latn	Esperanto	epo		Latn	Latn	
-gboard_est_Latn	Estonian	est		Latn	Latn	
+gboard_est_Latn	Estonian	est/ekk		Latn	Latn	
 gboard_eus_Latn	Basque	eus		Latn	Latn	
 gboard_ewe_Latn	Ewe	ewe		Latn	Latn	
 gboard_ewo_Latn	Ewondo	ewo		Latn	Latn	
 gboard_ext_Latn	Extremaduran	ext		Latn	Latn	
 gboard_fan_Latn	Fang	fan		Latn	Latn	
 gboard_fao_Latn	Faroese	fao		Latn	Latn	
-gboard_fas_Arab	Persian	fas		Arab	Arab	
-gboard_fas_Arab_t_k0_Latn	Persian, Transliteration	fas		Latn	Arab	
+gboard_fas_Arab	Persian	fas/pes		Arab	Arab	
+gboard_fas_Arab_t_k0_Latn	Persian, Transliteration	fas/pes		Latn	Arab	
 gboard_fat_Latn	Fantse	fat		Latn	Latn	
 gboard_fij_Latn	Fijian	fij		Latn	Latn	
-gboard_fil_Latn	Filipino, Latin	fil		Latn	Latn	
-gboard_fil_Tglg	Filipino, Baybayin	fil		Tglg	Tglg	
+gboard_fil_Latn	Filipino, Latin	fil/tgl		Latn	Latn	
+gboard_fil_Tglg	Filipino, Baybayin	fil/tgl		Tglg	Tglg	
 gboard_fin_Latn	Finnish	fin		Latn	Latn	
 gboard_fon_Latn	Fon	fon		Latn	Latn	
 gboard_fra_Latn_002	French (Africa)	fra	002	Latn	Latn	
@@ -252,13 +252,13 @@ gboard_fra_Latn_CA	French (Canada)	fra	CA	Latn	Latn
 gboard_fra_Latn_CH	French (Switzerland)	fra	CH	Latn	Latn	
 gboard_fra_Latn_FR	French (France)	fra	FR	Latn	Latn	
 gboard_fry_Latn	Western Frisian	fry		Latn	Latn	
-gboard_fub_Latn	Adamawa Fulfulde	fub		Latn	Latn	
-gboard_fuc_Latn	Pulaar	fuc		Latn	Latn	
-gboard_ful_Adlm	Fula, Adlam	ful		Adlm	Adlm	
-gboard_ful_Latn	Fula, Latin	ful		Latn	Latn	
+gboard_fub_Latn	Adamawa Fulfulde	ful/fub		Latn	Latn	
+gboard_fuc_Latn	Pulaar	ful/fuc		Latn	Latn	
+gboard_ful_Adlm	Fula, Adlam	ful/fuf		Adlm	Adlm	
+gboard_ful_Latn	Fula, Latin	ful/fuf		Latn	Latn	
 gboard_fur_Latn	Friulian	fur		Latn	Latn	
-gboard_fuv_Latn_NE	Fulfulde (Niger)	fuv	NE	Latn	Latn	
-gboard_fuv_Latn_NG	Fulfulde (Nigeria)	fuv	NG	Latn	Latn	
+gboard_fuq_Latn_NE	Fulfulde (Niger)	ful/fuq	NE	Latn	Latn	
+gboard_fuv_Latn_NG	Fulfulde (Nigeria)	ful/fuv	NG	Latn	Latn	
 gboard_gag_Cyrl	Gagauz, Cyrillic	gag		Cyrl	Cyrl	
 gboard_gag_Latn	Gagauz, Latin	gag		Latn	Latn	
 gboard_gax_Latn	Southern Oromo	gax		Latn	Latn	
@@ -297,7 +297,7 @@ gboard_gon_Telu_t_k0_Latn	Gondi, Telugu, Transliteration	gon		Latn	Telu
 gboard_gor_Latn	Gorontalo	gor		Latn	Latn	
 gboard_gpe_Latn	Ghanaian Pidgin	gpe		Latn	Latn	
 gboard_gqr_Latn	Gor	gqr		Latn	Latn	
-gboard_grn_Latn	Guarani	grn		Latn	Latn	
+gboard_grn_Latn	Guarani	grn/gug		Latn	Latn	
 gboard_grt_Beng	Garo, Bengali	grt		Beng	Beng	
 gboard_grt_Beng_t_k0_Latn	Garo, Transliteration	grt		Latn	Beng	
 gboard_grt_Latn	Garo, Latin	grt		Latn	Latn	
@@ -400,7 +400,7 @@ gboard_kas_Deva_t_k0_Latn	Kashmiri, Devanagari, Transliteration	kas		Latn	Deva
 gboard_kas_Latn	Kashmiri, Latin	kas		Latn	Latn	
 gboard_kat_Geok	Georgian, Khutsuri	kat		Geok	Geok	
 gboard_kat_Geor	Georgian, Mkhedruli	kat		Geor	Geor	
-gboard_kau_Latn	Kanuri	kau		Latn	Latn	
+gboard_kau_Latn	Kanuri	kau/knc		Latn	Latn	
 gboard_kaz_Cyrl	Kazakh, Cyrillic	kaz		Cyrl	Cyrl	
 gboard_kbd_Cyrl	Kabardian	kbd		Cyrl	Cyrl	
 gboard_kbp_Latn	Kabiye	kbp		Latn	Latn	
@@ -440,7 +440,7 @@ gboard_kok_Knda_t_k0_Latn	Konkani, Kannada, Transliteration	kok		Latn	Knda
 gboard_kok_Latn	Konkani, Latin	kok		Latn	Latn	
 gboard_kon_Latn	Kongo	kon		Latn	Latn	
 gboard_koo_Latn	Konzo	koo		Latn	Latn	
-gboard_koon1247_Latn	Kikongo-Kituba	koon1247		Latn	Latn	
+gboard_koon1247_Latn	Kikongo-Kituba	kon/ktu/mkw		Latn	Latn	
 gboard_kor_Hang	Korean	kor		Hang	Hang	
 gboard_kpv_Cyrl	Komi-Zyrian	kpv		Cyrl	Cyrl	
 gboard_krc_Cyrl	Karachay-Balkar	krc		Cyrl	Cyrl	
@@ -457,9 +457,9 @@ gboard_ktb_Latn	Kambaata, Latin	ktb		Latn	Latn
 gboard_ktu_Latn	Kituba	ktu		Latn	Latn	
 gboard_kua_Latn	Kwanyama	kua		Latn	Latn	
 gboard_kum_Cyrl	Kumyk	kum		Cyrl	Cyrl	
-gboard_kur_Arab_IQ	Kurdish (Iraq), Arabic	kur	IQ	Arab	Arab	
-gboard_kur_Arab_IR	Kurdish (Iran), Arabic	kur	IR	Arab	Arab	
-gboard_kur_Latn	Kurdish, Latin	kur		Latn	Latn	
+gboard_kur_Arab_IQ	Kurdish (Iraq), Arabic	kur/ckb	IQ	Arab	Arab	
+gboard_kur_Arab_IR	Kurdish (Iran), Arabic	kur/ckb	IR	Arab	Arab	
+gboard_kur_Latn	Kurdish, Latin	kur/kmr		Latn	Latn
 gboard_kvx_Arab	Parkari Koli	kvx		Arab	Arab	
 gboard_kxd_Arab_BN	Malay (Brunei), Arabic	kxd	BN	Arab	Arab	
 gboard_kxd_Latn_BN	Malay (Brunei), Latin	kxd	BN	Latn	Latn	
@@ -473,7 +473,7 @@ gboard_lao_Laoo	Lao	lao		Laoo	Laoo
 gboard_lao_Laoo_t_k0_Latn	Lao, Transliteration	lao		Latn	Laoo	
 gboard_las_Latn	Lama	las		Latn	Latn	
 gboard_lat_Latn	Latin	lat		Latn	Latn	
-gboard_lav_Latn	Latvian	lav		Latn	Latn	
+gboard_lav_Latn	Latvian	lav/lvs		Latn	Latn	
 gboard_lbe_Cyrl	Lak	lbe		Cyrl	Cyrl	
 gboard_led_Latn	Lendu	led		Latn	Latn	
 gboard_lep_Lepc	Lepcha, Lepcha	lep		Lepc	Lepc	
@@ -511,7 +511,7 @@ gboard_lua_Latn	Luba-Kasai	lua		Latn	Latn
 gboard_lub_Latn	Luba-Katanga	lub		Latn	Latn	
 gboard_lug_Latn	Luganda	lug		Latn	Latn	
 gboard_lus_Latn	Mizo	lus		Latn	Latn	
-gboard_luw_Latn	Luo	luw		Latn	Latn	
+gboard_luo_Latn	Luo	luo		Latn	Latn	
 gboard_luz_Arab	Southern Luri	luz		Arab	Arab	
 gboard_mad_Latn	Madurese	mad		Latn	Latn	
 gboard_mag_Deva_IN	Magahi (India)	mag	IN	Deva	Deva	
@@ -565,8 +565,8 @@ gboard_mnk_Latn	Mandinka	mnk		Latn	Latn
 gboard_mnp_Hani	Northern Min	mnp		Hani	Hani	
 gboard_mnw_Mymr	Mon	mnw		Mymr	Mymr	
 gboard_mog_Latn	Mongondow	mog		Latn	Latn	
-gboard_mon_Cyrl	Mongolian	mon		Cyrl	Cyrl	
-gboard_mon_Cyrl_t_k0_Latn	Mongolian, Transliteration	mon		Latn	Cyrl	
+gboard_mon_Cyrl	Mongolian	mon/khk		Cyrl	Cyrl	
+gboard_mon_Cyrl_t_k0_Latn	Mongolian, Transliteration	mon/khk		Latn	Cyrl	
 gboard_mos_Latn	Mossi	mos		Latn	Latn	
 gboard_mpg_Latn	Marba	mpg		Latn	Latn	
 gboard_mqj_Latn	Mamasa	mqj		Latn	Latn	
@@ -595,8 +595,8 @@ gboard_mya_Mymr	Burmese	mya		Mymr	Mymr
 gboard_myv_Cyrl	Erzya	myv		Cyrl	Cyrl	
 gboard_myx_Latn	Masaba	myx		Latn	Latn	
 gboard_mzn_Arab	Mazandarani	mzn		Arab	Arab	
-gboard_nan_Latn_pehoeji	Southern Min, POJ	nan		Latn	Latn	pehoeji
-gboard_nan_Latn_tailo	Southern Min, TL	nan		Latn	Latn	tailo
+gboard_nan_Latn_pehoeji	Southern Min, POJ	nan/hokk1242		Latn	Latn	pehoeji
+gboard_nan_Latn_tailo	Southern Min, TL	nan/hokk1242		Latn	Latn	tailo
 gboard_nap_Latn	Neapolitan	nap		Latn	Latn	
 gboard_nau_Latn	Nauruan	nau		Latn	Latn	
 gboard_nav_Latn	Navajo	nav		Latn	Latn	
@@ -605,14 +605,14 @@ gboard_ndc_Latn	Ndau	ndc		Latn	Latn
 gboard_nde_Latn	Northern Ndebele	nde		Latn	Latn	
 gboard_ndo_Latn	Ndonga	ndo		Latn	Latn	
 gboard_nds_Latn	Low Saxon	nds		Latn	Latn	
-gboard_nep_Deva_IN	Nepali (India), Devanagari	nep	IN	Deva	Deva	
-gboard_nep_Deva_IN_t_k0_Latn	Nepali (India), Transliteration	nep	IN	Latn	Deva	
-gboard_nep_Deva_NP	Nepali (Nepal), Devanagari	nep	NP	Deva	Deva	
-gboard_nep_Latn_IN	Nepali (India), Latin	nep	IN	Latn	Latn	
+gboard_nep_Deva_IN	Nepali (India), Devanagari	nep/npi	IN	Deva	Deva	
+gboard_nep_Deva_IN_t_k0_Latn	Nepali (India), Transliteration	nep/npi	IN	Latn	Deva	
+gboard_nep_Deva_NP	Nepali (Nepal), Devanagari	nep/npi	NP	Deva	Deva	
+gboard_nep_Latn_IN	Nepali (India), Latin	nep/npi	IN	Latn	Latn
 gboard_new_Deva	Newari	new		Deva	Deva	
 gboard_nga_Latn	Ngbaka Gbaya	nga		Latn	Latn	
 gboard_ngl_Latn	Lomwe	ngl		Latn	Latn	
-gboard_nhw_Latn	Nahuatl	nhw		Latn	Latn	
+gboard_nhw_Latn	Nahuatl	nah/nhw		Latn	Latn	
 gboard_nia_Latn	Nias	nia		Latn	Latn	
 gboard_nij_Latn	Ngaju	nij		Latn	Latn	
 gboard_niq_Latn	Nandi	niq		Latn	Latn	
@@ -638,7 +638,7 @@ gboard_oci_Latn	Occitan	oci		Latn	Latn
 gboard_oji_Cans	Ojibwe, Syllabics	oji		Cans	Cans	
 gboard_oji_Latn	Ojibwe, Latin	oji		Latn	Latn	
 gboard_olo_Latn	Livvi-Karelian	olo		Latn	Latn	
-gboard_orm_Latn	Oromo	orm		Latn	Latn	
+gboard_orm_Latn	Oromo	orm/gaz		Latn	Latn	
 gboard_ory_Latn	Odia, Latin	ory		Latn	Latn	
 gboard_ory_Orya	Odia, Odia	ory		Orya	Orya	
 gboard_ory_Orya_t_k0_Latn	Odia, Transliteration	ory		Latn	Orya	
@@ -646,8 +646,8 @@ gboard_osa_Osge	Osage	osa		Osge	Osge
 gboard_oss_Cyrl	Ossetian	oss		Cyrl	Cyrl	
 gboard_pag_Latn	Pangasinan	pag		Latn	Latn	
 gboard_pam_Latn	Kapampangan	pam		Latn	Latn	
-gboard_pan_Arab	Punjabi, Arabic	pan		Arab	Arab	
-gboard_pan_Arab_t_k0_Latn	Punjabi, Arabic, Transliteration	pan		Latn	Arab	
+gboard_pan_Arab	Punjabi, Arabic	pnb		Arab	Arab	
+gboard_pan_Arab_t_k0_Latn	Punjabi, Arabic, Transliteration	pnb		Latn	Arab	
 gboard_pan_Guru	Punjabi, Gurmukhi	pan		Guru	Guru	
 gboard_pan_Guru_t_k0_Latn	Punjabi, Gurmukhi, Transliteration	pan		Latn	Guru	
 gboard_pan_Latn	Punjabi, Latin	pan		Latn	Latn	
@@ -678,8 +678,8 @@ gboard_prs_Arab	Dari	prs		Arab	Arab
 gboard_pse_Latn	Central Malay	pse		Latn	Latn	
 gboard_psh_Arab	Southwestern Pashayi	psh		Arab	Arab	
 gboard_psi_Arab	Southeastern Pashayi	psi		Arab	Arab	
-gboard_pus_Arab	Pashto	pus		Arab	Arab	
-gboard_pus_Arab_t_k0_Latn	Pashto, Transliteration	pus		Latn	Arab	
+gboard_pus_Arab	Pashto	pus/pbu		Arab	Arab	
+gboard_pus_Arab_t_k0_Latn	Pashto, Transliteration	pus/pbu		Latn	Arab	
 gboard_quc_Latn	K'iche'	quc		Latn	Latn	
 gboard_que_Latn	Quechua	que		Latn	Latn	
 gboard_qug_Latn	Chimborazo Highland Kichwa	qug		Latn	Latn	
@@ -785,7 +785,7 @@ gboard_suk_Latn	Sukuma	suk		Latn	Latn
 gboard_sun_Arab	Sundanese, Arabic	sun		Arab	Arab	
 gboard_sun_Latn	Sundanese, Latin	sun		Latn	Latn	
 gboard_sun_Sund	Sundanese, Sundanese	sun		Sund	Sund	
-gboard_swa_Latn	Swahili	swa		Latn	Latn	
+gboard_swa_Latn	Swahili	swa/swh		Latn	Latn	
 gboard_swe_Latn_FI	Swedish (Finland)	swe	FI	Latn	Latn	
 gboard_swe_Latn_SE	Swedish (Sweden)	swe	SE	Latn	Latn	
 gboard_swv_Deva	Shekhawati	swv		Deva	Deva	
@@ -862,8 +862,8 @@ gboard_urd_Arab_IN_t_k0_Latn	Urdu (India), Transliteration	urd	IN	Latn	Arab
 gboard_urd_Arab_PK	Urdu (Pakistan)	urd	PK	Arab	Arab	
 gboard_urd_Latn_IN	Urdu (India), Latin	urd	IN	Latn	Latn	
 gboard_uum_Cyrl	Urum	uum		Cyrl	Cyrl	
-gboard_uzb_Cyrl	Uzbek, Cyrillic	uzb		Cyrl	Cyrl	
-gboard_uzb_Latn	Uzbek, Latin	uzb		Latn	Latn	
+gboard_uzb_Cyrl	Uzbek, Cyrillic	uzb/uzn		Cyrl	Cyrl	
+gboard_uzb_Latn	Uzbek, Latin	uzb/uzn		Latn	Latn	
 gboard_vah_Deva	Varhadi	vah		Deva	Deva	
 gboard_vah_Deva_t_k0_Latn	Varhadi, Transliteration	vah		Latn	Deva	
 gboard_vai_Vaii	Vai	vai		Vaii	Vaii	

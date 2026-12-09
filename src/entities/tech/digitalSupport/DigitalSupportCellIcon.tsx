@@ -14,7 +14,7 @@ type Props = {
 
 const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
   const { colorGradient } = usePageParams();
-  const { showValues, cellDesign } = useDigitalSupportContext();
+  const { visible, cellDesign } = useDigitalSupportContext();
   const applyColorGradient = getColorGradientFunction(colorGradient);
 
   switch (cellDesign) {
@@ -22,7 +22,9 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
       return (
         <>
           <DigitalSupportScoreMeter score={score} />
-          {showValues && <div className="mt-[-4px] text-xs opacity-30">{score.toFixed(0)}</div>}
+          {visible.numbers && (
+            <div className="mt-[-4px] text-xs opacity-30">{score.toFixed(0)}</div>
+          )}
         </>
       );
     case CellDesign.PartialRectangle:
@@ -35,7 +37,7 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
               backgroundColor: applyColorGradient(score / 100),
             }}
           />
-          {showValues ? (
+          {visible.numbers ? (
             <div className="isolate">
               {score < 100 && <span className="opacity-0">0</span>}
               {score < 10 && <span className="opacity-0">0</span>}
@@ -53,7 +55,7 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
           className="rounded w-full min-w-4 px-2 text-center transition-all"
           style={{ backgroundColor: applyColorGradient(score / 100) }}
         >
-          {showValues ? (
+          {visible.numbers ? (
             <>
               {score < 100 && <span className="opacity-0">0</span>}
               {score < 10 && <span className="opacity-0">0</span>}
@@ -69,9 +71,9 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
       return (
         <Pie
           fraction={score / 100}
-          size={showValues ? 24 : 16}
+          size={visible.numbers ? 24 : 16}
           color={applyColorGradient(score / 100)}
-          label={showValues ? score.toFixed(0) : ''}
+          label={visible.numbers ? score.toFixed(0) : ''}
         />
       );
     default:

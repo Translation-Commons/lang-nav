@@ -19,6 +19,8 @@ export enum CellDesign {
   Meter = 'Meter',
 }
 
+type DIGITAL_SUPPORT_VISIBLE_TOGGLE = 'numbers' | 'ai' | 'pop' | 'literacy' | 'use';
+
 type DigitalSupportContextType = {
   openTiers: DigitalSupportTier[];
   setOpenTiers: React.Dispatch<React.SetStateAction<DigitalSupportTier[]>>;
@@ -30,18 +32,11 @@ type DigitalSupportContextType = {
 
   visibleColumns: DigitalSupportColumn[];
 
-  showValues: boolean;
-  setShowValues: React.Dispatch<React.SetStateAction<boolean>>;
   cellDesign: CellDesign;
   setCellDesign: React.Dispatch<React.SetStateAction<CellDesign>>;
 
-  includeAI: boolean;
-  setIncludeAI: React.Dispatch<React.SetStateAction<boolean>>;
-
-  showPop: boolean;
-  setShowPop: React.Dispatch<React.SetStateAction<boolean>>;
-  showLiteracy: boolean;
-  setShowLiteracy: React.Dispatch<React.SetStateAction<boolean>>;
+  visible: Record<DIGITAL_SUPPORT_VISIBLE_TOGGLE, boolean>;
+  toggleVisible: (key: DIGITAL_SUPPORT_VISIBLE_TOGGLE) => void;
 };
 
 const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
@@ -55,27 +50,31 @@ const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
 
   visibleColumns: [],
 
-  showValues: false,
-  setShowValues: () => {},
   cellDesign: CellDesign.Pie,
   setCellDesign: () => {},
-  includeAI: false,
-  setIncludeAI: () => {},
 
-  showPop: false,
-  setShowPop: () => {},
-  showLiteracy: false,
-  setShowLiteracy: () => {},
+  visible: {
+    numbers: false,
+    ai: false,
+    pop: false,
+    literacy: false,
+    use: true,
+  },
+  toggleVisible: () => {},
 });
 
 export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [openTiers, setOpenTiers] = useState<DigitalSupportTier[]>(AllDigitalSupportTiers);
-  const [showValues, setShowValues] = useState(false);
   const [cellDesign, setCellDesign] = useState(CellDesign.Pie);
   const [openCats, setOpenCats] = useState<DigitalSupportCategory[]>(AllDigitalSupportCategories);
-  const [includeAI, setIncludeAI] = useState(DIGITAL_SUPPORT_INCLUDE_AI_BY_DEFAULT);
-  const [showPop, setShowPop] = useState(false);
-  const [showLiteracy, setShowLiteracy] = useState(false);
+  const [visible, setVisible] = useState<Record<DIGITAL_SUPPORT_VISIBLE_TOGGLE, boolean>>({
+    numbers: false,
+    ai: DIGITAL_SUPPORT_INCLUDE_AI_BY_DEFAULT,
+    pop: false,
+    literacy: false,
+    use: true,
+  });
+
   const toggleTier = useCallback((tier: DigitalSupportTier) => {
     setOpenTiers((prev) =>
       prev.includes(tier) ? prev.filter((t) => t !== tier) : [...prev, tier],
@@ -83,6 +82,9 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
   }, []);
   const toggleCat = useCallback((cat: DigitalSupportCategory) => {
     setOpenCats((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));
+  }, []);
+  const toggleVisible = useCallback((key: DIGITAL_SUPPORT_VISIBLE_TOGGLE) => {
+    setVisible((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
   const visibleColumns: DigitalSupportColumn[] = useMemo(() => {
@@ -97,7 +99,7 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
             showData:
               openTiers.includes(tier) &&
               !openCats.includes(cat) &&
-              (!isCategoryAI(cat) || includeAI),
+              (!isCategoryAI(cat) || visible.ai),
           },
           ...DigitalSupportCategoryFactors[cat].map((factor) => ({
             tier,
@@ -106,11 +108,11 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
             showData:
               openTiers.includes(tier) &&
               openCats.includes(cat) &&
-              (!isCategoryAI(cat) || includeAI),
+              (!isCategoryAI(cat) || visible.ai),
           })),
         ]),
       ]);
-  }, [openTiers, openCats, includeAI]);
+  }, [openTiers, openCats, visible.ai]);
 
   return (
     <DigitalSupportContext.Provider
@@ -125,18 +127,11 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
 
         visibleColumns,
 
-        showValues,
-        setShowValues,
+        visible,
+        toggleVisible,
+
         cellDesign,
         setCellDesign,
-
-        includeAI,
-        setIncludeAI,
-
-        showPop,
-        setShowPop,
-        showLiteracy,
-        setShowLiteracy,
       }}
     >
       {children}

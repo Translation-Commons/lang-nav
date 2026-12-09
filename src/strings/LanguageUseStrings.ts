@@ -30,7 +30,7 @@ export function getLanguageUseDescription(use: LanguageUse) {
     case LanguageUse.Standard:
       return 'An established language of general formal communication, routinely used in government, professional settings, and higher education.';
     case LanguageUse.Institutional:
-      return 'A community language with established use in formal institutions, but for which another language generally fulfills higher-level administrative, professional, or educational functions..';
+      return 'A community language with established use in formal institutions, but for which another language generally fulfills higher-level administrative, professional, or educational functions.';
     case LanguageUse.Vernacular:
       return 'An established language of everyday community communication, sustained through native speakers or community transmission, with limited institutional usage.';
     case LanguageUse.Heritage:
