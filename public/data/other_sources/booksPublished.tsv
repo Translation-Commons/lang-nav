@@ -26,7 +26,7 @@ vie	Vietnamese	28,996
 hin	Hindi	25,894
 ron	Romanian	21,491
 tha	Thai	15,300
-srp	Serbian	15,095
+hbs/srp	Serbian	15,095
 ces	Czech	14,497
 ell	Greek	13,981
 ukr	Ukrainian	13,176
@@ -43,7 +43,7 @@ fin	Finnish	9,130
 slv	Slovenian	8,824
 swe	Swedish	8,400
 lit	Lithuanian	8,379
-hrv	Croatian	7,887
+hbs/hrv	Croatian	7,887
 aze	Azerbaijani	7,364
 tam	Tamil	6,740
 slk	Slovak	5,924
@@ -61,7 +61,7 @@ kat	Georgian	3,382
 urd	Urdu	3,293
 eus	Basque	3,289
 kaz	Kazakh	3,267
-lav	Latvian	2,978
+lav/lvs	Latvian	2,978
 guj	Gujarati	2,888
 kan	Kannada	2,850
 jav	Javanese	2,676
@@ -73,7 +73,7 @@ sin	Sinhala	1,652
 cym	Welsh	1,612
 afr	Afrikaans	1,483
 nno	Norwegian Nynorsk	1,462
-bos	Bosnian	1,374
+hbs/bos	Bosnian	1,374
 khm	Khmer	1,339
 uzb	Uzbek	1,265
 pan	Punjabi	1,242
@@ -92,7 +92,7 @@ nan/hak/hokk1242	Taiwanese, Hakka and Indigenous languages	800
 tgk	Tajik	768
 kir	Kyrgyz	726
 ibo	Igbo	700
-cnr	Montenegrin	696
+hbs/cnr	Montenegrin	696
 zgh	Tamazight	648
 tuk	Turkmen	602
 mul	Other languages	520
@@ -334,7 +334,7 @@ hus	Huastec	22
 kln	Kalenjin languages	22
 mul	Other / residual Kenyan languages	22
 pis	Solomon Islands Pijin	22
-aib	Ainu	21
+ain	Ainu	21
 cni	Asháninka	21
 bdq	Bahnar	21
 mul	Other Indonesian languages	21

@@ -95,7 +95,13 @@ const ScatterPlot: React.FC = () => {
                 transform={`translate(${tick.position * INTERNAL_HEIGHT}, ${INTERNAL_HEIGHT})`}
               >
                 <path d="M 0 5 v -205" stroke="var(--secondary)" strokeWidth={0.5} />
-                <text y={2} fontSize="4" textAnchor="middle" alignmentBaseline="hanging">
+                <text
+                  y={2}
+                  fontSize="4"
+                  textAnchor="middle"
+                  alignmentBaseline="hanging"
+                  fill="var(--muted-foreground)"
+                >
                   {tick.label}
                 </text>
               </g>
@@ -114,6 +120,7 @@ const ScatterPlot: React.FC = () => {
                   textAnchor={tick.label.length > 5 ? 'middle' : 'end'}
                   alignmentBaseline="middle"
                   transform={tick.label.length > 5 ? 'rotate(-90)' : undefined}
+                  fill="var(--muted-foreground)"
                 >
                   {tick.label}
                 </text>

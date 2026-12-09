@@ -2,6 +2,7 @@ import { getFieldValueType } from '@features/table/getValueType';
 import TableValueType from '@features/table/TableValueType';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
+import { AllLanguageUses } from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -16,6 +17,7 @@ import { convertAlphaToNumber } from '@shared/lib/stringUtils';
 
 import { getModalityFromLabel, getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { getTerritoryScopeLabel } from '@strings/TerritoryScopeStrings';
 
 import Field from './fields/Field';
@@ -71,6 +73,11 @@ function getTickMarks(
       ).map((label) => ({
         position: getNormalizedValue(getModalityFromLabel(label) ?? 0),
         label,
+      }));
+    case Field.LanguageUse:
+      return pickDistributedTicksFromRange(AllLanguageUses, numberOfTicks).map((value) => ({
+        position: getNormalizedValue(value),
+        label: getLanguageUseLabel(value),
       }));
     case Field.Endangerment:
       return pickDistributedTicksFromRange(

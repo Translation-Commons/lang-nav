@@ -86,7 +86,7 @@ export function DigitalSupportWikipediaExplanation({ ent }: { ent: LanguageData 
         <>
           <dt>Wikipedia URL</dt>
           <dd className="ml-4">
-            <ExternalLink href={wiki.url} />
+            <ExternalLink href={'https://' + wiki.url} />
           </dd>
         </>
       )}

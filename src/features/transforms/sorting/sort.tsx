@@ -142,6 +142,7 @@ export function getNormalSortDirection(sortBy: Field): SortDirection {
     case Field.CountOfChildTerritories:
     case Field.CountOfCensuses:
     case Field.CountOfVariants:
+    case Field.LanguageUse:
     case Field.VitalityMetascore:
     case Field.ISOStatus:
     case Field.Endangerment:

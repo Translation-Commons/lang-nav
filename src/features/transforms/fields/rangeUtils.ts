@@ -1,4 +1,5 @@
 import { LanguageScope } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
@@ -23,6 +24,8 @@ export function getMinimumValue(ents: EntityData[], field?: Field, populationMin
       return -90;
     case Field.Modality:
       return LanguageModality.Written;
+    case Field.LanguageUse:
+      return LanguageUse.Undetermined;
     case Field.ISOStatus:
     case Field.LanguageFormedHere:
     case Field.HistoricPresence:
@@ -104,6 +107,8 @@ export function getMaximumValue(ents: EntityData[], field?: Field): number {
       return 10;
     case Field.Modality:
       return LanguageModality.Sign;
+    case Field.LanguageUse:
+      return LanguageUse.Standard;
     case Field.CLDRCoverage:
       return CLDRCoverageLevel.Modern;
     case Field.VitalityMetascore:

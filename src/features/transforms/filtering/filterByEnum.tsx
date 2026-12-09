@@ -1,4 +1,5 @@
 import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
@@ -25,6 +26,15 @@ export function buildFilterByModality(modalityFilter: LanguageModality[]): Filte
   return (ent: EntityData): boolean => {
     const language = getLanguageForEntity(ent);
     return !language || (language.modality != null && modalityFilter.includes(language.modality));
+  };
+}
+
+export function buildFilterByLanguageUse(languageUses: LanguageUse[]): FilterFunctionType {
+  if (languageUses.length === 0) return () => true;
+
+  return (ent: EntityData): boolean => {
+    const language = getLanguageForEntity(ent);
+    return !language || languageUses.includes(language?.primaryUse ?? LanguageUse.Undetermined);
   };
 }
 

@@ -17,6 +17,7 @@ import { joinOxfordComma } from '@shared/lib/stringUtils';
 
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { getTerritoryScopeLabel } from '@strings/TerritoryScopeStrings';
 
 import Field from '../fields/Field';
@@ -31,6 +32,7 @@ export function useFilterLabels(): Record<FilterField, string> {
     () => ({
       [Field.LanguageScope]: getLanguageScopesLabel(params),
       [Field.Modality]: getModalityFilterLabel(params),
+      [Field.LanguageUse]: getLanguageUseFilterLabel(params),
       [Field.TerritoryScope]: getTerritoryScopesLabel(params),
       [Field.TerritoryList]: getTerritoryFilterLabel(params, getEntity),
       [Field.WritingSystem]: getWritingSystemFilterLabel(params, getEntity),
@@ -51,9 +53,17 @@ export function useFilterLabels(): Record<FilterField, string> {
 }
 
 function getModalityFilterLabel({ modalityFilter }: PageParamsContextState): string {
-  if (modalityFilter.length === 0) return 'any modality';
+  if (modalityFilter.length === 0) return 'any medium';
   return joinOxfordComma(
-    modalityFilter.map((m) => getModalityLabel(m) ?? 'modality'),
+    modalityFilter.map((m) => getModalityLabel(m) ?? 'medium'),
+    'or',
+  );
+}
+
+function getLanguageUseFilterLabel({ languageUses }: PageParamsContextState): string {
+  if (languageUses.length === 0) return 'any language use';
+  return joinOxfordComma(
+    languageUses.map((u) => getLanguageUseLabel(u)),
     'or',
   );
 }
@@ -192,6 +202,8 @@ function getCLDRCoverageFilterLabel({ cldrCoverage }: PageParamsContextState): s
 export function getFilterTitle(field: FilterField, entType?: EntityType): string {
   switch (field) {
     case Field.Modality:
+      return 'Language Medium';
+    case Field.LanguageUse:
       return 'Language Use';
     case Field.LanguageScope:
       return 'Language Level';

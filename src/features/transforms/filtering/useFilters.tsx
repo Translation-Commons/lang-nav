@@ -19,6 +19,7 @@ import {
   buildFilterByISOStatus,
   buildFilterByLanguageScope,
   buildFilterByLanguageSource,
+  buildFilterByLanguageUse,
   buildFilterByModality,
   buildFilterByTerritoryScope,
 } from './filterByEnum';
@@ -38,6 +39,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
     languageFilter,
     languageFamilyFilter,
     languageScopes,
+    languageUses,
     languageSource,
     modalityFilter,
     populationMax,
@@ -83,6 +85,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
     [languageSource],
   );
   const filterByOrganization = useMemo(() => buildFilterByOrganization(orgFilter), [orgFilter]);
+  const filterByLanguageUse = useMemo(() => buildFilterByLanguageUse(languageUses), [languageUses]);
 
   // Vitality
   const filterByEndangerment = useMemo(
@@ -114,6 +117,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
       [Field.LanguageScope]: filterByLanguageScope,
       [Field.TerritoryScope]: filterByTerritoryScope,
       [Field.Modality]: filterByModality,
+      [Field.LanguageUse]: filterByLanguageUse,
 
       // Vitality / Status
       [Field.Endangerment]: filterByEndangerment,
@@ -187,6 +191,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
       filterByLanguageScope,
       filterByTerritoryScope,
       filterByModality,
+      filterByLanguageUse,
       filterByTerritory,
       filterByLanguage,
       filterByLanguageFamily,
@@ -196,6 +201,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
       filterByPopulation,
       filterByEndangerment,
       filterByCLDRCoverage,
+      filterByDigitalSupport,
     ],
   );
 

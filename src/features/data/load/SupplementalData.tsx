@@ -19,6 +19,7 @@ import { loadLandArea } from './supplemental/loadLandArea';
 import { loadLangTags } from './supplemental/loadLangTags';
 import { loadLanguageNamesFrench } from './supplemental/loadLanguageNamesFrench';
 import { loadLanguageScopeOverrides } from './supplemental/loadLanguageScopeOverrides';
+import { loadLanguageUse } from './supplemental/loadLanguageUse';
 import { loadMetaPlatforms } from './supplemental/loadMetaPlatforms';
 import { loadTechnologySupport } from './supplemental/loadTechnologySupport';
 import { loadTerritoryGDPLiteracy } from './supplemental/loadTerritoryGDPLiteracy';
@@ -59,6 +60,7 @@ export async function loadSupplementalData(
     loadGlottologEndangerment(dataContext.getLanguage),
     loadUnescoEndangerment(dataContext.getLanguage),
     loadBooksPublished(dataContext.getLanguage),
+    loadLanguageUse(dataContext.getLanguage),
   ]);
 
   const censusImports = await loadCensusData();

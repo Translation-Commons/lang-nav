@@ -39,6 +39,8 @@ export function getFilterFieldByPageParam(pageParameter: PageParamKey): Field {
       return Field.SourceForLanguage;
     case PageParamKey.modalityFilter:
       return Field.Modality;
+    case PageParamKey.languageUses:
+      return Field.LanguageUse;
     case PageParamKey.endangermentFilter:
       return Field.Endangerment;
     case PageParamKey.isoStatus:
@@ -106,6 +108,8 @@ export function getPageParamKeyFromFilter(field: Field): PageParamKey | undefine
       return PageParamKey.populationMin; // Could also be populationMax
     case Field.SourceForLanguage:
       return PageParamKey.languageSource;
+    case Field.LanguageUse:
+      return PageParamKey.languageUses;
     case Field.Modality:
       return PageParamKey.modalityFilter;
     case Field.Endangerment:
@@ -114,6 +118,10 @@ export function getPageParamKeyFromFilter(field: Field): PageParamKey | undefine
       return PageParamKey.isoStatus;
     case Field.Name:
       return PageParamKey.searchString;
+    case Field.DigitalSupport:
+      return PageParamKey.digitalSupportMin; // Could also be digitalSupportMax
+    case Field.CLDRCoverage:
+      return PageParamKey.cldrCoverage;
     default:
       return undefined;
   }

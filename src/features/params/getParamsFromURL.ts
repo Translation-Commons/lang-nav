@@ -6,6 +6,7 @@ import Field from '@features/transforms/fields/Field';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
 import { LanguageSource } from '@entities/language/LanguageTypes';
+import LanguageUse from '@entities/language/usage/LanguageUse';
 import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -78,6 +79,9 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
         break;
       case PageParamKey.modalityFilter:
         params.modalityFilter = parseNumericEnumArray(value, LanguageModality);
+        break;
+      case PageParamKey.languageUses:
+        params.languageUses = parseNumericEnumArray(value, LanguageUse);
         break;
       case PageParamKey.territoryScopes:
         if (value === '[]') params[key] = [];

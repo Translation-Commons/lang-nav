@@ -31,6 +31,7 @@ export default function useSearchSuggestions(): (query: string) => Promise<Sugge
       if (!filterBy[Field.TerritoryScope]?.(ent))
         return 'not ' + filterLabels[Field.TerritoryScope];
       if (!filterBy[Field.Modality]?.(ent)) return 'not ' + filterLabels[Field.Modality];
+      if (!filterBy[Field.LanguageUse]?.(ent)) return 'not ' + filterLabels[Field.LanguageUse];
       if (!filterBy[Field.LanguageScope]?.(ent)) return 'not ' + filterLabels[Field.LanguageScope];
       return 'matched';
     },
@@ -41,6 +42,7 @@ export default function useSearchSuggestions(): (query: string) => Promise<Sugge
       filterBy[Field.TerritoryList],
       filterBy[Field.TerritoryScope],
       filterBy[Field.Modality],
+      filterBy[Field.LanguageUse],
       filterBy[Field.LanguageScope],
       filterLabels,
     ],
@@ -55,6 +57,7 @@ export default function useSearchSuggestions(): (query: string) => Promise<Sugge
       if (!filterBy[Field.TerritoryList]?.(ent)) dist += 8;
       if (!filterBy[Field.TerritoryScope]?.(ent)) dist += 16;
       if (!filterBy[Field.Modality]?.(ent)) dist += 32;
+      if (!filterBy[Field.LanguageUse]?.(ent)) dist += 32;
       if (!filterBy[Field.LanguageScope]?.(ent)) dist += 64;
       return dist;
     },
@@ -65,6 +68,7 @@ export default function useSearchSuggestions(): (query: string) => Promise<Sugge
       filterBy[Field.TerritoryList],
       filterBy[Field.TerritoryScope],
       filterBy[Field.Modality],
+      filterBy[Field.LanguageUse],
       filterBy[Field.LanguageScope],
       filterLabels,
     ],

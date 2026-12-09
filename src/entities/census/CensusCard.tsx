@@ -46,7 +46,7 @@ const CensusCard: React.FC<Props> = ({ census }) => {
       </CardField>
 
       <CardEntityField field={Field.Date} ent={census} />
-      <CardEntityField field={Field.Modality} ent={census} />
+      <CardEntityField field={Field.LanguageUse} ent={census} />
       <CardEntityField field={Field.CountOfLanguages} ent={census} />
 
       <CardExtraFields
@@ -56,7 +56,7 @@ const CensusCard: React.FC<Props> = ({ census }) => {
           Field.TerritoryPrimary,
           Field.Organization,
           Field.CountOfLanguages,
-          Field.Modality,
+          Field.LanguageUse,
           Field.Date,
         ]}
       />

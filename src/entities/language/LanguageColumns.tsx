@@ -22,6 +22,7 @@ import Deemphasized from '@shared/ui/Deemphasized';
 import LanguageModalityFullExplanation from '@strings/LanguageModalityFullExplanation';
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 
 import { LanguageDigitalSupportColumns } from './digitalsupport/LanguageDigitalSupportColumns';
 import { LanguageCodeColumns } from './identity/LanguageCodeColumns';
@@ -98,6 +99,15 @@ function getLanguageColumns(): TableColumn<LanguageData>[] {
       isInitiallyVisible: false,
       columnGroup: 'Context',
       field: Field.Modality,
+    },
+    {
+      key: 'Primary Modern Use',
+      render: (lang) =>
+        lang.primaryUse ? getLanguageUseLabel(lang.primaryUse) : <Deemphasized>—</Deemphasized>,
+      exportValue: (lang) => (lang.primaryUse ? getLanguageUseLabel(lang.primaryUse) : ''),
+      isInitiallyVisible: false,
+      columnGroup: 'Context',
+      field: Field.LanguageUse,
     },
     ...LanguagePopulationColumns,
     ...LanguageVitalityColumns,

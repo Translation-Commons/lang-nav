@@ -26,6 +26,7 @@ export function getTransformForPageParam(key: keyof PageParams): TransformEnum |
     case PageParamKey.territoryFilter:
     case PageParamKey.languageFamilyFilter:
     case PageParamKey.modalityFilter:
+    case PageParamKey.languageUses:
     case PageParamKey.populationMax:
     case PageParamKey.populationMin:
     case PageParamKey.territoryScopes:

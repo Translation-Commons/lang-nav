@@ -61,6 +61,7 @@ function getColorGradientForField(colorBy: Field): ColorGradient {
     case Field.Description:
     case Field.Characters:
     case Field.Modality:
+    case Field.LanguageUse:
       // Continuous spectrum
       return ColorGradient.OklabRainbowBlueToRed;
 

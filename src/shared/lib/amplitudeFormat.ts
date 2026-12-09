@@ -84,6 +84,7 @@ const EXCLUDED_DEFAULT_KEYS = new Set<string>([
   'columns',
   'isoStatus',
   'languageFilter',
+  'languageUses',
   'modalityFilter',
   'searchString',
   'territoryFilter',

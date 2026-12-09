@@ -22,6 +22,7 @@ import type {
   UniversalDeclarationOfHumanRightsData,
   WikipediaData,
 } from './digitalsupport/DigitalSupportTypes';
+import LanguageUse from './usage/LanguageUse';
 import type { LanguageISOStatus, UNESCOEndangerment } from './vitality/VitalityTypes';
 import type { LanguageModality } from './writing/LanguageModality';
 
@@ -119,6 +120,7 @@ export interface LanguageData extends EntityBase {
   pop: LanguagePopulationData;
 
   modality?: LanguageModality;
+  primaryUse?: LanguageUse;
   primaryScriptCode?: ScriptCode;
   standardReason?: string; // For macrolanguages, the reason why the standard language is the one indicated
 

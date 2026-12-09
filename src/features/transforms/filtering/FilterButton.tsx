@@ -3,6 +3,7 @@ import { ChevronDownIcon, XIcon } from 'lucide-react';
 import usePageParams from '@features/params/usePageParams';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
+import LanguageUse, { AllLanguageUses } from '@entities/language/usage/LanguageUse';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
@@ -20,6 +21,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 import { getTerritoryScopeLabel } from '@strings/TerritoryScopeStrings';
 
 import Field from '../fields/Field';
@@ -48,6 +50,7 @@ function FilterButton({ field }: Props) {
     modalityFilter,
     endangermentFilter,
     languageScopes,
+    languageUses,
     updatePageParams,
     isoStatus,
     territoryScopes,
@@ -64,6 +67,18 @@ function FilterButton({ field }: Props) {
           }
           getLabel={(v) => getModalityLabel(v) ?? ''}
           options={Object.values(LanguageModality).filter((s) => typeof s === 'number')}
+          noneSelectedLabel="Any medium or unknown"
+          allSelectedLabel="Any defined medium"
+          limitWidth={false}
+        />
+      );
+    case Field.LanguageUse:
+      return (
+        <EnumDropdownMultiSelect<LanguageUse>
+          value={languageUses}
+          onChange={(newValue: LanguageUse[]) => updatePageParams({ languageUses: newValue })}
+          getLabel={(v) => getLanguageUseLabel(v) ?? ''}
+          options={AllLanguageUses}
           noneSelectedLabel="Any language use or unknown"
           allSelectedLabel="Any defined language use"
           limitWidth={false}
