@@ -74,9 +74,7 @@ const FieldCoverageTable: React.FC = () => {
                   <tr
                     key={field}
                     style={
-                      fieldIndex === 0
-                        ? { borderTop: '2px solid var(--color-secondary)' }
-                        : {}
+                      fieldIndex === 0 ? { borderTop: '2px solid var(--color-secondary)' } : {}
                     }
                   >
                     {fieldIndex === 0 && (

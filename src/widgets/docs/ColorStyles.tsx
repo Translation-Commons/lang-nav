@@ -19,7 +19,10 @@ const ColorStyles: React.FC = () => {
       </div>
       <DocsCard title="Text">
         <SwatchesGrid>
-          <ColorSwatch variable="--color-foreground" description="For most text and primary content" />
+          <ColorSwatch
+            variable="--color-foreground"
+            description="For most text and primary content"
+          />
           <ColorSwatch
             variable="--color-muted-foreground"
             description="For less important content, for instance to de-emphasize certain text so that the main text stands out more"

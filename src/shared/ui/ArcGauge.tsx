@@ -105,7 +105,11 @@ const ArcGauge: React.FC<Props> = ({ value, max, label, sublabel, size = 80 }) =
       </div>
       {sublabel && (
         <div
-          style={{ fontSize: '0.75em', color: 'var(--color-muted-foreground)', marginTop: '0.25em' }}
+          style={{
+            fontSize: '0.75em',
+            color: 'var(--color-muted-foreground)',
+            marginTop: '0.25em',
+          }}
         >
           {sublabel}
         </div>
