@@ -1,7 +1,7 @@
 import type { Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from 'maplibre-gl';
 import React from 'react';
 
-type LayerStubProps = { id: string; paint?: object; filter?: unknown };
+type LayerStubProps = { id: string; source?: string; paint?: object; filter?: unknown };
 
 export type MapStubProps = React.PropsWithChildren<{
   mapStyle: object;
@@ -29,11 +29,16 @@ export const mapLayerStubs = {
   },
   Source: ({ id, data, children }: React.PropsWithChildren<{ id: string; data?: unknown }>) => {
     renderedSources[id] = data;
-    return <div data-source-id={id}>{children}</div>;
+    // Like the real Source, hands its id only to its direct children.
+    const layers = React.Children.map(children, (child) =>
+      React.isValidElement(child) ? React.cloneElement(child, { source: id } as object) : child,
+    );
+    return <div data-source-id={id}>{layers}</div>;
   },
-  Layer: ({ id, paint, filter }: LayerStubProps) => (
+  Layer: ({ id, source, paint, filter }: LayerStubProps) => (
     <div
       data-layer-id={id}
+      data-source={source}
       data-paint={JSON.stringify(paint)}
       data-filter={JSON.stringify(filter)}
     />

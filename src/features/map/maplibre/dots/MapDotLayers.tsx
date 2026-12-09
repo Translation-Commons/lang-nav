@@ -54,6 +54,8 @@ const MapDotLayers: React.FC<Props> = ({ dots, pinnedIds, colors, showLabels }) 
 const MapDotLabelLayer: React.FC<{ colors: MapThemeColors }> = ({ colors }) => (
   <Layer
     id={DOT_LABELS_LAYER_ID}
+    // Source only hands its id to its direct children, and this layer sits inside a component.
+    source={DOTS_SOURCE_ID}
     type="symbol"
     filter={['!=', ['get', 'label'], '']}
     layout={{
