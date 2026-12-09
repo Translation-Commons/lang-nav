@@ -32,7 +32,7 @@ export function FeedbackEmailForm() {
           onChange={(e) => setType(e.target.value)}
           style={{
             padding: '0.5em',
-            border: '1px solid var(--color-shadow)',
+            border: '1px solid var(--color-border)',
             borderRadius: '0.5em',
             color: 'var(--color-text)',
             backgroundColor: 'var(--color-background)',

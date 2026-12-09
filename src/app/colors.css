@@ -24,12 +24,7 @@
 :root {
   --color-text: var(--foreground);
   --color-text-secondary: var(--muted-foreground);
-  --color-text-on-color: var(--primary-foreground);
   --color-text-highlight: var(--highlight);
   --color-button-primary: var(--primary);
   --color-button-secondary: var(--secondary);
-  --color-button-hover: var(--primary-hover);
-  --color-background-hover: var(--accent-subtle);
-  --color-background-hover-opaque: var(--accent);
-  --color-shadow: var(--border);
 }

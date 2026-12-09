@@ -1,26 +1,26 @@
 /* Colors */
 .pluralRule-count-zero {
-  color: var(--color-text-on-color) !important;
+  color: var(--color-primary-foreground) !important;
   background-color: var(--color-blue);
 }
 
 .pluralRule-count-one {
-  color: var(--color-text-on-color) !important;
+  color: var(--color-primary-foreground) !important;
   background-color: var(--color-green);
 }
 
 .pluralRule-count-two {
-  color: var(--color-text-on-color) !important;
+  color: var(--color-primary-foreground) !important;
   background-color: var(--color-yellow);
 }
 
 .pluralRule-count-few {
-  color: var(--color-text-on-color) !important;
+  color: var(--color-primary-foreground) !important;
   background-color: var(--color-orange);
 }
 
 .pluralRule-count-many {
-  color: var(--color-text-on-color) !important;
+  color: var(--color-primary-foreground) !important;
   background-color: var(--color-red);
 }
 

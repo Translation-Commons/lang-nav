@@ -147,7 +147,7 @@ const Cell: React.FC<CellProps> = ({ children, ruleKey, rtl, explanation }) => {
         hoverContent={explanation}
         style={{
           color:
-            ruleKey && ruleKey !== PluralRuleKey.Other ? 'var(--color-text-on-color)' : undefined,
+            ruleKey && ruleKey !== PluralRuleKey.Other ? 'var(--color-primary-foreground)' : undefined,
         }}
       >
         {children}
