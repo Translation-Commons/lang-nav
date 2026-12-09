@@ -192,6 +192,18 @@ describe('MapLibreEntityMap layout', () => {
     act(() => fake.fire('resize'));
     expect(fake.mocks.fitBounds).toHaveBeenCalled();
   });
+
+  it.each([
+    [348, true],
+    [499, true],
+    [500, false],
+    [900, false],
+  ])('at %ipx wide, uses the small controls: %s', async (width, isSmall) => {
+    stubResizableContainer(width);
+    await renderMap();
+    const column = screen.getByRole('group', { name: 'Move the map' }).parentElement;
+    expect(column?.classList.contains('[&_button]:size-6!')).toBe(isSmall);
+  });
 });
 
 describe('MapLibreEntityMap without WebGL', () => {

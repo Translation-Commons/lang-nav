@@ -15,6 +15,8 @@ import { EntityData } from '@entities/types/EntityTypes';
 
 // MapLibre is large, so it only downloads once a map is shown.
 const MapCanvas = lazy(() => import('@features/map/maplibre/MapCanvas'));
+// A details-panel map is about 350px wide, too short for full-size controls.
+const SMALL_MAP_WIDTH_PX = 500;
 
 type Props = {
   entities: EntityData[];
@@ -50,7 +52,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
       <div className="flex w-full flex-col">
         <div className="MapZoomContainer relative aspect-[1.979] w-full overflow-hidden">
           <MapErrorBoundary>
-            <MapLibreControls {...camera.buttons} />
+            <MapLibreControls {...camera.buttons} isSmall={container.width < SMALL_MAP_WIDTH_PX} />
             <Suspense>
               <MapCanvas
                 mapName={mapName}
