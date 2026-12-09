@@ -14,17 +14,20 @@ import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeCol
 // The page's own font stack, drawn by the browser so every script renders.
 const LABEL_FONTS = ['Avenir', 'Helvetica', 'Arial', 'sans-serif'];
 
+const HOVER_SCALE = 1.5;
+
 const isHovered: ExpressionSpecification = ['boolean', ['feature-state', 'hover'], false];
 
 type Props = {
   dots: FeatureCollection<Point, DotProperties>;
+  mapUnitPx: number;
   pinnedIds: string[];
   colors: MapThemeColors;
   // Changing the label filter makes MapLibre reprocess every dot, so skip the layer when unused.
   showLabels: boolean;
 };
 
-const MapDotLayers: React.FC<Props> = ({ dots, pinnedIds, colors, showLabels }) => {
+const MapDotLayers: React.FC<Props> = ({ dots, mapUnitPx, pinnedIds, colors, showLabels }) => {
   const isPinned: ExpressionSpecification = ['in', ['get', 'id'], ['literal', pinnedIds]];
 
   return (
@@ -35,8 +38,12 @@ const MapDotLayers: React.FC<Props> = ({ dots, pinnedIds, colors, showLabels }) 
         filter={['get', 'hasDot']}
         layout={{ 'circle-sort-key': ['get', 'order'] }}
         paint={{
-          'circle-radius': ['*', ['get', 'radius'], ['case', isHovered, 1.5, 1]],
-          'circle-stroke-width': ['get', 'strokeWidth'],
+          'circle-radius': [
+            '*',
+            ['get', 'radius'],
+            ['case', isHovered, HOVER_SCALE * mapUnitPx, mapUnitPx],
+          ],
+          'circle-stroke-width': ['*', ['get', 'strokeWidth'], mapUnitPx],
           'circle-color': ['get', 'fillColor'],
           'circle-stroke-color': [
             'case',
@@ -46,12 +53,14 @@ const MapDotLayers: React.FC<Props> = ({ dots, pinnedIds, colors, showLabels }) 
           ],
         }}
       />
-      {showLabels && <MapDotLabelLayer colors={colors} />}
+      {showLabels && <MapDotLabelLayer colors={colors} mapUnitPx={mapUnitPx} />}
     </Source>
   );
 };
 
-const MapDotLabelLayer: React.FC<{ colors: MapThemeColors }> = ({ colors }) => (
+type LabelProps = { colors: MapThemeColors; mapUnitPx: number };
+
+const MapDotLabelLayer: React.FC<LabelProps> = ({ colors, mapUnitPx }) => (
   <Layer
     id={DOT_LABELS_LAYER_ID}
     // Source only hands its id to its direct children, and this layer sits inside a component.
@@ -61,7 +70,7 @@ const MapDotLabelLayer: React.FC<{ colors: MapThemeColors }> = ({ colors }) => (
     layout={{
       'text-field': ['get', 'label'],
       'text-font': LABEL_FONTS,
-      'text-size': ['get', 'labelSize'],
+      'text-size': ['*', ['get', 'labelSize'], mapUnitPx],
       'text-anchor': ['case', ['get', 'hasDot'], 'top', 'center'],
       'text-offset': ['array', 'number', 2, ['get', 'labelOffset']],
       // Most important first, so when labels collide the bigger ones stay.

@@ -14,6 +14,7 @@ export type MapCanvasProps = ComponentProps<typeof MapCanvas>;
 
 export const languageContent: MapCanvasProps['content'] = {
   dots: { type: 'FeatureCollection', features: [] },
+  mapUnitPx: 1,
   showTerritories: false,
   interactiveLayerIds: [DOTS_LAYER_ID],
   showLabels: false,
@@ -29,7 +30,6 @@ export function renderMapCanvas(overrides: Partial<MapCanvasProps> = {}) {
     content: languageContent,
     pinnedIds: [],
     pinnedTerritoryIds: [],
-    cursor: 'grab',
     onLoad: vi.fn(),
     onMouseMove: vi.fn(),
     onMouseOut: vi.fn(),

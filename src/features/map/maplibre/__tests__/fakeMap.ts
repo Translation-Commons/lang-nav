@@ -19,6 +19,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
   const { width = 1000, height = 500 } = options;
   const worldZoom = 'worldZoom' in options ? options.worldZoom : 1;
   const container = document.createElement('div');
+  const canvas = document.createElement('canvas');
   const handlers = new Map<string, Set<Handler>>();
   // MapLibre's own defaults for the zoom limits.
   const state = { zoom: 0, minZoom: -2, maxZoom: 22, isMoving: false };
@@ -26,6 +27,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
 
   const mocks = {
     getContainer: () => container,
+    getCanvas: () => canvas,
     cameraForBounds: vi.fn(() =>
       worldZoom === undefined ? undefined : { center: [11, 10], zoom: worldZoom },
     ),
@@ -76,6 +78,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     map: mocks as unknown as MapLibreMap,
     mocks,
     container,
+    canvas,
     state,
     fire: (type: string, event?: unknown) =>
       handlers.get(type)?.forEach((handler) => handler(event)),

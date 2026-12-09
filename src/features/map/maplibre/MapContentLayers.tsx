@@ -24,6 +24,7 @@ const MapContentLayers: React.FC<Props> = ({ colors, content, pinnedIds, pinnedT
     )}
     <MapDotLayers
       dots={content.dots}
+      mapUnitPx={content.mapUnitPx}
       pinnedIds={pinnedIds}
       colors={colors}
       showLabels={content.showLabels}

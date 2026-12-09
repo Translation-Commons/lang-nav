@@ -10,7 +10,8 @@ import { EntityType } from '@entities/types/EntityTypes';
 
 // Territories this big are already visible as shapes, so they only get a label, not a dot.
 const MIN_LAND_AREA_WITHOUT_DOT = 20_000;
-// Sizes below are in "map units": 1/360th of the map's width when showing the whole world.
+// Sizes are in "map units", 1/360th of the map's width when showing the whole world. The layers
+// turn them into pixels, so a resize restyles the dots instead of rebuilding and resending them.
 const DOT_MIN_RADIUS = 1.5;
 const LABEL_GAP = 1;
 const LABEL_EM_PX = 16;
@@ -29,7 +30,6 @@ export type DotProperties = {
 };
 
 export type DotOptions = {
-  mapUnitPx: number;
   sizeScalar: number;
   getScale: (ent: DrawableData) => number;
   getColor: ((ent: DrawableData) => string | undefined) | null;
@@ -58,20 +58,20 @@ function buildDotFeatures(
 }
 
 function getDotProperties(ent: DrawableData, options: DotOptions): Omit<DotProperties, 'order'> {
-  const { mapUnitPx, sizeScalar, getScale, getColor, outlineColor, labelField } = options;
+  const { sizeScalar, getScale, getColor, outlineColor, labelField } = options;
   const placed = getPlacedEntity(ent);
   const hasDot = !(
     placed?.type === EntityType.Territory && (placed.landArea ?? 0) >= MIN_LAND_AREA_WITHOUT_DOT
   );
   const scale = sizeScalar * getScale(ent);
   const color = getColor ? getColor(ent) : undefined;
-  const labelSize = (scale / 3) * LABEL_EM_PX * mapUnitPx;
+  const labelSize = (scale / 3) * LABEL_EM_PX;
 
   return {
     id: ent.ID,
     hasDot,
-    radius: (scale + DOT_MIN_RADIUS) * mapUnitPx,
-    strokeWidth: mapUnitPx,
+    radius: scale + DOT_MIN_RADIUS,
+    strokeWidth: 1,
     fillColor: color ? resolveCssColor(color) : 'rgba(0, 0, 0, 0)',
     strokeColor: getColor ? 'rgba(0, 0, 0, 0)' : outlineColor,
     label: (labelField !== Field.None && getFieldString(ent, labelField)) || '',
@@ -79,7 +79,7 @@ function getDotProperties(ent: DrawableData, options: DotOptions): Omit<DotPrope
     // MapLibre wants the offset in ems: below the dot, or centred on a territory without one.
     labelOffset: [
       0,
-      hasDot && labelSize > 0 ? ((scale + DOT_MIN_RADIUS + LABEL_GAP) * mapUnitPx) / labelSize : 0,
+      hasDot && labelSize > 0 ? (scale + DOT_MIN_RADIUS + LABEL_GAP) / labelSize : 0,
     ],
   };
 }

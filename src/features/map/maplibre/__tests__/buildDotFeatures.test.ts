@@ -11,7 +11,6 @@ vi.mock('@features/map/maplibre/style/resolveCssColor', () => ({
 }));
 
 const options: DotOptions = {
-  mapUnitPx: 2,
   sizeScalar: 1,
   getScale: () => 1,
   getColor: null,
@@ -46,13 +45,14 @@ describe('buildDotFeatures', () => {
     expect(filled.strokeColor).toBe('rgba(0, 0, 0, 0)');
   });
 
+  // The layers turn map units into pixels, so a resize restyles the dots instead of resending them.
   it('sizes dots in map units, scaled by the size field', () => {
     const territory = makeTerritory('A', { latitude: 1, longitude: 2 });
     const small = buildDotFeatures([territory], options).features[0].properties;
     const large = buildDotFeatures([territory], { ...options, getScale: () => 3 }).features[0]
       .properties;
-    expect(small.radius).toBe((1 + 1.5) * 2);
-    expect(large.radius).toBe((3 + 1.5) * 2);
+    expect(small).toMatchObject({ radius: 1 + 1.5, strokeWidth: 1, labelSize: (1 / 3) * 16 });
+    expect(large.radius).toBe(3 + 1.5);
   });
 
   it('labels large territories at their centre without a dot', () => {

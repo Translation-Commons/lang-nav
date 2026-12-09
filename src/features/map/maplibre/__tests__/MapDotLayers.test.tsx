@@ -10,7 +10,8 @@ import {
   DOTS_SOURCE_ID,
 } from '@features/map/maplibre/mapLayerIds';
 
-import { getRenderedLayerIds } from './mapLayerStubs';
+import { evaluateExpression } from './evaluateExpression';
+import { getLayerAttribute, getRenderedLayerIds } from './mapLayerStubs';
 import { testThemeColors as colors } from './mapTestEntities';
 
 vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).mapLayerStubs);
@@ -18,16 +19,29 @@ vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).m
 const dots: FeatureCollection<Point, DotProperties> = { type: 'FeatureCollection', features: [] };
 
 describe('MapDotLayers', () => {
+  it('sizes the dots and labels for the map', () => {
+    const { container } = render(
+      <MapDotLayers dots={dots} mapUnitPx={3} pinnedIds={[]} colors={colors} showLabels />,
+    );
+    const paint = getLayerAttribute(container, DOTS_LAYER_ID, 'data-paint');
+    const layout = getLayerAttribute(container, DOT_LABELS_LAYER_ID, 'data-layout');
+    const dot = { properties: { radius: 2, strokeWidth: 1, labelSize: 4 } };
+    expect(evaluateExpression(paint['circle-radius'], dot)).toBe(6);
+    expect(evaluateExpression(paint['circle-radius'], { ...dot, state: { hover: true } })).toBe(9);
+    expect(evaluateExpression(paint['circle-stroke-width'], dot)).toBe(3);
+    expect(evaluateExpression(layout['text-size'], dot)).toBe(12);
+  });
+
   it('draws only the dots when no label field is chosen', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} pinnedIds={[]} colors={colors} showLabels={false} />,
+      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels={false} />,
     );
     expect(getRenderedLayerIds(container)).toEqual([DOTS_LAYER_ID]);
   });
 
   it('adds the label layer when a label field is chosen', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} pinnedIds={[]} colors={colors} showLabels />,
+      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels />,
     );
     expect(getRenderedLayerIds(container)).toEqual([DOTS_LAYER_ID, DOT_LABELS_LAYER_ID]);
   });
@@ -35,7 +49,7 @@ describe('MapDotLayers', () => {
   // MapLibre refuses a layer without a source, and Source only hands its id to direct children.
   it('draws the dots and their labels from the dots source', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} pinnedIds={[]} colors={colors} showLabels />,
+      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels />,
     );
     const layers = [...container.querySelectorAll('[data-layer-id]')];
     expect(layers.map((layer) => layer.getAttribute('data-source'))).toEqual([
@@ -46,7 +60,13 @@ describe('MapDotLayers', () => {
 
   it('outlines pinned dots in the primary colour', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} pinnedIds={['fra']} colors={colors} showLabels={false} />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={1}
+        pinnedIds={['fra']}
+        colors={colors}
+        showLabels={false}
+      />,
     );
     const paint = container
       .querySelector(`[data-layer-id="${DOTS_LAYER_ID}"]`)
