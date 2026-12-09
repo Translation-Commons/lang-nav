@@ -11,7 +11,7 @@ import {
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
-import { getLanguageUseColor, getLanguageUseLabel } from '@strings/LanguageUseStrings';
+import { getLanguageUseColor } from '@strings/LanguageUseStrings';
 
 import LanguageUse from './LanguageUse';
 
@@ -22,10 +22,9 @@ type Props = {
 
 const LanguageUseIcon = ({ use = LanguageUse.Undetermined, colored }: Props) => {
   const style = colored ? { color: `var(--${getLanguageUseColor(use)})` } : undefined;
-  const ariaLabel = getLanguageUseLabel(use);
   const Icon = getLanguageUseIcon(use);
 
-  return <Icon style={style} aria-label={ariaLabel} />;
+  return <Icon style={style} />;
 };
 
 const getLanguageUseIcon = (use: LanguageUse) => {

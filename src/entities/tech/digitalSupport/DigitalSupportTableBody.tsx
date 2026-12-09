@@ -7,7 +7,7 @@ import { getPopulationFocusForField } from '@features/transforms/fields/getField
 import { LanguageData } from '@entities/language/LanguageTypes';
 import { LanguagePopulationEstimate } from '@entities/language/population/LanguagePopulationEstimate';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import LanguageUseIcon from '@entities/language/usage/LanguageUseIcon';
+import LanguageUseButton from '@entities/language/usage/LanguageUseButton';
 import { getEntityLiteracy } from '@entities/lib/getEntityMiscFields';
 
 import { cn } from '@shared/lib/utils';
@@ -40,13 +40,13 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
           </td>
           <td className="pr-1 text-right">
             <div className={cn('transition-all truncate', visible.pop ? 'max-w-20' : 'max-w-0')}>
-              <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact={true} />
+              <LanguagePopulationEstimate lang={ent} focus={populationFocus} compact />
             </div>
           </td>
           <td className="pr-1 text-center w-full">
             <div
               className={cn(
-                'transition-all truncate mx-auto',
+                'transition-all truncate mx-auto max-h-1',
                 visible.literacy ? 'max-w-20' : 'max-w-0',
               )}
             >
@@ -60,7 +60,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
                 visible.use ? 'max-w-20' : 'max-w-0',
               )}
             >
-              <LanguageUseIcon use={ent.primaryUse ?? LanguageUse.Undetermined} colored={true} />
+              <LanguageUseButton use={ent.primaryUse ?? LanguageUse.Undetermined} colored />
             </div>
           </td>
           {visibleColumns.map((column, index) => (
