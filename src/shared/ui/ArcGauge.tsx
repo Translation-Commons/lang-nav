@@ -47,7 +47,7 @@ const ArcGauge: React.FC<Props> = ({ value, max, label, sublabel, size = 80 }) =
   // max=9   // National/Institutional/Living
   const color =
     ratio == null
-      ? 'var(--color-text-secondary)'
+      ? 'var(--color-muted-foreground)'
       : ratio >= 7 / 9
         ? 'var(--color-green)'
         : ratio >= 3 / 9
@@ -97,7 +97,7 @@ const ArcGauge: React.FC<Props> = ({ value, max, label, sublabel, size = 80 }) =
         >
           {value != null ? value : '—'}
           <span
-            style={{ fontWeight: 400, fontSize: '0.6em', color: 'var(--color-text-secondary)' }}
+            style={{ fontWeight: 400, fontSize: '0.6em', color: 'var(--color-muted-foreground)' }}
           >
             /{max}
           </span>
@@ -105,7 +105,7 @@ const ArcGauge: React.FC<Props> = ({ value, max, label, sublabel, size = 80 }) =
       </div>
       {sublabel && (
         <div
-          style={{ fontSize: '0.75em', color: 'var(--color-text-secondary)', marginTop: '0.25em' }}
+          style={{ fontSize: '0.75em', color: 'var(--color-muted-foreground)', marginTop: '0.25em' }}
         >
           {sublabel}
         </div>

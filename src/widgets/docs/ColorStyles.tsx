@@ -21,7 +21,7 @@ const ColorStyles: React.FC = () => {
         <SwatchesGrid>
           <ColorSwatch variable="--color-text" description="For most text and primary content" />
           <ColorSwatch
-            variable="--color-text-secondary"
+            variable="--color-muted-foreground"
             description="For less important content, for instance to de-emphasize certain text so that the main text stands out more"
           />
           <ColorSwatch

@@ -26,7 +26,7 @@ export function FeedbackEmailForm() {
         <label>Report a specific Issue</label>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25em' }}>
-        <label style={{ fontWeight: 500, color: 'var(--color-text-secondary)' }}>Type</label>
+        <label style={{ fontWeight: 500, color: 'var(--color-muted-foreground)' }}>Type</label>
         <select
           value={type}
           onChange={(e) => setType(e.target.value)}
@@ -45,7 +45,7 @@ export function FeedbackEmailForm() {
         </select>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25em' }}>
-        <label style={{ fontWeight: 500, color: 'var(--color-text-secondary)' }}>Message</label>
+        <label style={{ fontWeight: 500, color: 'var(--color-muted-foreground)' }}>Message</label>
         <Textarea
           rows={10}
           value={message}

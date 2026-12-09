@@ -55,7 +55,7 @@ const PopulationSource: React.FC<{
     case PopulationSourceCategory.Algorithmic:
       return (
         <Hoverable hoverContent={description}>
-          <span className="italic text-(--color-text-secondary)">{label}</span>
+          <span className="italic text-(--color-muted-foreground)">{label}</span>
         </Hoverable>
       );
     default:

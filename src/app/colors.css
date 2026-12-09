@@ -23,5 +23,4 @@
    --color-border, --color-red, ...) are emitted by `@theme inline` and need no alias. */
 :root {
   --color-text: var(--foreground);
-  --color-text-secondary: var(--muted-foreground);
 }

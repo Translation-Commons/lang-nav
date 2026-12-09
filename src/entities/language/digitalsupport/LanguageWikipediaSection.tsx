@@ -58,5 +58,5 @@ const LanguageWikipediaSection: React.FC<{ lang: LanguageData }> = ({ lang }) =>
 export default LanguageWikipediaSection;
 
 const NotApplicableDisplay = () => (
-  <span style={{ fontSize: '0.6em', color: 'var(--color-text-secondary)' }}>N/A</span>
+  <span style={{ fontSize: '0.6em', color: 'var(--color-muted-foreground)' }}>N/A</span>
 );

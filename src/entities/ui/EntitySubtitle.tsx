@@ -59,7 +59,7 @@ const EntitySubtitle: React.FC<Props> = ({ ent, highlightSearchMatches = true })
 
 const SubtitleContainer: React.FC<React.PropsWithChildren> = ({ children }) => {
   return (
-    <div className="text-(--color-text-secondary) text-sm italic mt-0 font-normal">{children}</div>
+    <div className="text-(--color-muted-foreground) text-sm italic mt-0 font-normal">{children}</div>
   );
 };
 

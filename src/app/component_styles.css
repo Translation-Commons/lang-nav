@@ -95,7 +95,7 @@ button:hover .highlighted,
 
 .subtitle {
   font-size: 0.6em;
-  color: var(--color-text-secondary);
+  color: var(--color-muted-foreground);
   margin-top: 0px;
   font-style: italic;
 }
@@ -124,7 +124,7 @@ div h3:first-child {
 
 .hoverableText {
   background-color: transparent;
-  text-decoration: underline dotted var(--color-text-secondary);
+  text-decoration: underline dotted var(--color-muted-foreground);
   cursor: pointer;
   border-radius: 0.5em;
   padding: 0 0.25em;

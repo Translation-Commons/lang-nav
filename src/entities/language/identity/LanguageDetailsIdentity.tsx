@@ -153,19 +153,19 @@ const IdentityTable: React.FC<React.PropsWithChildren> = ({ children }) => {
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <thead className="bg-[color-mix(in_srgb,var(--color-secondary)_14%,transparent)]">
           <tr className="border-b border-[color-mix(in_srgb,var(--color-secondary)_70%,transparent)]">
-            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
+            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-muted-foreground)]">
               Source
             </th>
-            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
+            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-muted-foreground)]">
               Name
             </th>
-            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
+            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-muted-foreground)]">
               Level
             </th>
-            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
+            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-muted-foreground)]">
               Code
             </th>
-            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-text-secondary)]">
+            <th className="p-1 text-xs font-bold uppercase tracking-[0.05em] text-[var(--color-muted-foreground)]">
               Links
             </th>
           </tr>
@@ -176,7 +176,7 @@ const IdentityTable: React.FC<React.PropsWithChildren> = ({ children }) => {
             <tr>
               <td colSpan={5}>
                 <button
-                  className="w-full text-sm text-[var(--color-text-secondary)] flat"
+                  className="w-full text-sm text-[var(--color-muted-foreground)] flat"
                   style={{ padding: '0 0.5em' }}
                   onClick={() => setIsExpanded(!isExpanded)}
                 >
