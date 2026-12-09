@@ -1,7 +1,6 @@
 import React from 'react';
 
 import HoverableButton from '@features/layers/hovercard/HoverableButton';
-import Modal from '@features/layers/modal/ModalButton';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 
 import { Button } from '@shared/ui/button';
@@ -65,19 +64,6 @@ const LayerComponents: React.FC = () => {
               </ButtonGroup>
             </DocsCard>
           </DocsCardGrid>
-        </DocsCard>
-        <DocsCard title="Modals">
-          Modals are used for important interactions that require focused attention, such as
-          confirming a destructive action or filling out a form. They should be used sparingly and
-          should include clear options for closing the modal without taking the primary action.
-          <div>
-            <Modal
-              buttonLabel="Open modal"
-              description="I am a modal"
-              title="Modal Example"
-              body="I am the content of the modal. I can include interactive elements like buttons."
-            />
-          </div>
         </DocsCard>
         <DocsCard title="Panels">
           Panels are used to display content in a side or bottom drawer. They can be used for
