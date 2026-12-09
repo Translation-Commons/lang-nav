@@ -8,7 +8,7 @@ const LargeCard: React.FC<Props> = ({ children, selected, ...props }) => {
   return (
     <div
       className={cn(
-        'group relative border-2 border-transparent rounded-lg shadow-lg p-4 text-start text-xs hover:border-(--color-button-hover) data-selected:border-(--color-button-primary)',
+        'group relative border-2 border-border rounded-lg p-4 text-start text-xs hover:border-(--color-button-hover) data-selected:border-(--color-button-primary)',
         props.onClick && 'cursor-pointer',
       )}
       data-selected={selected}
