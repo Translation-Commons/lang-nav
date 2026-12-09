@@ -5,6 +5,11 @@ import { Layer, Source } from 'react-map-gl/maplibre';
 
 import type { DotProperties } from '@features/map/maplibre/dots/buildDotFeatures';
 import {
+  getRevealedDotPaint,
+  getRevealedLabelFilter,
+  isHovered,
+} from '@features/map/maplibre/dots/revealDots';
+import {
   DOT_LABELS_LAYER_ID,
   DOTS_LAYER_ID,
   DOTS_SOURCE_ID,
@@ -14,20 +19,25 @@ import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeCol
 // The page's own font stack, drawn by the browser so every script renders.
 const LABEL_FONTS = ['Avenir', 'Helvetica', 'Arial', 'sans-serif'];
 
-const HOVER_SCALE = 1.5;
-
-const isHovered: ExpressionSpecification = ['boolean', ['feature-state', 'hover'], false];
-
 type Props = {
   dots: FeatureCollection<Point, DotProperties>;
   mapUnitPx: number;
+  // Dots ranked below this are hidden; see useRevealInView.
+  minOrder: number;
   pinnedIds: string[];
   colors: MapThemeColors;
   // Changing the label filter makes MapLibre reprocess every dot, so skip the layer when unused.
   showLabels: boolean;
 };
 
-const MapDotLayers: React.FC<Props> = ({ dots, mapUnitPx, pinnedIds, colors, showLabels }) => {
+const MapDotLayers: React.FC<Props> = ({
+  dots,
+  mapUnitPx,
+  minOrder,
+  pinnedIds,
+  colors,
+  showLabels,
+}) => {
   const isPinned: ExpressionSpecification = ['in', ['get', 'id'], ['literal', pinnedIds]];
 
   return (
@@ -37,12 +47,7 @@ const MapDotLayers: React.FC<Props> = ({ dots, mapUnitPx, pinnedIds, colors, sho
         type="circle"
         filter={['get', 'hasDot']}
         paint={{
-          'circle-radius': [
-            '*',
-            ['get', 'radius'],
-            ['case', isHovered, HOVER_SCALE * mapUnitPx, mapUnitPx],
-          ],
-          'circle-stroke-width': ['*', ['get', 'strokeWidth'], mapUnitPx],
+          ...getRevealedDotPaint(minOrder, mapUnitPx),
           'circle-color': ['get', 'fillColor'],
           'circle-stroke-color': [
             'case',
@@ -52,20 +57,20 @@ const MapDotLayers: React.FC<Props> = ({ dots, mapUnitPx, pinnedIds, colors, sho
           ],
         }}
       />
-      {showLabels && <MapDotLabelLayer colors={colors} mapUnitPx={mapUnitPx} />}
+      {showLabels && <MapDotLabelLayer colors={colors} mapUnitPx={mapUnitPx} minOrder={minOrder} />}
     </Source>
   );
 };
 
-type LabelProps = { colors: MapThemeColors; mapUnitPx: number };
+type LabelProps = { colors: MapThemeColors; mapUnitPx: number; minOrder: number };
 
-const MapDotLabelLayer: React.FC<LabelProps> = ({ colors, mapUnitPx }) => (
+const MapDotLabelLayer: React.FC<LabelProps> = ({ colors, mapUnitPx, minOrder }) => (
   <Layer
     id={DOT_LABELS_LAYER_ID}
     // Source only hands its id to its direct children, and this layer sits inside a component.
     source={DOTS_SOURCE_ID}
     type="symbol"
-    filter={['!=', ['get', 'label'], '']}
+    filter={getRevealedLabelFilter(minOrder)}
     layout={{
       'text-field': ['get', 'label'],
       'text-font': LABEL_FONTS,

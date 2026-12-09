@@ -29,6 +29,7 @@ const MapCanvas: React.FC<Props> = ({
   onLoad,
   colors,
   content,
+  minOrder,
   pinnedIds,
   pinnedTerritoryIds,
   ...pointer
@@ -56,6 +57,7 @@ const MapCanvas: React.FC<Props> = ({
       <MapContentLayers
         colors={colors}
         content={content}
+        minOrder={minOrder}
         pinnedIds={pinnedIds}
         pinnedTerritoryIds={pinnedTerritoryIds}
       />

@@ -22,7 +22,11 @@ vi.mock('@features/transforms/filtering/useFilteredEntities', () => ({
 vi.mock('@features/pagination/usePagination', () => ({
   default: () => ({ getCurrentEntities: (entities: unknown[]) => entities }),
 }));
-vi.mock('@features/pagination/VisibleItemsMeter', () => ({ default: () => null }));
+vi.mock('@features/pagination/VisibleItemsMeter', () => ({
+  default: ({ isLimitPerMapView }: { isLimitPerMapView?: boolean }) => (
+    <div>meter {isLimitPerMapView ? 'counts the map view' : 'counts the list'}</div>
+  ),
+}));
 vi.mock('@features/map/EntityMap', () => ({ default: () => <div>old map</div> }));
 vi.mock('@features/map/maplibre/MapLibreEntityMap', () => ({
   default: ({ entities, mapName }: { entities: { ID: string }[]; mapName?: string }) => (
@@ -68,6 +72,16 @@ describe('ViewMap beta toggle', () => {
     const setShowNewMap = renderView(true);
     fireEvent.click(screen.getByRole('checkbox', { name: TOGGLE_NAME }));
     expect(setShowNewMap).toHaveBeenCalledWith(false);
+  });
+
+  it('counts the limit per map view on the new map, which limits what is in view', () => {
+    renderView(true);
+    expect(screen.getByText('meter counts the map view')).toBeInTheDocument();
+  });
+
+  it('counts the limit over the whole list on the old map', () => {
+    renderView(false);
+    expect(screen.getByText('meter counts the list')).toBeInTheDocument();
   });
 
   it('is offered only on maps that can be drawn', () => {

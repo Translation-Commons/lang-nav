@@ -19,38 +19,82 @@ vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).m
 const dots: FeatureCollection<Point, DotProperties> = { type: 'FeatureCollection', features: [] };
 
 describe('MapDotLayers', () => {
-  it('sizes the dots and labels for the map', () => {
+  it('hides the dots and labels below the cut-off, and sizes the rest for the map', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} mapUnitPx={3} pinnedIds={[]} colors={colors} showLabels />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={2}
+        minOrder={3}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels
+      />,
     );
-    const paint = getLayerAttribute(container, DOTS_LAYER_ID, 'data-paint');
-    const layout = getLayerAttribute(container, DOT_LABELS_LAYER_ID, 'data-layout');
-    const dot = { properties: { radius: 2, strokeWidth: 1, labelSize: 4 } };
-    expect(evaluateExpression(paint['circle-radius'], dot)).toBe(6);
-    expect(evaluateExpression(paint['circle-radius'], { ...dot, state: { hover: true } })).toBe(9);
-    expect(evaluateExpression(paint['circle-stroke-width'], dot)).toBe(3);
-    expect(evaluateExpression(layout['text-size'], dot)).toBe(12);
+    const radius = getLayerAttribute(container, DOTS_LAYER_ID, 'data-paint')['circle-radius'];
+    const labelFilter = getLayerAttribute(container, DOT_LABELS_LAYER_ID, 'data-filter');
+    const dot = (order: number) => ({ properties: { order, radius: 2, label: 'Hausa' } });
+
+    expect(evaluateExpression(radius, dot(5))).toBe(4);
+    expect(evaluateExpression(radius, dot(2))).toBe(0);
+    expect(evaluateExpression(labelFilter, dot(5))).toBe(true);
+    expect(evaluateExpression(labelFilter, dot(2))).toBe(false);
   });
 
   // A sort key gives every dot its own draw call; the data's order already puts the biggest on top.
   it('draws the dots without a sort key', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels={false} />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={1}
+        minOrder={0}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels={false}
+      />,
     );
     const layout = getLayerAttribute(container, DOTS_LAYER_ID, 'data-layout');
     expect(layout?.['circle-sort-key']).toBeUndefined();
   });
 
+  it('sizes the labels for the map, like the dots', () => {
+    const { container } = render(
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={3}
+        minOrder={0}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels
+      />,
+    );
+    const layout = getLayerAttribute(container, DOT_LABELS_LAYER_ID, 'data-layout');
+    expect(evaluateExpression(layout['text-size'], { properties: { labelSize: 4 } })).toBe(12);
+  });
+
   it('draws only the dots when no label field is chosen', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels={false} />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={1}
+        minOrder={0}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels={false}
+      />,
     );
     expect(getRenderedLayerIds(container)).toEqual([DOTS_LAYER_ID]);
   });
 
   it('adds the label layer when a label field is chosen', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={1}
+        minOrder={0}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels
+      />,
     );
     expect(getRenderedLayerIds(container)).toEqual([DOTS_LAYER_ID, DOT_LABELS_LAYER_ID]);
   });
@@ -58,7 +102,14 @@ describe('MapDotLayers', () => {
   // MapLibre refuses a layer without a source, and Source only hands its id to direct children.
   it('draws the dots and their labels from the dots source', () => {
     const { container } = render(
-      <MapDotLayers dots={dots} mapUnitPx={1} pinnedIds={[]} colors={colors} showLabels />,
+      <MapDotLayers
+        dots={dots}
+        mapUnitPx={1}
+        minOrder={0}
+        pinnedIds={[]}
+        colors={colors}
+        showLabels
+      />,
     );
     const layers = [...container.querySelectorAll('[data-layer-id]')];
     expect(layers.map((layer) => layer.getAttribute('data-source'))).toEqual([
@@ -72,6 +123,7 @@ describe('MapDotLayers', () => {
       <MapDotLayers
         dots={dots}
         mapUnitPx={1}
+        minOrder={0}
         pinnedIds={['fra']}
         colors={colors}
         showLabels={false}

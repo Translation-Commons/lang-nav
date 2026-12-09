@@ -22,7 +22,17 @@ export function createFakeMap(options: FakeMapOptions = {}) {
   const canvas = document.createElement('canvas');
   const handlers = new Map<string, Set<Handler>>();
   // MapLibre's own defaults for the zoom limits.
-  const state = { zoom: 0, minZoom: -2, maxZoom: 22, isMoving: false };
+  const state = {
+    zoom: 0,
+    minZoom: -2,
+    maxZoom: 22,
+    isMoving: false,
+    // What getBounds reports: [[west, south], [east, north]].
+    view: [
+      [-180, -85],
+      [180, 85],
+    ],
+  };
   setContainerSize(container, width, height);
 
   const mocks = {
@@ -51,6 +61,16 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     }),
     isMoving: () => state.isMoving,
     setFeatureState: vi.fn(),
+    setPaintProperty: vi.fn(),
+    getBounds: () => {
+      const [[west, south], [east, north]] = state.view;
+      return {
+        getWest: () => west,
+        getSouth: () => south,
+        getEast: () => east,
+        getNorth: () => north,
+      };
+    },
     getLayer: vi.fn((layerId: string) => ({ id: layerId })),
     queryRenderedFeatures: vi.fn((): unknown[] => []),
     getSource: vi.fn((sourceId: string) =>

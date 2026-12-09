@@ -46,7 +46,7 @@ function useMapCamera(entityBounds: LngLatBounds | undefined) {
     hasFittedRef.current = true;
   }, [map, hasSize, entityBounds]);
 
-  return { onLoad, buttons: useZoomButtons(map) };
+  return { map, onLoad, buttons: useZoomButtons(map) };
 }
 
 export default useMapCamera;
