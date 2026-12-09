@@ -16,12 +16,17 @@ import TransformOptionsPopup from '../TransformOptionsPopup';
 
 import ColorGradientSelector from './ColorGradientSelector';
 
-const ColorPopupCard: React.FC = () => {
+const MAP_CONTROL_NAME = 'Color by';
+
+type Props = { isMapControl?: boolean };
+
+const ColorPopupCard: React.FC<Props> = ({ isMapControl = false }) => {
   const { colorBy, view } = usePageParams();
   const { scale, setScale } = useDataVizParams();
 
-  if (view !== View.Map && view !== View.CardList && view !== View.Hierarchy && view !== View.Chart)
-    return null;
+  const isColoredView =
+    view === View.Map || view === View.CardList || view === View.Hierarchy || view === View.Chart;
+  if (!isColoredView && !isMapControl) return null;
 
   const defaultScale = getDefaultAxisScale(colorBy);
   let currentScale = scale?.color;
@@ -30,12 +35,16 @@ const ColorPopupCard: React.FC = () => {
   return (
     <TransformOptionsPopup
       isActive={colorBy != Field.None}
+      compactLabel={isMapControl ? MAP_CONTROL_NAME : undefined}
+      title={isMapControl ? `${MAP_CONTROL_NAME}: ${colorBy}` : undefined}
       label={
         <>
           <PaletteIcon />
-          <div className={'truncate text-ellipsis' + (colorBy === Field.None ? ' hidden' : '')}>
-            {colorBy}
-          </div>
+          {!isMapControl && (
+            <div className={'truncate text-ellipsis' + (colorBy === Field.None ? ' hidden' : '')}>
+              {colorBy}
+            </div>
+          )}
         </>
       }
       options={{
