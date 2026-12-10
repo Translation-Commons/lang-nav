@@ -10,7 +10,7 @@ import {
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 
 import { createFakeMap } from './fakeMap';
-import { getRenderedLayerIds, renderedMap } from './mapLayerStubs';
+import { getRenderedBordersLayer, getRenderedLayerIds, renderedMap } from './mapLayerStubs';
 import { testThemeColors as colors } from './mapTestEntities';
 import { languageContent, renderMapCanvas } from './renderMapCanvas';
 
@@ -21,7 +21,7 @@ vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).m
 describe('MapCanvas drawing', () => {
   it('draws the base map style for the theme colours', () => {
     renderMapCanvas();
-    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(colors));
+    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(colors, { showBorders: false }));
   });
 
   it('draws only the dots on a language map', () => {
@@ -30,13 +30,35 @@ describe('MapCanvas drawing', () => {
     expect(getRenderedLayerIds(container)).toContain(DOTS_LAYER_ID);
   });
 
-  it('fills and outlines countries on a territory map', () => {
+  it('fills and outlines countries on a territory map with borders on', () => {
     const { container } = renderMapCanvas({
       content: { ...languageContent, showTerritories: true },
+      showBorders: true,
     });
     expect(getRenderedLayerIds(container)).toEqual(
       expect.arrayContaining([TERRITORIES_LAYER_ID, TERRITORY_HIGHLIGHT_LAYER_ID]),
     );
+  });
+});
+
+describe('MapCanvas borders', () => {
+  it('hides the borders and the country outline when borders are off', () => {
+    const { container } = renderMapCanvas({
+      content: { ...languageContent, showTerritories: true },
+      showBorders: false,
+    });
+    expect(getRenderedBordersLayer()?.layout).toEqual({ visibility: 'none' });
+    expect(getRenderedLayerIds(container)).not.toContain(TERRITORY_HIGHLIGHT_LAYER_ID);
+  });
+
+  it('draws the borders when they are turned on', () => {
+    const { rerender, props } = renderMapCanvas({ showBorders: false });
+    rerender(
+      <MapErrorBoundary>
+        <MapCanvas {...props} showBorders />
+      </MapErrorBoundary>,
+    );
+    expect(getRenderedBordersLayer()?.layout).toEqual({ visibility: 'visible' });
   });
 });
 
@@ -54,13 +76,14 @@ describe('MapCanvas theme switch', () => {
   it('restyles the base map, the outlines and the dots with the new colours', () => {
     const { container, rerender, props } = renderMapCanvas({
       content: { ...languageContent, showTerritories: true },
+      showBorders: true,
     });
     rerender(
       <MapErrorBoundary>
         <MapCanvas {...props} colors={darkColors} />
       </MapErrorBoundary>,
     );
-    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(darkColors));
+    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(darkColors, { showBorders: true }));
     const paintOf = (layerId: string) =>
       container.querySelector(`[data-layer-id="${layerId}"]`)?.getAttribute('data-paint');
     expect(paintOf(TERRITORY_HIGHLIGHT_LAYER_ID)).toContain(darkColors.text);

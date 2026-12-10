@@ -44,3 +44,37 @@ describe('useLocalStorageParams showNewMap', () => {
     expect(result.current.showNewMap).toBe(true);
   });
 });
+
+describe('useLocalStorageParams showMapBorders', () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
+
+  it('starts with the borders off', () => {
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showMapBorders).toBe(false);
+  });
+
+  it('remembers the borders across page loads', () => {
+    const first = renderHook(() => useLocalStorageParams());
+    act(() => first.result.current.setShowMapBorders(true));
+    first.unmount();
+
+    const second = renderHook(() => useLocalStorageParams());
+    expect(second.result.current.showMapBorders).toBe(true);
+  });
+
+  // Private browsing can make every localStorage call throw.
+  it('defaults to off and still switches for the session when storage is blocked', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showMapBorders).toBe(false);
+
+    act(() => result.current.setShowMapBorders(true));
+    expect(result.current.showMapBorders).toBe(true);
+  });
+});
