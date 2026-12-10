@@ -1,5 +1,12 @@
-import type { Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from 'maplibre-gl';
+import type {
+  Map as MapLibreMap,
+  MapLayerMouseEvent,
+  MapMouseEvent,
+  StyleSpecification,
+} from 'maplibre-gl';
 import React from 'react';
+
+import { BORDERS_LAYER_ID } from '@features/map/maplibre/mapLayerIds';
 
 type LayerStubProps = {
   id: string;
@@ -66,4 +73,10 @@ export function getRenderedLayerIds(container: HTMLElement): string[] {
   return [...container.querySelectorAll('[data-layer-id]')].map(
     (layer) => layer.getAttribute('data-layer-id') ?? '',
   );
+}
+
+// The base style's borders layer, as the stubbed map was last given it.
+export function getRenderedBordersLayer() {
+  const style = renderedMap.props?.mapStyle as StyleSpecification | undefined;
+  return style?.layers.find(({ id }) => id === BORDERS_LAYER_ID);
 }

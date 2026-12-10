@@ -12,7 +12,7 @@ import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 import { testThemeColors as colors } from './mapTestEntities';
 
 describe('getBaseMapStyle', () => {
-  const style = getBaseMapStyle(colors);
+  const style = getBaseMapStyle(colors, { showBorders: false });
 
   it('is a version 8 style', () => {
     expect(style.version).toBe(8);
@@ -38,5 +38,20 @@ describe('getBaseMapStyle', () => {
     expect(ocean.paint).toMatchObject({ 'background-color': colors.ocean });
     expect(land.paint).toMatchObject({ 'fill-color': colors.land });
     expect(borders.paint).toMatchObject({ 'line-color': colors.border });
+  });
+
+  // Languages cross borders, so the map doesn't box them in by country unless asked to.
+  it('hides the country borders when they are off', () => {
+    const borders = getBaseMapStyle(colors, { showBorders: false }).layers.find(
+      ({ id }) => id === BORDERS_LAYER_ID,
+    );
+    expect(borders?.layout).toEqual({ visibility: 'none' });
+  });
+
+  it('shows the country borders when they are on', () => {
+    const borders = getBaseMapStyle(colors, { showBorders: true }).layers.find(
+      ({ id }) => id === BORDERS_LAYER_ID,
+    );
+    expect(borders?.layout).toEqual({ visibility: 'visible' });
   });
 });

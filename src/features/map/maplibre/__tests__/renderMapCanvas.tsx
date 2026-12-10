@@ -29,6 +29,7 @@ export function renderMapCanvas(overrides: Partial<MapCanvasProps> = {}) {
     colors,
     content: languageContent,
     minOrder: 0,
+    showBorders: false,
     pinnedIds: [],
     pinnedTerritoryIds: [],
     onLoad: vi.fn(),

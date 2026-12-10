@@ -34,7 +34,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
   allowColorBar = true,
   mapName = 'details',
 }) => {
-  const { colorBy } = usePageParams();
+  const { colorBy, showMapBorders } = usePageParams();
   const {
     drawableEntities,
     coloringFunctions,
@@ -59,6 +59,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
                 colors={colors}
                 content={content}
                 minOrder={minOrder}
+                showBorders={showMapBorders}
                 onLoad={onLoad}
                 {...interaction}
               />
