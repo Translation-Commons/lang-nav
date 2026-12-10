@@ -64,6 +64,37 @@ describe('MapLibreEntityMap borders wiring', () => {
   });
 });
 
+describe('MapLibreEntityMap globe wiring', () => {
+  it('draws a globe from the stored setting', async () => {
+    await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    expect((renderedMap.props?.mapStyle as { projection?: object }).projection).toEqual({
+      type: 'globe',
+    });
+  });
+
+  // MapLibre leaves the space around the globe clear, and the sea is the page colour.
+  it('tints the space around the globe, so its edge shows', async () => {
+    const { container } = await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    expect(container.querySelector('.MapZoomContainer')).toHaveClass('bg-accent');
+  });
+
+  it('leaves the flat map untinted', async () => {
+    const { container } = await renderMap([makeLanguage('fra', place)]);
+    expect(container.querySelector('.MapZoomContainer')).not.toHaveClass('bg-accent');
+  });
+
+  it('frames the entities only once the map is on the globe', async () => {
+    await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    const fake = createFakeMap();
+    act(() => renderedMap.props?.onLoad({ target: fake.map }));
+    expect(fake.mocks.fitBounds).not.toHaveBeenCalled();
+
+    fake.state.projection = 'globe';
+    act(() => fake.fire('styledata'));
+    expect(fake.mocks.fitBounds).toHaveBeenCalled();
+  });
+});
+
 describe('MapLibreEntityMap camera wiring', () => {
   afterEach(() => (dataContext.loadingStage = LoadingStage.AlgorithmsFinished));
 

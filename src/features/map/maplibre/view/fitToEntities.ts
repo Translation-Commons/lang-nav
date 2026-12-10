@@ -1,11 +1,15 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
 
 import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
-import { MAX_AUTO_ZOOM_IN } from '@features/map/maplibre/view/zoomLimits';
+import { isGlobe, MAX_AUTO_ZOOM_IN, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
 
 const FIT_PADDING = 0.075;
+// A globe shows one side of the world, so results spread wider than this show the whole globe.
+const GLOBE_MAX_FIT_DEGREES = 150;
 
 function fitToEntities(map: MapLibreMap, bounds: LngLatBounds, duration: number) {
+  const [[west], [east]] = bounds;
+  if (isGlobe(map) && east - west > GLOBE_MAX_FIT_DEGREES) return showWholeWorld(map, duration);
   const { clientWidth, clientHeight } = map.getContainer();
   const vertical = clientHeight * FIT_PADDING;
   const horizontal = clientWidth * FIT_PADDING;
