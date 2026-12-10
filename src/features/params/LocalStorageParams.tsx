@@ -17,11 +17,13 @@ export type LocalStorageParams = {
   languageCodeFormat: LanguageCodeFormat;
   showNewMap: boolean;
   showMapBorders: boolean;
+  showMapAsGlobe: boolean;
 
   setLocaleSeparator: (value: LocaleSeparator) => void;
   setLanguageCodeFormat: (value: LanguageCodeFormat) => void;
   setShowNewMap: (value: boolean) => void;
   setShowMapBorders: (value: boolean) => void;
+  setShowMapAsGlobe: (value: boolean) => void;
 };
 
 /** These parameters are saved in local storage and persist between sessions */
@@ -46,6 +48,11 @@ const useLocalStorageParams = (): LocalStorageParams => {
     false,
     'local',
   );
+  const { value: showMapAsGlobe, setValue: setShowMapAsGlobe } = useStoredParams<boolean>(
+    'showMapAsGlobe',
+    false,
+    'local',
+  );
   const params = useMemo(
     () => ({
       localeSeparator,
@@ -57,6 +64,8 @@ const useLocalStorageParams = (): LocalStorageParams => {
       setShowNewMap,
       showMapBorders,
       setShowMapBorders,
+      showMapAsGlobe,
+      setShowMapAsGlobe,
     }),
     [
       localeSeparator,
@@ -68,6 +77,8 @@ const useLocalStorageParams = (): LocalStorageParams => {
       setShowNewMap,
       showMapBorders,
       setShowMapBorders,
+      showMapAsGlobe,
+      setShowMapAsGlobe,
     ],
   );
 

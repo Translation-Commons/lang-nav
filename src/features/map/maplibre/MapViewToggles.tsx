@@ -1,4 +1,4 @@
-import { LayersIcon, SquareDashedIcon } from 'lucide-react';
+import { GlobeIcon, LayersIcon, SquareDashedIcon } from 'lucide-react';
 import React from 'react';
 
 import MapControlButton, { MAP_CONTROL_FOCUS_RING } from '@features/map/maplibre/MapControlButton';
@@ -11,8 +11,14 @@ import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 type MapViewToggle = { label: string; isOn: boolean; onToggle: () => void; icon: React.ReactNode };
 
 function useMapViewToggles(): MapViewToggle[] {
-  const { showMapBorders, setShowMapBorders } = usePageParams();
+  const { showMapBorders, setShowMapBorders, showMapAsGlobe, setShowMapAsGlobe } = usePageParams();
   return [
+    {
+      label: 'Globe',
+      isOn: showMapAsGlobe,
+      onToggle: () => setShowMapAsGlobe(!showMapAsGlobe),
+      icon: <GlobeIcon />,
+    },
     {
       label: 'Country borders',
       isOn: showMapBorders,

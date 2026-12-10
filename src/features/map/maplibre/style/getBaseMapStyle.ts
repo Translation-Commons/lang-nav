@@ -12,10 +12,11 @@ import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeCol
 // API key.
 export function getBaseMapStyle(
   colors: MapThemeColors,
-  { showBorders }: { showBorders: boolean },
+  { showBorders, showAsGlobe }: { showBorders: boolean; showAsGlobe: boolean },
 ): StyleSpecification {
   return {
     version: 8,
+    projection: { type: showAsGlobe ? 'globe' : 'mercator' },
     sources: {
       [COUNTRIES_SOURCE_ID]: {
         type: 'geojson',

@@ -21,7 +21,9 @@ vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).m
 describe('MapCanvas drawing', () => {
   it('draws the base map style for the theme colours', () => {
     renderMapCanvas();
-    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(colors, { showBorders: false }));
+    expect(renderedMap.props?.mapStyle).toEqual(
+      getBaseMapStyle(colors, { showBorders: false, showAsGlobe: false }),
+    );
   });
 
   it('draws only the dots on a language map', () => {
@@ -83,7 +85,9 @@ describe('MapCanvas theme switch', () => {
         <MapCanvas {...props} colors={darkColors} />
       </MapErrorBoundary>,
     );
-    expect(renderedMap.props?.mapStyle).toEqual(getBaseMapStyle(darkColors, { showBorders: true }));
+    expect(renderedMap.props?.mapStyle).toEqual(
+      getBaseMapStyle(darkColors, { showBorders: true, showAsGlobe: false }),
+    );
     const paintOf = (layerId: string) =>
       container.querySelector(`[data-layer-id="${layerId}"]`)?.getAttribute('data-paint');
     expect(paintOf(TERRITORY_HIGHLIGHT_LAYER_ID)).toContain(darkColors.text);
@@ -98,5 +102,18 @@ describe('MapCanvas loading', () => {
     renderedMap.props?.onLoad({ target: fake.map });
     expect(fake.container.dataset.mapIdle).toBe('false');
     expect(props.onLoad).toHaveBeenCalledWith(fake.map);
+  });
+});
+
+describe('MapCanvas globe', () => {
+  it('draws a flat map, then a globe when asked to', () => {
+    const { rerender, props } = renderMapCanvas();
+    expect(renderedMap.props?.mapStyle).toMatchObject({ projection: { type: 'mercator' } });
+    rerender(
+      <MapErrorBoundary>
+        <MapCanvas {...props} showAsGlobe />
+      </MapErrorBoundary>,
+    );
+    expect(renderedMap.props?.mapStyle).toMatchObject({ projection: { type: 'globe' } });
   });
 });

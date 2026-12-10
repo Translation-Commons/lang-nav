@@ -13,8 +13,21 @@ const MAX_ZOOM_IN = Math.log2(16);
 // MapLibre rejects a minimum zoom below this.
 const LOWEST_ZOOM = -2;
 
+// The globe faces Africa and Europe, tilted a little north, where most people live.
+const GLOBE_CENTER: [number, number] = [11, 15];
+// Leaves a little space around the globe, so it doesn't touch the top and bottom of the map.
+const GLOBE_HEIGHT_SHARE = 0.92;
+const TILE_SIZE_PX = 512;
+
+export function isGlobe(map: MapLibreMap): boolean {
+  return map.getProjection()?.type === 'globe';
+}
+
 export function getWorldCamera(map: MapLibreMap): CameraOptions {
-  return map.cameraForBounds(WORLD_BOUNDS) ?? {};
+  if (!isGlobe(map)) return map.cameraForBounds(WORLD_BOUNDS) ?? {};
+  // At zoom z the globe is 512 * 2^z / π pixels across.
+  const height = map.getContainer().clientHeight * GLOBE_HEIGHT_SHARE;
+  return { center: GLOBE_CENTER, zoom: Math.log2((height * Math.PI) / TILE_SIZE_PX) };
 }
 
 // The whole world's zoom depends on the map's size, so this runs again on every resize.

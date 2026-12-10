@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyZoomLimits,
   getWorldCamera,
+  isGlobe,
   showWholeWorld,
   WORLD_BOUNDS,
 } from '@features/map/maplibre/view/zoomLimits';
@@ -19,6 +20,38 @@ describe('getWorldCamera', () => {
   it('returns an empty camera when the world cannot fit', () => {
     const fake = createFakeMap({ width: 0, height: 0, worldZoom: undefined });
     expect(getWorldCamera(fake.map)).toEqual({});
+  });
+});
+
+// At zoom z the globe is 512 * 2^z / π pixels across, and it takes up 92% of the map's height.
+describe('getWorldCamera on a globe', () => {
+  it('fits the whole globe to the height, facing Africa and Europe', () => {
+    const fake = createFakeMap({ height: 500, projection: 'globe' });
+    const camera = getWorldCamera(fake.map);
+    expect(camera.center).toEqual([11, 15]);
+    // log2(500 * 0.92 * π / 512)
+    expect(camera.zoom).toBeCloseTo(1.497, 3);
+    expect(fake.mocks.cameraForBounds).not.toHaveBeenCalled();
+  });
+
+  it('stops zooming out at the whole globe', () => {
+    const fake = createFakeMap({ height: 500, projection: 'globe' });
+    applyZoomLimits(fake.map);
+    expect(fake.state.minZoom).toBeCloseTo(1.497, 3);
+  });
+
+  // A map in a closed drawer has no height yet, and log2(0) is -Infinity.
+  it('keeps finite limits on a globe with no size yet', () => {
+    const fake = createFakeMap({ width: 0, height: 0, projection: 'globe' });
+    applyZoomLimits(fake.map);
+    expect([fake.state.minZoom, fake.state.maxZoom]).toEqual([-2, 2]);
+  });
+});
+
+describe('isGlobe', () => {
+  it('says whether the style has reached the globe', () => {
+    expect(isGlobe(createFakeMap({ projection: 'globe' }).map)).toBe(true);
+    expect(isGlobe(createFakeMap().map)).toBe(false);
   });
 });
 

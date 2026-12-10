@@ -27,6 +27,8 @@ export const createMockUsePageParams = (
     setShowNewMap: () => {},
     showMapBorders: false,
     setShowMapBorders: () => {},
+    showMapAsGlobe: false,
+    setShowMapAsGlobe: () => {},
     ...overrides,
   };
 };

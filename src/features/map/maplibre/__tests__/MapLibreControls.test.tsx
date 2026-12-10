@@ -15,7 +15,7 @@ function renderControls({
   isSmall = false,
   params = {},
 }: { isSmall?: boolean; params?: Partial<PageParamsContextState> } = {}) {
-  const setters = { setShowMapBorders: vi.fn() };
+  const setters = { setShowMapBorders: vi.fn(), setShowMapAsGlobe: vi.fn() };
   (usePageParams as Mock).mockReturnValue(
     createMockUsePageParams({ view: View.Map, ...setters, ...params }),
   );
@@ -50,6 +50,7 @@ describe('MapLibreControls', () => {
       'Zoom in',
       'Zoom out',
       'Reset view',
+      'Globe',
       'Country borders',
       'Label entries by',
       'Color by',
@@ -64,6 +65,7 @@ describe('MapLibreControls', () => {
       'Reset view',
     ]);
     expect(getButtonNames(screen.getByRole('group', { name: 'What the map shows' }))).toEqual([
+      'Globe',
       'Country borders',
     ]);
     expect(getButtonNames(screen.getByRole('group', { name: 'What the dots show' }))).toEqual([
@@ -98,11 +100,13 @@ describe('MapLibreControls', () => {
   });
 });
 
-// A fixed name with aria-pressed, so a screen reader says "Country borders, pressed".
+// A fixed name with aria-pressed, so a screen reader says "Globe, pressed", not a contradiction.
 describe('MapLibreControls map toggles', () => {
   it.each([
     ['Country borders', { showMapBorders: false }, 'false', 'setShowMapBorders', true],
     ['Country borders', { showMapBorders: true }, 'true', 'setShowMapBorders', false],
+    ['Globe', { showMapAsGlobe: false }, 'false', 'setShowMapAsGlobe', true],
+    ['Globe', { showMapAsGlobe: true }, 'true', 'setShowMapAsGlobe', false],
   ] as const)('"%s" with %o shows its state and flips it', (name, params, pressed, setter, on) => {
     const { setters } = renderControls({ params });
     const button = screen.getByRole('button', { name });
@@ -139,10 +143,12 @@ describe('MapLibreControls map options on a small map', () => {
     const { setters } = renderControls({ isSmall: true });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
 
-    const borders = await screen.findByRole('button', { name: 'Country borders' });
-    await waitFor(() => expect(borders).toHaveFocus());
-    expect(borders).toHaveAttribute('aria-pressed', 'false');
-    await user.click(borders);
+    const globe = await screen.findByRole('button', { name: 'Globe' });
+    await waitFor(() => expect(globe).toHaveFocus());
+    expect(globe).toHaveAttribute('aria-pressed', 'false');
+    await user.click(globe);
+    expect(setters.setShowMapAsGlobe).toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole('button', { name: 'Country borders' }));
     expect(setters.setShowMapBorders).toHaveBeenCalledWith(true);
   });
 
@@ -171,7 +177,7 @@ describe('MapLibreControls map options on a small map', () => {
   // ring is the same blue as a toggle that is on.
   it('rings a focused toggle with a gap, so focus shows on a toggle that is on', async () => {
     const user = userEvent.setup();
-    renderControls({ isSmall: true, params: { showMapBorders: true } });
+    renderControls({ isSmall: true, params: { showMapAsGlobe: true } });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     expect(await screen.findByRole('dialog', { name: 'Map options' })).toHaveClass(
       '[&_button]:focus-visible:ring-ring',
