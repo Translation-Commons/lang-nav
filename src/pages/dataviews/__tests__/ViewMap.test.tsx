@@ -1,0 +1,115 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import React, { useContext } from 'react';
+import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+
+import useLocalStorageParams from '@features/params/LocalStorageParams';
+import { PageParamsContext } from '@features/params/PageParamsContext';
+import usePageParams from '@features/params/usePageParams';
+
+import { EntityType } from '@entities/types/EntityTypes';
+
+import { createMockUsePageParams } from '@tests/MockPageParams.test';
+
+import ViewMap from '../ViewMap';
+
+vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
+vi.mock('@features/transforms/filtering/useFilteredEntities', () => ({
+  default: () => ({
+    filteredEntities: [{ ID: 'fra' }],
+    allEntities: [{ ID: 'fra' }, { ID: 'deu' }],
+  }),
+}));
+vi.mock('@features/pagination/usePagination', () => ({
+  default: () => ({ getCurrentEntities: (entities: unknown[]) => entities }),
+}));
+vi.mock('@features/pagination/VisibleItemsMeter', () => ({ default: () => null }));
+vi.mock('@features/map/EntityMap', () => ({ default: () => <div>old map</div> }));
+vi.mock('@features/map/maplibre/MapLibreEntityMap', () => ({
+  default: ({ entities, mapName }: { entities: { ID: string }[]; mapName?: string }) => (
+    <div>
+      new map of {entities.map((ent) => ent.ID).join()}, named {mapName}
+    </div>
+  ),
+}));
+
+const TOGGLE_NAME = 'Try the new map (beta)';
+
+function renderView(showNewMap: boolean) {
+  const setShowNewMap = vi.fn();
+  (usePageParams as Mock).mockReturnValue(
+    createMockUsePageParams({ entType: EntityType.Language, showNewMap, setShowNewMap }),
+  );
+  render(<ViewMap />);
+  return setShowNewMap;
+}
+
+describe('ViewMap beta toggle', () => {
+  it('shows the old map by default, with the toggle off', () => {
+    renderView(false);
+    expect(screen.getByText('old map')).toBeInTheDocument();
+    expect(screen.queryByText(/new map of/)).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: TOGGLE_NAME })).not.toBeChecked();
+  });
+
+  it('turns the new map on', () => {
+    const setShowNewMap = renderView(false);
+    fireEvent.click(screen.getByRole('checkbox', { name: TOGGLE_NAME }));
+    expect(setShowNewMap).toHaveBeenCalledWith(true);
+  });
+
+  it('shows the new map of the filtered entities when it is on', () => {
+    renderView(true);
+    expect(screen.getByText('new map of fra, named main')).toBeInTheDocument();
+    expect(screen.queryByText('old map')).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: TOGGLE_NAME })).toBeChecked();
+  });
+
+  it('turns the new map back off', () => {
+    const setShowNewMap = renderView(true);
+    fireEvent.click(screen.getByRole('checkbox', { name: TOGGLE_NAME }));
+    expect(setShowNewMap).toHaveBeenCalledWith(false);
+  });
+
+  it('is offered only on maps that can be drawn', () => {
+    (usePageParams as Mock).mockReturnValue(
+      createMockUsePageParams({ entType: EntityType.Keyboard }),
+    );
+    render(<ViewMap />);
+    expect(screen.queryByRole('checkbox', { name: TOGGLE_NAME })).not.toBeInTheDocument();
+  });
+});
+
+// One stored setting shared by the toggle and the map, as PageParamsProvider does in the app.
+function StoredParamsProvider({ children }: React.PropsWithChildren) {
+  const value = {
+    ...createMockUsePageParams({ entType: EntityType.Language }),
+    ...useLocalStorageParams(),
+  };
+  return <PageParamsContext.Provider value={value}>{children}</PageParamsContext.Provider>;
+}
+
+// The real stored setting, with private browsing blocking localStorage.
+describe('ViewMap beta toggle with storage blocked', () => {
+  beforeEach(() => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    (usePageParams as Mock).mockImplementation(() => useContext(PageParamsContext));
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it('starts on the old map and switches for the session', () => {
+    render(
+      <StoredParamsProvider>
+        <ViewMap />
+      </StoredParamsProvider>,
+    );
+    expect(screen.getByText('old map')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: TOGGLE_NAME }));
+    expect(screen.getByText(/new map of/)).toBeInTheDocument();
+  });
+});
