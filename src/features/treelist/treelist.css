@@ -46,7 +46,7 @@ ul.TreeListBranch::before {
 }
 
 .TreeListExpandBranch {
-  color: var(--color-text-on-color);
+  color: var(--color-primary-foreground);
   background-color: var(--color-branch);
 }
 
@@ -59,7 +59,7 @@ ul.TreeListBranch::before {
 }
 
 .TreeListExpandBranch:hover {
-  background-color: var(--color-button-hover);
+  background-color: var(--color-primary-hover);
 }
 
 .TreeListPopulation {

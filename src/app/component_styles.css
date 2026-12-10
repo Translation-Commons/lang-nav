@@ -42,8 +42,8 @@ button:not([data-slot]),
   font-family: inherit;
   cursor: pointer;
   transition: border-color 0.25s;
-  color: var(--color-text);
-  background-color: var(--color-button-secondary);
+  color: var(--color-foreground);
+  background-color: var(--color-secondary);
 }
 
 .button-inline-icon {
@@ -59,43 +59,43 @@ button.flat {
 
 button.primary:not([data-slot]),
 .option.primary {
-  color: var(--color-text-on-color);
-  background-color: var(--color-button-primary);
+  color: var(--color-primary-foreground);
+  background-color: var(--color-primary);
 }
 
 button:not([data-slot]):hover,
 .primary:hover,
 .option:hover {
-  color: var(--color-text-on-color);
-  background: var(--color-button-hover);
+  color: var(--color-primary-foreground);
+  background: var(--color-primary-hover);
 }
 
 button:not([data-slot]):focus,
 .option:focus,
 .ButtonFocused {
-  color: var(--color-text-on-color);
-  border-color: var(--color-button-hover);
-  background: var(--color-button-hover);
+  color: var(--color-primary-foreground);
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 code {
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
   border-radius: 0.25em;
   padding: 0.25em;
 }
 
 .highlighted {
-  background: var(--color-text-highlight);
+  background: var(--color-highlight);
 }
 
 button:hover .highlighted,
 .option:hover .highlighted {
-  color: var(--color-text);
+  color: var(--color-foreground);
 }
 
 .subtitle {
   font-size: 0.6em;
-  color: var(--color-text-secondary);
+  color: var(--color-muted-foreground);
   margin-top: 0px;
   font-style: italic;
 }
@@ -113,7 +113,7 @@ div h3:first-child {
 
 .collapsible-report > summary {
   width: 100%;
-  background-color: var(--color-button-secondary);
+  background-color: var(--color-secondary);
   padding: 0.5em;
   border-radius: 0.5em;
   cursor: pointer;
@@ -124,7 +124,7 @@ div h3:first-child {
 
 .hoverableText {
   background-color: transparent;
-  text-decoration: underline dotted var(--color-text-secondary);
+  text-decoration: underline dotted var(--color-muted-foreground);
   cursor: pointer;
   border-radius: 0.5em;
   padding: 0 0.25em;
@@ -132,9 +132,9 @@ div h3:first-child {
 }
 
 .hoverableText:hover {
-  color: var(--color-button-primary);
+  color: var(--color-primary);
 }
 
 tbody tr:hover {
-  background-color: var(--color-background-hover);
+  background-color: var(--color-accent-subtle);
 }

@@ -40,7 +40,7 @@ const DecoderRow: React.FC<{ input: string }> = ({ input }) => {
     return (
       <tr>
         <td colSpan={2}>
-          <div className="flex items-center gap-1 text-(--color-text-secondary) italic">
+          <div className="flex items-center gap-1 text-(--color-muted-foreground) italic">
             <TriangleAlertIcon display="inline-block" size="1em" /> <strong>{input}</strong> not
             found
           </div>
@@ -61,7 +61,7 @@ const DecoderRow: React.FC<{ input: string }> = ({ input }) => {
             </HoverableEntity>
           )
         ) : (
-          <div className="flex items-center gap-1 text-(--color-text-secondary) italic">
+          <div className="flex items-center gap-1 text-(--color-muted-foreground) italic">
             <TriangleAlertIcon display="inline-block" size="1em" /> <strong>{input}</strong> not
             found
           </div>

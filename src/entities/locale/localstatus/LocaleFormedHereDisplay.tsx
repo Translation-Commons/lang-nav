@@ -15,7 +15,7 @@ const LocaleFormedHereDisplay = ({ loc }: { loc: LocaleData }) => {
     <Hoverable
       hoverContent={getLangFormedHereDescription(langFormedHere)}
       style={{
-        color: !langFormedHere ? 'var(--color-text)' : undefined,
+        color: !langFormedHere ? 'var(--color-foreground)' : undefined,
       }}
     >
       {langFormedHere ? 'Formed here' : 'From abroad'}

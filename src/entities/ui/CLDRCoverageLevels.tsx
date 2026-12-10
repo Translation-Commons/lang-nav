@@ -44,7 +44,7 @@ export function getCoverageLevelName(coverageLevel: CLDRCoverageLevel): string {
 export function getCLDRCoverageColor(coverageLevel: CLDRCoverageLevel): string {
   switch (coverageLevel) {
     case CLDRCoverageLevel.Unknown:
-      return 'var(--color-text-secondary)';
+      return 'var(--color-muted-foreground)';
     case CLDRCoverageLevel.Core:
       return 'var(--color-orange)';
     case CLDRCoverageLevel.Basic:

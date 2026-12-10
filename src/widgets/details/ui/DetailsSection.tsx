@@ -46,7 +46,7 @@ const DetailsSection: React.FC<PropsWithChildren<Props>> = ({
   }, [hash, anchorID]);
 
   return (
-    <div className="flex flex-col mb-4 h-full box-border border border-(--color-button-secondary) rounded-xl text-left">
+    <div className="flex flex-col mb-4 h-full box-border border border-(--color-secondary) rounded-xl text-left">
       <div
         role="heading"
         className={

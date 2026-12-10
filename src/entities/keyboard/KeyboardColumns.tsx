@@ -43,7 +43,7 @@ function getKeyboardColumns(): TableColumn<KeyboardData>[] {
           ent={ent.inputWritingSystem}
           style={
             ent.inputScriptCode === ent.outputScriptCode
-              ? { color: 'var(--color-text)' }
+              ? { color: 'var(--color-foreground)' }
               : undefined
           }
         />
@@ -58,7 +58,7 @@ function getKeyboardColumns(): TableColumn<KeyboardData>[] {
           ent={ent.outputWritingSystem}
           style={
             ent.inputScriptCode === ent.outputScriptCode
-              ? { color: 'var(--color-text)' }
+              ? { color: 'var(--color-foreground)' }
               : undefined
           }
         />
