@@ -1,10 +1,12 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import useEntities from '@features/data/context/useEntities';
 import usePageParams from '@features/params/usePageParams';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
 import { EntityData } from '@entities/types/EntityTypes';
+
+import { useWhyDidYouUpdate } from '@shared/hooks/useWhyDidYouUpdate';
 
 import Field from '../fields/Field';
 import useFilterBySubstring from '../search/useFilterBySubstring';
@@ -40,8 +42,21 @@ const useFilteredEntities = <T extends EntityData>({
   allEntities: T[];
   isPending: boolean;
 } => {
-  // Implementation of filtering logic goes here
   const pageEntities = useEntities() as T[]; // Get all entities of the relevant type from context
+  // const allEntities = inputEnts ?? pageEntities;
+  const [allEntities, setAllEntities] = useState<T[]>(inputEnts ?? pageEntities);
+  // Keep allEntities stable if inputEnts or pageEntities change.
+  useMemo(() => {
+    // setAllEntities;
+    setAllEntities((prev) => {
+      const next = inputEnts ?? pageEntities;
+      if (prev.length !== next.length || !prev.every((ent, idx) => ent.ID === next[idx].ID)) {
+        return next;
+      }
+      return prev;
+    });
+  }, [inputEnts, pageEntities]);
+
   const { pinned } = usePageParams();
   // TODO use useFilters for all of these
   const filters = useFilters();
@@ -55,8 +70,9 @@ const useFilteredEntities = <T extends EntityData>({
     : alwaysTrueFilter;
   const filterByDigitalSupport = filters[Field.DigitalSupport];
   const filterByCLDRCoverage = filters[Field.CLDRCoverage];
+
   const sortFunction = useSortFunction();
-  const allEntities = inputEnts ?? pageEntities;
+
   const filterFunction = useCallback(
     (ent: T) =>
       // Pinned entities always remain visible regardless of the active filters.
@@ -89,6 +105,15 @@ const useFilteredEntities = <T extends EntityData>({
     items: allEntities,
     predicate: filterFunction,
     compare: sortFunction,
+  });
+  useWhyDidYouUpdate('useFilteredEntities', {
+    useScope,
+    useSubstring,
+    useConnections,
+    useVitality,
+    usePopulation,
+    useLanguageSource,
+    inputEnts,
   });
 
   return { filteredEntities, allEntities, isPending };

@@ -4,6 +4,7 @@ import HoverCardProvider from '@features/layers/hovercard/HoverCardProvider';
 
 import { PageParamsContext, PageParamsContextState } from './PageParamsContext';
 import { PageParams } from './PageParamTypes';
+import { useStableParamArrays } from './StableParamArrays';
 import usePageParams from './usePageParams';
 
 /**
@@ -17,6 +18,7 @@ const LocalParamsProvider: React.FC<{
 }> = ({ children, overrides }) => {
   const globalParams = usePageParams();
   const [localParams, setLocalParams] = useState<Partial<PageParams>>({});
+  const getNextParamArrays = useStableParamArrays();
 
   // Instead of mutating the global page's parameters, have mutations in this context just override a local layer
   const updateLocalParams = useCallback(
@@ -39,10 +41,16 @@ const LocalParamsProvider: React.FC<{
   );
 
   const providerValue: PageParamsContextState = useMemo(() => {
+    const paramArrays = getNextParamArrays(
+      { ...globalParams, ...overrides },
+      { ...globalParams, ...overrides, ...localParams },
+    );
+
     return {
       ...globalParams,
       ...overrides,
       ...localParams,
+      ...paramArrays, // Include stable param arrays so it doesn't recreate arrays unnecessarily
       updatePageParams: updateLocalParams,
       paramsLevel: 'local',
     };
