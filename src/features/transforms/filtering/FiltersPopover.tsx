@@ -4,12 +4,14 @@ import React from 'react';
 import { useDataVizParams } from '@features/params/DataVizParamsProvider';
 import usePageParams from '@features/params/usePageParams';
 
+import { EntityData } from '@entities/types/EntityTypes';
+
 import { Badge } from '@shared/ui/badge';
 import { Button } from '@shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 import { Toggle } from '@shared/ui/toggle';
 
-import { getFilterFields, isFieldApplicable } from '../fields/FieldApplicability';
+import { FilterField, getFilterFields, isFieldApplicable } from '../fields/FieldApplicability';
 import TransformEnum from '../TransformEnum';
 
 import FilterBreakdown from './FilterBreakdown';
@@ -19,17 +21,26 @@ import useFilteredEntities from './useFilteredEntities';
 type Props = {
   label?: string;
   enableShowInSidebarButton?: boolean;
+  /** Entities to count from, if not the page's own. */
+  ents?: EntityData[];
+  /** Filters this view doesn't use. */
+  hiddenFields?: FilterField[];
 };
 
 const FiltersPopover: React.FC<Props> = ({
   label = 'filters',
   enableShowInSidebarButton = true,
+  ents,
+  hiddenFields,
 }) => {
   const params = usePageParams();
   const { allEntities } = useFilteredEntities({});
   const { isFilterPanelOpen, toggleFilterPanel } = useDataVizParams();
   const activeFilters = getFilterFields().filter(
-    (f) => isFilterActive(f, params) && isFieldApplicable(f, TransformEnum.Filter, params.entType),
+    (f) =>
+      !hiddenFields?.includes(f) &&
+      isFilterActive(f, params) &&
+      isFieldApplicable(f, TransformEnum.Filter, params.entType),
   );
 
   return (
@@ -52,7 +63,7 @@ const FiltersPopover: React.FC<Props> = ({
             show in sidebar
           </Toggle>
         )}
-        <FilterBreakdown ents={allEntities} />
+        <FilterBreakdown ents={ents ?? allEntities} hiddenFields={hiddenFields} />
       </PopoverContent>
     </Popover>
   );
