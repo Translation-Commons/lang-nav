@@ -51,7 +51,7 @@ describe('ColorPopupCard on the map', () => {
     expectColourOptions();
   });
 
-  // The details panel's map shows outside the map view.
+  // The card list panel's map shows outside the map view.
   it('shows outside the map view', () => {
     renderColorCard(View.Reports, Field.None, false);
     expect(screen.getByRole('button', { name: 'Color by' })).toBeInTheDocument();

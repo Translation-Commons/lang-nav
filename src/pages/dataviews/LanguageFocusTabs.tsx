@@ -8,16 +8,17 @@ import { getParamsForLanguageFocus, LanguageFocus } from '@features/params/Langu
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
+import { getEndangermentLabel } from '@entities/language/vitality/VitalityStrings';
 import { EntityType } from '@entities/types/EntityTypes';
+import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import { partition } from '@shared/lib/setUtils';
 import { Button } from '@shared/ui/button';
-import Deemphasized from '@shared/ui/Deemphasized';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card';
 
-import { getModalityLabel } from '@strings/LanguageModalityStrings';
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
+import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 
 const ITEM_LIMIT = 4;
 
@@ -27,11 +28,6 @@ const LanguageFocusTabs: React.FC = () => {
 
   if (![EntityType.Language, EntityType.Locale].includes(entType)) return;
 
-  const options = Object.values(LanguageFocus).map((focus) => ({
-    description: <Description focus={focus} />,
-    label: focus,
-    urlParams: getParamsForLanguageFocus(focus),
-  }));
   const paramsByFocus = Object.values(LanguageFocus).reduce(
     (acc, focus) => {
       acc[focus] = getParamsForLanguageFocus(focus);
@@ -39,6 +35,11 @@ const LanguageFocusTabs: React.FC = () => {
     },
     {} as Record<LanguageFocus, Partial<PageParams>>,
   );
+  const options = Object.values(LanguageFocus).map((focus) => ({
+    description: <Description focus={focus} />,
+    label: focus,
+    urlParams: paramsByFocus[focus],
+  }));
 
   const countShown = options.slice(0, ITEM_LIMIT - 1).some((o) => getIsActive(o.urlParams))
     ? ITEM_LIMIT
@@ -52,16 +53,9 @@ const LanguageFocusTabs: React.FC = () => {
 
   return (
     <div className="flex flex-row gap-2 items-center text-xs ml-4">
-      <div className="">Language Focus:</div>
+      <div className="">Filter presets:</div>
       {visibleOptions.map((focus) => (
-        <InternalLinkButton
-          key={focus}
-          params={getParamsForLanguageFocus(focus)}
-          variant={getIsActive(paramsByFocus[focus]) ? 'active' : 'outline'}
-          showWindowIcon={false}
-        >
-          {focus}
-        </InternalLinkButton>
+        <LanguageFocusButton key={focus} focus={focus} params={paramsByFocus[focus]} />
       ))}
       <HoverCard>
         <HoverCardTrigger delay={100}>
@@ -73,14 +67,12 @@ const LanguageFocusTabs: React.FC = () => {
           <div className="flex flex-col gap-1 items-start">
             <div>other presets...</div>
             {hiddenOptions.map((focus) => (
-              <InternalLinkButton
-                params={getParamsForLanguageFocus(focus)}
+              <LanguageFocusButton
                 key={focus}
-                variant="ghost"
-                showWindowIcon={false}
-              >
-                {focus}
-              </InternalLinkButton>
+                focus={focus}
+                params={paramsByFocus[focus]}
+                side="right"
+              />
             ))}
           </div>
         </HoverCardContent>
@@ -89,17 +81,47 @@ const LanguageFocusTabs: React.FC = () => {
   );
 };
 
-function getExtraExplanation(focus: LanguageFocus): string {
+type LanguageFocusButtonProps = {
+  focus: LanguageFocus;
+  params: Partial<PageParams>;
+  side?: 'bottom' | 'right';
+};
+
+const LanguageFocusButton = ({ focus, params, side = 'bottom' }: LanguageFocusButtonProps) => {
+  const getIsActive = useAreParamsCurrent();
+
+  return (
+    <HoverCard key={focus}>
+      <HoverCardTrigger delay={300}>
+        <InternalLinkButton
+          key={focus}
+          params={params}
+          variant={getIsActive(params) ? 'active' : 'outline'}
+          showWindowIcon={false}
+          keepOldParams={false}
+        >
+          {focus}
+        </InternalLinkButton>
+      </HoverCardTrigger>
+      <HoverCardContent className="w-fit max-w-80" side={side}>
+        <Description focus={focus} />
+      </HoverCardContent>
+    </HoverCard>
+  );
+};
+
+function getFocusDescription(focus: LanguageFocus): string {
   switch (focus) {
-    case LanguageFocus.SpokenLanguages:
-      return 'Note LangNav does not yet have annotations for all spoken languages.';
-    case LanguageFocus.WrittenLanguages:
-      return 'Note LangNav does not yet have annotations for all written languages.';
+    case LanguageFocus.Everyday:
+      return 'Show languages used for everyday communication. These all have native speakers or signers. This does not include macrolanguages, because they are collections of multiple related languages that have larger differences in comprehension in a spoken context.';
+    case LanguageFocus.Formal:
+      return 'Show languages that people use in school, work, government, and religious contexts. These often have a high rate of literacy and many people may not natively speak them but code switch to these languages to in these environments.';
     case LanguageFocus.DigitizedLanguages:
-      return 'The table view will also show digital support & CLDR columns by default. Language codes shown will be in the CLDR format which is slightly different than the ISO definitions. For instance, `zh` will represent "Mandarin" not "Chinese" (in general) and `ms` will represent "Malay" not "Malayic" (including Indonesian).';
+      return 'Show the languages that are well-supported on Digital platforms, at least they have CLDR support.';
+    case LanguageFocus.AtRiskLanguages:
+      return 'Show languages that (according to UNESCO) are at risk of falling out of use, particularly when generational transmission is diminished due to factors pushing people to use other languages.';
     case LanguageFocus.AllLanguages:
     case LanguageFocus.AllLanguoids:
-    case LanguageFocus.Glottolog:
     case LanguageFocus.Dialects:
       return '';
     default:
@@ -108,27 +130,23 @@ function getExtraExplanation(focus: LanguageFocus): string {
 }
 
 function Description({ focus }: { focus: LanguageFocus }) {
-  const pageParams = usePageParams();
   const urlParams = getParamsForLanguageFocus(focus);
-  const { modalityFilter, languageScopes, languageSource, populationFocus } = urlParams;
+  const {
+    languageScopes,
+    languageSource,
+    populationFocus,
+    languageUses,
+    endangermentFilter,
+    cldrCoverage,
+  } = urlParams;
+  const description = getFocusDescription(focus);
   return (
     <>
-      Limit the languages and language-like categories shown on the page to:
-      {modalityFilter != null && (
+      {description ? <div>{description}</div> : null}
+      {languageUses != null && (
         <div>
-          <strong>Medium of Use</strong>:{' '}
-          {modalityFilter.length ? (
-            <>
-              {(modalityFilter ?? pageParams.modalityFilter).map(getModalityLabel).join(', ')}
-              <Deemphasized>
-                {' '}
-                (note: this filter is not configured for most languages with a population less than
-                1 million)
-              </Deemphasized>
-            </>
-          ) : (
-            'Any'
-          )}
+          <strong>Language Uses</strong>:{' '}
+          {languageUses.length ? languageUses.map(getLanguageUseLabel).join(', ') : 'Any'}
         </div>
       )}
       {languageScopes != null && (
@@ -147,7 +165,27 @@ function Description({ focus }: { focus: LanguageFocus }) {
           <strong>Compute population focusing on people</strong>: {populationFocus}
         </div>
       )}
-      <div>{getExtraExplanation(focus)}</div>
+      {endangermentFilter != null && (
+        <div>
+          <strong>Endangerment (UNESCO)</strong>:{' '}
+          {endangermentFilter.length
+            ? endangermentFilter.map(getEndangermentLabel).join(', ')
+            : 'Any'}
+        </div>
+      )}
+      {cldrCoverage != null && (
+        <div>
+          <strong>CLDR Coverage</strong>:{' '}
+          {cldrCoverage.length ? cldrCoverage.map(getCoverageLevelName).join(', ') : 'Any'}
+        </div>
+      )}
+      {focus === LanguageFocus.DigitizedLanguages && (
+        <div>
+          You also may want to switch the language codes to the BCP-47 format that prefers 2-letter
+          language codes (e.g., `en` for English, `fr` for French rather than `eng` and `fra`
+          respectively). See the setting in the gear icon at the top right of the page.
+        </div>
+      )}
     </>
   );
 }

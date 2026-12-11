@@ -24,16 +24,19 @@ describe('IntroTaskCarousel', () => {
       ['Browse Languages', '/explore'],
       [
         'Explore Regions',
-        '/explore?languageScopes=3&modalityFilter=2,1,0,3&populationFocus=speaking&entType=Locale&territoryFilter=India+[IN]',
+        '/explore?languageScopes=3&languageUses=7,6,5,0&populationFocus=speaking&entType=Locale&territoryFilter=India+[IN]',
       ],
-      ['View Digital Support', '/explore?languageSource=CLDR&populationFocus=writing&view=Chart'],
+      [
+        'View Digital Support',
+        '/explore?languageSource=CLDR&populationFocus=writing&cldrCoverage=4,3,2&fieldFocus=CLDR+Coverage&view=Chart',
+      ],
       [
         'Browse Writing Systems',
-        '/explore?languageSource=ISO&modalityFilter=-2,-1,0&populationFocus=writing&entType=Writing+System',
+        '/explore?languageSource=ISO&languageUses=7,6,3&populationFocus=writing&entType=Writing+System',
       ],
       [
         'Find Supported Languages',
-        '/explore?languageSource=CLDR&populationFocus=writing&entType=Locale&view=Table',
+        '/explore?languageSource=CLDR&populationFocus=writing&cldrCoverage=4,3,2&fieldFocus=CLDR+Coverage&entType=Locale&view=Table',
       ],
       ['Explore Language Families', '/explore?languageScopes=[]&view=Hierarchy'],
     ]);
