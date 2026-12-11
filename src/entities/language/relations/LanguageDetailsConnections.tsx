@@ -3,7 +3,6 @@ import React from 'react';
 import DetailsField from '@widgets/details/ui/DetailsField';
 import DetailsSection from '@widgets/details/ui/DetailsSection';
 
-import { useDataContext } from '@features/data/context/useDataContext';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 
 import CommaSeparated from '@shared/ui/CommaSeparated';
@@ -11,17 +10,7 @@ import CommaSeparated from '@shared/ui/CommaSeparated';
 import type { LanguageData } from '../LanguageTypes';
 
 const LanguageDetailsConnections: React.FC<{ lang: LanguageData }> = ({ lang }) => {
-  const { getCLDRLanguage } = useDataContext();
   const { ISO, Glottolog, variants, equivalentVariant } = lang;
-  const relatedLanguages = (lang.CLDR.languageMatch ?? [])
-    .map((match) => ({
-      match,
-      relatedLanguage: getCLDRLanguage(match.supported),
-    }))
-    .filter(
-      (entry): entry is { match: (typeof entry)['match']; relatedLanguage: LanguageData } =>
-        entry.relatedLanguage != null,
-    );
 
   return (
     <DetailsSection startCollapsed={true} title="Connections">
@@ -45,17 +34,6 @@ const LanguageDetailsConnections: React.FC<{ lang: LanguageData }> = ({ lang }) 
           <CommaSeparated>
             {variants.map((v) => (
               <HoverableEntityName key={v.ID} ent={v} labelSource="name and code" />
-            ))}
-          </CommaSeparated>
-        </DetailsField>
-      )}
-      {relatedLanguages.length > 0 && (
-        <DetailsField title="Related Languages (CLDR)">
-          <CommaSeparated>
-            {relatedLanguages.map(({ match, relatedLanguage }) => (
-              <span key={match.desired + ':' + match.supported + ':' + match.distance}>
-                <HoverableEntityName ent={relatedLanguage} /> ({match.distance} CLDR)
-              </span>
             ))}
           </CommaSeparated>
         </DetailsField>
