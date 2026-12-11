@@ -20,6 +20,8 @@ import useFilters from './useFilters';
 
 type FilterExplanationProps = {
   ents: EntityData[];
+  /** Filters to leave out of the list and the counts. */
+  hiddenFields?: FilterField[];
 };
 
 const filterOrder: FilterField[] = [
@@ -47,15 +49,19 @@ type FieldFilterCounts = {
   nFiltered: number;
 };
 
-const FilterBreakdown: React.FC<FilterExplanationProps> = ({ ents }) => {
+const FilterBreakdown: React.FC<FilterExplanationProps> = ({ ents, hiddenFields }) => {
   const params = usePageParams();
   const filterBy = useFilters();
   const nOverall = ents.length;
   const [showPotentialFilters, setShowPotentialFilters] = React.useState(false);
 
+  const fields = useMemo(
+    () => (hiddenFields ? filterOrder.filter((f) => !hiddenFields.includes(f)) : filterOrder),
+    [hiddenFields],
+  );
   const filterCounts = useMemo(
     () =>
-      filterOrder.reduce(
+      fields.reduce(
         ({ ents, counts }, field) => {
           const filtered = ents.filter(filterBy[field]);
           const nPassed = filtered.length;
@@ -65,12 +71,12 @@ const FilterBreakdown: React.FC<FilterExplanationProps> = ({ ents }) => {
         },
         { ents, counts: {} as Record<FilterField, FieldFilterCounts> },
       ).counts,
-    [ents, filterBy],
+    [ents, filterBy, fields],
   );
   const entType = useMemo(() => ents[0]?.type ?? params.entType, [ents, params.entType]);
 
   const [activeFilters, potentialFilters] = partition(
-    filterOrder.filter((field) => isFieldApplicable(field, TransformEnum.Filter, entType)),
+    fields.filter((field) => isFieldApplicable(field, TransformEnum.Filter, entType)),
     (field) => isFilterActive(field, params),
   );
 

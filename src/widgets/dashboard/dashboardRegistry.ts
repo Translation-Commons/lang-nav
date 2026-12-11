@@ -8,6 +8,8 @@ export type DashboardEntry = {
   description: string;
   /** Missing for planned dashboards, which show as "Soon". */
   component?: React.LazyExoticComponent<React.ComponentType>;
+  /** Sections the sidebar can jump to; `id` is the element id on the page. */
+  sections?: { id: string; title: string }[];
 };
 
 export type DashboardDomain = {
@@ -30,6 +32,7 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
         description:
           'How many languages each tool supports, and how many speakers those languages have.',
         component: React.lazy(() => import('./digitalReach/DigitalReachStory')),
+        sections: [{ id: 'who-is-left-out', title: 'Who is left out' }],
       },
     ],
   },

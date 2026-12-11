@@ -1,12 +1,19 @@
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ChevronDownIcon } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import { LangNavPageName } from '@app/PageRoutes';
 
+import LoadingStage from '@features/data/context/LoadingStage';
 import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
+import { useDataContext } from '@features/data/context/useDataContext';
+import useEntities from '@features/data/context/useEntities';
 import InternalLink from '@features/params/InternalLink';
 import usePageParams from '@features/params/usePageParams';
+import Field from '@features/transforms/fields/Field';
+import { FilterField } from '@features/transforms/fields/FieldApplicability';
+import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
+import useFilters from '@features/transforms/filtering/useFilters';
 
 import { LanguageData } from '@entities/language/LanguageTypes';
 import {
@@ -14,9 +21,17 @@ import {
   DigitalSupportFactor,
   DigitalSupportTier,
 } from '@entities/tech/digitalSupport/DigitalSupportTypes';
+import { EntityType } from '@entities/types/EntityTypes';
 
 import { useMediaQuery } from '@shared/hooks/useMediaQuery';
 import { cn } from '@shared/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@shared/ui/dropdown-menu';
 
 import { getDigitalSupportTierLabel } from '@strings/DigitalSupportStrings';
 
@@ -25,11 +40,17 @@ import {
   CoverageData,
   CoverageMode,
   CoverageRow,
+  getCoverageLanguages,
   getUnsupportedSummary,
+  SupportThreshold,
+  ToolGroup,
   UnsupportedSummary,
 } from './coverageData';
 import { formatCount, formatShare, formatSpeakers } from './coverageFormat';
 import CoverageStripChart from './CoverageStripChart';
+
+/** Anchor for the "Who is left out" section, also linked from the sidebar. */
+export const LEFT_OUT_SECTION_ID = 'who-is-left-out';
 
 const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityDetailsDrawer'));
 
@@ -53,21 +74,57 @@ type StoryStep = {
   body: React.ReactNode;
 };
 
+/** Scope is fixed to languages and macrolanguages; this page has no name search. */
+const HIDDEN_FILTERS: FilterField[] = [Field.LanguageScope, Field.Name];
+
 /** Scroll story over the coverage chart, then the languages with no support. */
 const DigitalReachStory: React.FC = () => {
+  const { loadingStage } = useDataContext();
+  const languages = useEntities(EntityType.Language) as LanguageData[];
+  const isLoaded = loadingStage >= LoadingStage.AlgorithmsFinished;
+  // Populations are filled in place while loading, so take a fresh copy each time loading
+  // finishes. Keep showing the last copy while a data source change reloads.
+  const [snapshot, setSnapshot] = useState<LanguageData[] | null>(null);
+  useEffect(() => {
+    if (isLoaded) setSnapshot([...languages]);
+  }, [languages, isLoaded]);
+  // Picked before filters, so filters can't change which languages are counted or who
+  // inherits a macrolanguage's support.
+  const coverage = useMemo(() => getCoverageLanguages(snapshot ?? []), [snapshot]);
+  // The scope filter is replaced by getCoverageLanguages, so apply the rest of it here.
+  const filters = useFilters();
+  const byModality = filters[Field.Modality];
+  const byLanguageUse = filters[Field.LanguageUse];
+  const inputEnts = useMemo(
+    () => coverage.langs.filter((lang) => byModality(lang) && byLanguageUse(lang)),
+    [coverage, byModality, byLanguageUse],
+  );
   const { filteredEntities, isPending } = useFilteredEntities<LanguageData>({
+    useScope: false,
     useSubstring: false,
+    inputEnts,
   });
-  const data = useMemo(() => computeCoverageData(filteredEntities), [filteredEntities]);
+  const data = useMemo(
+    () => computeCoverageData(filteredEntities, coverage),
+    [filteredEntities, coverage],
+  );
   const unsupported = useMemo(() => getUnsupportedSummary(data), [data]);
+  const filtersPopover = (
+    <FiltersPopover
+      label="Language filters"
+      enableShowInSidebarButton={false}
+      ents={coverage.langs}
+      hiddenFields={HIDDEN_FILTERS}
+    />
+  );
 
   if (data.languages.length === 0) {
-    if (isPending || filteredEntities.length === 0) return <LoadingStageDisplay />;
-    // URL filters matched nothing.
+    if (snapshot == null || isPending) return <LoadingStageDisplay />;
     return (
-      <p className="py-12 text-base text-muted-foreground">
-        No languages match the current filters. Clear them on the Explore page to see this chart.
-      </p>
+      <div className="flex flex-col items-start gap-4 py-12">
+        <p className="text-base text-muted-foreground">No languages match these filters.</p>
+        {filtersPopover}
+      </div>
     );
   }
 
@@ -79,8 +136,13 @@ const DigitalReachStory: React.FC = () => {
   return (
     <article className="flex flex-col gap-20 pb-20">
       <h1 className="sr-only">Coverage vs reach</h1>
-      <ScrollStory data={data} lead={lead} unsupported={unsupported} />
-      <LeftOut data={data} unsupported={unsupported} />
+      <ScrollStory
+        data={data}
+        lead={lead}
+        unsupported={unsupported}
+        filtersPopover={filtersPopover}
+      />
+      <LeftOut data={data} />
       <StoryClosing />
       <EntityDetailsDrawer />
     </article>
@@ -198,7 +260,8 @@ const ScrollStory: React.FC<{
   data: CoverageData;
   lead: CoverageRow;
   unsupported: UnsupportedSummary;
-}> = ({ data, lead, unsupported }) => {
+  filtersPopover: React.ReactNode;
+}> = ({ data, lead, unsupported, filtersPopover }) => {
   const steps = useMemo(() => buildSteps(data, lead, unsupported), [data, lead, unsupported]);
   // -1 until the first step reaches the top.
   const [active, setActive] = useState(-1);
@@ -276,9 +339,10 @@ const ScrollStory: React.FC<{
             <ModeSwitch mode={mode} setMode={setManualMode} />
           </div>
           <CoverageStripChart data={data} mode={mode} highlightFactor={step.highlight} />
-          <div className="hidden flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground sm:flex">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+            {filtersPopover}
             {AllDigitalSupportTiers.map((tier) => (
-              <span key={tier} className="flex items-center gap-1.5">
+              <span key={tier} className="hidden items-center gap-1.5 sm:flex">
                 <i className={cn('inline-block size-2 rounded-full', TIER_DOT_CLASS[tier])} />
                 {getDigitalSupportTierLabel(tier)}
               </span>
@@ -349,50 +413,113 @@ const ModeSwitch: React.FC<{
   </div>
 );
 
-const LeftOut: React.FC<{ data: CoverageData; unsupported: UnsupportedSummary }> = ({
-  data,
-  unsupported,
-}) => {
+const THRESHOLD_OPTIONS: { value: SupportThreshold; label: string }[] = [
+  { value: 0, label: 'none' },
+  { value: 0.1, label: '<10%' },
+  { value: 0.25, label: '<25%' },
+  { value: 0.5, label: '<50%' },
+];
+
+const TOOL_GROUP_OPTIONS: { value: ToolGroup; label: string; noun: string }[] = [
+  { value: ToolGroup.All, label: 'All tools', noun: 'tools' },
+  { value: ToolGroup.Communication, label: 'Communication tools', noun: 'communication tools' },
+  { value: ToolGroup.Content, label: 'Content platforms', noun: 'content platforms' },
+  { value: ToolGroup.Interfaces, label: 'Interfaces', noun: 'interfaces' },
+  { value: ToolGroup.AI, label: 'AI tools', noun: 'AI tools' },
+];
+
+const LeftOut: React.FC<{ data: CoverageData }> = ({ data }) => {
   const { updatePageParams } = usePageParams();
-  if (unsupported.largest.length === 0) return null;
+  const [threshold, setThreshold] = useState<SupportThreshold>(0);
+  const [group, setGroup] = useState(ToolGroup.All);
+  const summary = useMemo(
+    () => getUnsupportedSummary(data, { group, threshold }),
+    [data, group, threshold],
+  );
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Opened from the sidebar link on another page.
+  useEffect(() => {
+    if (window.location.hash === `#${LEFT_OUT_SECTION_ID}`) sectionRef.current?.scrollIntoView();
+  }, []);
+
+  const noun = TOOL_GROUP_OPTIONS.find((o) => o.value === group)!.noun;
+  const { toolTotal, largest } = summary;
+  // Most tools a listed language can have.
+  const maxTools = threshold === 0 ? 0 : Math.ceil(threshold * toolTotal) - 1;
+  const isDefault = threshold === 0 && group === ToolGroup.All;
 
   return (
-    <section aria-labelledby="left-out-heading" className="flex flex-col gap-8 border-t pt-12">
-      <div className="flex max-w-[60ch] flex-col gap-3">
+    <section
+      ref={sectionRef}
+      id={LEFT_OUT_SECTION_ID}
+      aria-labelledby="left-out-heading"
+      className="flex scroll-mt-8 flex-col gap-8 border-t pt-12"
+    >
+      <div className="flex max-w-3xl flex-col gap-3">
         <div className="text-xs tracking-wide text-muted-foreground uppercase">Who is left out</div>
         <h2 id="left-out-heading" className="text-3xl/tight font-semibold">
-          {formatCount(unsupported.languageCount)} languages have none of these tools.
+          <span className="tabular-nums">{formatCount(summary.languageCount)}</span> languages are
+          supported by{' '}
+          <InlineChoice
+            label="How much support"
+            value={threshold}
+            options={THRESHOLD_OPTIONS}
+            onChange={setThreshold}
+          />{' '}
+          of the tracked{' '}
+          <InlineChoice
+            label="Which tools"
+            value={group}
+            options={TOOL_GROUP_OPTIONS}
+            onChange={setGroup}
+            display={noun}
+          />
         </h2>
-        <p className="text-base/relaxed text-muted-foreground">
-          No keyboard, translation tool, operating system, documentation or AI model on this list
-          supports them. Some of them are not that small. The largest,{' '}
-          <strong className="text-foreground">{unsupported.largest[0].lang.nameDisplay}</strong>,
-          has {formatSpeakers(unsupported.largest[0].pop)} speakers.
+        <p className="max-w-[60ch] text-base/relaxed text-muted-foreground">
+          {isDefault
+            ? 'No keyboard, translation tool, operating system, documentation or AI model on this list supports them.'
+            : toolTotal === 1
+              ? `The only ${noun.replace(/s$/, '')} on this list does not support them.`
+              : maxTools === 0
+                ? `None of the ${toolTotal} ${noun} on this list supports them.`
+                : `Each has at most ${maxTools} of the ${toolTotal} ${noun} on this list.`}
+          {largest.length > 0 && (
+            <>
+              {' '}
+              The largest,{' '}
+              <strong className="text-foreground">{largest[0].lang.nameDisplay}</strong>, has{' '}
+              {formatSpeakers(largest[0].pop)} speakers.
+            </>
+          )}
         </p>
       </div>
-      <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-        {unsupported.largest.map(({ lang, pop }, i) => (
-          <li key={lang.ID} className="border-t py-4">
-            <button
-              type="button"
-              data-slot="story-button"
-              onClick={() => updatePageParams({ entID: lang.ID })}
-              className="group flex w-full cursor-pointer flex-col items-start gap-1 text-left"
-            >
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="text-lg/snug font-semibold group-hover:underline">
-                {lang.nameDisplay}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {lang.codeDisplay} ·{' '}
-                {pop > 0 ? `${formatSpeakers(pop)} speakers` : 'Speakers unknown'}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      {largest.length > 0 && (
+        <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          {largest.map(({ lang, pop, toolCount }, i) => (
+            <li key={lang.ID} className="border-t py-4">
+              <button
+                type="button"
+                data-slot="story-button"
+                onClick={() => updatePageParams({ entID: lang.ID })}
+                className="group flex w-full cursor-pointer flex-col items-start gap-1 text-left"
+              >
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-lg/snug font-semibold group-hover:underline">
+                  {lang.nameDisplay}
+                </span>
+                <span className="text-sm text-muted-foreground">
+                  {lang.codeDisplay} ·{' '}
+                  {pop > 0 ? `${formatSpeakers(pop)} speakers` : 'Speakers unknown'}
+                  {maxTools > 0 && ` · ${toolCount} of ${toolTotal} tools`}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
       <p className="text-xs text-muted-foreground">
         Based on {formatCount(data.languages.length)} languages and {data.rows.length} technologies
         with yes/no availability data. Sign languages are left out, since these tools work with
@@ -403,6 +530,48 @@ const LeftOut: React.FC<{ data: CoverageData; unsupported: UnsupportedSummary }>
     </section>
   );
 };
+
+/** A dropdown that reads as a word inside a sentence. */
+function InlineChoice<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  display,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+  display?: string;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={label}
+        data-slot="story-button"
+        className="inline-flex cursor-pointer items-baseline gap-1 border-b-2 border-dashed border-muted-foreground/50 font-semibold transition-colors hover:border-foreground data-popup-open:border-foreground"
+      >
+        {display ?? options.find((o) => o.value === value)?.label}
+        <ChevronDownIcon className="size-5 self-center text-muted-foreground" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-auto min-w-44">
+        <DropdownMenuRadioGroup value={value} onValueChange={(v) => onChange(v as T)}>
+          {options.map((o) => (
+            <DropdownMenuRadioItem
+              key={o.value}
+              value={o.value}
+              closeOnClick
+              className="cursor-pointer"
+            >
+              {o.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 const StoryClosing: React.FC = () => (
   <section className="flex flex-col gap-3 border-t pt-12">

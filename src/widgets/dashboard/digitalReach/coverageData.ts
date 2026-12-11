@@ -68,22 +68,47 @@ export function getLanguagePopulation(lang: LanguageData): number {
   return lang.pop.overall ?? lang.pop.rough ?? 0;
 }
 
-/**
- * Drops sign languages, and macrolanguages whose members are also listed (to avoid counting
- * speakers twice). A dropped macrolanguage's support goes to its standard or largest member.
- */
-export function getCoverageLanguages(langs: LanguageData[]): {
+/** Families, dialects and other groupings would double count speakers. */
+const COVERAGE_SCOPES = new Set([LanguageScope.Language, LanguageScope.Macrolanguage]);
+
+export type CoverageLanguages = {
+  /** Languages the chart can show, before any filters. */
   langs: LanguageData[];
   /** Language ID -> macrolanguages it inherits support from. */
   inherited: Map<string, LanguageData[]>;
-} {
-  const spoken = langs.filter((lang) => lang.modality !== LanguageModality.Sign);
+};
+
+/** Members of a macrolanguage that are in `byId`, at any depth. */
+function getPresentMembers(macro: LanguageData, byId: Map<string, LanguageData>): LanguageData[] {
+  const members: LanguageData[] = [];
+  const seen = new Set([macro.ID]);
+  const stack = [...macro.childLanguages];
+  while (stack.length > 0) {
+    const child = stack.pop()!;
+    if (seen.has(child.ID)) continue;
+    seen.add(child.ID);
+    const present = byId.get(child.ID);
+    if (present) members.push(present);
+    stack.push(...child.childLanguages);
+  }
+  return members;
+}
+
+/**
+ * Keeps spoken languages and macrolanguages. Drops a macrolanguage when its members are also
+ * kept (to avoid counting speakers twice) and gives its support to its standard or largest
+ * member. Run this on the unfiltered list so filters can't change who inherits what.
+ */
+export function getCoverageLanguages(all: LanguageData[]): CoverageLanguages {
+  const spoken = all.filter(
+    (lang) => lang.modality !== LanguageModality.Sign && COVERAGE_SCOPES.has(lang.scope!),
+  );
   const byId = new Map(spoken.map((lang) => [lang.ID, lang]));
   const heirOf = new Map<string, string>();
 
   for (const macro of spoken) {
     if (macro.scope !== LanguageScope.Macrolanguage) continue;
-    const members = macro.childLanguages.filter((child) => byId.has(child.ID));
+    const members = getPresentMembers(macro, byId);
     if (members.length === 0) continue;
     const standard = macro.standardLanguage ? byId.get(macro.standardLanguage.ID) : undefined;
     const heir =
@@ -106,9 +131,18 @@ export function getCoverageLanguages(langs: LanguageData[]): {
   return { langs: spoken.filter((lang) => !heirOf.has(lang.ID)), inherited };
 }
 
-export function computeCoverageData(input: LanguageData[]): CoverageData {
-  const { langs, inherited } = getCoverageLanguages(input);
-  const languages = langs
+/**
+ * `input` may be a filtered list. Pass `coverage` from the unfiltered list so a filtered-out
+ * macrolanguage still passes its support on.
+ */
+export function computeCoverageData(
+  input: LanguageData[],
+  coverage: CoverageLanguages = getCoverageLanguages(input),
+): CoverageData {
+  const { inherited } = coverage;
+  const kept = new Set(coverage.langs);
+  const languages = input
+    .filter((lang) => kept.has(lang))
     .map((lang) => ({ lang, pop: getLanguagePopulation(lang) }))
     .sort((a, b) => b.pop - a.pop || a.lang.nameDisplay.localeCompare(b.lang.nameDisplay));
   const totalSpeakers = languages.reduce((sum, l) => sum + l.pop, 0);
@@ -138,21 +172,70 @@ export function computeCoverageData(input: LanguageData[]): CoverageData {
   return { languages, rows, totalSpeakers };
 }
 
+/** Which tools "Who is left out" counts. */
+export enum ToolGroup {
+  All = 'all',
+  Communication = 'communication',
+  Content = 'content',
+  Interfaces = 'interfaces',
+  AI = 'ai',
+}
+
+export function isRowInGroup(row: CoverageRow, group: ToolGroup): boolean {
+  switch (group) {
+    case ToolGroup.All:
+      return true;
+    case ToolGroup.Communication:
+      return row.tier === DigitalSupportTier.Communication;
+    case ToolGroup.Content:
+      return row.tier === DigitalSupportTier.Content;
+    case ToolGroup.Interfaces:
+      return row.tier === DigitalSupportTier.Interfaces;
+    case ToolGroup.AI:
+      return row.cat === DigitalSupportCategory.AIKnowledgeTools;
+  }
+}
+
+/** 0 means "no tools at all"; otherwise languages supported by under this share of the tools. */
+export type SupportThreshold = 0 | 0.1 | 0.25 | 0.5;
+
+export type UnsupportedLanguage = CoverageLanguage & {
+  /** How many of the group's tools support it. */
+  toolCount: number;
+};
+
 export type UnsupportedSummary = {
   languageCount: number;
   speakerCount: number;
-  /** The largest languages with none of the technologies, largest first. */
-  largest: CoverageLanguage[];
+  /** Tools in the group. */
+  toolTotal: number;
+  /** The largest matching languages, largest first. */
+  largest: UnsupportedLanguage[];
 };
 
-/** Languages that none of the charted technologies support. */
-export function getUnsupportedSummary(data: CoverageData, limit = 8): UnsupportedSummary {
-  const anySupport = new Uint8Array(data.languages.length);
-  data.rows.forEach((row) => row.supported.forEach((i) => (anySupport[i] = 1)));
-  const unsupported = data.languages.filter((_, i) => !anySupport[i]);
+/** Languages supported by none (or under a share) of the tools in a group. */
+export function getUnsupportedSummary(
+  data: CoverageData,
+  {
+    group = ToolGroup.All,
+    threshold = 0,
+    limit = 8,
+  }: { group?: ToolGroup; threshold?: SupportThreshold; limit?: number } = {},
+): UnsupportedSummary {
+  const rows = data.rows.filter((row) => isRowInGroup(row, group));
+  const counts = new Uint16Array(data.languages.length);
+  rows.forEach((row) => row.supported.forEach((i) => counts[i]++));
+  const matches = (count: number) =>
+    threshold === 0 ? count === 0 : count / (rows.length || 1) < threshold;
+
+  const unsupported: UnsupportedLanguage[] = [];
+  data.languages.forEach((l, i) => {
+    if (matches(counts[i])) unsupported.push({ ...l, toolCount: counts[i] });
+  });
   return {
     languageCount: unsupported.length,
     speakerCount: unsupported.reduce((sum, l) => sum + l.pop, 0),
+    toolTotal: rows.length,
     largest: unsupported.slice(0, limit),
   };
 }

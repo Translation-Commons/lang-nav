@@ -56,6 +56,15 @@ const DashboardNav: React.FC<Props> = ({ activeId }) => {
               {domain.dashboards.map((dashboard) => (
                 <li key={dashboard.id}>
                   <DashboardLink dashboard={dashboard} isActive={dashboard.id === activeId} />
+                  {dashboard.id === activeId && dashboard.sections && (
+                    <ul className="flex flex-col">
+                      {dashboard.sections.map((section) => (
+                        <li key={section.id}>
+                          <SectionLink id={section.id} title={section.title} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>
@@ -107,5 +116,21 @@ const DashboardLink: React.FC<{ dashboard: DashboardEntry; isActive: boolean }> 
     </Link>
   );
 };
+
+/** Jumps to a section of the open dashboard. */
+const SectionLink: React.FC<{ id: string; title: string }> = ({ id, title }) => (
+  <a
+    href={`#${id}`}
+    onClick={(e) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }}
+    className="block py-1 pr-2 pl-6 text-xs text-muted-foreground no-underline hover:text-foreground hover:no-underline"
+  >
+    {title}
+  </a>
+);
 
 export default DashboardSidebar;
