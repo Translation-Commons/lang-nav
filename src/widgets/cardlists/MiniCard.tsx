@@ -1,9 +1,6 @@
 import React, { useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
-
-import { getNewURLSearchParams } from '@features/params/getNewURLSearchParams';
+import usePageParams from '@features/params/usePageParams';
 import EntityFieldDisplay from '@features/transforms/fields/EntityFieldDisplay';
 import Field from '@features/transforms/fields/Field';
 import FieldIcon from '@features/transforms/fields/FieldIcon';
@@ -20,18 +17,11 @@ const MiniCard: React.FC<{ ent: EntityData; labelSource?: EntityNameLabelSource 
   labelSource,
 }) => {
   const fields = useActiveTransforms([Field.Name, Field.Code]);
+  const { updatePageParams } = usePageParams();
 
-  const [oldParams] = useSearchParams({});
-  const nav = useNavigate();
   const onClick = useCallback(
-    () =>
-      nav(
-        '/' +
-          LangNavPageName.Explore +
-          '?' +
-          getNewURLSearchParams(LangNavPageName.Explore, { entID: ent.ID }, oldParams),
-      ),
-    [nav, oldParams, ent.ID],
+    () => updatePageParams({ entID: ent.ID }),
+    [updatePageParams, ent.ID],
   );
   const showCode = !labelSource?.includes('code');
 

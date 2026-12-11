@@ -19,7 +19,7 @@ type Props = React.PropsWithChildren<{
   keepOldParams?: boolean;
   newWindow?: boolean;
   variant?: 'outline' | 'secondary' | 'default' | 'ghost' | 'active';
-  size?: 'sm' | 'default' | 'lg';
+  size?: 'sm' | 'default' | 'lg' | 'icon';
   showWindowIcon?: boolean;
 }>;
 

@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import MiniCardList from '@widgets/cardlists/MiniCardList';
 
 import EntityMap from '@features/map/EntityMap';
-import InternalLink from '@features/params/InternalLink';
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import LocalParamsProvider from '@features/params/LocalParamsProvider';
 import { PageParams, View } from '@features/params/PageParamTypes';
 import { ColorGradient } from '@features/transforms/coloring/ColorTypes';
@@ -72,9 +72,9 @@ const LanguageTerritories: React.FC<Props> = ({ lang, view }) => {
             <div>
               This map shows all territories with this language, colored by the percentage of the
               territory&apos;s population that uses it. Hover to see values.{' '}
-              <InternalLink className="inline" params={params}>
-                [See full map in explore panel]
-              </InternalLink>
+              <InternalLinkButton params={params} variant="secondary">
+                See the full map in the explore panel
+              </InternalLinkButton>
             </div>
             <EntityMap entities={locales} maxWidth={1000} />
           </>
