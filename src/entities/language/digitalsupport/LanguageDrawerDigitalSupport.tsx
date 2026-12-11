@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import { getDetailsSectionAnchorID } from '@widgets/details/ui/DetailsSection';
 import DrawerDetailsField from '@widgets/details/ui/DrawerDetailsField';
 import DrawerDetailsSection from '@widgets/details/ui/DrawerDetailsSection';
 
 import InternalLinkButton from '@features/params/InternalLinkButton';
-import { View } from '@features/params/PageParamTypes';
 
 import { getDigitalSupportScorecard } from '@entities/tech/digitalSupport/getDigitalSupportScorecard';
 import { EntityType } from '@entities/types/EntityTypes';
@@ -36,7 +37,8 @@ const LanguageDrawerDigitalSupport: React.FC<Props> = ({ lang }) => {
       ))}
       <div className="px-2 py-2">
         <InternalLinkButton
-          params={{ cmpID: lang.ID, entType: EntityType.Language, view: View.Details }}
+          page={LangNavPageName.Details}
+          params={{ cmpID: lang.ID, entType: EntityType.Language }}
           hash={getDetailsSectionAnchorID(DIGITAL_SUPPORT_SECTION_TITLE)}
           variant="ghost"
         >
