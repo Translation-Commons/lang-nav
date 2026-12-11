@@ -3,12 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
-import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
 import {
-  getTestLanguage,
   getTechSupport,
+  getTestLanguage,
   getWritingSystem,
 } from '@entities/tech/digitalSupport/__tests__/DigitalSupportTestLanguages';
 import { getDigitalSupportScorecard } from '@entities/tech/digitalSupport/getDigitalSupportScorecard';
@@ -35,11 +34,11 @@ const lang = getTestLanguage({
 });
 
 function renderWithRouter(ui: React.ReactElement) {
-  return render(<MemoryRouter initialEntries={['/explore']}>{ui}</MemoryRouter>);
+  return render(<MemoryRouter initialEntries={['/details']}>{ui}</MemoryRouter>);
 }
 
 beforeEach(() => {
-  (usePageParams as Mock).mockReturnValue(createMockUsePageParams({ view: View.Details }));
+  (usePageParams as Mock).mockReturnValue(createMockUsePageParams({}));
 });
 
 describe('LanguageDrawerDigitalSupport', () => {
@@ -66,8 +65,7 @@ describe('LanguageDrawerDigitalSupport', () => {
       .getByRole('link', { name: /view digital support details/i })
       .getAttribute('href');
     const url = new URL(href ?? '', 'https://langnav.org');
-    expect(url.pathname).toBe('/explore');
-    expect(url.searchParams.get('view')).toBe(View.Details);
+    expect(url.pathname).toBe('/details');
     expect(url.searchParams.get('cmpID')).toBe(lang.ID);
     expect(url.hash).toBe('#details-Digital%20Support');
   });

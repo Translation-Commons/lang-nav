@@ -1,8 +1,10 @@
 import { ArrowUpRightIcon } from 'lucide-react';
 import React from 'react';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import InternalLink from '@features/params/InternalLink';
-import { PageParams, View } from '@features/params/PageParamTypes';
+import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 import EntityFieldDisplay from '@features/transforms/fields/EntityFieldDisplay';
 import Field from '@features/transforms/fields/Field';
@@ -85,7 +87,8 @@ const HoverableEntity: React.FC<Props> = ({ ent, children, style }) => {
           </span>
           <InternalLink
             className="text-muted-foreground!"
-            params={{ cmpID: ent.ID, entType: ent.type, view: View.Details }}
+            page={LangNavPageName.Details}
+            params={{ cmpID: ent.ID, entType: ent.type }}
             newWindow={true}
           >
             or in a new window
