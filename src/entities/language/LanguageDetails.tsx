@@ -10,6 +10,7 @@ import type { LanguageData } from './LanguageTypes';
 import LanguageDetailsPopulation from './population/LanguageDetailsPopulation';
 import LanguageDetailsConnections from './relations/LanguageDetailsConnections';
 import LanguageDialectsSection from './relations/LanguageDetailsDialects';
+import LanguageDetailsRelatedLanguages from './relations/LanguageDetailsRelatedLanguages';
 import LanguageDetailsTerritories from './relations/LanguageDetailsTerritories';
 import LanguageDetailsVitality from './vitality/LanguageDetailsVitality';
 import LanguageDetailsOrthographies from './writing/LanguageDetailsOrthographies';
@@ -40,6 +41,7 @@ const LanguageDetails: React.FC<Props> = ({ lang }) => {
 
       <LanguageDetailsDigitalSupport lang={lang} />
       <LanguageDialectsSection lang={lang} />
+      <LanguageDetailsRelatedLanguages lang={lang} />
       <LanguageDetailsTerritories lang={lang} />
       <LanguageDetailsOrthographies lang={lang} />
       <LanguageDetailsAttributes lang={lang} />
