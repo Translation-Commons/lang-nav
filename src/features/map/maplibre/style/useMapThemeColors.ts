@@ -10,6 +10,7 @@ export type MapThemeColors = {
   primary: string;
   secondary: string;
   text: string;
+  card: string;
 };
 
 function readThemeColors(isDark: boolean): MapThemeColors {
@@ -22,6 +23,7 @@ function readThemeColors(isDark: boolean): MapThemeColors {
     primary: resolveCssColor('var(--color-primary)'),
     secondary: resolveCssColor('var(--color-secondary)'),
     text: resolveCssColor('var(--color-foreground)'),
+    card: resolveCssColor('var(--color-card)'),
   };
 }
 

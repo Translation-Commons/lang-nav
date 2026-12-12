@@ -10,7 +10,9 @@ import { BORDERS_LAYER_ID } from '@features/map/maplibre/mapLayerIds';
 
 type LayerStubProps = {
   id: string;
+  type?: string;
   source?: string;
+  beforeId?: string;
   paint?: object;
   layout?: object;
   filter?: unknown;
@@ -51,10 +53,12 @@ export const mapLayerStubs = {
     );
     return <div data-source-id={id}>{layers}</div>;
   },
-  Layer: ({ id, source, paint, layout, filter }: LayerStubProps) => (
+  Layer: ({ id, type, source, beforeId, paint, layout, filter }: LayerStubProps) => (
     <div
       data-layer-id={id}
-      data-source={source}
+      data-type={JSON.stringify(type)}
+      data-source={JSON.stringify(source)}
+      data-before-id={JSON.stringify(beforeId)}
       data-paint={JSON.stringify(paint)}
       data-layout={JSON.stringify(layout)}
       data-filter={JSON.stringify(filter)}

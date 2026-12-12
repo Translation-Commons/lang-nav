@@ -112,3 +112,37 @@ describe('useLocalStorageParams showMapAsGlobe', () => {
     expect(result.current.showMapAsGlobe).toBe(true);
   });
 });
+
+describe('useLocalStorageParams showMapCountryNames', () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
+
+  it('starts with the country names on', () => {
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showMapCountryNames).toBe(true);
+  });
+
+  it('remembers hiding the names across page loads', () => {
+    const first = renderHook(() => useLocalStorageParams());
+    act(() => first.result.current.setShowMapCountryNames(false));
+    first.unmount();
+
+    const second = renderHook(() => useLocalStorageParams());
+    expect(second.result.current.showMapCountryNames).toBe(false);
+  });
+
+  // Private browsing can make every localStorage call throw.
+  it('defaults to on and still switches for the session when storage is blocked', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showMapCountryNames).toBe(true);
+
+    act(() => result.current.setShowMapCountryNames(false));
+    expect(result.current.showMapCountryNames).toBe(false);
+  });
+});

@@ -31,6 +31,7 @@ export function renderMapCanvas(overrides: Partial<MapCanvasProps> = {}) {
     minOrder: 0,
     showBorders: false,
     showAsGlobe: false,
+    countryNames: null,
     pinnedIds: [],
     pinnedTerritoryIds: [],
     onLoad: vi.fn(),
