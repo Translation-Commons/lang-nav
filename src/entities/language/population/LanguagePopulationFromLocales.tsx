@@ -1,16 +1,20 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 
-import Hoverable from '@features/layers/hovercard/Hoverable';
+import { LangNavPageName } from '@app/PageRoutes';
+
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
+import HoverableInternalLink from '@features/params/HoverableInternalLink';
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
+import { getFilterEntityID } from '@features/transforms/filtering/FilterEntityID';
 
 import type { LocaleData } from '@entities/locale/LocaleTypes';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 import CellPopulation from '@shared/containers/CellPopulation';
-import { groupBy, sumBy } from '@shared/lib/setUtils';
+import { groupBy, sumBy, unique } from '@shared/lib/setUtils';
+import { cn } from '@shared/lib/utils';
 import CountOfPeople from '@shared/ui/CountOfPeople';
 
 import type { LanguageData } from '../LanguageTypes';
@@ -22,25 +26,26 @@ type Props = {
 };
 
 const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWriting, compact }) => {
-  const { updatePageParams } = usePageParams();
+  const { languageScopes } = usePageParams();
+
   if (!lang.pop[speakingOrWriting].fromLocales) return null;
-  const onClick = useCallback(() => {
-    updatePageParams({
-      languageFilter: lang.nameDisplay + ' [' + lang.ID + ']',
-      view: View.Table,
-      entType: EntityType.Locale,
-    });
-  }, [updatePageParams, lang]);
 
   return (
-    <Hoverable
+    <HoverableInternalLink
       hoverContent={
         <LanguagePopulationBreakdownFromLocales lang={lang} speakingOrWriting={speakingOrWriting} />
       }
-      onClick={onClick}
+      className={cn('hoverableText underline underline-dotted')}
+      page={LangNavPageName.Explore}
+      params={{
+        languageFilter: getFilterEntityID(lang),
+        view: View.Table,
+        entType: EntityType.Locale,
+        languageScopes: unique([...languageScopes, ...(lang.scope ? [lang.scope] : [])]),
+      }}
     >
       <CountOfPeople count={lang.pop[speakingOrWriting].fromLocales} compact={compact} />
-    </Hoverable>
+    </HoverableInternalLink>
   );
 };
 

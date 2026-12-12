@@ -50,7 +50,7 @@ const EmptyDetails: React.FC = () => {
   const { entType } = usePageParams();
 
   return (
-    <div className="flex flex-col gap-8 max-w-[900px] mx-auto">
+    <div className="flex flex-col gap-8 max-w-[900px] mx-auto mt-8">
       <div className="text-4xl font-bold">{entType} Details</div>
       <div className="text-center text-muted-foreground">
         No {entType.toLowerCase()} selected. Please use the search box below to find an entity or

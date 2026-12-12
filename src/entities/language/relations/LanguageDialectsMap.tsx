@@ -1,18 +1,16 @@
-import { SquareArrowUpLeftIcon } from 'lucide-react';
 import { useMemo } from 'react';
 
 import { getEntityFullDescendants } from '@widgets/pathnav/getParentsAndDescendants';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import EntityMap from '@features/map/EntityMap';
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import { View } from '@features/params/PageParamTypes';
-import usePageParams from '@features/params/usePageParams';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
 import { EntityType } from '@entities/types/EntityTypes';
 
 import { partition } from '@shared/lib/setUtils';
-import { Button } from '@shared/ui/button';
 import CommaSeparated from '@shared/ui/CommaSeparated';
 
 import { LanguageData, LanguageScope } from '../LanguageTypes';
@@ -21,7 +19,6 @@ type Props = {
   lang: LanguageData;
 };
 function LanguageDialectsMap({ lang }: Props) {
-  const { updatePageParams } = usePageParams();
   const sortFunction = useSortFunction();
 
   const dialects = useMemo(
@@ -45,18 +42,15 @@ function LanguageDialectsMap({ lang }: Props) {
       <div>
         This map shows the center of the dialect. It does not capture every location that the
         dialect is used.{' '}
-        <Button
-          className="cursor-pointer"
-          onClick={() =>
-            updatePageParams({
-              view: View.Map,
-              languageFilter: lang.nameCanonical + ' [' + lang.ID + ']',
-            })
-          }
+        <InternalLinkButton
+          params={{
+            view: View.Map,
+            languageFilter: lang.nameCanonical + ' [' + lang.ID + ']',
+          }}
           variant="secondary"
         >
-          <SquareArrowUpLeftIcon /> See the full map in the explore panel
-        </Button>
+          See the full map in the explore panel
+        </InternalLinkButton>
       </div>
       <EntityMap entities={dialectsWithCoords} maxWidth={1000} />
       {dialectsWithoutCoords.length > 0 && (
