@@ -15,6 +15,7 @@ const THEME_VARIABLES = [
   '--color-secondary',
   '--color-foreground',
   '--color-card',
+  '--color-map-land',
 ];
 
 function setTheme(pageBrightness: PageBrightness, background: string) {
@@ -73,6 +74,13 @@ describe('useMapThemeColors', () => {
       text: '#171717',
       card: 'card-colour',
     });
+  });
+
+  // Light and dark land both come from the theme, so they can't drift apart.
+  it('reads the land colour from the theme', () => {
+    document.documentElement.style.setProperty('--color-map-land', 'map-land-colour');
+    const { result } = renderHook(() => useMapThemeColors());
+    expect(result.current.land).toBe('map-land-colour');
   });
 
   it('recolours the ocean when the theme switches to dark', async () => {
