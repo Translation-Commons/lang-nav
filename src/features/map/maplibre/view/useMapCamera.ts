@@ -5,12 +5,30 @@ import fitToEntities from '@features/map/maplibre/view/fitToEntities';
 import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
 import useKeepViewOnResize from '@features/map/maplibre/view/useKeepViewOnResize';
 import useZoomButtons, { BUTTON_ANIMATION_MS } from '@features/map/maplibre/view/useZoomButtons';
-import { applyZoomLimits, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
+import { applyZoomLimits, isGlobe, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
 
 const FIT_ANIMATION_MS = 400;
 const WORLD_VIEW = 'world';
 
-function useMapCamera(entityBounds: LngLatBounds | undefined) {
+function getViewKey(entityBounds: LngLatBounds | undefined, showAsGlobe: boolean): string {
+  const bounds = entityBounds
+    ? entityBounds
+        .flat()
+        .map((value) => value.toFixed(2))
+        .join()
+    : WORLD_VIEW;
+  return `${showAsGlobe ? 'globe' : 'flat'}:${bounds}`;
+}
+
+// Instant until the entities have been framed once, so the map doesn't visibly fly from the world
+// to them while the page is still loading.
+function frameView(map: MapLibreMap, entityBounds: LngLatBounds | undefined, isFirstFit: boolean) {
+  applyZoomLimits(map);
+  if (!entityBounds) return showWholeWorld(map, isFirstFit ? 0 : BUTTON_ANIMATION_MS);
+  fitToEntities(map, entityBounds, isFirstFit ? 0 : FIT_ANIMATION_MS);
+}
+
+function useMapCamera(entityBounds: LngLatBounds | undefined, showAsGlobe: boolean) {
   const [map, setMap] = useState<MapLibreMap>();
   const [hasSize, setHasSize] = useState(false);
   useKeepViewOnResize(
@@ -29,22 +47,23 @@ function useMapCamera(entityBounds: LngLatBounds | undefined) {
   const hasFittedRef = useRef(false);
   useEffect(() => {
     if (!map || !hasSize) return;
-    const view = entityBounds
-      ? entityBounds
-          .flat()
-          .map((value) => value.toFixed(2))
-          .join()
-      : WORLD_VIEW;
+    const view = getViewKey(entityBounds, showAsGlobe);
     if (lastViewRef.current === view) return;
-    lastViewRef.current = view;
-    applyZoomLimits(map);
-    // Instant until the entities have been framed once, so the map doesn't visibly fly from the
-    // world to them while the page is still loading.
-    const isFirstFit = !hasFittedRef.current;
-    if (!entityBounds) return showWholeWorld(map, isFirstFit ? 0 : BUTTON_ANIMATION_MS);
-    fitToEntities(map, entityBounds, isFirstFit ? 0 : FIT_ANIMATION_MS);
-    hasFittedRef.current = true;
-  }, [map, hasSize, entityBounds]);
+    // The projection changes with the restyled map, a moment after the setting, and both the
+    // world's size and the framing depend on it.
+    const frameOnceProjected = () => {
+      if (isGlobe(map) !== showAsGlobe) return;
+      map.off('styledata', frameOnceProjected);
+      lastViewRef.current = view;
+      frameView(map, entityBounds, !hasFittedRef.current);
+      if (entityBounds) hasFittedRef.current = true;
+    };
+    map.on('styledata', frameOnceProjected);
+    frameOnceProjected();
+    return () => {
+      map.off('styledata', frameOnceProjected);
+    };
+  }, [map, hasSize, entityBounds, showAsGlobe]);
 
   return { map, onLoad, buttons: useZoomButtons(map) };
 }

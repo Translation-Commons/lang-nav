@@ -8,6 +8,8 @@ type FakeMapOptions = {
   worldZoom?: number | undefined;
   // What the countries source holds once loaded; without it the map has no such source.
   countryShapes?: Promise<unknown>;
+  // The projection the style is on; a test switches it the way a style diff would.
+  projection?: 'mercator' | 'globe';
 };
 
 type Handler = (event?: unknown) => void;
@@ -27,6 +29,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     minZoom: -2,
     maxZoom: 22,
     isMoving: false,
+    projection: options.projection ?? 'mercator',
     // What getBounds reports: [[west, south], [east, north]].
     view: [
       [-180, -85],
@@ -37,6 +40,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
 
   const mocks = {
     getContainer: () => container,
+    getProjection: () => ({ type: state.projection }),
     getCanvas: () => canvas,
     cameraForBounds: vi.fn(() =>
       worldZoom === undefined ? undefined : { center: [11, 10], zoom: worldZoom },

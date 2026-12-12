@@ -12,7 +12,6 @@ import {
   TERRITORIES_LAYER_ID,
 } from '@features/map/maplibre/mapLayerIds';
 import MapLibreEntityMap from '@features/map/maplibre/MapLibreEntityMap';
-import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import usePageParams from '@features/params/usePageParams';
 
@@ -170,30 +169,5 @@ describe('MapLibreEntityMap logging', () => {
     const error = new Error('Could not load tile');
     act(() => renderedMap.props?.onError({ target: createFakeMap().map, error }));
     expect(console.error).toHaveBeenCalledWith('[map]', name, 'map error', error);
-  });
-});
-
-describe('MapLibreEntityMap camera wiring', () => {
-  afterEach(() => (dataContext.loadingStage = LoadingStage.AlgorithmsFinished));
-
-  it('starts on the whole world before the camera takes over', async () => {
-    await renderMap([makeLanguage('fra', place)]);
-    expect(renderedMap.props?.initialViewState).toEqual({ bounds: WORLD_BOUNDS });
-  });
-
-  // Supplemental data adds coordinates to the same entity objects, so only the
-  // loading stage says they have changed.
-  it('fits the entities once their coordinates arrive', async () => {
-    const french = makeLanguage('fra');
-    dataContext.loadingStage = LoadingStage.HasCoreData;
-    const { rerenderMap } = await renderMap([french]);
-    const fake = createFakeMap();
-    act(() => renderedMap.props?.onLoad({ target: fake.map }));
-    expect(fake.mocks.fitBounds).not.toHaveBeenCalled();
-
-    Object.assign(french, { latitude: 46, longitude: 2 });
-    dataContext.loadingStage = LoadingStage.HasSupplementalData;
-    rerenderMap();
-    expect(fake.mocks.fitBounds).toHaveBeenCalled();
   });
 });

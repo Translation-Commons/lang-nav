@@ -16,6 +16,9 @@ type Props = {
   fill: TerritoryFill;
   pinnedTerritoryIds: string[];
   outlineColor: string;
+  // With borders off, an outline would be the only border on the map, so there's none on hover
+  // either.
+  showOutline: boolean;
 };
 
 // Hovered and pinned countries are outlined in the text colour, which stands out against any
@@ -25,6 +28,7 @@ const MapTerritoryLayers: React.FC<Props> = ({
   fill,
   pinnedTerritoryIds,
   outlineColor,
+  showOutline,
 }) => {
   const isOurTerritory: ExpressionSpecification = ['in', ['get', 'iso'], ['literal', territoryIds]];
   const isHighlighted: ExpressionSpecification = [
@@ -43,14 +47,16 @@ const MapTerritoryLayers: React.FC<Props> = ({
         filter={isOurTerritory}
         paint={{ 'fill-color': fill.color, 'fill-opacity': fill.opacity }}
       />
-      <Layer
-        id={TERRITORY_HIGHLIGHT_LAYER_ID}
-        type="line"
-        source={COUNTRIES_SOURCE_ID}
-        beforeId={OVERLAYS_START_LAYER_ID}
-        filter={isOurTerritory}
-        paint={{ 'line-color': outlineColor, 'line-width': ['case', isHighlighted, 2, 0] }}
-      />
+      {showOutline && (
+        <Layer
+          id={TERRITORY_HIGHLIGHT_LAYER_ID}
+          type="line"
+          source={COUNTRIES_SOURCE_ID}
+          beforeId={OVERLAYS_START_LAYER_ID}
+          filter={isOurTerritory}
+          paint={{ 'line-color': outlineColor, 'line-width': ['case', isHighlighted, 2, 0] }}
+        />
+      )}
     </>
   );
 };

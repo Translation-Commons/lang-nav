@@ -21,6 +21,7 @@ describe('MapTerritoryLayers', () => {
         fill={fill}
         pinnedTerritoryIds={[]}
         outlineColor="#000"
+        showOutline
       />,
     );
     expect(getRenderedLayerIds(container)).toEqual([
@@ -36,11 +37,26 @@ describe('MapTerritoryLayers', () => {
         fill={fill}
         pinnedTerritoryIds={[]}
         outlineColor="#000"
+        showOutline
       />,
     );
     const filter = container
       .querySelector(`[data-layer-id="${TERRITORIES_LAYER_ID}"]`)
       ?.getAttribute('data-filter');
     expect(JSON.parse(filter ?? 'null')).toEqual(['in', ['get', 'iso'], ['literal', ['FR']]]);
+  });
+
+  // With borders off, an outline on hover would be the only border on the map.
+  it('draws no outline, even on hover, when borders are off', () => {
+    const { container } = render(
+      <MapTerritoryLayers
+        territoryIds={['FR']}
+        fill={fill}
+        pinnedTerritoryIds={['FR']}
+        outlineColor="#000"
+        showOutline={false}
+      />,
+    );
+    expect(getRenderedLayerIds(container)).toEqual([TERRITORIES_LAYER_ID]);
   });
 });
