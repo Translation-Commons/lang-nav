@@ -23,6 +23,7 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 import { createFakeMap } from './fakeMap';
 import { renderedMap } from './mapLayerStubs';
 import { makeLanguage, makeLocale, makeTerritory } from './mapTestEntities';
+import { stubResizableContainer } from './stubResizableContainer';
 
 vi.mock('@features/map/maplibre/style/setUpMapLibre', () => ({}));
 vi.mock('react-map-gl/maplibre', async () => (await import('./mapLayerStubs')).mapLayerStubs);
@@ -178,16 +179,7 @@ describe('MapLibreEntityMap layout', () => {
 
   // Inside a closed drawer the map's container has no width.
   it('waits for its container to get a width, then fits the entities', async () => {
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(private callback: ResizeObserverCallback) {}
-        observe() {
-          this.callback([{ contentRect: { width: 0 } }] as never, this as never);
-        }
-        disconnect() {}
-      },
-    );
+    stubResizableContainer(0);
     await renderMap();
     const fake = createFakeMap({ width: 0, height: 0, worldZoom: undefined });
     act(() => renderedMap.props?.onLoad({ target: fake.map }));
@@ -199,6 +191,18 @@ describe('MapLibreEntityMap layout', () => {
     fake.mocks.cameraForBounds.mockReturnValue({ center: [11, 10], zoom: 1 });
     act(() => fake.fire('resize'));
     expect(fake.mocks.fitBounds).toHaveBeenCalled();
+  });
+
+  it.each([
+    [348, true],
+    [499, true],
+    [500, false],
+    [900, false],
+  ])('at %ipx wide, uses the small controls: %s', async (width, isSmall) => {
+    stubResizableContainer(width);
+    await renderMap();
+    const column = screen.getByRole('group', { name: 'Move the map' }).parentElement;
+    expect(column?.classList.contains('[&_button]:size-6!')).toBe(isSmall);
   });
 });
 

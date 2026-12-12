@@ -1,0 +1,113 @@
+import { describe, expect, it, vi } from 'vitest';
+
+import buildDotFeatures from '@features/map/maplibre/dots/buildDotFeatures';
+import {
+  getMinOrderInView,
+  getRevealedDotPaint,
+  getRevealedLabelFilter,
+} from '@features/map/maplibre/dots/revealDots';
+import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import Field from '@features/transforms/fields/Field';
+
+import { evaluateExpression } from './evaluateExpression';
+import { makeTerritory } from './mapTestEntities';
+
+vi.mock('@features/map/maplibre/style/resolveCssColor', () => ({
+  resolveCssColor: (color: string) => color,
+}));
+
+const world: LngLatBounds = [
+  [-180, -85],
+  [180, 85],
+];
+const africa: LngLatBounds = [
+  [-20, -35],
+  [55, 38],
+];
+
+// Most important first, as the map's results come.
+const dots = buildDotFeatures(
+  [
+    makeTerritory('NG', { latitude: 9, longitude: 8 }),
+    makeTerritory('IN', { latitude: 22, longitude: 79 }),
+    makeTerritory('XX'),
+    makeTerritory('KE', { latitude: 0.5, longitude: 38 }),
+    makeTerritory('GH', { latitude: 8, longitude: -1 }),
+  ],
+  {
+    sizeScalar: 1,
+    getScale: () => 1,
+    getColor: null,
+    outlineColor: 'blue',
+    labelField: Field.None,
+  },
+);
+
+// Most important first, the reverse of the order the dots are drawn in.
+function shownIds(view: LngLatBounds, limit: number): string[] {
+  const minOrder = getMinOrderInView(dots, view, limit);
+  return dots.features
+    .filter((dot) => dot.properties.order >= minOrder)
+    .map((dot) => dot.properties.id)
+    .reverse();
+}
+
+describe('getMinOrderInView', () => {
+  it('keeps the most important dots in view, up to the limit', () => {
+    expect(shownIds(world, 2)).toEqual(['NG', 'IN']);
+    // India is out of view, so Kenya takes the second place in Africa.
+    expect(shownIds(africa, 2).filter((id) => id !== 'IN')).toEqual(['NG', 'KE']);
+  });
+
+  it('only ever adds dots when zooming into an area', () => {
+    const zoomedOut = shownIds(world, 2);
+    const zoomedIn = shownIds(africa, 2);
+    zoomedOut.forEach((id) => expect(zoomedIn).toContain(id));
+    expect(zoomedIn).toContain('KE');
+  });
+
+  it('shows everything when there is no limit or fewer dots than the limit in view', () => {
+    expect(getMinOrderInView(dots, africa, 0)).toBe(0);
+    expect(getMinOrderInView(dots, africa, -1)).toBe(0);
+    expect(getMinOrderInView(dots, africa, 10)).toBe(0);
+    expect(getMinOrderInView({ type: 'FeatureCollection', features: [] }, world, 2)).toBe(0);
+  });
+
+  it('counts places on the repeated world to either side', () => {
+    // Longitudes 365 to 450 on the next world are 5 to 90 on this one: Nigeria, India, Kenya.
+    const viewOnNextWorld: LngLatBounds = [
+      [365, -10],
+      [450, 40],
+    ];
+    expect(shownIds(viewOnNextWorld, 3)).toEqual(['NG', 'IN', 'KE']);
+  });
+});
+
+describe('getRevealedDotPaint', () => {
+  const paint = getRevealedDotPaint(3, 2);
+  const shown = { properties: { order: 5, radius: 2, strokeWidth: 1 } };
+  const hidden = { properties: { order: 2, radius: 2, strokeWidth: 1 } };
+
+  it('draws revealed dots at their size in pixels, bigger when hovered', () => {
+    expect(evaluateExpression(paint['circle-radius'], shown)).toBe(4);
+    expect(evaluateExpression(paint['circle-radius'], { ...shown, state: { hover: true } })).toBe(
+      6,
+    );
+    expect(evaluateExpression(paint['circle-stroke-width'], shown)).toBe(2);
+  });
+
+  it('gives dots below the cut-off no size, so they disappear without reloading the data', () => {
+    expect(evaluateExpression(paint['circle-radius'], hidden)).toBe(0);
+    expect(evaluateExpression(paint['circle-stroke-width'], hidden)).toBe(0);
+  });
+});
+
+describe('getRevealedLabelFilter', () => {
+  const filter = getRevealedLabelFilter(3);
+
+  it('labels only revealed dots that have a label', () => {
+    expect(evaluateExpression(filter, { properties: { order: 5, label: 'Hausa' } })).toBe(true);
+    expect(evaluateExpression(filter, { properties: { order: 2, label: 'Hausa' } })).toBe(false);
+    expect(evaluateExpression(filter, { properties: { order: 5, label: '' } })).toBe(false);
+  });
+});

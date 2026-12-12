@@ -21,8 +21,14 @@ import { EntityData, EntityType } from '@entities/types/EntityTypes';
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 import { createFakeMap } from './fakeMap';
-import { renderedMap, renderedSources } from './mapLayerStubs';
+import {
+  getLayerAttribute,
+  renderedMap,
+  renderedSources,
+  sourceDataChanges,
+} from './mapLayerStubs';
 import { makeLanguage, makeTerritory } from './mapTestEntities';
+import { stubResizableContainer } from './stubResizableContainer';
 
 // These tests check that the assembled map hands each hook's output to react-map-gl, which the
 // hooks' own tests can't see.
@@ -73,19 +79,6 @@ function getDots() {
   return renderedSources[DOTS_SOURCE_ID] as FeatureCollection<Point, DotProperties>;
 }
 
-function stubContainerWidth(width: number) {
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      constructor(private callback: ResizeObserverCallback) {}
-      observe() {
-        this.callback([{ contentRect: { width } }] as never, this as never);
-      }
-      disconnect() {}
-    },
-  );
-}
-
 describe('MapLibreEntityMap hover', () => {
   beforeEach(() => vi.clearAllMocks());
 
@@ -104,10 +97,10 @@ describe('MapLibreEntityMap hover', () => {
       { hover: true },
     );
     expect(hoverCard.showHoverCard).toHaveBeenCalledWith(expect.anything(), 5, 6);
-    expect(renderedMap.props?.cursor).toBe('pointer');
+    expect(fake.canvas.style.cursor).toBe('pointer');
 
     act(() => renderedMap.props?.onMouseOut({ target: fake.map } as unknown as MapMouseEvent));
-    expect(renderedMap.props?.cursor).toBe('grab');
+    expect(fake.canvas.style.cursor).toBe('');
   });
 
   it('only listens to the dots on a language map', async () => {
@@ -124,24 +117,24 @@ describe('MapLibreEntityMap hover', () => {
 describe('MapLibreEntityMap dots', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('draws the most important entity on top, in the sort order', async () => {
+  it('draws the most important entity last, on top, in the sort order', async () => {
     const small = makeLanguage('small', { latitude: 1, longitude: 1 });
     const big = makeLanguage('big', { latitude: 2, longitude: 2 });
     big.pop = { overall: 1000 } as typeof big.pop;
     await renderMap([small, big]);
-    expect(getDots().features.map((dot) => dot.properties.id)).toEqual(['big', 'small']);
+    expect(getDots().features.map((dot) => dot.properties.id)).toEqual(['small', 'big']);
   });
 
-  it('sizes the dots from the width of the map', async () => {
-    const french = makeLanguage('fra', { latitude: 46, longitude: 2 });
-    stubContainerWidth(600);
-    const { unmount } = await renderMap([french]);
-    const narrowRadius = getDots().features[0].properties.radius;
-    unmount();
+  it('resizes the dots by repainting them, without sending their data again', async () => {
+    const resizeTo = stubResizableContainer(600);
+    const { container } = await renderMap([makeLanguage('fra', place)]);
+    const dataChanges = sourceDataChanges[DOTS_SOURCE_ID];
+    const narrowPaint = getLayerAttribute(container, DOTS_LAYER_ID, 'data-paint');
 
-    stubContainerWidth(1200);
-    await renderMap([french]);
-    expect(getDots().features[0].properties.radius).toBe(narrowRadius * 2);
+    act(() => resizeTo(1200));
+
+    expect(sourceDataChanges[DOTS_SOURCE_ID]).toBe(dataChanges);
+    expect(getLayerAttribute(container, DOTS_LAYER_ID, 'data-paint')).not.toEqual(narrowPaint);
   });
 
   it('draws bigger dots on a map meant to be smaller', async () => {

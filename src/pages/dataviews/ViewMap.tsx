@@ -27,7 +27,7 @@ const UNSUPPORTED_ENTITY_TYPES = [
 ];
 
 function ViewMap() {
-  const { entType } = usePageParams();
+  const { entType, showNewMap } = usePageParams();
   const { filteredEntities, allEntities } = useFilteredEntities({});
   const { getCurrentEntities } = usePagination<EntityData>();
 
@@ -53,7 +53,9 @@ function ViewMap() {
   return (
     <MapContainer>
       <div>{getMapDescription(entType)}</div>
-      {!isDrawingTerritories && <VisibleItemsMeter ents={allEntities} />}
+      {!isDrawingTerritories && (
+        <VisibleItemsMeter ents={allEntities} showPageControls={!showNewMap} />
+      )}
       <NewMapToggle />
       <MainEntityMap entities={filteredEntities} />
       {entsWithoutCoordinates.length > 0 && (

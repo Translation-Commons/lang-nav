@@ -8,11 +8,18 @@ import type useMapContent from '@features/map/maplibre/useMapContent';
 type Props = {
   colors: MapThemeColors;
   content: ReturnType<typeof useMapContent>;
+  minOrder: number;
   pinnedIds: string[];
   pinnedTerritoryIds: string[];
 };
 
-const MapContentLayers: React.FC<Props> = ({ colors, content, pinnedIds, pinnedTerritoryIds }) => (
+const MapContentLayers: React.FC<Props> = ({
+  colors,
+  content,
+  minOrder,
+  pinnedIds,
+  pinnedTerritoryIds,
+}) => (
   <>
     {content.showTerritories && (
       <MapTerritoryLayers
@@ -24,6 +31,8 @@ const MapContentLayers: React.FC<Props> = ({ colors, content, pinnedIds, pinnedT
     )}
     <MapDotLayers
       dots={content.dots}
+      mapUnitPx={content.mapUnitPx}
+      minOrder={minOrder}
       pinnedIds={pinnedIds}
       colors={colors}
       showLabels={content.showLabels}
