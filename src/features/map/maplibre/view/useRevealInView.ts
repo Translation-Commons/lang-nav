@@ -5,15 +5,7 @@ import { useEffect, useState } from 'react';
 import type { DotProperties } from '@features/map/maplibre/dots/buildDotFeatures';
 import { getMinOrderInView, getRevealedDotPaint } from '@features/map/maplibre/dots/revealDots';
 import { DOTS_LAYER_ID } from '@features/map/maplibre/mapLayerIds';
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
-
-function readView(map: MapLibreMap): LngLatBounds {
-  const bounds = map.getBounds();
-  return [
-    [bounds.getWest(), bounds.getSouth()],
-    [bounds.getEast(), bounds.getNorth()],
-  ];
-}
+import { fromMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 
 function paintRevealedDots(map: MapLibreMap, minOrder: number, mapUnitPx: number) {
   const paint = getRevealedDotPaint(minOrder, mapUnitPx);
@@ -37,7 +29,8 @@ function useRevealInView(
   useEffect(() => {
     if (!map || limit < 1) return setMinOrder(0);
     let frame: number | undefined;
-    const readMinOrderInView = () => getMinOrderInView(dots, readView(map), limit);
+    const readMinOrderInView = () =>
+      getMinOrderInView(dots, fromMapLibreBounds(map.getBounds()), limit);
     // React paints this one, so a move that keeps it needs no repaint.
     let paintedMinOrder = readMinOrderInView();
 

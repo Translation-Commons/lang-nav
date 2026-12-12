@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, Mock, vi } from 'vitest';
 import LoadingStage from '@features/data/context/LoadingStage';
 import HoverCardContext from '@features/layers/hovercard/HoverCardContext';
 import MapLibreEntityMap from '@features/map/maplibre/MapLibreEntityMap';
-import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import usePageParams from '@features/params/usePageParams';
 
@@ -100,7 +99,12 @@ describe('MapLibreEntityMap camera wiring', () => {
 
   it('starts on the whole world before the camera takes over', async () => {
     await renderMap([makeLanguage('fra', place)]);
-    expect(renderedMap.props?.initialViewState).toEqual({ bounds: WORLD_BOUNDS });
+    expect(renderedMap.props?.initialViewState).toEqual({
+      bounds: [
+        [-169, -56],
+        [191, 76],
+      ],
+    });
   });
 
   // Supplemental data adds coordinates to the same entity objects, so only the
