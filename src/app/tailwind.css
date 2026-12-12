@@ -49,6 +49,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-accent-subtle: var(--accent-subtle);
   --color-highlight: var(--highlight);
+  --color-map-land: var(--map-land);
 
   /* Named colors for data and status, not part of the neutral/brand scale */
   --color-red: var(--red);
@@ -93,6 +94,7 @@
   --input: #00000017;
   --ring: #007bff;
   --highlight: #ffffa1;
+  --map-land: #bcbcbc;
 
   --red: #df7e7c;
   --orange: #fb8c00;
@@ -142,6 +144,7 @@
   --input: #ffffff17;
   --ring: #3399ff;
   --highlight: #575741;
+  --map-land: #434343;
 
   --red: #ff6e6e;
   --orange: #ffb74d;
