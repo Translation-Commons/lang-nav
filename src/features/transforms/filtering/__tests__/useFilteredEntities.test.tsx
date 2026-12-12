@@ -64,6 +64,21 @@ describe('useFilteredEntities', () => {
     ]);
   });
 
+  it('keeps pinned entities visible even when the active scope filter excludes them', () => {
+    setupMockParams({ pinned: ['ine'] });
+    const { filteredEntities } = getHookResult({});
+
+    expect(filteredEntities.map((ent) => ent.ID)).toContain('ine');
+  });
+
+  it('uses inputEnts as the entity set to filter', () => {
+    const inputEnts = languages.filter((ent) => ['eng', 'spa'].includes(ent.ID));
+    const { result } = renderHook(() => useFilteredEntities({ inputEnts }));
+
+    expect(result.current.allEntities).toEqual(inputEnts);
+    expect(result.current.filteredEntities.map((ent) => ent.ID)).toEqual(['eng', 'spa']);
+  });
+
   it('filters by searchString', () => {
     setupMockParams({
       languageScopes: [], // allow all languoids including Indo-European family

@@ -43,7 +43,6 @@ const useFilteredEntities = <T extends EntityData>({
   isPending: boolean;
 } => {
   const pageEntities = useEntities() as T[]; // Get all entities of the relevant type from context
-  // const allEntities = inputEnts ?? pageEntities;
   const [allEntities, setAllEntities] = useState<T[]>(inputEnts ?? pageEntities);
   // Keep allEntities stable if inputEnts or pageEntities change.
   useMemo(() => {
