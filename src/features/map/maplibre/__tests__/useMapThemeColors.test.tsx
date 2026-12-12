@@ -10,6 +10,8 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
+const THEME_VARIABLES = ['--color-primary', '--color-secondary', '--color-foreground'];
+
 function setTheme(pageBrightness: PageBrightness, background: string) {
   document.documentElement.style.setProperty('--color-background', background);
   (usePageParams as Mock).mockReturnValue(
@@ -30,10 +32,19 @@ describe('useMapThemeColors', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   });
 
-  beforeEach(() => setTheme('light', '#ffffff'));
+  // Every colour the hook reads is set, so none of them should warn.
+  beforeEach(() => {
+    vi.spyOn(console, 'warn');
+    THEME_VARIABLES.forEach((name) => document.documentElement.style.setProperty(name, '#808080'));
+    setTheme('light', '#ffffff');
+  });
 
   afterEach(() => {
-    document.documentElement.style.removeProperty('--color-background');
+    expect(console.warn).not.toHaveBeenCalled();
+    vi.mocked(console.warn).mockRestore();
+    ['--color-background', ...THEME_VARIABLES].forEach((name) =>
+      document.documentElement.style.removeProperty(name),
+    );
   });
 
   it('starts with the colours of the current theme', () => {
@@ -54,9 +65,6 @@ describe('useMapThemeColors', () => {
       secondary: '#cccccc',
       text: '#171717',
     });
-    ['--color-primary', '--color-secondary', '--color-foreground'].forEach((name) =>
-      style.removeProperty(name),
-    );
   });
 
   it('recolours the ocean when the theme switches to dark', async () => {

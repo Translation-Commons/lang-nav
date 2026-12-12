@@ -6,6 +6,8 @@ type FakeMapOptions = {
   height?: number;
   // The zoom cameraForBounds answers with; undefined is how MapLibre says the bounds can't fit.
   worldZoom?: number | undefined;
+  // What the countries source holds once loaded; without it the map has no such source.
+  countryShapes?: Promise<unknown>;
 };
 
 type Handler = (event?: unknown) => void;
@@ -49,6 +51,11 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     setFeatureState: vi.fn(),
     getLayer: vi.fn((layerId: string) => ({ id: layerId })),
     queryRenderedFeatures: vi.fn((): unknown[] => []),
+    getSource: vi.fn((sourceId: string) =>
+      sourceId === 'countries' && options.countryShapes
+        ? { getData: () => options.countryShapes }
+        : undefined,
+    ),
     touchZoomRotate: { disableRotation: vi.fn() },
     keyboard: { disableRotation: vi.fn() },
     on: vi.fn((type: string, handler: Handler) => {
@@ -56,6 +63,13 @@ export function createFakeMap(options: FakeMapOptions = {}) {
       handlers.get(type)?.add(handler);
     }),
     off: vi.fn((type: string, handler: Handler) => handlers.get(type)?.delete(handler)),
+    once: vi.fn((type: string, handler: Handler) => {
+      const onceHandler = (event?: unknown) => {
+        handlers.get(type)?.delete(onceHandler);
+        handler(event);
+      };
+      mocks.on(type, onceHandler);
+    }),
   };
 
   return {
