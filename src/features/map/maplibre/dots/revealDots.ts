@@ -2,14 +2,14 @@ import type { FeatureCollection, Point } from 'geojson';
 import type { ExpressionSpecification } from 'maplibre-gl';
 
 import type { DotProperties } from '@features/map/maplibre/dots/buildDotFeatures';
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 
 // The map repeats sideways, so a place can be on screen one world to the left or right.
 const WORLD_OFFSETS = [0, -360, 360];
 const HOVER_SCALE = 1.5;
 
-function isInView([longitude, latitude]: number[], view: LngLatBounds): boolean {
-  const [[west, south], [east, north]] = view;
+function isInView([longitude, latitude]: number[], view: GeoBounds): boolean {
+  const { west, south, east, north } = view;
   if (latitude < south || latitude > north) return false;
   return WORLD_OFFSETS.some((offset) => {
     const shifted = longitude + offset;
@@ -22,7 +22,7 @@ function isInView([longitude, latitude]: number[], view: LngLatBounds): boolean 
 // least as high in a smaller one. 0 shows everything.
 export function getMinOrderInView(
   dots: FeatureCollection<Point, DotProperties>,
-  view: LngLatBounds,
+  view: GeoBounds,
   limit: number,
 ): number {
   if (limit < 1) return 0;

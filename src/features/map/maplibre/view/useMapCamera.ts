@@ -2,7 +2,7 @@ import type { Map as MapLibreMap } from 'maplibre-gl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import fitToEntities from '@features/map/maplibre/view/fitToEntities';
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 import useKeepViewOnResize from '@features/map/maplibre/view/useKeepViewOnResize';
 import useZoomButtons, { BUTTON_ANIMATION_MS } from '@features/map/maplibre/view/useZoomButtons';
 import { applyZoomLimits, isGlobe, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
@@ -10,10 +10,9 @@ import { applyZoomLimits, isGlobe, showWholeWorld } from '@features/map/maplibre
 const FIT_ANIMATION_MS = 400;
 const WORLD_VIEW = 'world';
 
-function getViewKey(entityBounds: LngLatBounds | undefined, showAsGlobe: boolean): string {
+function getViewKey(entityBounds: GeoBounds | undefined, showAsGlobe: boolean): string {
   const bounds = entityBounds
-    ? entityBounds
-        .flat()
+    ? [entityBounds.west, entityBounds.south, entityBounds.east, entityBounds.north]
         .map((value) => value.toFixed(2))
         .join()
     : WORLD_VIEW;
@@ -22,13 +21,13 @@ function getViewKey(entityBounds: LngLatBounds | undefined, showAsGlobe: boolean
 
 // Instant until the entities have been framed once, so the map doesn't visibly fly from the world
 // to them while the page is still loading.
-function frameView(map: MapLibreMap, entityBounds: LngLatBounds | undefined, isFirstFit: boolean) {
+function frameView(map: MapLibreMap, entityBounds: GeoBounds | undefined, isFirstFit: boolean) {
   applyZoomLimits(map);
   if (!entityBounds) return showWholeWorld(map, isFirstFit ? 0 : BUTTON_ANIMATION_MS);
   fitToEntities(map, entityBounds, isFirstFit ? 0 : FIT_ANIMATION_MS);
 }
 
-function useMapCamera(entityBounds: LngLatBounds | undefined, showAsGlobe: boolean) {
+function useMapCamera(entityBounds: GeoBounds | undefined, showAsGlobe: boolean) {
   const [map, setMap] = useState<MapLibreMap>();
   const [hasSize, setHasSize] = useState(false);
   useKeepViewOnResize(

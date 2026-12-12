@@ -1,19 +1,17 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 import useMapCamera from '@features/map/maplibre/view/useMapCamera';
 
 import { createFakeMap } from './fakeMap';
 import { renderCamera } from './renderCamera';
 
-const africa: LngLatBounds = [
+const africa: GeoBounds = { west: -20, south: -35, east: 55, north: 38 };
+const asia: GeoBounds = { west: 60, south: 0, east: 140, north: 50 };
+const africaForMapLibre = [
   [-20, -35],
   [55, 38],
-];
-const asia: LngLatBounds = [
-  [60, 0],
-  [140, 50],
 ];
 
 describe('useMapCamera loading', () => {
@@ -31,7 +29,7 @@ describe('useMapCamera loading', () => {
     renderCamera(fake, africa);
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
     expect(fake.mocks.fitBounds).toHaveBeenCalledWith(
-      africa,
+      africaForMapLibre,
       expect.objectContaining({ duration: 0 }),
     );
   });
@@ -52,7 +50,7 @@ describe('useMapCamera with no coordinates', () => {
     );
     // The first fit is instant even when the coordinates come after the map has loaded.
     expect(fake.mocks.fitBounds).toHaveBeenCalledWith(
-      africa,
+      africaForMapLibre,
       expect.objectContaining({ duration: 0 }),
     );
   });
@@ -72,10 +70,7 @@ describe('useMapCamera refitting', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
     hook.update({
-      entityBounds: [
-        [-20, -35],
-        [55, 38],
-      ],
+      entityBounds: { west: -20, south: -35, east: 55, north: 38 },
     });
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
   });
@@ -84,10 +79,7 @@ describe('useMapCamera refitting', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
     hook.update({
-      entityBounds: [
-        [-20.001, -35],
-        [55, 38.004],
-      ],
+      entityBounds: { west: -20.001, south: -35, east: 55, north: 38.004 },
     });
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
   });
@@ -97,7 +89,10 @@ describe('useMapCamera refitting', () => {
     const hook = renderCamera(fake, africa);
     hook.update({ entityBounds: asia });
     expect(fake.mocks.fitBounds).toHaveBeenLastCalledWith(
-      asia,
+      [
+        [60, 0],
+        [140, 50],
+      ],
       expect.objectContaining({ duration: 400 }),
     );
   });
@@ -115,7 +110,7 @@ describe('useMapCamera on a map with no size', () => {
     act(() => fake.fire('resize'));
     expect(fake.mocks.setMinZoom).toHaveBeenLastCalledWith(1);
     expect(fake.mocks.fitBounds).toHaveBeenCalledWith(
-      africa,
+      africaForMapLibre,
       expect.objectContaining({ duration: 0 }),
     );
   });
@@ -137,7 +132,7 @@ describe('useMapCamera on a map that got its size while loading', () => {
       isLaidOut = true;
     });
     expect(fake.mocks.fitBounds).toHaveBeenCalledWith(
-      africa,
+      africaForMapLibre,
       expect.objectContaining({ duration: 0 }),
     );
   });
