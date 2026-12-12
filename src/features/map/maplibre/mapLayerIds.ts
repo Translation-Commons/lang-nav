@@ -10,3 +10,5 @@ export const TERRITORY_HIGHLIGHT_LAYER_ID = 'territory-highlight';
 export const DOTS_SOURCE_ID = 'dots';
 export const DOTS_LAYER_ID = 'dots';
 export const DOT_LABELS_LAYER_ID = 'dot-labels';
+export const COUNTRY_NAMES_SOURCE_ID = 'country-names';
+export const COUNTRY_NAMES_LAYER_ID = 'country-names';

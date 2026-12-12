@@ -1,12 +1,13 @@
 import { act } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 
 import { createFakeMap } from './fakeMap';
 import { renderCamera } from './renderCamera';
 
-const africa: LngLatBounds = [
+const africa: GeoBounds = { west: -20, south: -35, east: 55, north: 38 };
+const africaForMapLibre = [
   [-20, -35],
   [55, 38],
 ];
@@ -25,7 +26,7 @@ describe('useMapCamera switching to the globe', () => {
     expect(fake.state.minZoom).toBeCloseTo(1.497, 3);
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(2);
     expect(fake.mocks.fitBounds).toHaveBeenLastCalledWith(
-      africa,
+      africaForMapLibre,
       expect.objectContaining({ duration: 400 }),
     );
   });

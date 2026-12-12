@@ -1,6 +1,7 @@
-import { GlobeIcon, LayersIcon, SquareDashedIcon } from 'lucide-react';
+import { CaseSensitiveIcon, GlobeIcon, LayersIcon, SquareDashedIcon } from 'lucide-react';
 import React from 'react';
 
+import useCountryNamesToggle from '@features/map/maplibre/labels/useCountryNamesToggle';
 import MapControlButton, { MAP_CONTROL_FOCUS_RING } from '@features/map/maplibre/MapControlButton';
 import usePageParams from '@features/params/usePageParams';
 
@@ -10,8 +11,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 
 type MapViewToggle = { label: string; isOn: boolean; onToggle: () => void; icon: React.ReactNode };
 
-function useMapViewToggles(): MapViewToggle[] {
+type Props = { allowCountryNames: boolean };
+
+function useMapViewToggles(allowCountryNames: boolean): MapViewToggle[] {
   const { showMapBorders, setShowMapBorders, showMapAsGlobe, setShowMapAsGlobe } = usePageParams();
+  const countryNames = useCountryNamesToggle(allowCountryNames);
   return [
     {
       label: 'Globe',
@@ -25,11 +29,21 @@ function useMapViewToggles(): MapViewToggle[] {
       onToggle: () => setShowMapBorders(!showMapBorders),
       icon: <SquareDashedIcon />,
     },
+    ...(countryNames.isAvailable
+      ? [
+          {
+            label: 'Country names',
+            isOn: countryNames.isShown,
+            onToggle: countryNames.toggle,
+            icon: <CaseSensitiveIcon />,
+          },
+        ]
+      : []),
   ];
 }
 
-export const MapViewToggles: React.FC = () => {
-  const toggles = useMapViewToggles();
+export const MapViewToggles: React.FC<Props> = ({ allowCountryNames }) => {
+  const toggles = useMapViewToggles(allowCountryNames);
   return toggles.map(({ label, isOn, onToggle, icon }) => (
     <MapControlButton key={label} label={label} isOn={isOn} onClick={onToggle} icon={icon} />
   ));
@@ -37,8 +51,8 @@ export const MapViewToggles: React.FC = () => {
 
 // A small map has no room for every toggle in its column, so they open from one button instead,
 // with their names written out.
-export const MapOptionsPopover: React.FC = () => {
-  const toggles = useMapViewToggles();
+export const MapOptionsPopover: React.FC<Props> = ({ allowCountryNames }) => {
+  const toggles = useMapViewToggles(allowCountryNames);
   return (
     <Popover>
       <PopoverTrigger

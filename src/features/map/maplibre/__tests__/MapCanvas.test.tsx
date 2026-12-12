@@ -73,6 +73,7 @@ describe('MapCanvas theme switch', () => {
     primary: '#3399ff',
     secondary: '#333333',
     text: '#eeeeee',
+    card: 'dark-card-colour',
   };
 
   it('restyles the base map, the outlines and the dots with the new colours', () => {

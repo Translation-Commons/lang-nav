@@ -10,7 +10,13 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
-const THEME_VARIABLES = ['--color-primary', '--color-secondary', '--color-foreground'];
+const THEME_VARIABLES = [
+  '--color-primary',
+  '--color-secondary',
+  '--color-foreground',
+  '--color-card',
+  '--color-map-land',
+];
 
 function setTheme(pageBrightness: PageBrightness, background: string) {
   document.documentElement.style.setProperty('--color-background', background);
@@ -57,6 +63,8 @@ describe('useMapThemeColors', () => {
     style.setProperty('--color-primary', '#007bff');
     style.setProperty('--color-secondary', '#cccccc');
     style.setProperty('--color-foreground', '#171717');
+    // With no canvas in the test, the colour comes back as written.
+    style.setProperty('--color-card', 'card-colour');
 
     const { result } = renderHook(() => useMapThemeColors());
 
@@ -64,7 +72,15 @@ describe('useMapThemeColors', () => {
       primary: '#007bff',
       secondary: '#cccccc',
       text: '#171717',
+      card: 'card-colour',
     });
+  });
+
+  // Light and dark land both come from the theme, so they can't drift apart.
+  it('reads the land colour from the theme', () => {
+    document.documentElement.style.setProperty('--color-map-land', 'map-land-colour');
+    const { result } = renderHook(() => useMapThemeColors());
+    expect(result.current.land).toBe('map-land-colour');
   });
 
   it('recolours the ocean when the theme switches to dark', async () => {

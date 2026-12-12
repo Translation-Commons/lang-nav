@@ -1,13 +1,13 @@
 import { act, renderHook } from '@testing-library/react';
 
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 import useMapCamera from '@features/map/maplibre/view/useMapCamera';
 
 import type { createFakeMap } from './fakeMap';
 
 export function renderCamera(
   fake: ReturnType<typeof createFakeMap>,
-  bounds?: LngLatBounds,
+  bounds?: GeoBounds,
   showAsGlobe = false,
 ) {
   let props = { entityBounds: bounds, showAsGlobe };

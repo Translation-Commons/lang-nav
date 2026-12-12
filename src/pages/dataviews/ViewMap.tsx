@@ -74,7 +74,7 @@ function ViewMap() {
 
 function MainEntityMap({ entities }: { entities: EntityData[] }) {
   const { showNewMap } = usePageParams();
-  if (showNewMap) return <MapLibreEntityMap entities={entities} mapName="main" />;
+  if (showNewMap) return <MapLibreEntityMap entities={entities} mapName="main" allowCountryNames />;
   return (
     <EntityMap
       entities={entities}
