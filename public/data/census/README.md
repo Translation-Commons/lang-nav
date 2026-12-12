@@ -205,5 +205,5 @@ Put the new `.tsv` file in the appropriate directory (official, unofficial, or a
 
 Check the census table view at your local domain eg. `https://localhost:5173/lang-nav/data?entType=Census&view=Table` to make sure your new censuses appear and there are roughly as many languages as you expected. Noting that `mis`/`und`/`mul` languages have already been filtered out.
 
-It's recommended to check the details view `https://localhost:5173/lang-nav/?view=Details&entID=<censusID>` for each census table you added.
+It's recommended to check the details view `https://localhost:5173/lang-nav/details?cmpID=<censusID>` for each census table you added.
 Once the file is read in with the others, test it out on your local host and if it looks good, then you submit a pull request to the main project.

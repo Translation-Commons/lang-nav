@@ -5,6 +5,7 @@ import { LangNavPageName } from '@app/PageRoutes';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import HoverableInternalLink from '@features/params/HoverableInternalLink';
 import { View } from '@features/params/PageParamTypes';
+import usePageParams from '@features/params/usePageParams';
 import { getFilterEntityID } from '@features/transforms/filtering/FilterEntityID';
 
 import type { LocaleData } from '@entities/locale/LocaleTypes';
@@ -12,7 +13,7 @@ import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 import CellPopulation from '@shared/containers/CellPopulation';
-import { groupBy, sumBy } from '@shared/lib/setUtils';
+import { groupBy, sumBy, unique } from '@shared/lib/setUtils';
 import { cn } from '@shared/lib/utils';
 import CountOfPeople from '@shared/ui/CountOfPeople';
 
@@ -25,6 +26,8 @@ type Props = {
 };
 
 const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWriting, compact }) => {
+  const { languageScopes } = usePageParams();
+
   if (!lang.pop[speakingOrWriting].fromLocales) return null;
 
   return (
@@ -38,6 +41,7 @@ const LanguagePopulationFromLocales: React.FC<Props> = ({ lang, speakingOrWritin
         languageFilter: getFilterEntityID(lang),
         view: View.Table,
         entType: EntityType.Locale,
+        languageScopes: unique([...languageScopes, ...(lang.scope ? [lang.scope] : [])]),
       }}
     >
       <CountOfPeople count={lang.pop[speakingOrWriting].fromLocales} compact={compact} />

@@ -73,7 +73,7 @@ describe('LanguageDrawerDigitalSupport', () => {
 
 describe('LanguageDetailsDigitalSupport', () => {
   it('shows every tier expanded with its categories collapsed', () => {
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
 
     getDigitalSupportScorecard(lang).forEach(({ tier }) => {
       expect(
@@ -94,7 +94,7 @@ describe('LanguageDetailsDigitalSupport', () => {
       .map((el) => el.parentElement?.textContent);
     unmount();
 
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
     const detailsTierScores = getDigitalSupportScorecard(lang).map(
       ({ tier }) =>
         screen.getByRole('button', { name: new RegExp(getDigitalSupportTierLabel(tier)) })
@@ -104,7 +104,7 @@ describe('LanguageDetailsDigitalSupport', () => {
   });
 
   it('marks AI categories as left out of the group score', () => {
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
     expect(
       screen.getByRole('button', { name: /ai knowledge tools.*not in group score/i }),
     ).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('LanguageDetailsDigitalSupport', () => {
 
   it('expands a category into its factors with their support status and score', async () => {
     const user = userEvent.setup();
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
 
     await user.click(screen.getByRole('button', { name: /operating systems/i }));
 
@@ -131,7 +131,7 @@ describe('LanguageDetailsDigitalSupport', () => {
 
   it('explains a factor score with its evidence and source', async () => {
     const user = userEvent.setup();
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
 
     await user.click(screen.getByRole('button', { name: /documentation/i }));
     const books = screen.getByRole('button', { name: /books published annually/i });
@@ -146,7 +146,12 @@ describe('LanguageDetailsDigitalSupport', () => {
 
   it('flags missing data as unknown instead of a gap', async () => {
     const user = userEvent.setup();
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={getTestLanguage({ techSupport: [] })} />);
+    renderWithRouter(
+      <LanguageDetailsDigitalSupport
+        lang={getTestLanguage({ techSupport: [] })}
+        startCollapsed={false}
+      />,
+    );
 
     await user.click(screen.getByRole('button', { name: /^.*display/i }));
     expect(
@@ -156,7 +161,7 @@ describe('LanguageDetailsDigitalSupport', () => {
 
   it('collapses and expands tiers from the keyboard', async () => {
     const user = userEvent.setup();
-    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} />);
+    renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
 
     const communication = screen.getByRole('button', { name: /communication/i });
     communication.focus();

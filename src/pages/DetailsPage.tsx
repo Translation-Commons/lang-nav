@@ -5,6 +5,7 @@ import DataVizParamsProvider from '@features/params/DataVizParamsProvider';
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
 
 const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityDetailsDrawer'));
+const LoadingStageDisplay = React.lazy(() => import('@features/data/context/LoadingStageDisplay'));
 const ViewDetails = React.lazy(() => import('./dataviews/ViewDetails'));
 
 const DetailsPage: React.FC = () => {
@@ -13,6 +14,7 @@ const DetailsPage: React.FC = () => {
     <DataVizParamsProvider>
       <ContainErrorsAndSuspense>
         <ViewDetails />
+        <LoadingStageDisplay />
       </ContainErrorsAndSuspense>
       <ContainErrorsAndSuspense showProgressBar={false}>
         <EntityDetailsDrawer />
