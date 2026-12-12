@@ -14,10 +14,8 @@ import {
   DOTS_LAYER_ID,
   DOTS_SOURCE_ID,
 } from '@features/map/maplibre/mapLayerIds';
+import { LABEL_FONTS } from '@features/map/maplibre/style/labelFonts';
 import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
-
-// The page's own font stack, drawn by the browser so every script renders.
-const LABEL_FONTS = ['Avenir', 'Helvetica', 'Arial', 'sans-serif'];
 
 type Props = {
   dots: FeatureCollection<Point, DotProperties>;

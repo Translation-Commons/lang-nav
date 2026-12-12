@@ -10,7 +10,12 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
-const THEME_VARIABLES = ['--color-primary', '--color-secondary', '--color-foreground'];
+const THEME_VARIABLES = [
+  '--color-primary',
+  '--color-secondary',
+  '--color-foreground',
+  '--color-card',
+];
 
 function setTheme(pageBrightness: PageBrightness, background: string) {
   document.documentElement.style.setProperty('--color-background', background);
@@ -57,6 +62,8 @@ describe('useMapThemeColors', () => {
     style.setProperty('--color-primary', '#007bff');
     style.setProperty('--color-secondary', '#cccccc');
     style.setProperty('--color-foreground', '#171717');
+    // With no canvas in the test, the colour comes back as written.
+    style.setProperty('--color-card', 'card-colour');
 
     const { result } = renderHook(() => useMapThemeColors());
 
@@ -64,6 +71,7 @@ describe('useMapThemeColors', () => {
       primary: '#007bff',
       secondary: '#cccccc',
       text: '#171717',
+      card: 'card-colour',
     });
   });
 

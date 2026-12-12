@@ -39,6 +39,7 @@ const MapCanvas: React.FC<Props> = ({
   pinnedTerritoryIds,
   showBorders,
   showAsGlobe,
+  countryNames,
   ...pointer
 }) => {
   // A new style object makes react-map-gl diff and restyle the map, so only build one when the
@@ -71,6 +72,7 @@ const MapCanvas: React.FC<Props> = ({
         pinnedIds={pinnedIds}
         pinnedTerritoryIds={pinnedTerritoryIds}
         showBorders={showBorders}
+        countryNames={countryNames}
       />
     </MapLibreMap>
   );

@@ -112,7 +112,7 @@ describe('MapDotLayers', () => {
       />,
     );
     const layers = [...container.querySelectorAll('[data-layer-id]')];
-    expect(layers.map((layer) => layer.getAttribute('data-source'))).toEqual([
+    expect(layers.map((layer) => JSON.parse(layer.getAttribute('data-source') ?? 'null'))).toEqual([
       DOTS_SOURCE_ID,
       DOTS_SOURCE_ID,
     ]);
