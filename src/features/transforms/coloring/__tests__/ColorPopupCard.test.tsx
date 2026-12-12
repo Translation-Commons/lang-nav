@@ -10,9 +10,9 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
-function renderColorCard(view: View, colorBy: Field, isMapControl?: boolean) {
+function renderColorCard(view: View, colorBy: Field, showLabelOnButton?: boolean) {
   (usePageParams as Mock).mockReturnValue(createMockUsePageParams({ view, colorBy }));
-  return render(<ColorPopupCard isMapControl={isMapControl} />);
+  return render(<ColorPopupCard showLabelOnButton={showLabelOnButton} />);
 }
 
 function expectColourOptions() {
@@ -43,7 +43,7 @@ describe('ColorPopupCard in the toolbar', () => {
 
 describe('ColorPopupCard on the map', () => {
   it('is an icon button named "Color by" that opens the same three options', () => {
-    renderColorCard(View.Map, Field.Population, true);
+    renderColorCard(View.Map, Field.Population, false);
     const button = screen.getByRole('button', { name: 'Color by' });
     expect(button).toHaveTextContent('');
     expect(button).toHaveAttribute('title', 'Color by: Population');
@@ -53,7 +53,7 @@ describe('ColorPopupCard on the map', () => {
 
   // The details panel's map shows outside the map view.
   it('shows outside the map view', () => {
-    renderColorCard(View.Details, Field.None, true);
+    renderColorCard(View.Details, Field.None, false);
     expect(screen.getByRole('button', { name: 'Color by' })).toBeInTheDocument();
   });
 });

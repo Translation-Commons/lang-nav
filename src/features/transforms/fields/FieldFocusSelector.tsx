@@ -9,30 +9,31 @@ import TransformOptionsPopup from '../TransformOptionsPopup';
 
 import Field from './Field';
 
-const MAP_CONTROL_NAME = 'Label locations by';
+const MAP_CONTROL_NAME = 'Label entries by';
 
-type Props = { isMapControl?: boolean };
+type Props = { showLabelOnButton?: boolean };
 
-const FieldFocusSelector: React.FC<Props> = ({ isMapControl = false }) => {
+const FieldFocusSelector: React.FC<Props> = ({ showLabelOnButton = true }) => {
   const { view, fieldFocus } = usePageParams();
 
-  // Table view manages columns differently
-  if (view === View.Table && !isMapControl) return null;
+  // Table view manages columns differently. The icon-only button sits on a map, which can show
+  // in any view.
+  if (view === View.Table && showLabelOnButton) return null;
 
   return (
     <TransformOptionsPopup
       description={
-        view === View.Map || isMapControl
+        view === View.Map || !showLabelOnButton
           ? 'Locations will be labeled by this text.'
           : 'This text will be included in the display of the entity.'
       }
       isActive={fieldFocus != Field.None}
-      compactLabel={isMapControl ? MAP_CONTROL_NAME : undefined}
-      title={isMapControl ? `${MAP_CONTROL_NAME}: ${fieldFocus}` : undefined}
+      compactLabel={showLabelOnButton ? undefined : MAP_CONTROL_NAME}
+      title={showLabelOnButton ? undefined : `${MAP_CONTROL_NAME}: ${fieldFocus}`}
       label={
         <>
           <WholeWordIcon />
-          {!isMapControl && (
+          {showLabelOnButton && (
             <div
               className={'truncate text-ellipsis' + (fieldFocus === Field.None ? ' hidden' : '')}
             >

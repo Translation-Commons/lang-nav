@@ -18,15 +18,16 @@ import ColorGradientSelector from './ColorGradientSelector';
 
 const MAP_CONTROL_NAME = 'Color by';
 
-type Props = { isMapControl?: boolean };
+type Props = { showLabelOnButton?: boolean };
 
-const ColorPopupCard: React.FC<Props> = ({ isMapControl = false }) => {
+const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
   const { colorBy, view } = usePageParams();
   const { scale, setScale } = useDataVizParams();
 
   const isColoredView =
     view === View.Map || view === View.CardList || view === View.Hierarchy || view === View.Chart;
-  if (!isColoredView && !isMapControl) return null;
+  // The icon-only button sits on a map, and a map also shows outside the colored views.
+  if (!isColoredView && showLabelOnButton) return null;
 
   const defaultScale = getDefaultAxisScale(colorBy);
   let currentScale = scale?.color;
@@ -35,12 +36,12 @@ const ColorPopupCard: React.FC<Props> = ({ isMapControl = false }) => {
   return (
     <TransformOptionsPopup
       isActive={colorBy != Field.None}
-      compactLabel={isMapControl ? MAP_CONTROL_NAME : undefined}
-      title={isMapControl ? `${MAP_CONTROL_NAME}: ${colorBy}` : undefined}
+      compactLabel={showLabelOnButton ? undefined : MAP_CONTROL_NAME}
+      title={showLabelOnButton ? undefined : `${MAP_CONTROL_NAME}: ${colorBy}`}
       label={
         <>
           <PaletteIcon />
-          {!isMapControl && (
+          {showLabelOnButton && (
             <div className={'truncate text-ellipsis' + (colorBy === Field.None ? ' hidden' : '')}>
               {colorBy}
             </div>

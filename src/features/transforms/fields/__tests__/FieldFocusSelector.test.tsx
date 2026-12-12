@@ -10,9 +10,9 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
-function renderSelector(view: View, fieldFocus: Field, isMapControl?: boolean) {
+function renderSelector(view: View, fieldFocus: Field, showLabelOnButton?: boolean) {
   (usePageParams as Mock).mockReturnValue(createMockUsePageParams({ view, fieldFocus }));
-  return render(<FieldFocusSelector isMapControl={isMapControl} />);
+  return render(<FieldFocusSelector showLabelOnButton={showLabelOnButton} />);
 }
 
 describe('FieldFocusSelector in the toolbar', () => {
@@ -41,26 +41,26 @@ describe('FieldFocusSelector in the toolbar', () => {
 
 describe('FieldFocusSelector on the map', () => {
   it('is an icon button named for what it does, with the chosen field as its tooltip', () => {
-    renderSelector(View.Map, Field.Name, true);
-    const button = screen.getByRole('button', { name: 'Label locations by' });
+    renderSelector(View.Map, Field.Name, false);
+    const button = screen.getByRole('button', { name: 'Label entries by' });
     expect(button).toHaveTextContent('');
-    expect(button).toHaveAttribute('title', 'Label locations by: Name');
+    expect(button).toHaveAttribute('title', 'Label entries by: Name');
     fireEvent.click(button);
     expect(screen.getByText('Field Focus')).toBeInTheDocument();
   });
 
   // The details panel's map shows outside the map view.
   it('shows in any view', () => {
-    renderSelector(View.Table, Field.None, true);
-    expect(screen.getByRole('button', { name: 'Label locations by' })).toHaveAttribute(
+    renderSelector(View.Table, Field.None, false);
+    expect(screen.getByRole('button', { name: 'Label entries by' })).toHaveAttribute(
       'title',
-      'Label locations by: None',
+      'Label entries by: None',
     );
   });
 
   it('explains labels on the map, whichever view the map is in', () => {
-    renderSelector(View.Table, Field.Name, true);
-    fireEvent.click(screen.getByRole('button', { name: 'Label locations by' }));
+    renderSelector(View.Table, Field.Name, false);
+    fireEvent.click(screen.getByRole('button', { name: 'Label entries by' }));
     expect(screen.getByText('Locations will be labeled by this text.')).toBeInTheDocument();
   });
 });

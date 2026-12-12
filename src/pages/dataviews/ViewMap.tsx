@@ -54,7 +54,7 @@ function ViewMap() {
     <MapContainer>
       <div>{getMapDescription(entType)}</div>
       {!isDrawingTerritories && (
-        <VisibleItemsMeter ents={allEntities} isLimitPerMapView={showNewMap} />
+        <VisibleItemsMeter ents={allEntities} showPageControls={!showNewMap} />
       )}
       <NewMapToggle />
       <MainEntityMap entities={filteredEntities} />

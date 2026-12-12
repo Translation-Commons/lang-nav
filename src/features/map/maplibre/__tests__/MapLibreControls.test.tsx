@@ -40,7 +40,7 @@ describe('MapLibreControls', () => {
       'Zoom in',
       'Zoom out',
       'Reset view',
-      'Label locations by',
+      'Label entries by',
       'Color by',
     ]);
   });
@@ -53,7 +53,7 @@ describe('MapLibreControls', () => {
       'Reset view',
     ]);
     expect(getButtonNames(screen.getByRole('group', { name: 'What the dots show' }))).toEqual([
-      'Label locations by',
+      'Label entries by',
       'Color by',
     ]);
   });

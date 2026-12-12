@@ -23,8 +23,8 @@ vi.mock('@features/pagination/usePagination', () => ({
   default: () => ({ getCurrentEntities: (entities: unknown[]) => entities }),
 }));
 vi.mock('@features/pagination/VisibleItemsMeter', () => ({
-  default: ({ isLimitPerMapView }: { isLimitPerMapView?: boolean }) => (
-    <div>meter {isLimitPerMapView ? 'counts the map view' : 'counts the list'}</div>
+  default: ({ showPageControls = true }: { showPageControls?: boolean }) => (
+    <div>meter {showPageControls ? 'counts the list' : 'counts the map view'}</div>
   ),
 }));
 vi.mock('@features/map/EntityMap', () => ({ default: () => <div>old map</div> }));

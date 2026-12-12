@@ -37,8 +37,8 @@ const MapLibreControls: React.FC<Props> = ({ zoomIn, zoomOut, resetView, isSmall
       <MapControlButton label="Reset view" onClick={resetView} icon={<Maximize2Icon />} />
     </div>
     <div role="group" aria-label="What the dots show" className="flex flex-col gap-1">
-      <FieldFocusSelector isMapControl />
-      <ColorPopupCard isMapControl />
+      <FieldFocusSelector showLabelOnButton={false} />
+      <ColorPopupCard showLabelOnButton={false} />
     </div>
   </div>
 );

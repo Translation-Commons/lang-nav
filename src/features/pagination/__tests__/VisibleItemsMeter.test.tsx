@@ -33,7 +33,7 @@ describe('VisibleItemsMeter', () => {
 
   // The map's limit applies to whatever is in view, so there are no pages to step through.
   it('says the limit counts what is in the map view, without page buttons', () => {
-    const { container } = renderMeter({ isLimitPerMapView: true });
+    const { container } = renderMeter({ showPageControls: false });
     expect(container).toHaveTextContent('Showing up to results in the map view, out of 450.');
     expect(screen.queryByText('page buttons')).not.toBeInTheDocument();
   });
