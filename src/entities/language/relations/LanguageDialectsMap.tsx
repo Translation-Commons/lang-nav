@@ -6,6 +6,7 @@ import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName'
 import EntityMap from '@features/map/EntityMap';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import { View } from '@features/params/PageParamTypes';
+import { getFilterEntityID } from '@features/transforms/filtering/FilterEntityID';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
 import { EntityType } from '@entities/types/EntityTypes';
@@ -45,7 +46,8 @@ function LanguageDialectsMap({ lang }: Props) {
         <InternalLinkButton
           params={{
             view: View.Map,
-            languageFilter: lang.nameCanonical + ' [' + lang.ID + ']',
+            languageFilter: getFilterEntityID(lang),
+            languageScopes: [LanguageScope.Dialect, LanguageScope.Language],
           }}
           variant="secondary"
         >

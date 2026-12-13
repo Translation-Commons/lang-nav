@@ -41,10 +41,7 @@ const LocalParamsProvider: React.FC<{
   );
 
   const providerValue: PageParamsContextState = useMemo(() => {
-    const paramArrays = getNextParamArrays(
-      { ...globalParams, ...overrides },
-      { ...globalParams, ...overrides, ...localParams },
-    );
+    const paramArrays = getNextParamArrays(localParams, { ...globalParams, ...overrides });
 
     return {
       ...globalParams,
