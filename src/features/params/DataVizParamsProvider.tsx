@@ -14,8 +14,8 @@ type DataVizParams = {
 const DataVizParamsContext = React.createContext<DataVizParams | undefined>(undefined);
 
 type ProviderProps = PropsWithChildren<{
-  isFilterPanelOpen: boolean;
-  toggleFilterPanel: () => void;
+  isFilterPanelOpen?: boolean;
+  toggleFilterPanel?: () => void;
 }>;
 
 /**
@@ -41,8 +41,8 @@ const DataVizParamsProvider: React.FC<ProviderProps> = ({
 
   const providerValue: DataVizParams = useMemo(
     () => ({
-      isFilterPanelOpen,
-      toggleFilterPanel,
+      isFilterPanelOpen: isFilterPanelOpen ?? false,
+      toggleFilterPanel: toggleFilterPanel ?? (() => {}),
       scale: scaleByAxis,
       setScale,
       disperse,

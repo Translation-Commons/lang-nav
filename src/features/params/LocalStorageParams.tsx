@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
 
 import { PageBrightnessParams, usePageBrightness } from '@shared/hooks/usePageBrightness';
@@ -36,16 +38,28 @@ const useLocalStorageParams = (): LocalStorageParams => {
     false,
     'local',
   );
+  const params = useMemo(
+    () => ({
+      localeSeparator,
+      setLocaleSeparator,
+      brightness,
+      languageCodeFormat,
+      setLanguageCodeFormat,
+      showNewMap,
+      setShowNewMap,
+    }),
+    [
+      localeSeparator,
+      setLocaleSeparator,
+      brightness,
+      languageCodeFormat,
+      setLanguageCodeFormat,
+      showNewMap,
+      setShowNewMap,
+    ],
+  );
 
-  return {
-    localeSeparator,
-    setLocaleSeparator,
-    brightness,
-    languageCodeFormat,
-    setLanguageCodeFormat,
-    showNewMap,
-    setShowNewMap,
-  };
+  return params;
 };
 
 export default useLocalStorageParams;

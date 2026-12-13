@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import DataPage from '@pages/DataPage';
 import DecoderPage from '@pages/DecoderPage';
+import DetailsPage from '@pages/DetailsPage';
 import DigitalPage from '@pages/DigitalPage';
 import AboutPage from '@pages/docs/AboutPage';
 import CodeStylePage from '@pages/docs/CodeStylePage';
@@ -24,6 +25,7 @@ export default function PageRoutes() {
         <Route path={LangNavPageName.Intro} element={<IntroPage />} />
         <Route path="data" element={<DataPage />} /> {/* backwards compatible */}
         <Route path={LangNavPageName.Explore} element={<DataPage />} />
+        <Route path={LangNavPageName.Details} element={<DetailsPage />} />
         <Route path={LangNavPageName.Digital} element={<DigitalPage />} />
         <Route path={LangNavPageName.Lucky} element={<LuckySearchPage />} />
         <Route path={LangNavPageName.About} element={<AboutPage />} />
@@ -64,6 +66,7 @@ export enum LangNavPageName {
   Lucky = 'lucky',
   Decoder = 'decoder',
   Digital = 'digital',
+  Details = 'details',
 
   About = 'about',
   Team = 'team',

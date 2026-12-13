@@ -64,27 +64,6 @@ test.describe('screenshot tests', () => {
     await expect(page).toHaveScreenshot('explore-page.png');
   });
 
-  test('explore page: Details', async ({ page }) => {
-    await seedDeclinedConsent(page);
-    await page.goto('./explore?view=Details');
-    await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('explore-page-details.png');
-  });
-
-  test('explore page: Details: Language', async ({ page }) => {
-    await seedDeclinedConsent(page);
-    await page.goto('./explore?view=Details&cmpID=zho');
-    await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('explore-page-details-language.png');
-  });
-
-  test('explore page: Drawer: Language', async ({ page }) => {
-    await seedDeclinedConsent(page);
-    await page.goto('./explore?entID=zho&searchString=Chinese');
-    await waitToFinishLoadingData(page);
-    await expect(page).toHaveScreenshot('explore-page-drawer-language.png');
-  });
-
   test('explore page: Drawer: Locale', async ({ page }) => {
     await seedDeclinedConsent(page);
     await page.goto('./explore?entID=eng_IN&searchString=English&entType=Locale');
@@ -145,6 +124,27 @@ test.describe('screenshot tests', () => {
     );
     await waitToFinishLoadingData(page);
     await expect(page).toHaveScreenshot('explore-page-filters.png');
+  });
+
+  test('Details page', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./details');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('details-page.png');
+  });
+
+  test('Details page: Details: Language', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./details?cmpID=zho');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('details-page-language.png');
+  });
+
+  test('Details page: Drawer: Language', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./details?entID=zho&searchString=Chinese');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('details-page-drawer-language.png');
   });
 
   test('Digital Page Scorecard', async ({ page }) => {

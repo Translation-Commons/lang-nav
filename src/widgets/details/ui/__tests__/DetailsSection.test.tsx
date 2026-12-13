@@ -45,7 +45,7 @@ afterEach(() => {
 
 describe('DetailsSection', () => {
   it('uses the anchor ID as the heading ID', () => {
-    renderSection('/explore');
+    renderSection('/details');
     expect(screen.getByRole('heading', { name: 'Digital Support' })).toHaveAttribute(
       'id',
       getDetailsSectionAnchorID('Digital Support'),
@@ -53,25 +53,25 @@ describe('DetailsSection', () => {
   });
 
   it('stays collapsed and in place without a matching hash', async () => {
-    renderSection('/explore#details-Other');
+    renderSection('/details#details-Other');
     await nextFrame();
     expect(screen.queryByText('Section contents')).toBeNull();
     expect(scrollIntoView).not.toHaveBeenCalled();
   });
 
   it('opens and scrolls to the section when it mounts with its hash', async () => {
-    renderSection('/explore?view=Details#details-Digital%20Support');
+    renderSection('/details#details-Digital%20Support');
     await nextFrame();
     expect(screen.getByText('Section contents')).toBeInTheDocument();
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
   });
 
   it('opens and scrolls when navigated to after it has already rendered', async () => {
-    renderSection('/explore');
+    renderSection('/details');
     await nextFrame();
     expect(scrollIntoView).not.toHaveBeenCalled();
 
-    await act(() => navigate('/explore#' + getDetailsSectionAnchorID('Digital Support')));
+    await act(() => navigate('/details#' + getDetailsSectionAnchorID('Digital Support')));
     await nextFrame();
     expect(screen.getByText('Section contents')).toBeInTheDocument();
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
