@@ -16,14 +16,14 @@ const EntityTitle: React.FC<Props> = ({ ent, highlightSearchMatches = true }) =>
   if (!highlightSearchMatches || !ent) {
     return (
       <>
-        <strong>{nameDisplay}</strong> <Code>{codeDisplay}</Code>
+        <strong className="min-w-0 break-words">{nameDisplay}</strong> <Code>{codeDisplay}</Code>
       </>
     );
   }
 
   return (
     <>
-      <strong>
+      <strong className="min-w-0 break-words">
         <EntityFieldHighlightedByPageSearch ent={ent} field={SearchableField.NameDisplay} />
       </strong>{' '}
       <Code>
@@ -34,7 +34,9 @@ const EntityTitle: React.FC<Props> = ({ ent, highlightSearchMatches = true }) =>
 };
 
 const Code: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="font-mono text-muted-foreground font-thin text-[0.8em]">{children}</span>
+  <span className="font-mono text-muted-foreground font-thin text-[0.8em] shrink-0 whitespace-nowrap">
+    {children}
+  </span>
 );
 
 export default EntityTitle;

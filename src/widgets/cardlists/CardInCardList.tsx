@@ -71,7 +71,7 @@ const InteractiveCard: React.FC<PropsWithChildren<Props>> = ({
       style={{ backgroundColor }}
     >
       <PinButton
-        className="invisible group-hover:visible data-pressed:visible absolute top-2 right-2 bg-transparent!"
+        className="invisible group-hover:visible data-pressed:visible absolute top-0 right-2 -translate-y-1/2 h-6 min-w-6 bg-background border border-border rounded-md shadow-xs"
         ent={ent}
       />
       {children}
