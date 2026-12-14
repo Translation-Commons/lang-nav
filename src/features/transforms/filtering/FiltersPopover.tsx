@@ -4,6 +4,8 @@ import React from 'react';
 import { useDataVizParams } from '@features/params/DataVizParamsProvider';
 import usePageParams from '@features/params/usePageParams';
 
+import { EntityData } from '@entities/types/EntityTypes';
+
 import { Badge } from '@shared/ui/badge';
 import { Button } from '@shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
@@ -19,11 +21,13 @@ import useFilteredEntities from './useFilteredEntities';
 type Props = {
   label?: string;
   enableShowInSidebarButton?: boolean;
+  ents?: EntityData[];
 };
 
 const FiltersPopover: React.FC<Props> = ({
   label = 'filters',
   enableShowInSidebarButton = true,
+  ents,
 }) => {
   const params = usePageParams();
   const { allEntities } = useFilteredEntities({});
@@ -52,7 +56,7 @@ const FiltersPopover: React.FC<Props> = ({
             show in sidebar
           </Toggle>
         )}
-        <FilterBreakdown ents={allEntities} />
+        <FilterBreakdown ents={ents ?? allEntities} />
       </PopoverContent>
     </Popover>
   );

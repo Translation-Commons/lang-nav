@@ -35,7 +35,7 @@ describe('ColorPopupCard in the toolbar', () => {
     expect(screen.getByRole('button')).toHaveClass('border-border');
   });
 
-  it.each([View.Table, View.Details])('stays out of the %s view', (view) => {
+  it.each([View.Table, View.Reports])('stays out of the %s view', (view) => {
     const { container } = renderColorCard(view, Field.Population);
     expect(container).toBeEmptyDOMElement();
   });
@@ -53,7 +53,7 @@ describe('ColorPopupCard on the map', () => {
 
   // The details panel's map shows outside the map view.
   it('shows outside the map view', () => {
-    renderColorCard(View.Details, Field.None, false);
+    renderColorCard(View.Reports, Field.None, false);
     expect(screen.getByRole('button', { name: 'Color by' })).toBeInTheDocument();
   });
 });
