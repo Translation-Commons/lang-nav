@@ -3,7 +3,7 @@ import React from 'react';
 
 import useAreParamsCurrent from '@widgets/controls/useAreParamsCurrent';
 
-import InternalLinkButton from '@features/params/InternalLinkButton';
+import HoverableInternalLink from '@features/params/HoverableInternalLink';
 import { getParamsForLanguageFocus, LanguageFocus } from '@features/params/LanguageFocus';
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
@@ -58,11 +58,14 @@ const LanguageFocusTabs: React.FC = () => {
         <LanguageFocusButton key={focus} focus={focus} params={paramsByFocus[focus]} />
       ))}
       <HoverCard>
-        <HoverCardTrigger delay={100}>
-          <Button variant="ghost">
-            <EllipsisIcon display="block" />
-          </Button>
-        </HoverCardTrigger>
+        <HoverCardTrigger
+          delay={100}
+          render={
+            <Button variant="ghost">
+              <EllipsisIcon display="block" />
+            </Button>
+          }
+        />
         <HoverCardContent className="w-fit">
           <div className="flex flex-col gap-1 items-start">
             <div>other presets...</div>
@@ -91,22 +94,17 @@ const LanguageFocusButton = ({ focus, params, side = 'bottom' }: LanguageFocusBu
   const getIsActive = useAreParamsCurrent();
 
   return (
-    <HoverCard key={focus}>
-      <HoverCardTrigger delay={300}>
-        <InternalLinkButton
-          key={focus}
-          params={params}
-          variant={getIsActive(params) ? 'active' : 'outline'}
-          showWindowIcon={false}
-          keepOldParams={false}
-        >
-          {focus}
-        </InternalLinkButton>
-      </HoverCardTrigger>
-      <HoverCardContent className="w-fit max-w-80" side={side}>
-        <Description focus={focus} />
-      </HoverCardContent>
-    </HoverCard>
+    <HoverableInternalLink
+      key={focus}
+      params={params}
+      variant={getIsActive(params) ? 'active' : 'outline'}
+      keepOldParams={false}
+      hoverContent={<Description focus={focus} />}
+      side={side}
+      size="sm"
+    >
+      {focus}
+    </HoverableInternalLink>
   );
 };
 

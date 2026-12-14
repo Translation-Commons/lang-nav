@@ -59,6 +59,7 @@ export function getParamsForLanguageFocus(focus: LanguageFocus): Partial<PagePar
         languageScopes: [LanguageScope.Language],
         languageUses: [],
         endangermentFilter: [
+          UNESCOEndangerment.Vulnerable,
           UNESCOEndangerment.DefinitelyEndangered,
           UNESCOEndangerment.SeverelyEndangered,
           UNESCOEndangerment.CriticallyEndangered,
