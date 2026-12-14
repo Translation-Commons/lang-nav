@@ -8,12 +8,10 @@ import { cn } from '@shared/lib/utils';
 
 import { DASHBOARD_DOMAINS, DashboardEntry, isDashboardAvailable } from './dashboardRegistry';
 
-/** Search param holding the selected dashboard's id. */
 export const DASHBOARD_PARAM = 'board';
 
 type Props = { activeId?: string };
 
-/** Sticky column on desktop, collapsible menu on phones. */
 const DashboardSidebar: React.FC<Props> = ({ activeId }) => {
   return (
     <>
@@ -117,7 +115,6 @@ const DashboardLink: React.FC<{ dashboard: DashboardEntry; isActive: boolean }> 
   );
 };
 
-/** Jumps to a section of the open dashboard. */
 const SectionLink: React.FC<{ id: string; title: string }> = ({ id, title }) => (
   <a
     href={`#${id}`}

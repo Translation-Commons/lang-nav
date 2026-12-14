@@ -10,17 +10,10 @@ import {
 } from '@entities/tech/digitalSupport/__tests__/DigitalSupportTestLanguages';
 import { DigitalSupportFactor } from '@entities/tech/digitalSupport/DigitalSupportTypes';
 
-import {
-  computeCoverageData,
-  COVERAGE_ROW_FACTORS,
-  CoverageMode,
-  getColumnAt,
-  getColumnSpans,
-  getCoverageLanguages,
-  getCoverageRowLabel,
-  getUnsupportedSummary,
-  ToolGroup,
-} from '../coverageData';
+import { CoverageMode, getColumnAt, getColumnSpans } from '../columnSpans';
+import { computeCoverageData, COVERAGE_ROW_FACTORS, getCoverageRowLabel } from '../coverageData';
+import { getCoverageLanguages } from '../coverageLanguages';
+import { getUnsupportedSummary, ToolGroup } from '../unsupportedSummary';
 
 function lang(ID: string, overall: number, overrides = {}) {
   return getTestLanguage({

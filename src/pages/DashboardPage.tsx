@@ -19,7 +19,6 @@ const DashboardPage: React.FC = () => {
       ? requested
       : findDashboard(getDefaultDashboard()?.id);
 
-  // Keep the URL in sync so it can be shared.
   const shownId = found?.dashboard.id;
   const requestedId = searchParams.get(DASHBOARD_PARAM);
   useEffect(() => {
