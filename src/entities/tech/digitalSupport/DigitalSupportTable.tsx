@@ -20,6 +20,7 @@ const DigitalSupportTable: React.FC<Props> = ({ ents, isPending }) => {
         <col id="col-name" />
         <col id="col-population" />
         <col id="col-literacy" />
+        <col id="col-languse" />
         {visibleColumns.map(({ cat }, index) => (
           <col key={index} className={cat == null ? 'border-l-2' : ''} />
         ))}

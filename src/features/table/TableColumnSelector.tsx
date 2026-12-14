@@ -99,7 +99,7 @@ function ColumnGroup<T extends EntityData>({
             <ArrowUpDownIcon
               className="justify-self-end"
               style={{
-                color: 'var(--color-button-primary)',
+                color: 'var(--color-primary)',
                 opacity: secondarySortBy === column.field ? 0.5 : 1,
               }}
             />

@@ -82,7 +82,7 @@ const LocaleIndigeneityTable: React.FC<{
                 style={{
                   color:
                     biggestLocale?.territoryCode === locale.territoryCode
-                      ? 'var(--color-text-secondary)'
+                      ? 'var(--color-muted-foreground)'
                       : undefined,
                 }}
               />

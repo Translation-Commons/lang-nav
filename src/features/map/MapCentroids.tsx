@@ -151,7 +151,7 @@ const Circle: React.FC<NodeProps> = ({
     className={'MapCentroidCircle' + (isPinned ? ' pinned' : '')}
     r={scale + 1.5}
     fill={color ?? 'transparent'}
-    stroke={color == null ? 'var(--color-button-primary)' : 'transparent'}
+    stroke={color == null ? 'var(--color-primary)' : 'transparent'}
     onClick={(e) => {
       e.stopPropagation();
       onClick(ent);

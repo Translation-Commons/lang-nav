@@ -9,7 +9,7 @@ const CollapsibleReport: React.FC<{
       <summary
         style={{
           width: '100%',
-          backgroundColor: 'var(--color-button-secondary)',
+          backgroundColor: 'var(--color-secondary)',
           padding: '0.5em',
           borderRadius: '0.5em',
           cursor: 'pointer',

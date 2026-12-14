@@ -24,7 +24,13 @@ type Options = {
 };
 
 // The layers restyle whenever this changes, so it only changes when its inputs do.
-function useMapContent({ drawableEntities, coloringFunctions, colors, ...dotSizes }: Options) {
+function useMapContent({
+  drawableEntities,
+  coloringFunctions,
+  colors,
+  mapWidthPx,
+  sizeScalar,
+}: Options) {
   const { entType, fieldFocus } = usePageParams();
   const { colorBy, getColor } = coloringFunctions;
   const colorFunction = colorBy === Field.None ? null : getColor;
@@ -37,7 +43,7 @@ function useMapContent({ drawableEntities, coloringFunctions, colors, ...dotSize
     drawableEntities,
     getColor: colorFunction,
     outlineColor: colors.primary,
-    ...dotSizes,
+    sizeScalar,
   });
   const getFeatureEntity = useFeatureEntityLookup(drawableEntities, getTerritoryEntity);
 
@@ -45,6 +51,7 @@ function useMapContent({ drawableEntities, coloringFunctions, colors, ...dotSize
     const showTerritories = entType !== EntityType.Language;
     return {
       dots,
+      mapUnitPx: mapWidthPx / 360,
       showTerritories,
       interactiveLayerIds: showTerritories ? DOT_AND_TERRITORY_LAYERS : DOT_LAYERS,
       showLabels: fieldFocus !== Field.None,
@@ -52,7 +59,7 @@ function useMapContent({ drawableEntities, coloringFunctions, colors, ...dotSize
       territoryFill,
       getFeatureEntity,
     };
-  }, [dots, entType, fieldFocus, territoryIds, territoryFill, getFeatureEntity]);
+  }, [dots, mapWidthPx, entType, fieldFocus, territoryIds, territoryFill, getFeatureEntity]);
 }
 
 export default useMapContent;

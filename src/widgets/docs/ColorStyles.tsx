@@ -19,17 +19,20 @@ const ColorStyles: React.FC = () => {
       </div>
       <DocsCard title="Text">
         <SwatchesGrid>
-          <ColorSwatch variable="--color-text" description="For most text and primary content" />
           <ColorSwatch
-            variable="--color-text-secondary"
+            variable="--color-foreground"
+            description="For most text and primary content"
+          />
+          <ColorSwatch
+            variable="--color-muted-foreground"
             description="For less important content, for instance to de-emphasize certain text so that the main text stands out more"
           />
           <ColorSwatch
-            variable="--color-text-on-color"
+            variable="--color-primary-foreground"
             description="For text shown on colored backgrounds, such as buttons or colored hoverables"
           />
           <ColorSwatch
-            variable="--color-text-highlight"
+            variable="--color-highlight"
             description="To highlight the background of text like when searching"
           />
         </SwatchesGrid>
@@ -37,24 +40,24 @@ const ColorStyles: React.FC = () => {
       <DocsCard title="Buttons">
         <SwatchesGrid>
           <ColorSwatch
-            variable="--color-button-primary"
+            variable="--color-primary"
             description="Bright, clickable call to actions. Also used to show selected values or some headers"
           />
           <ColorSwatch
-            variable="--color-button-hover"
+            variable="--color-primary-hover"
             description="Buttons when hovered over or active"
           />
-          <ColorSwatch variable="--color-button-secondary" description="Less important buttons" />
+          <ColorSwatch variable="--color-secondary" description="Less important buttons" />
         </SwatchesGrid>
       </DocsCard>
       <DocsCard title="Other">
         <SwatchesGrid>
           <ColorSwatch variable="--color-background" description="Most component backgrounds" />
           <ColorSwatch
-            variable="--color-background-hover"
+            variable="--color-accent-subtle"
             description="Minor background effect for hovers where there could be interactive elements so you do not want it as deep as button-primary"
           />
-          <ColorSwatch variable="--color-shadow" description="Shadow around a component" />
+          <ColorSwatch variable="--color-border" description="Shadow around a component" />
         </SwatchesGrid>
       </DocsCard>
       <DocsCard title="Semantic Colors">

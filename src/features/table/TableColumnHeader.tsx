@@ -26,7 +26,7 @@ function TableColumnHeader<T extends EntityData>({ column }: Props<T>) {
           size={14}
           className="inline-block"
           style={{
-            color: 'var(--color-button-primary)',
+            color: 'var(--color-primary)',
             opacity: secondarySortBy === column.field ? 0.5 : 1,
           }}
         />

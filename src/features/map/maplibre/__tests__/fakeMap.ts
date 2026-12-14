@@ -6,6 +6,8 @@ type FakeMapOptions = {
   height?: number;
   // The zoom cameraForBounds answers with; undefined is how MapLibre says the bounds can't fit.
   worldZoom?: number | undefined;
+  // What the countries source holds once loaded; without it the map has no such source.
+  countryShapes?: Promise<unknown>;
 };
 
 type Handler = (event?: unknown) => void;
@@ -17,13 +19,25 @@ export function createFakeMap(options: FakeMapOptions = {}) {
   const { width = 1000, height = 500 } = options;
   const worldZoom = 'worldZoom' in options ? options.worldZoom : 1;
   const container = document.createElement('div');
+  const canvas = document.createElement('canvas');
   const handlers = new Map<string, Set<Handler>>();
   // MapLibre's own defaults for the zoom limits.
-  const state = { zoom: 0, minZoom: -2, maxZoom: 22, isMoving: false };
+  const state = {
+    zoom: 0,
+    minZoom: -2,
+    maxZoom: 22,
+    isMoving: false,
+    // What getBounds reports: [[west, south], [east, north]].
+    view: [
+      [-180, -85],
+      [180, 85],
+    ],
+  };
   setContainerSize(container, width, height);
 
   const mocks = {
     getContainer: () => container,
+    getCanvas: () => canvas,
     cameraForBounds: vi.fn(() =>
       worldZoom === undefined ? undefined : { center: [11, 10], zoom: worldZoom },
     ),
@@ -47,8 +61,23 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     }),
     isMoving: () => state.isMoving,
     setFeatureState: vi.fn(),
+    setPaintProperty: vi.fn(),
+    getBounds: () => {
+      const [[west, south], [east, north]] = state.view;
+      return {
+        getWest: () => west,
+        getSouth: () => south,
+        getEast: () => east,
+        getNorth: () => north,
+      };
+    },
     getLayer: vi.fn((layerId: string) => ({ id: layerId })),
     queryRenderedFeatures: vi.fn((): unknown[] => []),
+    getSource: vi.fn((sourceId: string) =>
+      sourceId === 'countries' && options.countryShapes
+        ? { getData: () => options.countryShapes }
+        : undefined,
+    ),
     touchZoomRotate: { disableRotation: vi.fn() },
     keyboard: { disableRotation: vi.fn() },
     on: vi.fn((type: string, handler: Handler) => {
@@ -56,12 +85,20 @@ export function createFakeMap(options: FakeMapOptions = {}) {
       handlers.get(type)?.add(handler);
     }),
     off: vi.fn((type: string, handler: Handler) => handlers.get(type)?.delete(handler)),
+    once: vi.fn((type: string, handler: Handler) => {
+      const onceHandler = (event?: unknown) => {
+        handlers.get(type)?.delete(onceHandler);
+        handler(event);
+      };
+      mocks.on(type, onceHandler);
+    }),
   };
 
   return {
     map: mocks as unknown as MapLibreMap,
     mocks,
     container,
+    canvas,
     state,
     fire: (type: string, event?: unknown) =>
       handlers.get(type)?.forEach((handler) => handler(event)),

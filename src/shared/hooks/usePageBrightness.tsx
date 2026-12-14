@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export type PageBrightnessPreference = 'light' | 'dark' | 'follow device';
 export type PageBrightness = 'light' | 'dark';
@@ -79,10 +79,11 @@ export function usePageBrightness(): PageBrightnessParams {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
+  const result = useMemo(
+    () => ({ preference, pageBrightness, setPreference }),
+    [preference, pageBrightness, setPreference],
+  );
+
   // Public API
-  return {
-    preference,
-    pageBrightness,
-    setPreference,
-  };
+  return result;
 }

@@ -41,9 +41,11 @@ function renderPointer({ showData = true, allowSidebar = false } = {}) {
   const wrapper = ({ children }: React.PropsWithChildren) => (
     <HoverCardContext.Provider value={hoverCard}>{children}</HoverCardContext.Provider>
   );
+  let renderCount = 0;
   const hook = renderHook(
-    () =>
-      useMapPointer({
+    () => {
+      renderCount += 1;
+      return useMapPointer({
         getFeatureEntity: (hovered) => {
           const ent = entitiesById[String(hovered.id)];
           return ent && { ent, showData };
@@ -51,7 +53,8 @@ function renderPointer({ showData = true, allowSidebar = false } = {}) {
         interactiveLayerIds: ['dots'],
         onClick,
         allowSidebar,
-      }),
+      });
+    },
     { wrapper },
   );
   const moveOver = (features: MapGeoJSONFeature[]) =>
@@ -66,20 +69,20 @@ function renderPointer({ showData = true, allowSidebar = false } = {}) {
     act(() => hook.result.current.onMouseOut({ target: fake.map } as unknown as MapMouseEvent));
   const click = () =>
     hook.result.current.onClick({ target: fake.map, point: { x: 1, y: 2 } } as MapMouseEvent);
-  return { fake, hook, moveOver, leave, click };
+  return { fake, hook, moveOver, leave, click, getRenderCount: () => renderCount };
 }
 
 describe('useMapPointer hover', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('highlights the hovered feature and shows its card at the pointer', () => {
-    const { fake, hook, moveOver } = renderPointer();
+    const { fake, moveOver } = renderPointer();
     moveOver([feature('fra')]);
     expect(fake.mocks.setFeatureState).toHaveBeenCalledWith(
       { source: DOTS_SOURCE_ID, id: 'fra' },
       { hover: true },
     );
-    expect(hook.result.current.cursor).toBe('pointer');
+    expect(fake.canvas.style.cursor).toBe('pointer');
     const [card, x, y] = hoverCard.showHoverCard.mock.calls[0];
     expect([x, y]).toEqual([10, 20]);
     render(card);
@@ -117,7 +120,7 @@ describe('useMapPointer hover', () => {
   });
 
   it('clears the hover and the card when the pointer leaves the map', () => {
-    const { fake, hook, moveOver, leave } = renderPointer();
+    const { fake, moveOver, leave } = renderPointer();
     moveOver([feature('fra')]);
     leave();
     expect(fake.mocks.setFeatureState).toHaveBeenLastCalledWith(
@@ -125,7 +128,17 @@ describe('useMapPointer hover', () => {
       { hover: false },
     );
     expect(hoverCard.onMouseLeaveTriggeringElement).toHaveBeenCalledTimes(1);
-    expect(hook.result.current.cursor).toBe('grab');
+    expect(fake.canvas.style.cursor).toBe('');
+  });
+
+  // Hovering is the most frequent thing on the map, and a re-render here re-renders every layer.
+  it('hovers from dot to dot without re-rendering', () => {
+    const { moveOver, leave, getRenderCount } = renderPointer();
+    const rendersBefore = getRenderCount();
+    moveOver([feature('fra')]);
+    moveOver([feature('deu')]);
+    leave();
+    expect(getRenderCount()).toBe(rendersBefore);
   });
 
   it('clears the hover when moving onto empty map', () => {
@@ -146,11 +159,11 @@ describe('useMapPointer hover', () => {
 
   // The Siachen Glacier shape's iso is '', which can't hold feature state.
   it('skips a country shape with an empty iso', () => {
-    const { fake, hook, moveOver } = renderPointer();
+    const { fake, moveOver } = renderPointer();
     moveOver([feature('', COUNTRIES_SOURCE_ID)]);
     expect(fake.mocks.setFeatureState).not.toHaveBeenCalled();
     expect(hoverCard.showHoverCard).not.toHaveBeenCalled();
-    expect(hook.result.current.cursor).toBe('grab');
+    expect(fake.canvas.style.cursor).toBe('');
   });
 });
 

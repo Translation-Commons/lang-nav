@@ -71,9 +71,9 @@ const MapTerritories: React.FC<Props> = ({
         element.style.fillOpacity = '1';
         if (colorBy !== Field.None) {
           const color = getColor(coloringEnt);
-          element.style.fill = color || 'var(--color-button-secondary)';
+          element.style.fill = color || 'var(--color-secondary)';
         } else {
-          element.style.fill = 'var(--color-button-primary)';
+          element.style.fill = 'var(--color-primary)';
         }
       } else {
         element.classList.remove('inList');

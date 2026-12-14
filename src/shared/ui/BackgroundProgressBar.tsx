@@ -2,7 +2,7 @@ import React from 'react';
 
 const BackgroundProgressBar: React.FC<
   React.PropsWithChildren<{ percentage: number; backgroundColor?: string }>
-> = ({ percentage, backgroundColor = 'var(--color-button-secondary)', children }) => {
+> = ({ percentage, backgroundColor = 'var(--color-secondary)', children }) => {
   return (
     <div style={{ position: 'relative' }}>
       <div

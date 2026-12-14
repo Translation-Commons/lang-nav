@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import EntityMap from '@features/map/EntityMap';
 import MapContainer from '@features/map/MapContainer';
+import MapLibreEntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import usePagination from '@features/pagination/usePagination';
 import VisibleItemsMeter from '@features/pagination/VisibleItemsMeter';
 import InternalLink from '@features/params/InternalLink';
@@ -15,6 +16,8 @@ import { EntityData, EntityType } from '@entities/types/EntityTypes';
 
 import CommaSeparated from '@shared/ui/CommaSeparated';
 
+import NewMapToggle from './NewMapToggle';
+
 const UNSUPPORTED_ENTITY_TYPES = [
   EntityType.Org,
   EntityType.Variant,
@@ -24,7 +27,7 @@ const UNSUPPORTED_ENTITY_TYPES = [
 ];
 
 function ViewMap() {
-  const { entType } = usePageParams();
+  const { entType, showNewMap } = usePageParams();
   const { filteredEntities, allEntities } = useFilteredEntities({});
   const { getCurrentEntities } = usePagination<EntityData>();
 
@@ -50,11 +53,11 @@ function ViewMap() {
   return (
     <MapContainer>
       <div>{getMapDescription(entType)}</div>
-      {!isDrawingTerritories && <VisibleItemsMeter ents={allEntities} />}
-      <EntityMap
-        entities={filteredEntities}
-        allowSidebar={false /* turned off until we have a better UX plan for the sidebar */}
-      />
+      {!isDrawingTerritories && (
+        <VisibleItemsMeter ents={allEntities} showPageControls={!showNewMap} />
+      )}
+      <NewMapToggle />
+      <MainEntityMap entities={filteredEntities} />
       {entsWithoutCoordinates.length > 0 && (
         <div>
           The following {getEntityTypeLabelPlural(entType)} do not have defined coordinates:{' '}
@@ -66,6 +69,17 @@ function ViewMap() {
         </div>
       )}
     </MapContainer>
+  );
+}
+
+function MainEntityMap({ entities }: { entities: EntityData[] }) {
+  const { showNewMap } = usePageParams();
+  if (showNewMap) return <MapLibreEntityMap entities={entities} mapName="main" />;
+  return (
+    <EntityMap
+      entities={entities}
+      allowSidebar={false /* turned off until we have a better UX plan for the sidebar */}
+    />
   );
 }
 

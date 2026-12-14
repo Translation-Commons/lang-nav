@@ -18,7 +18,7 @@ type Options = {
 
 function useFeatureHover({ getFeatureEntity, allowSidebar }: Options) {
   const { showHoverCard, onMouseLeaveTriggeringElement } = useHoverCard();
-  const { cursor, setHovered } = useHoveredFeature();
+  const { setHovered } = useHoveredFeature();
 
   const clearHover = useCallback(
     (map: MapLibreMap) => {
@@ -49,7 +49,7 @@ function useFeatureHover({ getFeatureEntity, allowSidebar }: Options) {
   // where MapLibre's own mouseleave would still see the feature underneath.
   const onMouseOut = useCallback((event: MapMouseEvent) => clearHover(event.target), [clearHover]);
 
-  return { cursor, onMouseMove, onMouseOut };
+  return { onMouseMove, onMouseOut };
 }
 
 export default useFeatureHover;

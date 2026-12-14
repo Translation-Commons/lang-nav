@@ -38,16 +38,16 @@ import type { LanguageData } from '../LanguageTypes';
 import DigitalSupportScoreRow from './DigitalSupportScoreRow';
 import DigitalSupportStatusIcon from './DigitalSupportStatusIcon';
 
-type Props = { lang: LanguageData };
+type Props = { lang: LanguageData; startCollapsed?: boolean };
 
 type SectionView = 'support' | 'locales';
 
-const LanguageDetailsDigitalSupport: React.FC<Props> = ({ lang }) => {
+const LanguageDetailsDigitalSupport: React.FC<Props> = ({ lang, startCollapsed = true }) => {
   const [sectionView, setSectionView] = React.useState<SectionView>('support');
 
   return (
     <DetailsSection
-      startCollapsed={true}
+      startCollapsed={startCollapsed}
       title={DIGITAL_SUPPORT_SECTION_TITLE}
       headerOptions={
         <div className="flex items-center gap-1">

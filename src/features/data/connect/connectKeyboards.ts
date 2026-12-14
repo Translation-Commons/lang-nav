@@ -85,7 +85,7 @@ export function connectKeyboards(
 
 function addKeyboardToLanguage(keyboard: KeyboardData, language: LanguageData) {
   if (!keyboard.languages) keyboard.languages = [];
-  if (keyboard.languages.includes(language)) return; // already associated
+  if (keyboard.languages.some((lang) => lang.ID === language.ID)) return; // already associated
   keyboard.languages.push(language);
   if (!language.keyboards) language.keyboards = [];
   language.keyboards.push(keyboard);

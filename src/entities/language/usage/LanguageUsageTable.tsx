@@ -5,8 +5,6 @@ import InteractiveEntityTable from '@features/table/InteractiveEntityTable';
 import TableID from '@features/table/TableID';
 import Field from '@features/transforms/fields/Field';
 
-import { Button } from '@shared/ui/button';
-
 import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 
 import { LanguageData } from '../LanguageTypes';
@@ -16,7 +14,7 @@ import getPredictedLanguageUsage from './getPredictedLanguageUsage';
 import LanguageUsageBooksColumns from './LanguageUsageBooksColumns';
 import LanguageUsageOfficialColumns from './LanguageUsageOfficialColumns';
 import LanguageUse, { AllLanguageUses } from './LanguageUse';
-import LanguageUseIcon from './LanguageUseIcon';
+import LanguageUseButton from './LanguageUseButton';
 
 type Props = {
   langs: LanguageData[];
@@ -66,16 +64,12 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
           render: (lang: LanguageData) => {
             const primaryUse = getPredictedLanguageUsage(lang);
             return (
-              <Button
-                onClick={() => onTogglePrimaryUse(lang, primaryUse)}
+              <LanguageUseButton
+                use={primaryUse}
+                onToggle={() => onTogglePrimaryUse(lang, primaryUse)}
                 variant={(changes[lang.ID] ?? lang.primaryUse) === primaryUse ? 'outline' : 'ghost'}
-                size="icon"
-              >
-                <LanguageUseIcon
-                  use={primaryUse}
-                  colored={(changes[lang.ID] ?? lang.primaryUse) === primaryUse}
-                />
-              </Button>
+                colored={(changes[lang.ID] ?? lang.primaryUse) === primaryUse}
+              />
             );
           },
           exportValue: (lang: LanguageData) => getLanguageUseLabel(getPredictedLanguageUsage(lang)),
@@ -85,9 +79,12 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
         {
           key: 'Primary use',
           render: (lang: LanguageData) => (
-            <Button variant="ghost" size="icon">
-              <LanguageUseIcon use={lang.primaryUse ?? LanguageUse.Undetermined} colored={true} />
-            </Button>
+            <LanguageUseButton
+              use={lang.primaryUse ?? LanguageUse.Undetermined}
+              onToggle={() => {}}
+              variant="ghost"
+              colored
+            />
           ),
           columnGroup: 'Usage',
           field: Field.LanguageUse,
@@ -98,18 +95,13 @@ const LanguageUsageTable: React.FC<Props> = ({ langs }) => {
           render: (lang: LanguageData) => (
             <div className="flex text-muted-foreground">
               {AllLanguageUses.filter((use) => use !== LanguageUse.Undetermined).map((use) => (
-                <Button
+                <LanguageUseButton
                   key={use}
+                  use={use}
+                  onToggle={() => onTogglePrimaryUse(lang, use)}
                   variant={(changes[lang.ID] ?? lang.primaryUse) === use ? 'outline' : 'ghost'}
-                  title={getLanguageUseLabel(use)}
-                  onClick={() => onTogglePrimaryUse(lang, use)}
-                  size="icon"
-                >
-                  <LanguageUseIcon
-                    use={use}
-                    colored={(changes[lang.ID] ?? lang.primaryUse) === use}
-                  />
-                </Button>
+                  colored={(changes[lang.ID] ?? lang.primaryUse) === use}
+                />
               ))}
             </div>
           ),

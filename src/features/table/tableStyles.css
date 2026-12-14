@@ -23,7 +23,7 @@ summary {
 }
 
 summary:hover {
-  background-color: var(--color-button-hover);
+  background-color: var(--color-primary-hover);
 }
 
 summary:focus {
@@ -69,5 +69,5 @@ td.alwaysVisible:nth-child(2) {
 /* Sticky cells paint an opaque background that would otherwise hide the row
    hover highlight, so re-apply the highlight to them while the row is hovered. */
 tbody tr:hover td.alwaysVisible {
-  background-color: var(--color-background-hover-opaque);
+  background-color: var(--color-accent);
 }

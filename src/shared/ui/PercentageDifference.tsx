@@ -28,7 +28,7 @@ export const PercentageDifference: React.FC<{
   let renderedAmount = numberToFixedUnlessSmall(percentagePointDifference) + ' pp';
 
   // Styling differences
-  let color = 'var(--color-text-secondary)';
+  let color = 'var(--color-muted-foreground)';
   let fontSize = '1em';
   if (Math.abs(relativeDifference) > 10) {
     // Great difference, >10% compared to the old value

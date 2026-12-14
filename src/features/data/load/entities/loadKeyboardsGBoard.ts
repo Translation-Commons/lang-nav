@@ -20,7 +20,7 @@ export function parseKeyboardGBoardLine(line: string): KeyboardData | undefined 
   const parts = line.split('\t');
   const id = parts[0];
   const nameDisplay = parts[1];
-  const languageCode = parts[2];
+  const languageCodes = parts[2].split('/');
   const territoryCode = parts[3] !== '' ? parts[3] : undefined;
   const inputScriptCode = parts[4];
   const outputScriptCode = parts[5];
@@ -33,7 +33,7 @@ export function parseKeyboardGBoardLine(line: string): KeyboardData | undefined 
     nameDisplay,
     names: [nameDisplay],
     inputTechCode: KeyboardPlatform.GBoard,
-    languageCodes: [languageCode],
+    languageCodes,
     territoryCode,
     inputScriptCode,
     outputScriptCode,

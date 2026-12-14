@@ -2,9 +2,6 @@ import { ChevronRightIcon } from 'lucide-react';
 import React, { PropsWithChildren, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { View } from '@features/params/PageParamTypes';
-import usePageParams from '@features/params/usePageParams';
-
 import { Toggle } from '@shared/ui/toggle';
 
 type Props = {
@@ -28,9 +25,8 @@ const DetailsSection: React.FC<PropsWithChildren<Props>> = ({
   score,
   title,
 }) => {
-  const { view } = usePageParams();
   const { hash } = useLocation();
-  const [isOpen, setIsOpen] = React.useState(!startCollapsed || view === View.Details);
+  const [isOpen, setIsOpen] = React.useState(!startCollapsed);
   const headingRef = React.useRef<HTMLDivElement>(null);
   const anchorID = getDetailsSectionAnchorID(title);
 
@@ -46,7 +42,7 @@ const DetailsSection: React.FC<PropsWithChildren<Props>> = ({
   }, [hash, anchorID]);
 
   return (
-    <div className="flex flex-col mb-4 h-full box-border border border-(--color-button-secondary) rounded-xl text-left">
+    <div className="flex flex-col mb-4 h-full box-border border border-(--color-secondary) rounded-xl text-left">
       <div
         role="heading"
         className={

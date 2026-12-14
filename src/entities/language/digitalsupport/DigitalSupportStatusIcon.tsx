@@ -46,7 +46,7 @@ export function getDigitalSupportStatusColor(status: DigitalSupportStatus): stri
     case DigitalSupportStatus.NotSupported:
       return 'var(--color-red)';
     case DigitalSupportStatus.Unknown:
-      return 'var(--color-text-secondary)';
+      return 'var(--color-muted-foreground)';
   }
 }
 

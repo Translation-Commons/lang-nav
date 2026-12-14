@@ -19,8 +19,8 @@ function readThemeColors(isDark: boolean): MapThemeColors {
     // Neutral grey land; dark mode uses its inverse.
     land: isDark ? '#434343' : '#bcbcbc',
     border: background,
-    primary: resolveCssColor('var(--color-button-primary)'),
-    secondary: resolveCssColor('var(--color-button-secondary)'),
+    primary: resolveCssColor('var(--color-primary)'),
+    secondary: resolveCssColor('var(--color-secondary)'),
     text: resolveCssColor('var(--color-foreground)'),
   };
 }

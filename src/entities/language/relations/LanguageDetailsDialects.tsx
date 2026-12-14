@@ -73,7 +73,7 @@ const LanguageDetailsDialects: React.FC<{ lang: LanguageData }> = ({ lang }) => 
 
             ...BLANK_FILTER_PARAMS,
             // languageFilter: getFilterEntityID(lang),
-            languageScopes: [LanguageScope.Dialect],
+            languageScopes: [LanguageScope.Language, LanguageScope.Dialect],
           }}
         >
           {sectionView === View.Map && <LanguageDialectsMap lang={lang} />}

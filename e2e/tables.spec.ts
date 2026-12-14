@@ -49,8 +49,13 @@ test.describe('screenshot tests', () => {
     await seedDeclinedConsent(page);
   });
 
-  async function snapshotTable(page: Page, urlParams: string, tableID?: TableID) {
-    await page.goto(`./explore?${urlParams}&limit=10`);
+  async function snapshotTable(
+    page: Page,
+    urlParams: string,
+    tableID?: TableID,
+    pageName: string = 'explore',
+  ) {
+    await page.goto(`./${pageName}?${urlParams}&limit=10`);
 
     // First wait to finish loading
     await expect(page.locator('.LoadingStageDisplay')).toHaveText(
@@ -110,11 +115,11 @@ test.describe('screenshot tests', () => {
   });
 
   test('Languages in Territory Table', async ({ page }) => {
-    await snapshotTable(page, `view=Details&cmpID=IN`, TableID.LanguagesInTerritory);
+    await snapshotTable(page, `cmpID=IN`, TableID.LanguagesInTerritory, 'details');
   });
 
   test('Languages in Census Table', async ({ page }) => {
-    await snapshotTable(page, `view=Details&cmpID=cldr.IN`, TableID.LanguagesInCensus);
+    await snapshotTable(page, `cmpID=cldr.IN`, TableID.LanguagesInCensus, 'details');
   });
 
   test('Character Inventory', async ({ page }) => {

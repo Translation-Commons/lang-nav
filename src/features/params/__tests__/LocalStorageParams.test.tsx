@@ -1,0 +1,46 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import useLocalStorageParams from '@features/params/LocalStorageParams';
+
+describe('useLocalStorageParams showNewMap', () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
+
+  it('starts on the old map', () => {
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showNewMap).toBe(false);
+  });
+
+  it('remembers the choice across page loads', () => {
+    const first = renderHook(() => useLocalStorageParams());
+    act(() => first.result.current.setShowNewMap(true));
+    expect(localStorage.getItem('showNewMap')).toBe('true');
+    first.unmount();
+
+    const second = renderHook(() => useLocalStorageParams());
+    expect(second.result.current.showNewMap).toBe(true);
+  });
+
+  it('turns back off', () => {
+    localStorage.setItem('showNewMap', 'true');
+    const { result } = renderHook(() => useLocalStorageParams());
+    act(() => result.current.setShowNewMap(false));
+    expect(result.current.showNewMap).toBe(false);
+  });
+
+  // Private browsing can make every localStorage call throw.
+  it('defaults to off and still switches for the session when storage is blocked', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showNewMap).toBe(false);
+
+    act(() => result.current.setShowNewMap(true));
+    expect(result.current.showNewMap).toBe(true);
+  });
+});

@@ -21,7 +21,6 @@ export enum View {
   Hierarchy = 'Hierarchy',
   Map = 'Map',
   Chart = 'Chart',
-  Details = 'Details',
   Reports = 'Reports',
 }
 

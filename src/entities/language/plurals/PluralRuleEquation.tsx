@@ -55,7 +55,7 @@ const FormattedConditions: React.FC<{ conditions: string; exampleNum?: string | 
         <div key={index} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25em' }}>
           <div
             style={{
-              border: '1px solid var(--color-text)',
+              border: '1px solid var(--color-foreground)',
               height: '100%',
               borderRadius: '0.25em',
               borderTop: 0,
@@ -67,7 +67,7 @@ const FormattedConditions: React.FC<{ conditions: string; exampleNum?: string | 
           </div>
 
           {index < orConditions.length - 1 && (
-            <div style={{ color: 'var(--color-text-secondary)' }}>or</div>
+            <div style={{ color: 'var(--color-muted-foreground)' }}>or</div>
           )}
         </div>
       ))}
@@ -89,7 +89,7 @@ const FormattedAndConditions: React.FC<{ conditions: string; exampleNum?: string
       {andConditions.map((cond, index) => (
         <Fragment key={index}>
           {index > 0 && (
-            <span style={{ color: 'var(--color-text-secondary)', padding: '0 0.25em' }}>and</span>
+            <span style={{ color: 'var(--color-muted-foreground)', padding: '0 0.25em' }}>and</span>
           )}
           <div style={{ textWrap: 'nowrap' }}>
             (<FormattedCondition key={index} condition={cond} exampleNum={exampleNum} />)

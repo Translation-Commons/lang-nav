@@ -59,7 +59,7 @@ const InteractiveCard: React.FC<PropsWithChildren<Props>> = ({
     },
     [openEntity],
   );
-  let backgroundColor = getBackgroundColor ? (getBackgroundColor(ent) ?? 'inherit') : undefined;
+  let backgroundColor = getBackgroundColor ? getBackgroundColor(ent) : undefined;
   if (backgroundColor?.match(/\([.0-9]+%? [.0-9]+%? [.0-9]+%?\)$/))
     backgroundColor = 'color-mix(in srgb, ' + backgroundColor + ' 50%, var(--background))';
 

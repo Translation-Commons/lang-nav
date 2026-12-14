@@ -11,7 +11,7 @@ import {
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
-import { getLanguageUseColor, getLanguageUseLabel } from '@strings/LanguageUseStrings';
+import { getLanguageUseColor } from '@strings/LanguageUseStrings';
 
 import LanguageUse from './LanguageUse';
 
@@ -22,25 +22,29 @@ type Props = {
 
 const LanguageUseIcon = ({ use = LanguageUse.Undetermined, colored }: Props) => {
   const style = colored ? { color: `var(--${getLanguageUseColor(use)})` } : undefined;
-  const ariaLabel = getLanguageUseLabel(use);
+  const Icon = getLanguageUseIcon(use);
 
+  return <Icon style={style} />;
+};
+
+const getLanguageUseIcon = (use: LanguageUse) => {
   switch (use) {
     case LanguageUse.Standard:
-      return <GraduationCapIcon style={style} aria-label={ariaLabel} />;
+      return GraduationCapIcon;
     case LanguageUse.Institutional:
-      return <LandmarkIcon style={style} aria-label={ariaLabel} />;
+      return LandmarkIcon;
     case LanguageUse.Vernacular:
-      return <MessagesSquareIcon style={style} aria-label={ariaLabel} />;
+      return MessagesSquareIcon;
     case LanguageUse.Heritage:
-      return <TreeDeciduousIcon style={style} aria-label={ariaLabel} />;
+      return TreeDeciduousIcon;
     case LanguageUse.Liturgical:
-      return <FlameIcon style={style} aria-label={ariaLabel} />;
+      return FlameIcon;
     case LanguageUse.Archival:
-      return <ArchiveIcon style={style} aria-label={ariaLabel} />;
+      return ArchiveIcon;
     case LanguageUse.Constructed:
-      return <PencilRulerIcon style={style} aria-label={ariaLabel} />;
+      return PencilRulerIcon;
     case LanguageUse.Undetermined:
-      return <CircleQuestionMarkIcon style={style} aria-label={ariaLabel} />;
+      return CircleQuestionMarkIcon;
     default:
       enforceExhaustiveSwitch(use);
   }

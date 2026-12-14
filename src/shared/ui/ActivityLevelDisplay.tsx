@@ -61,7 +61,7 @@ function getColor(level: ActivityLevel): string {
     case ActivityLevel.Zero:
       return 'var(--color-red)';
     case ActivityLevel.Unknown:
-      return 'var(--color-text-secondary)';
+      return 'var(--color-muted-foreground)';
   }
 }
 

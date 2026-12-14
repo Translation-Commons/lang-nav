@@ -38,7 +38,7 @@ const MapHoverCard: React.FC<Props> = ({ ent, allowSidebar, showData = true }) =
             <EntityFieldDisplay ent={ent} field={field} />
           </div>
         ))}
-      <div style={{ color: 'var(--color-text-secondary)' }}>{getDescription()}</div>
+      <div style={{ color: 'var(--color-muted-foreground)' }}>{getDescription()}</div>
     </div>
   );
 };

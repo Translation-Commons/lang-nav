@@ -149,7 +149,11 @@ const LanguageUsageMethodology = () => {
               className={'flex flex-col gap-2 items-center justify-center'}
               style={{ border: `1px solid var(--${getLanguageUseColor(node.answer)})` }}
             >
-              <LanguageUseIcon use={node.answer} colored />
+              <LanguageUseIcon
+                use={node.answer}
+                colored
+                aria-label={getLanguageUseLabel(node.answer)}
+              />
               {getLanguageUseLabel(node.answer)}
             </Box>
             <Examples examples={node.examples} />

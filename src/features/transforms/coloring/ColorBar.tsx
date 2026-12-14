@@ -70,7 +70,9 @@ const ColorBar: React.FC<Props> = ({ coloringFunctions }) => {
               transform: 'translateX(-50%)', // center the tick label
             }}
           >
-            <div style={{ height: '.25em', width: 1, backgroundColor: 'var(--color-text)' }} />
+            <div
+              style={{ height: '.25em', width: 1, backgroundColor: 'var(--color-foreground)' }}
+            />
             <div style={{ whiteSpace: 'nowrap' }}>{label}</div>
           </div>
         ))}

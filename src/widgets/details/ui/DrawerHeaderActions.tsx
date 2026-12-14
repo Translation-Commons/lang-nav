@@ -1,9 +1,10 @@
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpLeftSquareIcon, XIcon } from 'lucide-react';
 import React from 'react';
 
+import { LangNavPageName } from '@app/PageRoutes';
+
 import usePrevNextEntities from '@features/data/context/usePrevNextEntities';
-import { View } from '@features/params/PageParamTypes';
-import usePageParamNavigation from '@features/params/usePageParamNavigation';
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import usePageParams from '@features/params/usePageParams';
 
 import { EntityData } from '@entities/types/EntityTypes';
@@ -15,7 +16,6 @@ import PinButton from '@shared/ui/PinButton';
 
 const DrawerHeaderActions: React.FC<{ ent?: EntityData }> = ({ ent }) => {
   const { entType, updatePageParams } = usePageParams();
-  const updatePage = usePageParamNavigation({});
   const { prev, next } = usePrevNextEntities({ ent });
 
   return (
@@ -35,12 +35,15 @@ const DrawerHeaderActions: React.FC<{ ent?: EntityData }> = ({ ent }) => {
           <HoverCardTrigger
             delay={10}
             render={
-              <Button
+              <InternalLinkButton
                 variant="ghost"
-                onClick={() => updatePage({ cmpID: ent.ID, entType: ent.type, view: View.Details })}
+                page={LangNavPageName.Details}
+                params={{ cmpID: ent.ID, entType: ent.type }}
+                showWindowIcon={false}
+                size="icon"
               >
                 <ArrowUpLeftSquareIcon />
-              </Button>
+              </InternalLinkButton>
             }
           />
           <HoverCardContent className="w-fit">See all details in main view</HoverCardContent>

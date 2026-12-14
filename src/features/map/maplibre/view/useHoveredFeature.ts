@@ -1,11 +1,10 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 
 type HoveredFeature = { source: string; id: string | number };
 
 function useHoveredFeature() {
   const hoveredRef = useRef<HoveredFeature>(undefined);
-  const [cursor, setCursor] = useState('grab');
 
   const setHovered = useCallback((map: MapLibreMap, next: HoveredFeature | undefined) => {
     const previous = hoveredRef.current;
@@ -13,11 +12,13 @@ function useHoveredFeature() {
     if (previous) map.setFeatureState(previous, { hover: false });
     if (next) map.setFeatureState(next, { hover: true });
     hoveredRef.current = next;
-    setCursor(next ? 'pointer' : 'grab');
+    // Set on the canvas, not through React, because a re-render here re-renders every layer.
+    // Empty hands the cursor back to MapLibre: grab, or grabbing while dragging.
+    map.getCanvas().style.cursor = next ? 'pointer' : '';
     return true;
   }, []);
 
-  return { cursor, setHovered };
+  return { setHovered };
 }
 
 export default useHoveredFeature;
