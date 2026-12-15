@@ -75,8 +75,8 @@ const FallingSilent: React.FC = () => {
           <p className="text-sm/relaxed">
             Every light on this map is a language, shining where its speakers live. Each one holds
             stories, songs, names for plants and places, and knowledge found nowhere else. Many are
-            now spoken only by a few elders, and when the last speaker is gone, that light goes out
-            for good.
+            now spoken only by a few elders. When the last speaker is gone, the language is lost and
+            its light goes out forever.
           </p>
           <p className="text-sm text-muted-foreground">
             Press play to watch which lights go out first if nothing is done to save them.
