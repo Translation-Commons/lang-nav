@@ -2,6 +2,7 @@ import { HourglassIcon, LanguagesIcon, LucideIcon, MonitorSmartphoneIcon } from 
 import React from 'react';
 
 import { LEFT_OUT_SECTION_ID } from './digitalReach/sections';
+import { SPEAKERS_SECTION_ID } from './fallingSilent/sections';
 
 export type DashboardEntry = {
   id: string;
@@ -36,6 +37,21 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     ],
   },
   {
+    id: 'endangered-languages',
+    title: 'Endangered Languages',
+    icon: HourglassIcon,
+    dashboards: [
+      {
+        id: 'falling-silent',
+        title: 'Falling silent',
+        description:
+          'Every language as a light on the world map, and which would go out first if nothing is done.',
+        component: React.lazy(() => import('./fallingSilent/FallingSilentDashboard')),
+        sections: [{ id: SPEAKERS_SECTION_ID, title: 'Speakers left' }],
+      },
+    ],
+  },
+  {
     id: 'living-languages',
     title: 'Living Languages',
     icon: LanguagesIcon,
@@ -49,18 +65,6 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
         id: 'languages-by-speakers',
         title: 'Languages by speakers',
         description: 'The largest languages as tiles sized by speakers.',
-      },
-    ],
-  },
-  {
-    id: 'endangered-languages',
-    title: 'Endangered Languages',
-    icon: HourglassIcon,
-    dashboards: [
-      {
-        id: 'fading-lights',
-        title: 'Fading lights',
-        description: 'Every rated language on the world map, colored by endangerment status.',
       },
     ],
   },
