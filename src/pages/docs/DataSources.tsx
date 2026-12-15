@@ -49,6 +49,18 @@ const DataSourcesPage: React.FC = () => {
           <ExternalLink href="http://glottolog.org/">Glottolog</ExternalLink>, Accessed on
           2024-10-29.)
         </DocsCard>
+        <DocsCard title="PHOIBLE">
+          PHOIBLE documents phoneme inventories. LangNav plans to show comparisons calculated from
+          these inventories; PHOIBLE did not publish the pairwise overlap values.{' '}
+          <strong>Citation:</strong> Moran, Steven &amp; McCloy, Daniel (eds.) 2026. PHOIBLE 2.0.
+          Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at{' '}
+          <ExternalLink href="https://phoible.org/">https://phoible.org</ExternalLink>, Accessed on
+          2026-12-14.) The PHOIBLE website lists{' '}
+          <ExternalLink href="https://creativecommons.org/licenses/by-sa/3.0/">
+            CC BY-SA 3.0
+          </ExternalLink>
+          .
+        </DocsCard>
         <DocsCard title="United Nations: UNESCO, UNStats, and UNData">
           <ExternalLink href="https://www.unesco.org/">
             United Nations Educational, Scientific and Cultural Organization (UNESCO)
