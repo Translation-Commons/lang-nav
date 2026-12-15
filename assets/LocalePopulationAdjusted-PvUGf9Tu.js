@@ -1,0 +1,1 @@
+import{X as t,aN as e,bK as a}from"./index-B1clUah9.js";import{g as i}from"./CellPopulation-CagJ_K-H.js";import{L as p}from"./LocalePopulationBreakdown-BxWC3GLr.js";const l=({locale:o,focus:s})=>{const n=i(o,s),r=o.pop[n];return r.adjusted==null?null:t.jsx(e,{hoverContent:t.jsx(p,{locale:o,speakingOrWriting:n}),children:t.jsx(a,{count:r.adjusted})})};export{l as L};
