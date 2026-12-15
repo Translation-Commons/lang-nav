@@ -25,6 +25,10 @@ export const createMockUsePageParams = (
     setLanguageCodeFormat: () => {},
     showNewMap: false,
     setShowNewMap: () => {},
+    showMapBorders: false,
+    setShowMapBorders: () => {},
+    showMapAsGlobe: false,
+    setShowMapAsGlobe: () => {},
     ...overrides,
   };
 };

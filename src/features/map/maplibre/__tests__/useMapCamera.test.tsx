@@ -5,6 +5,7 @@ import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
 import useMapCamera from '@features/map/maplibre/view/useMapCamera';
 
 import { createFakeMap } from './fakeMap';
+import { renderCamera } from './renderCamera';
 
 const africa: LngLatBounds = [
   [-20, -35],
@@ -14,14 +15,6 @@ const asia: LngLatBounds = [
   [60, 0],
   [140, 50],
 ];
-
-function renderCamera(fake: ReturnType<typeof createFakeMap>, bounds?: LngLatBounds) {
-  const hook = renderHook(({ entityBounds }) => useMapCamera(entityBounds), {
-    initialProps: { entityBounds: bounds },
-  });
-  act(() => hook.result.current.onLoad(fake.map));
-  return hook;
-}
 
 describe('useMapCamera loading', () => {
   it('shows the whole world at once and turns off rotation', () => {
@@ -53,7 +46,7 @@ describe('useMapCamera with no coordinates', () => {
     expect(fake.mocks.fitBounds).not.toHaveBeenCalled();
     expect(fake.mocks.easeTo).toHaveBeenCalledWith(expect.objectContaining({ duration: 0 }));
 
-    hook.rerender({ entityBounds: africa });
+    hook.update({ entityBounds: africa });
     expect(fake.mocks.easeTo.mock.invocationCallOrder[0]).toBeLessThan(
       fake.mocks.fitBounds.mock.invocationCallOrder[0],
     );
@@ -69,7 +62,7 @@ describe('useMapCamera with no coordinates', () => {
     const hook = renderCamera(fake, africa);
     fake.mocks.easeTo.mockClear();
 
-    hook.rerender({ entityBounds: undefined });
+    hook.update({ entityBounds: undefined });
     expect(fake.mocks.easeTo).toHaveBeenCalledWith(expect.objectContaining({ duration: 300 }));
   });
 });
@@ -78,7 +71,7 @@ describe('useMapCamera refitting', () => {
   it('does not fit again when rerendered with equal bounds', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
-    hook.rerender({
+    hook.update({
       entityBounds: [
         [-20, -35],
         [55, 38],
@@ -90,7 +83,7 @@ describe('useMapCamera refitting', () => {
   it('ignores differences too small to see', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
-    hook.rerender({
+    hook.update({
       entityBounds: [
         [-20.001, -35],
         [55, 38.004],
@@ -102,7 +95,7 @@ describe('useMapCamera refitting', () => {
   it('animates to new bounds', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
-    hook.rerender({ entityBounds: asia });
+    hook.update({ entityBounds: asia });
     expect(fake.mocks.fitBounds).toHaveBeenLastCalledWith(
       asia,
       expect.objectContaining({ duration: 400 }),
@@ -138,7 +131,7 @@ describe('useMapCamera on a map that got its size while loading', () => {
       get: () => (isLaidOut ? 800 : 0),
       configurable: true,
     });
-    const hook = renderHook(() => useMapCamera(africa));
+    const hook = renderHook(() => useMapCamera(africa, false));
     act(() => {
       hook.result.current.onLoad(fake.map);
       isLaidOut = true;
@@ -173,7 +166,7 @@ describe('useMapCamera buttons', () => {
   });
 
   it('does nothing before the map has loaded', () => {
-    const { result } = renderHook(() => useMapCamera(undefined));
+    const { result } = renderHook(() => useMapCamera(undefined, false));
     expect(() => {
       result.current.buttons.zoomIn();
       result.current.buttons.zoomOut();

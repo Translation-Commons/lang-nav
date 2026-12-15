@@ -10,9 +10,13 @@ import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeCol
 
 // Everything is drawn from one countries file we host ourselves, so there's no tile server or
 // API key.
-export function getBaseMapStyle(colors: MapThemeColors): StyleSpecification {
+export function getBaseMapStyle(
+  colors: MapThemeColors,
+  { showBorders, showAsGlobe }: { showBorders: boolean; showAsGlobe: boolean },
+): StyleSpecification {
   return {
     version: 8,
+    projection: { type: showAsGlobe ? 'globe' : 'mercator' },
     sources: {
       [COUNTRIES_SOURCE_ID]: {
         type: 'geojson',
@@ -32,6 +36,7 @@ export function getBaseMapStyle(colors: MapThemeColors): StyleSpecification {
         id: BORDERS_LAYER_ID,
         type: 'line',
         source: COUNTRIES_SOURCE_ID,
+        layout: { visibility: showBorders ? 'visible' : 'none' },
         paint: { 'line-color': colors.border, 'line-width': 0.5 },
       },
       { id: OVERLAYS_START_LAYER_ID, type: 'background', layout: { visibility: 'none' } },

@@ -1,0 +1,72 @@
+import { act } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+
+import { createFakeMap } from './fakeMap';
+import { renderCamera } from './renderCamera';
+
+const africa: LngLatBounds = [
+  [-20, -35],
+  [55, 38],
+];
+
+// The projection arrives with the restyled map a moment after the setting changes, and both the
+// world's size and the framing depend on it.
+describe('useMapCamera switching to the globe', () => {
+  it('waits for the globe before framing the entities again', () => {
+    const fake = createFakeMap({ height: 500 });
+    const hook = renderCamera(fake, africa);
+    hook.update({ showAsGlobe: true });
+    expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
+
+    fake.state.projection = 'globe';
+    act(() => fake.fire('styledata'));
+    expect(fake.state.minZoom).toBeCloseTo(1.497, 3);
+    expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(2);
+    expect(fake.mocks.fitBounds).toHaveBeenLastCalledWith(
+      africa,
+      expect.objectContaining({ duration: 400 }),
+    );
+  });
+
+  it('frames at once when the map loads already on the globe', () => {
+    const fake = createFakeMap({ projection: 'globe' });
+    renderCamera(fake, africa, true);
+    expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the whole globe when no entity has coordinates', () => {
+    const fake = createFakeMap({ height: 500, projection: 'globe' });
+    renderCamera(fake, undefined, true);
+    expect(fake.mocks.easeTo).toHaveBeenCalledWith(
+      expect.objectContaining({ center: [11, 15], duration: 0 }),
+    );
+  });
+
+  it('stops waiting when switched back before the globe arrives', () => {
+    const fake = createFakeMap();
+    const hook = renderCamera(fake, africa);
+    hook.update({ showAsGlobe: true });
+    hook.update({ showAsGlobe: false });
+    expect(fake.listenerCount('styledata')).toBe(0);
+    expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
+  });
+
+  it('frames the flat map again when switched back from the globe', () => {
+    const fake = createFakeMap({ projection: 'globe' });
+    const hook = renderCamera(fake, africa, true);
+    hook.update({ showAsGlobe: false });
+    fake.state.projection = 'mercator';
+    act(() => fake.fire('styledata'));
+    expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(2);
+  });
+
+  it('stops listening once unmounted', () => {
+    const fake = createFakeMap();
+    const hook = renderCamera(fake, africa);
+    hook.update({ showAsGlobe: true });
+    hook.unmount();
+    expect(fake.listenerCount('styledata')).toBe(0);
+  });
+});

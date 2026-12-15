@@ -11,6 +11,7 @@ type Props = {
   minOrder: number;
   pinnedIds: string[];
   pinnedTerritoryIds: string[];
+  showBorders: boolean;
 };
 
 const MapContentLayers: React.FC<Props> = ({
@@ -19,6 +20,7 @@ const MapContentLayers: React.FC<Props> = ({
   minOrder,
   pinnedIds,
   pinnedTerritoryIds,
+  showBorders,
 }) => (
   <>
     {content.showTerritories && (
@@ -27,6 +29,7 @@ const MapContentLayers: React.FC<Props> = ({
         fill={content.territoryFill}
         pinnedTerritoryIds={pinnedTerritoryIds}
         outlineColor={colors.text}
+        showOutline={showBorders}
       />
     )}
     <MapDotLayers

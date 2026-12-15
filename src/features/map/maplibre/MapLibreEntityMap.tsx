@@ -13,6 +13,8 @@ import Field from '@features/transforms/fields/Field';
 
 import { EntityData } from '@entities/types/EntityTypes';
 
+import { cn } from '@shared/lib/utils';
+
 // MapLibre is large, so it only downloads once a map is shown.
 const MapCanvas = lazy(() => import('@features/map/maplibre/MapCanvas'));
 // A details-panel map is about 350px wide, too short for full-size controls.
@@ -34,7 +36,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
   allowColorBar = true,
   mapName = 'details',
 }) => {
-  const { colorBy } = usePageParams();
+  const { colorBy, showMapBorders, showMapAsGlobe } = usePageParams();
   const {
     drawableEntities,
     coloringFunctions,
@@ -50,7 +52,14 @@ const MapLibreEntityMap: React.FC<Props> = ({
   return (
     <div ref={container.ref} className="EntityMap relative w-full" style={{ maxWidth }}>
       <div className="flex w-full flex-col">
-        <div className="MapZoomContainer relative aspect-[1.979] w-full overflow-hidden">
+        <div
+          className={cn(
+            'MapZoomContainer relative aspect-[1.979] w-full overflow-hidden',
+            // MapLibre leaves the space around the globe clear, and the sea is the page colour, so
+            // this tint is what shows the globe's edge.
+            showMapAsGlobe && 'bg-accent',
+          )}
+        >
           <MapErrorBoundary>
             <MapLibreControls {...camera.buttons} isSmall={container.width < SMALL_MAP_WIDTH_PX} />
             <Suspense>
@@ -59,6 +68,8 @@ const MapLibreEntityMap: React.FC<Props> = ({
                 colors={colors}
                 content={content}
                 minOrder={minOrder}
+                showBorders={showMapBorders}
+                showAsGlobe={showMapAsGlobe}
                 onLoad={onLoad}
                 {...interaction}
               />
