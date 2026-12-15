@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import watchWebGLContext from '@features/map/maplibre/view/watchWebGLContext';
 
-export type MapName = 'main' | 'details';
+export type MapName = 'main' | 'details' | 'dashboard';
 
 // Errors that leave no working map are rethrown during render, so MapErrorBoundary shows them.
 // react-map-gl reports a map it couldn't create through onError with no target, not by throwing;
