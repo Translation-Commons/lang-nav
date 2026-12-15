@@ -47,7 +47,6 @@ export const MapOptionsPopover: React.FC = () => {
             aria-label="Map options"
             title="Map options"
             size="icon-lg"
-            className="cursor-pointer"
             // Folded away, the toggles would otherwise give no sign that one of them is on.
             variant={toggles.some(({ isOn }) => isOn) ? 'default' : 'secondary'}
           >
@@ -64,7 +63,7 @@ export const MapOptionsPopover: React.FC = () => {
           <Button
             key={label}
             aria-pressed={isOn}
-            className="cursor-pointer justify-start"
+            className="justify-start"
             variant={isOn ? 'default' : 'ghost'}
             onClick={onToggle}
           >

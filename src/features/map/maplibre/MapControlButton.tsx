@@ -21,7 +21,6 @@ const MapControlButton: React.FC<Props> = ({ label, onClick, icon, isOn }) => (
     title={label}
     aria-pressed={isOn}
     size="icon-lg"
-    className="cursor-pointer"
     variant={isOn ? 'default' : 'secondary'}
     onClick={onClick}
   >
