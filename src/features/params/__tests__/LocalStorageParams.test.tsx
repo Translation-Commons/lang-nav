@@ -112,3 +112,20 @@ describe('useLocalStorageParams showMapAsGlobe', () => {
     expect(result.current.showMapAsGlobe).toBe(true);
   });
 });
+
+// The returned params are memoized, so a setting missing from the memo's dependencies would keep
+// returning its old value after a switch.
+describe('useLocalStorageParams map settings after a switch', () => {
+  beforeEach(() => localStorage.clear());
+
+  it.each([
+    ['showMapBorders', 'setShowMapBorders'],
+    ['showMapAsGlobe', 'setShowMapAsGlobe'],
+  ] as const)('returns the new %s straight away', (setting, setter) => {
+    const { result } = renderHook(() => useLocalStorageParams());
+    const before = result.current;
+    act(() => result.current[setter](true));
+    expect(result.current[setting]).toBe(true);
+    expect(result.current).not.toBe(before);
+  });
+});
