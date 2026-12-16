@@ -12,6 +12,7 @@ import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
 
 import LanguageDrawerDigitalSupport from './digitalsupport/LanguageDrawerDigitalSupport';
 import LanguageDrawerISORows from './identity/LanguageDrawerISORows';
+import LanguageDrawerLinks from './LanguageDrawerLinks';
 import LanguageDrawerSummary from './LanguageDrawerSummary';
 import type { LanguageData } from './LanguageTypes';
 
@@ -61,6 +62,8 @@ const LanguageDrawerContents: React.FC<Props> = ({ lang }) => {
       </DrawerDetailsSection>
 
       <LanguageDrawerDigitalSupport lang={lang} />
+
+      <LanguageDrawerLinks lang={lang} />
     </div>
   );
 };

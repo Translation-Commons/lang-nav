@@ -147,8 +147,7 @@ const FactorDetails: React.FC<FactorProps> = ({ lang, factor }) => {
       </div>
       {source && (
         <div className="text-muted-foreground">
-          {source.startsWith('http') && 'Source: '}
-          <DigitalSupportFactorSource factor={factor} />
+          Source: <DigitalSupportFactorSource factor={factor} />
         </div>
       )}
     </div>

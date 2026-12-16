@@ -22,12 +22,14 @@ type Props = {
   label?: string;
   enableShowInSidebarButton?: boolean;
   ents?: EntityData[];
+  buttonSize?: 'default' | 'icon-sm' | 'icon-lg';
 };
 
 const FiltersPopover: React.FC<Props> = ({
   label = 'filters',
   enableShowInSidebarButton = true,
   ents,
+  buttonSize,
 }) => {
   const params = usePageParams();
   const { allEntities } = useFilteredEntities({});
@@ -40,12 +42,14 @@ const FiltersPopover: React.FC<Props> = ({
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline">
+          <Button variant="outline" size={buttonSize} aria-label="Filter options">
             <FilterIcon />
             {label}
-            <Badge variant={activeFilters.length > 0 ? 'default' : 'outline'}>
-              {activeFilters.length.toLocaleString()}
-            </Badge>
+            {buttonSize !== 'icon-sm' && (
+              <Badge variant={activeFilters.length > 0 ? 'default' : 'outline'}>
+                {activeFilters.length.toLocaleString()}
+              </Badge>
+            )}
           </Button>
         }
       />

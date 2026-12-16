@@ -19,7 +19,7 @@ export function getDigitalSupportFactorSource(factor: DigitalSupportFactor): str
   switch (factor) {
     // Communication
     case DigitalSupportFactor.UnicodeEncoding:
-      return 'Source: Check if the primary writing system for the language has a unicode version';
+      return 'Check if the primary writing system for the language has a unicode version';
 
     case DigitalSupportFactor.Keyman:
       return 'https://api.keyman.com/search/2.0/';
