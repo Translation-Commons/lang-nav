@@ -1,10 +1,10 @@
 import {
-    Building2Icon,
-    ExpandIcon,
-    LandmarkIcon,
-    LaughIcon,
-    PersonStandingIcon,
-    SchoolIcon,
+  Building2Icon,
+  ExpandIcon,
+  LandmarkIcon,
+  LaughIcon,
+  PersonStandingIcon,
+  SchoolIcon,
 } from 'lucide-react';
 import { ReactNode } from 'react';
 

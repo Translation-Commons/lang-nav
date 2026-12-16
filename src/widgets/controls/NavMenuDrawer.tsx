@@ -7,12 +7,12 @@ import LangNavPageName from '@pages/LangNavPageName';
 import { cn } from '@shared/lib/utils';
 import { Button } from '@shared/ui/button';
 import {
-    Drawer,
-    DrawerClose,
-    DrawerContent,
-    DrawerHeader,
-    DrawerTitle,
-    DrawerTrigger,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
 } from '@shared/ui/drawer';
 
 import { navBarLinkClassName } from './NavBarLink';
