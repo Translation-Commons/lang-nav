@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import MiniCardList from '@widgets/cardlists/MiniCardList';
 
 import EntityMap from '@features/map/EntityMap';
@@ -72,7 +74,11 @@ const LanguageTerritories: React.FC<Props> = ({ lang, view }) => {
             <div>
               This map shows all territories with this language, colored by the percentage of the
               territory&apos;s population that uses it. Hover to see values.{' '}
-              <InternalLinkButton params={params} variant="secondary">
+              <InternalLinkButton
+                page={LangNavPageName.Explore}
+                params={params}
+                variant="secondary"
+              >
                 See the full map in the explore panel
               </InternalLinkButton>
             </div>

@@ -1,5 +1,7 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import { useDataContext } from '@features/data/context/useDataContext';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import usePageParams from '@features/params/usePageParams';
@@ -65,7 +67,10 @@ const TerritoryDossierCard: React.FC<TerritoryDossierCardProps> = ({ territory, 
         <Button variant="link" size="sm" onClick={onClear}>
           Clear selection
         </Button>
-        <InternalLinkButton params={{ entType: EntityType.Locale, territoryFilter: territory.ID }}>
+        <InternalLinkButton
+          page={LangNavPageName.Explore}
+          params={{ entType: EntityType.Locale, territoryFilter: territory.ID }}
+        >
           View all languages in {territory.nameDisplay}
         </InternalLinkButton>
       </div>

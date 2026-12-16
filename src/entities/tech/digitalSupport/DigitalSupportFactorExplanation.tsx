@@ -1,5 +1,7 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import { View } from '@features/params/PageParamTypes';
@@ -108,6 +110,7 @@ function KeyboardSupport({ ent, inputTechCode }: { ent: LanguageData; inputTechC
         {keyboards.length > 10 && <li>and {(keyboards.length - 10).toLocaleString()} more...</li>}
       </ul>
       <InternalLinkButton
+        page={LangNavPageName.Explore}
         newWindow
         params={{
           entType: EntityType.Keyboard,

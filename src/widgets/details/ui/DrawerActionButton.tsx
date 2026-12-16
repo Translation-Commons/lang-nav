@@ -1,16 +1,20 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import { getViewIcon } from '@widgets/controls/selectors/ViewDisplay';
 
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import { PageParams, View } from '@features/params/PageParamTypes';
 
-const DrawerActionButton: React.FC<{ view: View; baseParams: Partial<PageParams> }> = ({
-  view,
-  baseParams,
-}) => {
+type Props = {
+  view: View;
+  baseParams: Partial<PageParams>;
+};
+
+const DrawerActionButton: React.FC<Props> = ({ view, baseParams }) => {
   return (
-    <InternalLinkButton params={{ ...baseParams, view }}>
+    <InternalLinkButton page={LangNavPageName.Explore} params={{ ...baseParams, view }}>
       {getViewIcon(view)} {view}
     </InternalLinkButton>
   );
