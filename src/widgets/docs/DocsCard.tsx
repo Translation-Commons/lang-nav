@@ -62,7 +62,7 @@ const DocsCard: React.FC<PropsWithChildren<Props>> = ({
   }
 
   return (
-    <InternalLink className="no-underline hover:no-underline" page={page}>
+    <InternalLink className="no-underline hover:no-underline" page={page!}>
       {card}
     </InternalLink>
   );

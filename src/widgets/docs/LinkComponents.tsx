@@ -1,5 +1,7 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import DocsCard from '@widgets/docs/DocsCard';
 import DocsSection from '@widgets/docs/DocsSection';
 
@@ -55,7 +57,7 @@ const LinkComponents: React.FC = () => {
             <TableRow>
               <TableCell className="font-mono">&lt;InternalLink&gt;</TableCell>
               <TableCell>
-                <InternalLink>I&apos;m a link</InternalLink>
+                <InternalLink page={LangNavPageName.Explore}>I&apos;m a link</InternalLink>
               </TableCell>
             </TableRow>
             <TableRow>

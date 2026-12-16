@@ -8,7 +8,7 @@ import { PageParams } from './PageParamTypes';
 
 type Props = React.PropsWithChildren<{
   className?: string;
-  page?: LangNavPageName;
+  page: LangNavPageName;
   params?: Partial<PageParams>;
   style?: React.CSSProperties;
   keepOldParams?: boolean;
@@ -17,7 +17,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLink: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Explore,
+  page,
   params,
   children,
   style,

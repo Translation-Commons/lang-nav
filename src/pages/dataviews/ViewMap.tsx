@@ -1,5 +1,7 @@
 import { ReactNode } from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import EntityMap from '@features/map/EntityMap';
 import MapContainer from '@features/map/MapContainer';
@@ -117,6 +119,7 @@ function getMapDescription(entType: EntityType): ReactNode {
           more details about its top locale. To get the best out of this view, use the coloring
           option and modify the filters to limit the locales. For instance{' '}
           <InternalLink
+            page={LangNavPageName.Explore}
             params={{
               languageFilter: 'French [fra]',
               writingSystemFilter: '',
@@ -128,6 +131,7 @@ function getMapDescription(entType: EntityType): ReactNode {
           </InternalLink>{' '}
           or{' '}
           <InternalLink
+            page={LangNavPageName.Explore}
             params={{
               languageFilter: '',
               writingSystemFilter: 'Devanagari [Deva]',
