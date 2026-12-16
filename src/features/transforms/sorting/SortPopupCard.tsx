@@ -10,17 +10,19 @@ import SortDirectionSelector from './SortDirectionSelector';
 
 type Props = {
   showActive?: boolean;
+  buttonSize?: 'icon-sm' | 'icon-lg';
 };
 
-const SortPopupCard: React.FC<Props> = ({ showActive = true }) => {
+const SortPopupCard: React.FC<Props> = ({ showActive = true, buttonSize }) => {
   const { sortBy } = usePageParams();
 
   return (
     <TransformOptionsPopup
+      buttonSize={buttonSize}
       label={
         <>
           <ArrowDownUpIcon />
-          <div className="truncate text-ellipsis">{sortBy}</div>
+          {showActive && <div className="truncate text-ellipsis">{sortBy}</div>}
         </>
       }
       options={{

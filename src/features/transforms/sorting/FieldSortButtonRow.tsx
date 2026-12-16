@@ -30,7 +30,7 @@ const FieldSortButtonRow: React.FC<Props> = ({ field, showSecondarySort }) => {
           {[SortBehavior.Normal, SortBehavior.Reverse].map((sb) => (
             <Button
               key={sb}
-              variant={sortBy === field && sortBehavior === sb ? 'default' : 'secondary'}
+              variant={sortBy === field && sortBehavior === sb ? 'active' : 'outline'}
               onClick={() => updatePageParams({ sortBy: field, sortBehavior: sb })}
               style={{ padding: '0.25em 0.5em', marginRight: '0.5em' }}
             >
@@ -44,7 +44,7 @@ const FieldSortButtonRow: React.FC<Props> = ({ field, showSecondarySort }) => {
           <td className="text-center text-muted-foreground">or</td>
           <td>
             <Button
-              variant={secondarySortBy === field ? 'default' : 'secondary'}
+              variant={secondarySortBy === field ? 'active' : 'outline'}
               onClick={() => updatePageParams({ secondarySortBy: field })}
             >
               use as tie-breaker ({getSortingText(valueType, sortBehavior)})

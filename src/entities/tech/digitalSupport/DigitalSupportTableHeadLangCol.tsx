@@ -45,7 +45,7 @@ const DigitalSupportTableHeadLangCol: React.FC<Props> = ({ field, label, visible
             label,
             description: getFieldDescription(field, EntityType.Language),
             field,
-            render: () => {}, // Not necessary
+            render: () => <></>, // Not necessary
           }}
         />
       </HoverCardContent>

@@ -20,6 +20,7 @@ import DigitalSupportFactorSource from './DigitalSupportFactorSource';
 import { DigitalSupportFactorIcon } from './DigitalSupportIcons';
 import { getColumnWidth } from './DigitalSupportTableBody';
 import DigitalSupportTableDemographicHeadCell from './DigitalSupportTableHeadLangCol';
+import DigitalSupportTableHeadLanguageOptions from './DigitalSupportTableHeadLanguageOptions';
 import {
   AllDigitalSupportTiers,
   DigitalSupportCategory,
@@ -40,15 +41,13 @@ const DigitalSupportTableHeader: React.FC = () => {
   return (
     <thead className="sticky top-0 z-10">
       <tr>
-        <th colSpan={5} className="bg-transparent">
-          <div className="h-full w-fit px-1 mx-auto">Language</div>
-        </th>
+        <th colSpan={5} className="bg-transparent" />
         {AllDigitalSupportTiers.map((tier) => (
           <TierHeader key={tier} tier={tier} />
         ))}
       </tr>
       <tr>
-        <th colSpan={5} className="bg-transparent" />
+        <DigitalSupportTableHeadLanguageOptions />
         {AllDigitalSupportTiers.flatMap((tier) => [
           <th key={`${tier}-cat-head`} className="text-sm font-medium text-nowrap bg-background">
             <div
