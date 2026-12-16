@@ -11,8 +11,8 @@ import useFilteredEntities from '@features/transforms/filtering/useFilteredEntit
 import ScalePopupCard from '@features/transforms/scales/ScalePopupCard';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
+import LanguageFocusTabs from '../features/params/LanguageFocusTabs';
 import EntityTypeTabs from './dataviews/EntityTypeTabs';
-import LanguageFocusTabs from './dataviews/LanguageFocusTabs';
 
 const DataPageHeader: React.FC = () => {
   const { filteredEntities } = useFilteredEntities({});

@@ -1,6 +1,3 @@
-import { EllipsisIcon } from 'lucide-react';
-import React from 'react';
-
 import useAreParamsCurrent from '@widgets/controls/useAreParamsCurrent';
 
 import HoverableInternalLink from '@features/params/HoverableInternalLink';
@@ -9,99 +6,33 @@ import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
 import { getEndangermentLabel } from '@entities/language/vitality/VitalityStrings';
-import { EntityType } from '@entities/types/EntityTypes';
 import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
-import { partition } from '@shared/lib/setUtils';
-import { Button } from '@shared/ui/button';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card';
 
 import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
 import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 
-const ITEM_LIMIT = 4;
-
-const LanguageFocusTabs: React.FC = () => {
-  const { entType } = usePageParams();
-  const getIsActive = useAreParamsCurrent();
-
-  if (![EntityType.Language, EntityType.Locale].includes(entType)) return;
-
-  const paramsByFocus = Object.values(LanguageFocus).reduce(
-    (acc, focus) => {
-      acc[focus] = getParamsForLanguageFocus(focus);
-      return acc;
-    },
-    {} as Record<LanguageFocus, Partial<PageParams>>,
-  );
-  const options = Object.values(LanguageFocus).map((focus) => ({
-    description: <Description focus={focus} />,
-    label: focus,
-    urlParams: paramsByFocus[focus],
-  }));
-
-  const countShown = options.slice(0, ITEM_LIMIT - 1).some((o) => getIsActive(o.urlParams))
-    ? ITEM_LIMIT
-    : ITEM_LIMIT - 1;
-  const [visibleOptions, hiddenOptions] = partition(
-    Object.values(LanguageFocus),
-    (focus) =>
-      getIsActive(paramsByFocus[focus]) ||
-      (Object.values(LanguageFocus).findIndex((v) => v === focus) ?? 10) < countShown,
-  );
-
-  return (
-    <div className="flex flex-row gap-2 items-center text-xs ml-4">
-      <div className="">Filter presets:</div>
-      {visibleOptions.map((focus) => (
-        <LanguageFocusButton key={focus} focus={focus} params={paramsByFocus[focus]} />
-      ))}
-      <HoverCard>
-        <HoverCardTrigger
-          delay={100}
-          render={
-            <Button variant="ghost">
-              <EllipsisIcon display="block" />
-            </Button>
-          }
-        />
-        <HoverCardContent className="w-fit">
-          <div className="flex flex-col gap-1 items-start">
-            <div>other presets...</div>
-            {hiddenOptions.map((focus) => (
-              <LanguageFocusButton
-                key={focus}
-                focus={focus}
-                params={paramsByFocus[focus]}
-                side="right"
-              />
-            ))}
-          </div>
-        </HoverCardContent>
-      </HoverCard>
-    </div>
-  );
-};
-
-type LanguageFocusButtonProps = {
+type Props = {
   focus: LanguageFocus;
   params: Partial<PageParams>;
   side?: 'bottom' | 'right';
 };
 
-const LanguageFocusButton = ({ focus, params, side = 'bottom' }: LanguageFocusButtonProps) => {
+const LanguageFocusButton = ({ focus, params, side = 'bottom' }: Props) => {
+  const { pageName } = usePageParams();
   const getIsActive = useAreParamsCurrent();
 
   return (
     <HoverableInternalLink
-      key={focus}
-      params={params}
-      variant={getIsActive(params) ? 'active' : 'outline'}
-      keepOldParams={false}
       hoverContent={<Description focus={focus} />}
+      key={focus}
+      keepOldParams={false}
+      page={pageName}
+      params={params}
       side={side}
       size="sm"
+      variant={getIsActive(params) ? 'active' : 'outline'}
     >
       {focus}
     </HoverableInternalLink>
@@ -188,4 +119,4 @@ function Description({ focus }: { focus: LanguageFocus }) {
   );
 }
 
-export default LanguageFocusTabs;
+export default LanguageFocusButton;

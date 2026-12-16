@@ -71,6 +71,7 @@ export function getParamsForLanguageFocus(focus: LanguageFocus): Partial<PagePar
         languageUses: [],
         languageScopes: [LanguageScope.Macrolanguage, LanguageScope.Language],
         languageSource: LanguageSource.Combined,
+        cldrCoverage: [],
         endangermentFilter: [],
         populationFocus: PopulationFocus.Overall,
       };
