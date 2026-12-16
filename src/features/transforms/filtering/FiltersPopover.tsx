@@ -42,7 +42,7 @@ const FiltersPopover: React.FC<Props> = ({
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" size={buttonSize}>
+          <Button variant="outline" size={buttonSize} aria-label="Filter options">
             <FilterIcon />
             {label}
             {buttonSize !== 'icon-sm' && (

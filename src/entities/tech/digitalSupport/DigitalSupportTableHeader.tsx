@@ -219,7 +219,7 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
             <div
               className={cn(
                 'text-xs font-medium truncate transition-all duration-1000 justify-items-center mx-auto',
-                'w-' + getColumnWidth(cellDesign, visible.numbers, showData, cat, factor),
+                getColumnWidth(cellDesign, visible.numbers, showData, cat, factor),
                 tierIsOpen ? 'max-h-8' : 'max-h-0',
               )}
               title={

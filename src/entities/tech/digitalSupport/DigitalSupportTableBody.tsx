@@ -75,14 +75,13 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
               <div
                 className={cn(
                   'truncate transition-[width] duration-1000 mx-auto',
-                  'w-' +
-                    getColumnWidth(
-                      cellDesign,
-                      visible.numbers,
-                      column.showData,
-                      column.cat,
-                      column.factor,
-                    ),
+                  getColumnWidth(
+                    cellDesign,
+                    visible.numbers,
+                    column.showData,
+                    column.cat,
+                    column.factor,
+                  ),
                 )}
               >
                 <DigitalSupportHoverableCell ent={ent} {...column} />
@@ -110,15 +109,15 @@ export function getColumnWidth(
   showContents?: boolean,
   category?: DigitalSupportCategory,
   factor?: DigitalSupportFactor,
-): number {
-  if (!showContents) return 0;
+): string {
+  if (!showContents) return 'w-0';
   if (cellDesign === CellDesign.Pie) {
-    return showNumbers ? 8 : 6;
+    return showNumbers ? 'w-8' : 'w-6';
   } // Always round
-  if (showNumbers) return 12; // Give enough space for them
-  if (category == null) return 32; // Tier cell
-  if (factor == null) return 12; // Category cell
-  return 6;
+  if (showNumbers) return 'w-12'; // Give enough space for them
+  if (category == null) return 'w-32'; // Tier cell
+  if (factor == null) return 'w-12'; // Category cell
+  return 'w-6';
 }
 
 export default DigitalSupportTableBody;

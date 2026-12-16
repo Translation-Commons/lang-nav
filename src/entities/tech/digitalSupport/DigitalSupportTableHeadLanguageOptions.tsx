@@ -20,7 +20,7 @@ const DigitalSupportTableHeader: React.FC = () => {
         <SortPopupCard showActive={false} buttonSize="icon-sm" />
         <Popover>
           <PopoverTrigger>
-            <Button variant="outline" size="icon-sm">
+            <Button variant="outline" size="icon-sm" aria-label="Toggle language column visibility">
               <EyeIcon />
             </Button>
           </PopoverTrigger>
