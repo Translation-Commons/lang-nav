@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { EntityType } from '@entities/types/EntityTypes';
 

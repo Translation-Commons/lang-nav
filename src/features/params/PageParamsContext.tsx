@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import type { LocalStorageParams } from './LocalStorageParams';
 import type { PageParams } from './PageParamTypes';

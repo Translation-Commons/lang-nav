@@ -1,7 +1,7 @@
 import { SearchIcon } from 'lucide-react';
 import React, { useCallback, useState } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import LoadingStage from '@features/data/context/LoadingStage';
 import { useDataContext } from '@features/data/context/useDataContext';

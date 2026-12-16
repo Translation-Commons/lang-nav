@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { LocaleSeparator } from '@features/params/LocalStorageParams';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
@@ -19,7 +19,7 @@ export const createMockUsePageParams = (
     updatePageParams: vi.fn(),
     brightness: { preference: 'light', setPreference: () => {}, pageBrightness: 'light' },
     paramsLevel: 'global',
-    pageName: LangNavPageName.Data,
+    pageName: LangNavPageName.Explore,
     localeSeparator: LocaleSeparator.Underscore,
     languageCodeFormat: LanguageCodeFormat.Unset,
     setLocaleSeparator: () => {},

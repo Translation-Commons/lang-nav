@@ -2,7 +2,7 @@ import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 import React, { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { cn } from '@shared/lib/utils';
 import { buttonVariants } from '@shared/ui/button';

@@ -1,7 +1,7 @@
 import { ArrowRightIcon } from 'lucide-react';
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import InternalLink from '@features/params/InternalLink';
 

@@ -2,7 +2,7 @@ import { ChevronDownIcon } from 'lucide-react';
 import React, { useId } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { cn } from '@shared/lib/utils';
 

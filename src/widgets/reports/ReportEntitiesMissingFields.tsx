@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import HoverableButton from '@features/layers/hovercard/HoverableButton';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';

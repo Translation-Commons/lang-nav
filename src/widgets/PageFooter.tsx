@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import useConsent from '@features/consent/useConsent';
 import InternalLink from '@features/params/InternalLink';

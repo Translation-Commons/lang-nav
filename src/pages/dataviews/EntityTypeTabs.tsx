@@ -2,7 +2,7 @@ import { EllipsisIcon } from 'lucide-react';
 import React, { ReactNode, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import useAreParamsCurrent from '@widgets/controls/useAreParamsCurrent';
 

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import DetailsSection from '@widgets/details/ui/DetailsSection';
 

@@ -1,7 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpLeftSquareIcon, XIcon } from 'lucide-react';
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import usePrevNextEntities from '@features/data/context/usePrevNextEntities';
 import PinButton from '@features/pagination/PinButton';

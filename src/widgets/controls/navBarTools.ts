@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import ReportID from '@widgets/reports/ReportID';
 

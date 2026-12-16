@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';

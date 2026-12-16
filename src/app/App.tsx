@@ -1,6 +1,8 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import PageFooter from '@widgets/PageFooter';
 import PageNavBar from '@widgets/PageNavBar';
 
@@ -9,7 +11,7 @@ import HoverCardProvider from '@features/layers/hovercard/HoverCardProvider';
 import PageParamsProvider from '@features/params/PageParamsProvider';
 
 // import { AmplitudeTracker } from './AmplitudeTracker';
-import PageRoutes, { LangNavPageName } from './PageRoutes';
+import PageRoutes from './PageRoutes';
 
 // Intro and Explore are meant to fit within the viewport, scrolling their own content
 // internally, rather than growing the whole document like a normal page of text.
