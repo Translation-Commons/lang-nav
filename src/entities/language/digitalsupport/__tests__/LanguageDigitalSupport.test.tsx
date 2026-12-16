@@ -106,7 +106,7 @@ describe('LanguageDetailsDigitalSupport', () => {
   it('marks AI categories as left out of the group score', () => {
     renderWithRouter(<LanguageDetailsDigitalSupport lang={lang} startCollapsed={false} />);
     expect(
-      screen.getByRole('button', { name: /ai knowledge tools.*not in group score/i }),
+      screen.getByRole('button', { name: /ai assistants.*not in group score/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /operating systems/i }).textContent).not.toMatch(
       /not in group score/i,
