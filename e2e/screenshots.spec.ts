@@ -85,6 +85,13 @@ test.describe('screenshot tests', () => {
     await expect(page).toHaveScreenshot('explore-page-table.png');
   });
 
+  test('explore page: Compare', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./explore?view=Compare&pinned=zho%2Ccmn%2Cyue%2Cwuu');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('explore-page-compare.png');
+  });
+
   test('explore page: Tree List', async ({ page }) => {
     await seedDeclinedConsent(page);
     await page.goto('./explore?view=Hierarchy');

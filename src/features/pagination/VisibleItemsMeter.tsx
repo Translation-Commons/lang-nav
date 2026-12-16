@@ -96,6 +96,7 @@ function getLimitThreshold(view: View): number {
     case View.CardList:
       return 40;
     case View.Hierarchy:
+    case View.Compare:
       return 10;
     case View.Reports:
       return 100;

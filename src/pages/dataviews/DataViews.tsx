@@ -11,6 +11,7 @@ const ViewReports = React.lazy(() => import('./ViewReports'));
 const ViewFamilyTree = React.lazy(() => import('./ViewFamilyTree'));
 const ViewChart = React.lazy(() => import('./ViewChart'));
 const ViewTable = React.lazy(() => import('./ViewTable'));
+const ViewCompare = React.lazy(() => import('./ViewCompare'));
 
 function DataViews() {
   const { view } = usePageParams();
@@ -30,6 +31,8 @@ function SpecificDataView({ view }: { view: View }) {
       return <ViewFamilyTree />;
     case View.Table:
       return <ViewTable />;
+    case View.Compare:
+      return <ViewCompare />;
     case View.Reports:
       return <ViewReports />;
     case View.Map:
