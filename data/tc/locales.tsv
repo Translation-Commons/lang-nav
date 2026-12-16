@@ -183,7 +183,7 @@ yor_NG	Yoruba (Nigeria)	Yorùbá	Other	10,000,000	official
 arb_DZ	Arabic, Standard (Algeria)	العربية الفصحى	Other	10,000,000	
 zul_ZA	Zulu (South Africa)	isiZulu	Other	10,000,000	official_regional
 aec_EG	Arabic, Sa’idi Spoken (Egypt)	صعيدي	Other	10,000,000	
-csl_CN	Chinese Sign Language (China)	中國手語	Other	10,000,000	
+csl_CN	Chinese Sign Language (China)	中國手語	Other	10,000,000	recognized
 xho_ZA	Xhosa (South Africa)	isiXhosa	Other	10,000,000	official_regional
 pbu_PK	Pashto, Northern (Pakistan)		Other	10,000,000	
 afr_ZA	Afrikaans (South Africa)	Afrikaans	Other	10,000,000	official_regional
@@ -767,7 +767,7 @@ ary_EG	Arabic, Moroccan Spoken (Egypt)	الداريجة	Other	1,000,000
 pse_ID	Malay, Central (Indonesia)		Other	1,000,000	
 zlj_CN	Zhuang, Lianshan (China)		Other	1,000,000	
 spa_MA	Spanish (Morocco)	Español	Other	1,000,000	
-ins_IN	Indian Sign Language (India)		Other	1,000,000	
+ins_IN	Indian Sign Language (India)		Other	5,000,000	
 quz_PE	Cuzco Quechua (Peru)		Other	1,000,000	
 tuk_AF	Turkmen (Afghanistan)	Türkmen	Other	1,000,000	official_regional
 zgb_CN	Zhuang, Guibei (China)		Other	1,000,000	
@@ -1629,7 +1629,7 @@ zhn_CN	Zhuang, Nong (China)	kauq Noangz	Other	100,000
 aiq_AF	Aimaq (Afghanistan)		Other	100,000	
 mdr_ID	Mandar (Indonesia)		Other	100,000	
 bcc_IR	Balochi, Southern (Iran)	بلوچی	Other	100,000	
-esl_EG	Egyptian Sign Language (Egypt)		Other	100,000	
+esl_EG	Egyptian Sign Language (Egypt)		Other	474,000	
 cmn_ID	Chinese, Mandarin (Indonesia)	普通话	Other	100,000	
 kmr_IR	Kurdish, Northern (Iran)	Kurmancî	Other	100,000	
 doc_CN	Dong, Northern (China)		Other	100,000	
@@ -1739,7 +1739,7 @@ bmb_CD	Bembe (Congo - Kinshasa)		Other	100,000
 cdo_MY	Chinese, Min Dong (Malaysia)		Other	100,000	
 dub_IN	Dubli (India)		Other	100,000	
 ann_NG	Obolo (Nigeria)	Obolo	Other	100,000	
-ase_US	American Sign Language (United States)		Other	100,000	
+ase_US	American Sign Language (United States)		Other	460,000	
 bde_NG	Bade (Nigeria)		Other	100,000	
 bwr_NG	Bura-Pabir (Nigeria)		Other	100,000	
 eto_CM	Eton (Cameroon) (Cameroon)		Other	100,000	
@@ -1780,7 +1780,7 @@ bja_CD	Budza (Congo - Kinshasa)		Other	100,000
 sat_BD	Santhali (Bangladesh)	ᱥᱟᱱᱛᱟᱲᱤ	Other	100,000	
 ctu_MX	Chol (Mexico)		Other	100,000	
 aiq_IR	Aimaq (Iran)		Other	100,000	
-asp_DZ	Algerian Sign Language (Algeria)		Other	100,000	
+asp_DZ	Algerian Sign Language (Algeria)		Other	240,000	
 gso_CF	Southwest Gbaya (Central African Republic)		Other	100,000	
 mzv_CF	Manza (Central African Republic)		Other	100,000	
 nxd_CD	Ngando (Democratic Republic of Congo) (Congo - Kinshasa)		Other	100,000	
@@ -1805,7 +1805,7 @@ ahk_MM	Akha (Myanmar)		Other	100,000
 ank_NG	Geomai (Nigeria)		Other	100,000	
 brh_AF	Brahui (Afghanistan)	براہوئی	Other	100,000	
 bww_CD	Bwa (Congo - Kinshasa)		Other	100,000	
-bzs_BR	Brazilian Sign Language (Brazil)		Other	100,000	
+bzs_BR	Brazilian Sign Language (Brazil)		Other	600,000	recognized
 ckl_NG	Cibak (Nigeria)		Other	100,000	
 daq_IN	Maria, Dandami (India)		Other	100,000	
 eke_NG	Ekit (Nigeria)		Other	100,000	
@@ -1940,7 +1940,7 @@ bev_CI	Daloa Bété (Côte d’Ivoire)		Other	100,000
 bhq_ID	Tukang Besi South (Indonesia)		Other	100,000	
 lmp_CM	Limbum (Cameroon)		Other	100,000	
 med_PG	Melpa (Papua New Guinea)		Other	100,000	
-mfs_MX	Mexican Sign Language (Mexico)		Other	100,000	
+mfs_MX	Mexican Sign Language (Mexico)		Other	130,000	
 tui_CM	Tupuri (Cameroon)		Other	100,000	
 tvd_NG	Tsuvadi (Nigeria)		Other	100,000	
 xal_CN	Kalmyk-Oirat (China)	хальмг	Other	100,000	
@@ -3023,7 +3023,7 @@ uss_NG	us-Saare (Nigeria)		Other	10,000
 wja_NG	Waja (Nigeria)		Other	10,000	
 zrg_IN	Mirgan (India)		Other	10,000	
 bvu_ID	Malay, Bukit (Indonesia)		Other	10,000	
-xml_MY	Malaysian Sign Language (Malaysia)		Other	10,000	
+xml_MY	Malaysian Sign Language (Malaysia)		Other	60,000	
 pcc_VN	Bouyei (Vietnam)		Other	10,000	
 bgi_PH	Giangan (Philippines)		Other	10,000	
 bfr_IN	Bazigar (India)		Other	10,000	
@@ -3344,7 +3344,7 @@ nag_IN	Naga Pidgin (India)		Other	10,000
 opa_NG	Okpamheri (Nigeria)		Other	10,000	
 pbi_CM	Parkwa (Cameroon)		Other	10,000	
 pel_ID	Pekal (Indonesia)	bahasa Pekal	Other	10,000	
-pgz_PG	Papua New Guinean Sign Language (Papua New Guinea)		Other	10,000	
+pgz_PG	Papua New Guinean Sign Language (Papua New Guinea)		Other	30,000	
 png_NG	Pangu (Nigeria)		Other	10,000	
 qvc_PE	Cajamarca Quechua (Peru)	Kashamarkapa qichwashimi	Other	10,000	
 set_ID	Sentani (Indonesia)		Other	10,000	
@@ -4215,7 +4215,7 @@ fra_DM	French (Dominica)	Français	Study	7,000
 kdu_SD	Kadaru (Sudan)		EDL	7,000	
 skj_NP	Seke (Nepal) (Nepal)		EDL	7,000	
 tex_SS	Tennet (South Sudan)		EDL	7,000	
-ugy_UY	Uruguayan Sign Language (Uruguay)		EDL	7,000	
+ugy_UY	Uruguayan Sign Language (Uruguay)		EDL	7,000	recognized
 lcp_TH	Western Lawa (Thailand)		CLDR	6,992	
 lwl_TH	Eastern Lawa (Thailand)		CLDR	6,992	
 pia_US	Pima Bajo (United States)		Official	6,990	
@@ -4929,7 +4929,7 @@ gbj_IN	Gutob (India)		Other	1,000
 gmm_CM	Gbaya-Mbodomo (Cameroon)		Other	1,000	
 haj_BD	Hajong (Bangladesh)		Other	1,000	
 ify_PH	Keley-I Kallahan (Philippines)		Other	1,000	
-inl_ID	Indonesian Sign Language (Indonesia)	Bahasa Isyarat Indonesia	Other	1,000	
+inl_ID	Indonesian Sign Language (Indonesia)	Bahasa Isyarat Indonesia	Other	810,000	
 kgq_ID	Kamoro (Indonesia)	bahasa Kamoro	Other	1,000	
 kht_MM	Khamti (Myanmar)		Other	1,000	
 kkx_ID	Kohin (Indonesia)		Other	1,000	
@@ -8602,7 +8602,7 @@ pog_BR	Potiguára (Brazil)		Other	1
 pom_US	Southeastern Pomo (United States)		Other	1	
 poq_MX	Texistepec (Mexico)		Other	1	
 prr_BR	Puri (Brazil)		Other	1	
-psc_IR	Persian Sign Language (Iran)		Other	1	
+psc_IR	Persian Sign Language (Iran)		Other	325000	
 pth_BR	Pataxó Hã-Ha-Hãe (Brazil)		Other	1	
 pyn_BR	Poyanawa (Brazil)		Other	1	
 rab_IN	Chamling (India)		Other	1	
@@ -8762,7 +8762,7 @@ bda_SN	Bayot (Senegal)
 bdc_CO	Emberá-Baudó (Colombia)	Êbêrâ 'Βe'dea			
 bdi_SD	Burun (Sudan)				
 bej_ER	Beja (Eritrea)	بداوية			
-bfi_GB	British Sign Language (United Kingdom)	British Sign Language			
+bfi_GB	British Sign Language (United Kingdom)	British Sign Language		80000	
 bfo_BF	Malba Birifor (Burkina Faso)				
 bgl_LA	Bo (Laos) (Laos)				
 bgm_GN	Baga Mboteni (Guinea)				
@@ -8955,7 +8955,7 @@ ese_BO	Ese Ejja (Bolivia)
 esm_CI	Esuma (Côte d’Ivoire)				
 esq_US	Esselen (United States)				
 etc_US	Etchemin (United States)				
-eth_ET	Ethiopian Sign Language (Ethiopia)				
+eth_ET	Ethiopian Sign Language (Ethiopia)			560000	
 ett_IT	Etruscan (Italy)	𐌓𐌀𐌔𐌍𐌀			
 eyo_KE	Keiyo (Kenya)				
 far_SB	Fataleka (Solomon Islands)				
@@ -8966,7 +8966,7 @@ frk_DE	Frankish (Germany)	Fränkisch
 frm_FR	Middle French (ca. 1400-1600) (France)				
 fro_FR	Old French (842-ca. 1400) (France)				
 frp_IT	Arpitan (Italy)	patoué			
-fsl_FR	French Sign Language (France)	langue des signes française			
+fsl_FR	French Sign Language (France)	langue des signes française		100000	
 fuc_SN	Pulaar (Senegal)	Pulaar		4022754	
 fuf_GN	Pular (Guinea)	Pular	Official	3266056	
 fuh_NE	Western Niger Fulfulde (Niger)			688000	
@@ -9017,7 +9017,7 @@ grj_LR	Southern Grebo (Liberia)
 gru_ET	Kistane (Ethiopia)				
 grv_LR	Central Grebo (Liberia)				
 gry_LR	Barclayville Grebo (Liberia)				
-gsg_DE	German Sign Language (Germany)				
+gsg_DE	German Sign Language (Germany)			80000	
 gss_GR	Greek Sign Language (Greece)				
 gug_PY	Paraguayan Guaraní (Paraguay)		Official	3742455	
 gui_BO	Eastern Bolivian Guaraní (Bolivia)				
@@ -9078,7 +9078,7 @@ inj_CO	Jungle Inga (Colombia)
 inm_YE	Minaean (Yemen)				
 inz_US	Ineseño (United States)				
 ior_ET	Inor (Ethiopia)				
-ise_IT	Italian Sign Language (Italy)				
+ise_IT	Italian Sign Language (Italy)			40000	recognized
 isg_IE	Irish Sign Language (Ireland)	Teanga Chomharthaíochta na hÉireann			
 isr_IL	Israeli Sign Language (Israel)				
 isv_001	Interslavic (World)	Medžuslovjansky			
@@ -9098,7 +9098,7 @@ jow_ML	Jowulu (Mali)
 jpa_PS	Jewish Palestinian Aramaic (Palestinian Territories)				
 jpr_IL	Judeo-Persian (Israel)				
 jrb_IL	Judeo-Arabic (Israel)				
-jsl_JP	Japanese Sign Language (Japan)	日本手話			
+jsl_JP	Japanese Sign Language (Japan)	日本手話		126000	
 jui_AU	Ngadjuri (Australia)				
 jum_SD	Jumjum (Sudan)				
 jus_NP	Jumla Sign Language (Nepal)				
@@ -9361,7 +9361,7 @@ nyi_SD	Ama (Sudan) (Sudan)
 nyr_MW	Nyiha (Malawi) (Malawi)				
 nyw_TH	Nyaw (Thailand)				
 nzr_NG	Dir-Nyamzak-Mbarimi (Nigeria)				
-nzs_NZ	New Zealand Sign Language (New Zealand)	New Zealand Sign Language			
+nzs_NZ	New Zealand Sign Language (New Zealand)	New Zealand Sign Language		23000	official
 nzu_CG	Teke-Nzikou (Congo - Brazzaville)				
 oar_SY	Old Aramaic (up to 700 BCE) (Syria)				
 oav_GE	Old Avar (Georgia)				
@@ -9585,7 +9585,7 @@ sqr_IT	Siculo Arabic (Italy)	صقلية عربية
 sqx_IL	Kufr Qassem Sign Language (Israel)				
 srp_Cyrl_RS	Serbian (Cyrillic) (Serbia, Cyrillic)	Српски			
 ssh_AE	Shihhi Arabic (United Arab Emirates)				
-ssp_ES	Spanish Sign Language (Spain)	lengua de signos española			
+ssp_ES	Spanish Sign Language (Spain)	lengua de signos española		523000	recognized
 sth_IE	Shelta (Ireland)	Shelta			
 stj_BF	Matya Samo (Burkina Faso)				
 stl_NL	Stellingwerfs (Netherlands)				
@@ -9655,12 +9655,12 @@ tqr_SD	Torona (Sudan)
 tqu_SB	Touo (Solomon Islands)				
 trg_IL	Lishán Didán (Israel)				
 tri_SR	Trió (Suriname)				
-trl_GB	Traveller Scottish (United Kingdom)				
+trl_GB	Traveller Scottish (United Kingdom)			300000	
 tsm_TR	Turkish Sign Language (Turkey)				
 tsp_BF	Northern Toussian (Burkina Faso)				
 tsq_TH	Thai Sign Language (Thailand)				
 tsr_VU	Akei (Vanuatu)				
-tss_TW	Taiwan Sign Language (Taiwan)	台灣手語			
+tss_TW	Taiwan Sign Language (Taiwan)	台灣手語		20000	
 tta_US	Tutelo (United States)				
 tth_LA	Upper Ta'oih (Laos)				
 ttq_ML	Tawallammat Tamajaq (Mali)	Tamajǝx			
@@ -9936,7 +9936,7 @@ yox_JP	Yoron (Japan)	ユンヌフトゥバ
 yoy_TH	Yoy (Thailand)				
 yrm_AU	Yirrk-Mel (Australia)				
 ysc_HU	Yassic (Hungary)				
-ysl_HR	Yugoslavian Sign Language (Croatia)				
+ysl_HR	Yugoslavian Sign Language (Croatia)			22000	
 yty_AU	Yatay (Australia)				
 yud_IL	Judeo-Tripolitanian Arabic (Israel)				
 yuk_US	Yuki (United States)				
