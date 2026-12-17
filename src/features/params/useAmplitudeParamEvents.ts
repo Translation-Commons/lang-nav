@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import {
   trackDetailSwitched,

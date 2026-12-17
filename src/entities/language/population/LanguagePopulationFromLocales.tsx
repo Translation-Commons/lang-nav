@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import HoverableInternalLink from '@features/params/HoverableInternalLink';

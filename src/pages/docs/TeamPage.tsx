@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import DocsCard from '@widgets/docs/DocsCard';
 import DocsCardGrid from '@widgets/docs/DocsCardGrid';
@@ -71,16 +71,41 @@ const TeamPage: React.FC = () => {
           The Language Navigator highlights not only widely spoken languages but also those
           recognized by specific communities, even if they lack global consensus. Where data is
           disputed or incomplete, we aim for transparency. Users can see{' '}
-          <InternalLink params={{ languageSource: LanguageSource.Combined }}>
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.Combined }}
+          >
             all attested languages
           </InternalLink>{' '}
           or choose to follow specific standards like{' '}
-          <InternalLink params={{ languageSource: LanguageSource.ISO }}>ISO 639-3/5</InternalLink>,{' '}
-          <InternalLink params={{ languageSource: LanguageSource.Glottolog }}>
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.ISO }}
+          >
+            ISO 639-3/5
+          </InternalLink>
+          ,{' '}
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.Glottolog }}
+          >
             Glottolog
           </InternalLink>
-          , <InternalLink params={{ languageSource: LanguageSource.UNESCO }}>UNESCO</InternalLink>,
-          or <InternalLink params={{ languageSource: LanguageSource.CLDR }}>CLDR</InternalLink>.
+          ,{' '}
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.UNESCO }}
+          >
+            UNESCO
+          </InternalLink>
+          , or{' '}
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.CLDR }}
+          >
+            CLDR
+          </InternalLink>
+          .
         </DocsCard>
       </DocsSection>
 

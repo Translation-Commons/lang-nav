@@ -2,13 +2,14 @@ import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 import React, { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { cn } from '@shared/lib/utils';
 import { buttonVariants } from '@shared/ui/button';
 
 import { getNewURLSearchParams } from './getNewURLSearchParams';
 import { PageParams } from './PageParamTypes';
+import usePageParams from './usePageParams';
 
 type Props = React.PropsWithChildren<{
   className?: string;
@@ -25,7 +26,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLinkButton: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Explore,
+  page,
   params,
   hash,
   children,
@@ -35,6 +36,9 @@ const InternalLinkButton: React.FC<Props> = ({
   size = 'sm',
   showWindowIcon = true,
 }) => {
+  const { pageName } = usePageParams();
+  page ??= pageName;
+
   const [oldParams] = useSearchParams({});
   const query = params
     ? getNewURLSearchParams(page, params, keepOldParams ? oldParams : undefined)

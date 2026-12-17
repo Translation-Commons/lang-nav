@@ -1,4 +1,4 @@
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { getNewURLSearchParams } from './getNewURLSearchParams';
 import type { PageParams } from './PageParamTypes';

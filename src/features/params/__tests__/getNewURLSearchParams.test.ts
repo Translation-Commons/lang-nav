@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { getNewURLSearchParams } from '@features/params/getNewURLSearchParams';
 import { View } from '@features/params/PageParamTypes';

@@ -14,6 +14,7 @@ import PrivacyPolicyPage from '@pages/docs/PrivacyPolicyPage';
 import TeamPage from '@pages/docs/TeamPage';
 import TermsOfUsePage from '@pages/docs/TermsOfUsePage';
 import IntroPage from '@pages/IntroPage';
+import LangNavPageName from '@pages/LangNavPageName';
 import LuckySearchPage from '@pages/LuckySearchPage';
 
 export default function PageRoutes() {
@@ -61,22 +62,3 @@ const RemoveTrailingSlash = ({ ...rest }) => {
     );
   } else return null;
 };
-
-export enum LangNavPageName {
-  Intro = 'intro',
-  Explore = 'explore', // Formerly "Data"
-  Lucky = 'lucky',
-  Decoder = 'decoder',
-  Digital = 'digital',
-  Dashboard = 'dashboard',
-  Details = 'details',
-
-  About = 'about',
-  Team = 'team',
-  TermsOfUse = 'terms-of-use',
-  PrivacyPolicy = 'privacy-policy',
-  CodeStyle = 'code-style',
-  DataCoverage = 'data-coverage',
-  DataSources = 'data-sources',
-  Methodology = 'methodology',
-}

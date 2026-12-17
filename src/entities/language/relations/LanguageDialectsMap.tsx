@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import { getEntityFullDescendants } from '@widgets/pathnav/getParentsAndDescendants';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
@@ -44,6 +46,7 @@ function LanguageDialectsMap({ lang }: Props) {
         This map shows the center of the dialect. It does not capture every location that the
         dialect is used.{' '}
         <InternalLinkButton
+          page={LangNavPageName.Explore}
           params={{
             view: View.Map,
             languageFilter: getFilterEntityID(lang),

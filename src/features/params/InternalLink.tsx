@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { getNewURLSearchParams } from './getNewURLSearchParams';
 import { PageParams } from './PageParamTypes';
 
 type Props = React.PropsWithChildren<{
   className?: string;
-  page?: LangNavPageName;
+  page: LangNavPageName;
   params?: Partial<PageParams>;
   style?: React.CSSProperties;
   keepOldParams?: boolean;
@@ -17,7 +17,7 @@ type Props = React.PropsWithChildren<{
 
 const InternalLink: React.FC<Props> = ({
   className,
-  page = LangNavPageName.Explore,
+  page,
   params,
   children,
   style,

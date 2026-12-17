@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { getDetailsSectionAnchorID } from '@widgets/details/ui/DetailsSection';
 import DrawerDetailsField from '@widgets/details/ui/DrawerDetailsField';
