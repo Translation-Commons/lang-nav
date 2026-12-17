@@ -1,0 +1,1 @@
+import{r}from"./vendor-react-1pCSwsJN.js";import{bF as i,aH as l}from"./index-CSRQfGbN.js";const c=()=>{const e=i(),t=r.useMemo(()=>l(),[]);return r.useMemo(()=>s=>t.every(o=>e[o](s)),[e,t])};export{c as u};
