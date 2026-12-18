@@ -157,8 +157,8 @@ export function getDefaultParams(
       params.limit = 200;
       break;
     case View.Map:
-      // Show more results in map view since it's easier to view
-      params.limit = 1000;
+      // The map spends the limit on the dots in view, so it needs fewer results than the table
+      params.limit = 100;
 
       // Add default colorBys since we're showing X in territories
       if (params.colorBy === Field.None) {

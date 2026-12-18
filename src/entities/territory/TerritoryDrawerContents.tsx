@@ -4,7 +4,7 @@ import DrawerDetailsField from '@widgets/details/ui/DrawerDetailsField';
 import DrawerDetailsSection from '@widgets/details/ui/DrawerDetailsSection';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
-import EntityMap from '@features/map/EntityMap';
+import EntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import LocalParamsProvider from '@features/params/LocalParamsProvider';
 
 import { EntityType } from '@entities/types/EntityTypes';

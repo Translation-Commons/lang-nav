@@ -1,5 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
 
+import { seedDeclinedConsent, waitForMapsToDraw, waitToFinishLoadingData } from './helpers';
+
 async function disableAnimations(page: Page) {
   // Register an init script so animations/transitions are disabled on every
   // navigation, including the page.goto() call inside each test.
@@ -19,41 +21,15 @@ async function disableAnimations(page: Page) {
   });
 }
 
-async function seedDeclinedConsent(page: Page) {
-  // Pre-decide consent so the banner does not overlay the screenshot and
-  // Amplitude never initializes. Each test opts in explicitly, so the banner
-  // test can omit this call and capture a banner-visible screenshot.
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem(
-        'langnav.consent',
-        JSON.stringify({
-          analytics: 'denied',
-          version: 1,
-          timestamp: new Date().toISOString(),
-        }),
-      );
-    } catch {
-      // Suppress: localStorage may not be available in all contexts
-    }
-  });
-}
-
 test.describe('screenshot tests', () => {
   test.beforeEach(async ({ page }) => {
     await disableAnimations(page);
   });
 
-  async function waitToFinishLoadingData(page: Page) {
-    await expect(page.locator('.LoadingStageDisplay')).toHaveText(
-      'Loading stage: 6 of 6, filtering complete',
-      { timeout: 15_000 },
-    );
-  }
-
   test('intro page', async ({ page }) => {
     await page.goto('./intro');
     await page.getByText('Explore the world').waitFor();
+    await waitForMapsToDraw(page);
     await expect(page).toHaveScreenshot('intro-page.png');
   });
 
@@ -75,6 +51,7 @@ test.describe('screenshot tests', () => {
     await seedDeclinedConsent(page);
     await page.goto('./explore?entID=ID&searchString=Ind&entType=Territory');
     await waitToFinishLoadingData(page);
+    await waitForMapsToDraw(page);
     await expect(page).toHaveScreenshot('explore-page-drawer-territory.png');
   });
 
@@ -103,6 +80,7 @@ test.describe('screenshot tests', () => {
     await seedDeclinedConsent(page);
     await page.goto('./explore?view=Map');
     await waitToFinishLoadingData(page);
+    await waitForMapsToDraw(page);
     await expect(page).toHaveScreenshot('explore-page-map.png');
   });
 
@@ -114,6 +92,7 @@ test.describe('screenshot tests', () => {
     await waitToFinishLoadingData(page);
     const mapComponent = page.locator('.EntityMap');
     await mapComponent.waitFor({ state: 'visible' });
+    await waitForMapsToDraw(page);
     await expect(mapComponent).toHaveScreenshot('explore-page-map-selection.png');
   });
 
@@ -186,6 +165,7 @@ test.describe('screenshot tests', () => {
     await page.goto('./intro');
     await page.getByText('Explore the world').waitFor();
     await page.getByRole('dialog', { name: 'Cookie consent' }).waitFor();
+    await waitForMapsToDraw(page);
     await expect(page).toHaveScreenshot('consent-banner.png');
   });
 });
