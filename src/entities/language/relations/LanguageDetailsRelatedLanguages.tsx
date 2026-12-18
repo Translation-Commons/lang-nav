@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 
 import MiniCardList from '@widgets/cardlists/MiniCardList';
 import DetailsSection from '@widgets/details/ui/DetailsSection';
@@ -11,21 +11,36 @@ import { getRelatedLanguages } from './getRelatedLanguages';
 
 const LanguageDetailsRelatedLanguages: React.FC<{ lang: LanguageData }> = ({ lang }) => {
   const { getCLDRLanguage } = useDataContext();
-  const relatedLanguages = useMemo(
-    () => getRelatedLanguages(lang, getCLDRLanguage),
-    [lang, getCLDRLanguage],
+  const fallbacks = getRelatedLanguages(lang, getCLDRLanguage);
+  const compared = Array.from(
+    lang.phonemeInventoryComparisons?.values() ?? [],
+    ({ first, second }) => (first.ID === lang.ID ? second : first),
   );
-
-  if (relatedLanguages.length === 0) return null;
+  const count = new Set([...fallbacks, ...compared].map((language) => language.ID)).size;
+  if (!count) return null;
 
   return (
-    <DetailsSection score={relatedLanguages.length} startCollapsed title="Related Languages">
-      <p className="text-xs mb-4">
-        These are outgoing language fallback matches from CLDR&apos;s written language matching
-        data. They are not measurements of mutual intelligibility, and the reverse relationship is
-        not inferred.
-      </p>
-      <MiniCardList ents={relatedLanguages} labelSource="name and code" />
+    <DetailsSection score={count} startCollapsed title="Related Languages">
+      {fallbacks.length > 0 && (
+        <>
+          <p className="text-xs mb-4">
+            These are outgoing language fallback matches from CLDR&apos;s written language matching
+            data. They are not measurements of mutual intelligibility, and the reverse relationship
+            is not inferred.
+          </p>
+          <MiniCardList ents={fallbacks} labelSource="name and code" />
+        </>
+      )}
+      {compared.length > 0 && (
+        <>
+          <h3>Phoneme inventories compared (PHOIBLE)</h3>
+          <p className="text-xs mb-4">
+            These languages have phoneme inventories compared using PHOIBLE data. Inclusion means a
+            comparison is available, not necessarily high similarity or mutual intelligibility.
+          </p>
+          <MiniCardList ents={compared} labelSource="name and code" />
+        </>
+      )}
     </DetailsSection>
   );
 };
