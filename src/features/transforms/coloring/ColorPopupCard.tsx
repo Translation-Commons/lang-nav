@@ -16,8 +16,6 @@ import TransformOptionsPopup from '../TransformOptionsPopup';
 
 import ColorGradientSelector from './ColorGradientSelector';
 
-const MAP_CONTROL_NAME = 'Color by';
-
 type Props = { showLabelOnButton?: boolean };
 
 const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
@@ -36,18 +34,10 @@ const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
   return (
     <TransformOptionsPopup
       isActive={colorBy != Field.None}
-      compactLabel={showLabelOnButton ? undefined : MAP_CONTROL_NAME}
-      title={showLabelOnButton ? undefined : `${MAP_CONTROL_NAME}: ${colorBy}`}
-      label={
-        <>
-          <PaletteIcon />
-          {showLabelOnButton && (
-            <div className={'truncate text-ellipsis' + (colorBy === Field.None ? ' hidden' : '')}>
-              {colorBy}
-            </div>
-          )}
-        </>
-      }
+      icon={<PaletteIcon />}
+      label={colorBy}
+      name="Color by"
+      showLabelOnButton={showLabelOnButton}
       options={{
         'Color By': <FieldDropdown pageParam="colorBy" />,
         'Color Gradient': <ColorGradientSelector />,

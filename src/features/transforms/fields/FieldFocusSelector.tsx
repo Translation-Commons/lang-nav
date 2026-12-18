@@ -9,8 +9,6 @@ import TransformOptionsPopup from '../TransformOptionsPopup';
 
 import Field from './Field';
 
-const MAP_CONTROL_NAME = 'Label entries by';
-
 type Props = { showLabelOnButton?: boolean };
 
 const FieldFocusSelector: React.FC<Props> = ({ showLabelOnButton = true }) => {
@@ -28,20 +26,10 @@ const FieldFocusSelector: React.FC<Props> = ({ showLabelOnButton = true }) => {
           : 'This text will be included in the display of the entity.'
       }
       isActive={fieldFocus != Field.None}
-      compactLabel={showLabelOnButton ? undefined : MAP_CONTROL_NAME}
-      title={showLabelOnButton ? undefined : `${MAP_CONTROL_NAME}: ${fieldFocus}`}
-      label={
-        <>
-          <WholeWordIcon />
-          {showLabelOnButton && (
-            <div
-              className={'truncate text-ellipsis' + (fieldFocus === Field.None ? ' hidden' : '')}
-            >
-              {fieldFocus}
-            </div>
-          )}
-        </>
-      }
+      icon={<WholeWordIcon />}
+      label={fieldFocus}
+      name="Label entries by"
+      showLabelOnButton={showLabelOnButton}
       options={{
         'Field Focus': <FieldDropdown pageParam="fieldFocus" />,
       }}
