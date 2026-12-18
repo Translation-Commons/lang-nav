@@ -9,6 +9,10 @@ async function openMap(page: Page, query = '') {
   await waitForMapsToDraw(page);
 }
 
+function getNewMapToggle(page: Page) {
+  return page.getByRole('checkbox', { name: 'Use the new map (beta)' });
+}
+
 function getMapControl(page: Page, name: string) {
   return page.locator('.EntityMap').getByRole('button', { name, exact: true });
 }
@@ -16,8 +20,6 @@ function getMapControl(page: Page, name: string) {
 test.describe('map', () => {
   test.beforeEach(async ({ page }) => {
     await seedDeclinedConsent(page);
-    // Data → Map shows the old map unless its "new map" checkbox is ticked.
-    await page.addInitScript(() => localStorage.setItem('showNewMap', 'true'));
   });
 
   test('clicking a language dot opens its details', async ({ page }) => {
@@ -75,6 +77,28 @@ test.describe('map', () => {
     await openMap(page);
     await getMapControl(page, 'Color by').click();
     await expect(page.getByRole('dialog').filter({ hasText: 'Color By' })).toBeVisible();
+  });
+
+  test('unticking the new map shows the old map, also after a reload', async ({ page }) => {
+    await openMap(page);
+    await expect(getNewMapToggle(page)).toBeChecked();
+    await getNewMapToggle(page).click();
+    await expect(page.locator('.maplibregl-map')).toHaveCount(0);
+    await expect(page.locator('img[alt="World map"]')).toBeVisible();
+
+    await page.reload();
+    await waitToFinishLoadingData(page);
+    await expect(getNewMapToggle(page)).not.toBeChecked();
+    await expect(page.locator('img[alt="World map"]')).toBeVisible();
+  });
+
+  test('shows the new map to people who visited while the old map was the default', async ({
+    page,
+  }) => {
+    // Every visit used to store the old default, whether or not the checkbox was touched.
+    await page.addInitScript(() => localStorage.setItem('showNewMap', 'false'));
+    await openMap(page);
+    await expect(getNewMapToggle(page)).toBeChecked();
   });
 
   test('limit applies to the visible area', async ({ page }) => {
