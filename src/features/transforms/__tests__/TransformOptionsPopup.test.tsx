@@ -24,6 +24,8 @@ describe('TransformOptionsPopup', () => {
     const button = screen.getByRole('button', { name: 'Population' });
     expect(button).toHaveClass('py-2', 'max-w-60', 'rounded-md', 'flex', 'items-center', 'gap-2');
     expect(button).toHaveClass('bg-primary');
+    expect(button).not.toHaveAttribute('title');
+    expect(button).not.toHaveAttribute('aria-label');
 
     fireEvent.click(button);
     expect(screen.getByText('Pick a field.')).toBeInTheDocument();
@@ -38,6 +40,12 @@ describe('TransformOptionsPopup', () => {
   it('keeps the outlined toolbar button when nothing is chosen', () => {
     render(<TransformOptionsPopup label="Colour" options={options} isActive={false} />);
     expect(screen.getByRole('button', { name: 'Colour' })).toHaveClass('border-border');
+  });
+
+  it('keeps the toolbar look at a smaller button size', () => {
+    render(<TransformOptionsPopup label="Population" options={options} buttonSize="icon-sm" />);
+    const button = screen.getByRole('button', { name: 'Population' });
+    expect(button).toHaveClass('size-6', 'max-w-60', 'gap-2');
   });
 
   it('shows only the icon in compact form, named for screen readers, opening to the left', () => {
@@ -61,5 +69,20 @@ describe('TransformOptionsPopup', () => {
       'data-side',
       'left',
     );
+  });
+
+  it("tells a compact button's tooltip what is chosen, keeping the short name for screen readers", () => {
+    render(
+      <TransformOptionsPopup
+        label={<PaletteIcon />}
+        compactLabel="Color by"
+        title="Color by: Population"
+        options={options}
+        buttonSize="icon-sm"
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'Color by' });
+    expect(button).toHaveAttribute('title', 'Color by: Population');
+    expect(button).toHaveClass('size-6', 'bg-primary');
   });
 });

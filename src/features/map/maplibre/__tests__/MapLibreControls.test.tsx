@@ -57,6 +57,18 @@ describe('MapLibreControls', () => {
     ]);
   });
 
+  it.each([
+    ['Label entries by', 'Label entries by: Name', 'Field Focus'],
+    ['Color by', 'Color by: Population', 'Color By'],
+  ])('"%s" is an icon with "%s" as its tooltip, opening over the map', (name, tooltip, option) => {
+    renderControls({ params: { fieldFocus: Field.Name, colorBy: Field.Population } });
+    const button = screen.getByRole('button', { name });
+    expect(button).toHaveTextContent('');
+    expect(button).toHaveAttribute('title', tooltip);
+    fireEvent.click(button);
+    expect(screen.getByText(option).closest('[data-side]')).toHaveAttribute('data-side', 'left');
+  });
+
   it('spaces the groups further apart than the buttons inside them', () => {
     const { column } = renderControls();
     expect(column).toHaveClass('gap-3');
