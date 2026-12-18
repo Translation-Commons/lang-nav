@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 
 import PinnedMiniCardList from '@widgets/cardlists/PinnedMiniCardList';
 
+import useCountryNameFeatures from '@features/map/maplibre/labels/useCountryNameFeatures';
 import MapErrorBoundary from '@features/map/maplibre/MapErrorBoundary';
 import MapLibreControls from '@features/map/maplibre/MapLibreControls';
 import useEntityMapModel from '@features/map/maplibre/useEntityMapModel';
@@ -25,6 +26,8 @@ type Props = {
   maxWidth?: number;
   allowSidebar?: boolean;
   allowColorBar?: boolean;
+  // Only the main map names countries; a details-panel map is too small for them.
+  allowCountryNames?: boolean;
   // Which map the [map] console lines are about.
   mapName?: MapName;
 };
@@ -34,6 +37,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
   maxWidth = 2000,
   allowSidebar = false,
   allowColorBar = true,
+  allowCountryNames = false,
   mapName = 'details',
 }) => {
   const { colorBy, showMapBorders, showMapAsGlobe } = usePageParams();
@@ -48,6 +52,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
     onLoad,
   } = useEntityMapModel(entities, maxWidth, mapName);
   const interaction = useMapInteraction({ content, drawableEntities, allowSidebar });
+  const countryNames = useCountryNameFeatures(allowCountryNames);
 
   return (
     <div ref={container.ref} className="EntityMap relative w-full" style={{ maxWidth }}>
@@ -61,7 +66,11 @@ const MapLibreEntityMap: React.FC<Props> = ({
           )}
         >
           <MapErrorBoundary>
-            <MapLibreControls {...camera.buttons} isSmall={container.width < SMALL_MAP_WIDTH_PX} />
+            <MapLibreControls
+              {...camera.buttons}
+              isSmall={container.width < SMALL_MAP_WIDTH_PX}
+              allowCountryNames={allowCountryNames}
+            />
             <Suspense>
               <MapCanvas
                 mapName={mapName}
@@ -70,6 +79,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
                 minOrder={minOrder}
                 showBorders={showMapBorders}
                 showAsGlobe={showMapAsGlobe}
+                countryNames={countryNames}
                 onLoad={onLoad}
                 {...interaction}
               />

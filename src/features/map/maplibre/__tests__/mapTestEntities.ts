@@ -52,4 +52,5 @@ export const testThemeColors: MapThemeColors = {
   primary: '#0000ff',
   secondary: '#cccccc',
   text: '#000000',
+  card: 'card-colour',
 };

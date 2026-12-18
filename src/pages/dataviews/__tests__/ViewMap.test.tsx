@@ -29,9 +29,18 @@ vi.mock('@features/pagination/VisibleItemsMeter', () => ({
 }));
 vi.mock('@features/map/EntityMap', () => ({ default: () => <div>old map</div> }));
 vi.mock('@features/map/maplibre/MapLibreEntityMap', () => ({
-  default: ({ entities, mapName }: { entities: { ID: string }[]; mapName?: string }) => (
+  default: ({
+    entities,
+    mapName,
+    allowCountryNames,
+  }: {
+    entities: { ID: string }[];
+    mapName?: string;
+    allowCountryNames?: boolean;
+  }) => (
     <div>
       new map of {entities.map((ent) => ent.ID).join()}, named {mapName}
+      {allowCountryNames && ', with country names'}
     </div>
   ),
 }));
@@ -63,7 +72,7 @@ describe('ViewMap beta toggle', () => {
 
   it('shows the new map of the filtered entities when it is on', () => {
     renderView(true);
-    expect(screen.getByText('new map of fra, named main')).toBeInTheDocument();
+    expect(screen.getByText('new map of fra, named main, with country names')).toBeInTheDocument();
     expect(screen.queryByText('old map')).not.toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: TOGGLE_NAME })).toBeChecked();
   });

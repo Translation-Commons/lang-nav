@@ -5,7 +5,6 @@ import {
   getWorldCamera,
   isGlobe,
   showWholeWorld,
-  WORLD_BOUNDS,
 } from '@features/map/maplibre/view/zoomLimits';
 
 import { createFakeMap } from './fakeMap';
@@ -14,7 +13,10 @@ describe('getWorldCamera', () => {
   it('frames the inhabited world', () => {
     const fake = createFakeMap({ worldZoom: 1.3 });
     expect(getWorldCamera(fake.map)).toEqual({ center: [11, 10], zoom: 1.3 });
-    expect(fake.mocks.cameraForBounds).toHaveBeenCalledWith(WORLD_BOUNDS);
+    expect(fake.mocks.cameraForBounds).toHaveBeenCalledWith([
+      [-169, -56],
+      [191, 76],
+    ]);
   });
 
   it('returns an empty camera when the world cannot fit', () => {

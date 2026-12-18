@@ -1,15 +1,14 @@
 import DrawableData from '@features/map/DrawableData';
 import getEntityPosition, { getPlacedEntity } from '@features/map/maplibre/getEntityPosition';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 
 import { EntityType } from '@entities/types/EntityTypes';
-
-export type LngLatBounds = [[number, number], [number, number]];
 
 // Web Mercator can't show the poles; MapLibre stops at about 85 degrees.
 const MAX_LATITUDE = 85;
 
 // The box is grown around large countries so their edges aren't cut off.
-function getEntityBounds(entities: DrawableData[]): LngLatBounds | undefined {
+function getEntityBounds(entities: DrawableData[]): GeoBounds | undefined {
   let west = Infinity;
   let south = Infinity;
   let east = -Infinity;
@@ -27,10 +26,7 @@ function getEntityBounds(entities: DrawableData[]): LngLatBounds | undefined {
   });
 
   if (west === Infinity) return undefined;
-  return [
-    [west, clampLatitude(south)],
-    [east, clampLatitude(north)],
-  ];
+  return { west, south: clampLatitude(south), east, north: clampLatitude(north) };
 }
 
 function clampLatitude(latitude: number): number {

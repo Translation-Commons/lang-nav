@@ -1,12 +1,9 @@
 import type { CameraOptions, Map as MapLibreMap } from 'maplibre-gl';
 
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import { type GeoBounds, toMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 
 // The inhabited world, centred 11° east like the old map so the Pacific isn't split.
-export const WORLD_BOUNDS: LngLatBounds = [
-  [-169, -56],
-  [191, 76],
-];
+export const WORLD_BOUNDS: GeoBounds = { west: -169, south: -56, east: 191, north: 76 };
 // Fitting to a few nearby entities shouldn't zoom in further than 8x past the world.
 export const MAX_AUTO_ZOOM_IN = Math.log2(8);
 const MAX_ZOOM_IN = Math.log2(16);
@@ -24,7 +21,7 @@ export function isGlobe(map: MapLibreMap): boolean {
 }
 
 export function getWorldCamera(map: MapLibreMap): CameraOptions {
-  if (!isGlobe(map)) return map.cameraForBounds(WORLD_BOUNDS) ?? {};
+  if (!isGlobe(map)) return map.cameraForBounds(toMapLibreBounds(WORLD_BOUNDS)) ?? {};
   // At zoom z the globe is 512 * 2^z / π pixels across.
   const height = map.getContainer().clientHeight * GLOBE_HEIGHT_SHARE;
   return { center: GLOBE_CENTER, zoom: Math.log2((height * Math.PI) / TILE_SIZE_PX) };

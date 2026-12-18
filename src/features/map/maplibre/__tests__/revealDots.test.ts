@@ -6,7 +6,7 @@ import {
   getRevealedDotPaint,
   getRevealedLabelFilter,
 } from '@features/map/maplibre/dots/revealDots';
-import type { LngLatBounds } from '@features/map/maplibre/view/getEntityBounds';
+import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 import Field from '@features/transforms/fields/Field';
 
 import { evaluateExpression } from './evaluateExpression';
@@ -16,14 +16,8 @@ vi.mock('@features/map/maplibre/style/resolveCssColor', () => ({
   resolveCssColor: (color: string) => color,
 }));
 
-const world: LngLatBounds = [
-  [-180, -85],
-  [180, 85],
-];
-const africa: LngLatBounds = [
-  [-20, -35],
-  [55, 38],
-];
+const world: GeoBounds = { west: -180, south: -85, east: 180, north: 85 };
+const africa: GeoBounds = { west: -20, south: -35, east: 55, north: 38 };
 
 const dotOptions = {
   sizeScalar: 1,
@@ -46,7 +40,7 @@ const dots = buildDotFeatures(
 );
 
 // Most important first, the reverse of the order the dots are drawn in.
-function shownIds(view: LngLatBounds, limit: number, features = dots): string[] {
+function shownIds(view: GeoBounds, limit: number, features = dots): string[] {
   const minOrder = getMinOrderInView(features, view, limit);
   return features.features
     .filter((dot) => dot.properties.order >= minOrder)
@@ -77,10 +71,7 @@ describe('getMinOrderInView', () => {
 
   it('counts places on the repeated world to either side', () => {
     // Longitudes 365 to 450 on the next world are 5 to 90 on this one: Nigeria, India, Kenya.
-    const viewOnNextWorld: LngLatBounds = [
-      [365, -10],
-      [450, 40],
-    ];
+    const viewOnNextWorld: GeoBounds = { west: 365, south: -10, east: 450, north: 40 };
     expect(shownIds(viewOnNextWorld, 3)).toEqual(['NG', 'IN', 'KE']);
   });
 });
@@ -96,16 +87,10 @@ describe('getMinOrderInView with globe-shaped bounds', () => {
     ],
     dotOptions,
   );
-  const wholeGlobe: LngLatBounds = [
-    [-180, -90],
-    [180, 90],
-  ];
+  const wholeGlobe: GeoBounds = { west: -180, south: -90, east: 180, north: 90 };
 
   it('counts places past 180° when the globe faces the Pacific from Asia', () => {
-    const fromAsia: LngLatBounds = [
-      [30, -70],
-      [210, 70],
-    ];
+    const fromAsia: GeoBounds = { west: 30, south: -70, east: 210, north: 70 };
     expect(getMinOrderInView(pacificDots, fromAsia, 2)).toBe(
       getMinOrderInView(pacificDots, world, 2),
     );
@@ -113,10 +98,7 @@ describe('getMinOrderInView with globe-shaped bounds', () => {
   });
 
   it('counts places past -180° when the globe faces the Pacific from America', () => {
-    const fromAmerica: LngLatBounds = [
-      [-250, -70],
-      [-70, 70],
-    ];
+    const fromAmerica: GeoBounds = { west: -250, south: -70, east: -70, north: 70 };
     // Samoa and Fiji are in view, India on the far side is not.
     expect(getMinOrderInView(pacificDots, fromAmerica, 2)).toBe(2);
   });
@@ -126,10 +108,7 @@ describe('getMinOrderInView with globe-shaped bounds', () => {
   });
 
   it('reveals more dots when zooming from the whole globe into India', () => {
-    const india: LngLatBounds = [
-      [60, 0],
-      [100, 40],
-    ];
+    const india: GeoBounds = { west: 60, south: 0, east: 100, north: 40 };
     expect(shownIds(wholeGlobe, 1)).toEqual(['NG']);
     expect(shownIds(india, 1)).toEqual(['NG', 'IN']);
   });
