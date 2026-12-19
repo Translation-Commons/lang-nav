@@ -1,7 +1,7 @@
 import useAreParamsCurrent from '@widgets/controls/useAreParamsCurrent';
 
 import HoverableInternalLink from '@features/params/HoverableInternalLink';
-import { getParamsForLanguageFocus, LanguageFocus } from '@features/params/LanguageFocus';
+import { LanguageFocus } from '@features/params/LanguageFocus';
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
@@ -14,7 +14,7 @@ import { getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
 import { getLanguageUseLabel } from '@strings/LanguageUseStrings';
 
 type Props = {
-  focus: LanguageFocus;
+  focus?: LanguageFocus;
   params: Partial<PageParams>;
   side?: 'bottom' | 'right';
 };
@@ -25,7 +25,7 @@ const LanguageFocusButton = ({ focus, params, side = 'bottom' }: Props) => {
 
   return (
     <HoverableInternalLink
-      hoverContent={<Description focus={focus} />}
+      hoverContent={<Description focus={focus} params={params} />}
       key={focus}
       keepOldParams={false}
       page={pageName}
@@ -34,12 +34,14 @@ const LanguageFocusButton = ({ focus, params, side = 'bottom' }: Props) => {
       size="sm"
       variant={getIsActive(params) ? 'active' : 'outline'}
     >
-      {focus}
+      {focus ?? 'Custom'}
     </HoverableInternalLink>
   );
 };
 
-function getFocusDescription(focus: LanguageFocus): string {
+function getFocusDescription(focus?: LanguageFocus): string {
+  if (!focus)
+    return 'Using custom display & filter settings for languages to focus on. Click the filter button to customize filters more.';
   switch (focus) {
     case LanguageFocus.Everyday:
       return 'Show languages used for everyday communication. These all have native speakers or signers. This does not include macrolanguages, because they are collections of multiple related languages that have larger differences in comprehension in a spoken context.';
@@ -58,8 +60,12 @@ function getFocusDescription(focus: LanguageFocus): string {
   }
 }
 
-function Description({ focus }: { focus: LanguageFocus }) {
-  const urlParams = getParamsForLanguageFocus(focus);
+type DescriptionProps = {
+  focus?: LanguageFocus;
+  params: Partial<PageParams>;
+};
+
+function Description({ focus, params }: DescriptionProps) {
   const {
     languageScopes,
     languageSource,
@@ -67,7 +73,7 @@ function Description({ focus }: { focus: LanguageFocus }) {
     languageUses,
     endangermentFilter,
     cldrCoverage,
-  } = urlParams;
+  } = params;
   const description = getFocusDescription(focus);
   return (
     <>
@@ -89,11 +95,6 @@ function Description({ focus }: { focus: LanguageFocus }) {
           <strong>Language List</strong>: {languageSource}
         </div>
       )}
-      {populationFocus != null && (
-        <div>
-          <strong>Compute population focusing on people</strong>: {populationFocus}
-        </div>
-      )}
       {endangermentFilter != null && (
         <div>
           <strong>Endangerment (UNESCO)</strong>:{' '}
@@ -106,6 +107,11 @@ function Description({ focus }: { focus: LanguageFocus }) {
         <div>
           <strong>CLDR Coverage</strong>:{' '}
           {cldrCoverage.length ? cldrCoverage.map(getCoverageLevelName).join(', ') : 'Any'}
+        </div>
+      )}
+      {populationFocus != null && (
+        <div>
+          <strong>Compute population focusing on people</strong>: {populationFocus}
         </div>
       )}
       {focus === LanguageFocus.DigitizedLanguages && (

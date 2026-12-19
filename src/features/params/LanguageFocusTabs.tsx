@@ -1,5 +1,5 @@
 import { EllipsisIcon } from 'lucide-react';
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import useAreParamsCurrent from '@widgets/controls/useAreParamsCurrent';
 
@@ -14,15 +14,17 @@ import { Button } from '@shared/ui/button';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card';
 
 import LanguageFocusButton from './LanguageFocusButton';
+import { getDefaultParams } from './Profiles';
 
-const ITEM_LIMIT = 4;
+const ITEM_LIMIT = 5;
 
 type Props = {
   label?: string;
 };
 
 const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
-  const { entType } = usePageParams();
+  const params = usePageParams();
+  const { entType } = params;
   const getIsActive = useAreParamsCurrent();
 
   if (![EntityType.Language, EntityType.Locale].includes(entType)) return;
@@ -35,17 +37,42 @@ const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
     {} as Record<LanguageFocus, Partial<PageParams>>,
   );
 
+  const activeFocus = Object.entries(paramsByFocus).find(([, params]) =>
+    getIsActive(params),
+  )?.[0] as LanguageFocus | undefined;
+
   const countShown = Object.values(LanguageFocus)
     .slice(0, ITEM_LIMIT - 1)
-    .some((focus) => getIsActive(paramsByFocus[focus]))
+    .some((focus) => activeFocus === focus)
     ? ITEM_LIMIT
     : ITEM_LIMIT - 1;
   const [visibleOptions, hiddenOptions] = partition(
     Object.values(LanguageFocus),
     (focus) =>
-      getIsActive(paramsByFocus[focus]) ||
+      activeFocus === focus ||
       (Object.values(LanguageFocus).findIndex((v) => v === focus) ?? 10) < countShown,
   );
+
+  // Compute the current focus if it is custom
+  const customFocusParams = useMemo(() => {
+    if (activeFocus) return undefined;
+    const defaults = getDefaultParams(
+      params.pageName,
+      params.entType,
+      params.view,
+      params.profile,
+      params.populationFocus,
+      params.colorBy,
+    );
+
+    return Object.keys(defaults).reduce((customParams, paramKey) => {
+      const typedKey = paramKey as keyof PageParams;
+      if (params[typedKey]?.toString() !== defaults[typedKey]?.toString()) {
+        return { ...customParams, [typedKey]: params[typedKey] };
+      }
+      return customParams;
+    }, {} as Partial<PageParams>);
+  }, [activeFocus, params]);
 
   return (
     <div className="flex flex-row gap-2 items-center text-xs ml-4">
@@ -53,6 +80,9 @@ const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
       {visibleOptions.map((focus) => (
         <LanguageFocusButton key={focus} focus={focus} params={paramsByFocus[focus]} />
       ))}
+      {customFocusParams != null && (
+        <LanguageFocusButton focus={undefined /* custom */} params={customFocusParams} />
+      )}
       <HoverCard>
         <HoverCardTrigger
           delay={100}
