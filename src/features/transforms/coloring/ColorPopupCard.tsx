@@ -36,7 +36,7 @@ const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
       isActive={colorBy != Field.None}
       icon={<PaletteIcon />}
       label={colorBy}
-      name="Color by"
+      ariaLabel="Color by"
       showLabelOnButton={showLabelOnButton}
       options={{
         'Color By': <FieldDropdown pageParam="colorBy" />,

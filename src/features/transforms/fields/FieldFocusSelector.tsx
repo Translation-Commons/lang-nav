@@ -28,7 +28,7 @@ const FieldFocusSelector: React.FC<Props> = ({ showLabelOnButton = true }) => {
       isActive={fieldFocus != Field.None}
       icon={<WholeWordIcon />}
       label={fieldFocus}
-      name="Label entries by"
+      ariaLabel="Label entries by"
       showLabelOnButton={showLabelOnButton}
       options={{
         'Field Focus': <FieldDropdown pageParam="fieldFocus" />,

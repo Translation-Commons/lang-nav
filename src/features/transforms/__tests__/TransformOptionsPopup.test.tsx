@@ -63,7 +63,7 @@ describe('TransformOptionsPopup', () => {
       <TransformOptionsPopup
         icon={<PaletteIcon />}
         label="None"
-        name="Color by"
+        ariaLabel="Color by"
         showLabelOnButton={false}
         options={options}
         isActive={false}
@@ -88,7 +88,7 @@ describe('TransformOptionsPopup', () => {
       <TransformOptionsPopup
         icon={<PaletteIcon />}
         label="Population"
-        name="Color by"
+        ariaLabel="Color by"
         showLabelOnButton={false}
         options={options}
         buttonSize="icon-sm"

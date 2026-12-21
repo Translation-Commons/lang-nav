@@ -4,9 +4,11 @@ import { Button } from '@shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 
 // The map's control column only has room for icons. There the popup opens to the left, over the
-// map rather than off its edge, and `name` (such as "Color by") names the button for screen readers.
+// map rather than off its edge. `ariaLabel` (such as "Color by") names the button for screen
+// readers and starts its tooltip ("Color by: Population").
 type ButtonText =
-  { showLabelOnButton?: true; name?: string } | { showLabelOnButton: false; name: string };
+  | { showLabelOnButton?: true; ariaLabel?: string }
+  | { showLabelOnButton: false; ariaLabel: string };
 
 type Props = ButtonText & {
   description?: ReactNode;
@@ -23,7 +25,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
   isActive = true,
   icon,
   label,
-  name,
+  ariaLabel,
   showLabelOnButton = true,
   options,
   buttonSize,
@@ -45,8 +47,8 @@ const TransformOptionsPopup: React.FC<Props> = ({
             </Button>
           ) : (
             <Button
-              aria-label={name}
-              title={`${name}: ${label}`}
+              aria-label={ariaLabel}
+              title={`${ariaLabel}: ${label}`}
               size={buttonSize ?? 'icon-lg'}
               variant={isActive ? 'default' : 'secondary'}
             >
