@@ -119,7 +119,6 @@ export function getDefaultParams(
   profile?: ProfileType | undefined,
   populationFocus?: PopulationFocus | undefined,
   colorBy?: Field,
-  // reportID?: ReportID | undefined,
 ): PageParams {
   let params = GLOBAL_DEFAULTS;
 
@@ -137,7 +136,6 @@ export function getDefaultParams(
   if (entType != null) params.entType = entType;
   if (populationFocus != null) params.populationFocus = populationFocus;
   if (colorBy != null) params.colorBy = colorBy;
-  // if (reportID) params.reportID = reportID;
 
   // Apply a few view-specific overrides
   switch (params.view) {

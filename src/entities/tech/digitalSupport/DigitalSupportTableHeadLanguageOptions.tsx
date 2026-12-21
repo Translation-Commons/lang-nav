@@ -19,11 +19,17 @@ const DigitalSupportTableHeader: React.FC = () => {
         <FiltersPopover label="" enableShowInSidebarButton={false} buttonSize="icon-sm" />
         <SortPopupCard showActive={false} buttonSize="icon-sm" />
         <Popover>
-          <PopoverTrigger>
-            <Button variant="outline" size="icon-sm" aria-label="Toggle language column visibility">
-              <EyeIcon />
-            </Button>
-          </PopoverTrigger>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="Toggle language column visibility"
+              >
+                <EyeIcon />
+              </Button>
+            }
+          />
           <PopoverContent className="flex items-start gap-1">
             <Button variant="ghost" onClick={() => toggleVisible('pop')}>
               {visible.pop ? <SquareCheckIcon /> : <SquareIcon />}

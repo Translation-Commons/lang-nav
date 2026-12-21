@@ -34,6 +34,7 @@
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+  --color-table-row: var(--table-row);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
@@ -84,6 +85,8 @@
   --secondary-foreground: #171717;
   --muted: #f0f0f0;
   --muted-foreground: #7f7f7f;
+  /* not quite as different as muted */
+  --table-row: #f7f7f7;
   /* Hover surface for rows and cells that paint over content behind them */
   --accent: #e4efff;
   --accent-foreground: #171717;
@@ -136,6 +139,7 @@
   --secondary-foreground: #f1f1f1;
   --muted: #444444;
   --muted-foreground: #aaaaaa;
+  --table-row: #1f1f1f;
   --accent: #16222f;
   --accent-foreground: #f1f1f1;
   --accent-subtle: #3399ff1f;

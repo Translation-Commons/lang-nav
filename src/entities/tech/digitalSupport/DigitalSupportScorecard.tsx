@@ -1,6 +1,7 @@
 import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
 import usePagination from '@features/pagination/usePagination';
 import VisibleItemsMeter from '@features/pagination/VisibleItemsMeter';
+import LanguageFocusTabs from '@features/params/LanguageFocusTabs';
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
 
 import { LanguageData } from '@entities/language/LanguageTypes';
@@ -21,6 +22,7 @@ const DigitalSupportScorecard = () => {
           This table shows a summary of the digital support factors for each language. Use the
           filter options to narrow down the languages displayed.
         </div>
+        <LanguageFocusTabs label="Language sets:" />
         <div className="flex flex-row gap-2">
           <div>
             <VisibleItemsMeter ents={allEntities} />
