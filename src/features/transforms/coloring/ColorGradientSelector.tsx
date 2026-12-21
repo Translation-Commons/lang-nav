@@ -3,6 +3,7 @@ import React from 'react';
 import usePageParams from '@features/params/usePageParams';
 import { ColorGradient } from '@features/transforms/coloring/ColorTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { Button } from '@shared/ui/button';
 import {
   DropdownMenu,
@@ -37,8 +38,7 @@ const ColorGradientSelector: React.FC = () => {
           value={colorGradient}
           onValueChange={(value) => updatePageParams({ colorGradient: value })}
         >
-          {Object.values(ColorGradient)
-            .filter((cg) => typeof cg === 'number')
+          {getNumericEnumValues(ColorGradient)
             .filter((cg) => (direction === 'forward' ? cg > 0 : cg < 0))
             .map((cg) => (
               <DropdownMenuRadioItem key={cg} value={cg}>

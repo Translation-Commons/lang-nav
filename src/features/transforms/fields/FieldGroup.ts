@@ -98,10 +98,6 @@ export function getFieldGroup(field: Field): FieldGroup {
   }
 }
 
-export function getFieldGroups(): FieldGroup[] {
-  return Object.values(FieldGroup).filter((value) => typeof value === 'number');
-}
-
 export function getFieldsInGroup(fieldGroup: FieldGroup): Field[] {
   return Object.values(Field).filter((field) => getFieldGroup(field) === fieldGroup);
 }

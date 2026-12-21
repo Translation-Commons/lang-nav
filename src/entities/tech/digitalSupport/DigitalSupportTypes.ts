@@ -1,12 +1,12 @@
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 export enum DigitalSupportTier {
   Communication,
   Content,
   Interfaces,
 }
 
-export const AllDigitalSupportTiers = Object.values(DigitalSupportTier).filter(
-  (v) => typeof v === 'number',
-);
+export const AllDigitalSupportTiers = getNumericEnumValues(DigitalSupportTier);
 
 export enum DigitalSupportCategory {
   // Communication
@@ -28,9 +28,7 @@ export enum DigitalSupportCategory {
   AIKnowledgeTools,
 }
 
-export const AllDigitalSupportCategories = Object.values(DigitalSupportCategory).filter(
-  (v) => typeof v === 'number',
-);
+export const AllDigitalSupportCategories = getNumericEnumValues(DigitalSupportCategory);
 
 export enum DigitalSupportFactor {
   /** Communication */

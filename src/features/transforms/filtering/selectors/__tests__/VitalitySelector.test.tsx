@@ -10,6 +10,7 @@ import Field from '@features/transforms/fields/Field';
 import { getLanguageISOStatusLabel } from '@entities/language/vitality/VitalityStrings';
 import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { Button } from '@shared/ui/button';
 
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
@@ -50,7 +51,7 @@ describe('VitalitySelector', () => {
       const user = userEvent.setup();
       render(<FilterSelector field={Field.ISOStatus} />);
 
-      const expected = Object.values(LanguageISOStatus).filter((v) => typeof v === 'number');
+      const expected = getNumericEnumValues(LanguageISOStatus);
 
       // If there are more than 4 options expand first so all are visible
       if (expected.length > 5) {

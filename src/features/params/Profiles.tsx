@@ -23,6 +23,8 @@ import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 import PopulationFocus from '@entities/types/PopulationFocus';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 import { PageParams, SearchableField, View } from './PageParamTypes';
 
 export enum ProfileType {
@@ -145,7 +147,7 @@ export function getDefaultParams(
         params.languageScopes.push(LanguageScope.Family);
         if (params.colorBy === Field.None) params.colorBy = Field.Depth;
       } else if (params.entType === EntityType.Territory) {
-        params.territoryScopes = Object.values(TerritoryScope).filter((s) => typeof s === 'number');
+        params.territoryScopes = getNumericEnumValues(TerritoryScope);
         if (params.colorBy === Field.None) params.colorBy = Field.Depth;
       }
 

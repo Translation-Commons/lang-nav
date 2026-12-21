@@ -5,6 +5,7 @@ import { useDataVizParams } from '@features/params/DataVizParamsProvider';
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import EnumDropdown from '@shared/ui/EnumDropdown';
 
 import Field from '../fields/Field';
@@ -44,7 +45,7 @@ const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
         'Axis Scale': (
           <EnumDropdown
             value={currentScale}
-            options={Object.values(AxisScale).filter((v) => typeof v === 'number')}
+            options={getNumericEnumValues(AxisScale)}
             onChange={setScale ? (scale: AxisScale) => setScale(Axis.Color, scale) : () => {}}
             getLabel={(s) => getAxisScaleLabel(s)}
           />
