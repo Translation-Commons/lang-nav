@@ -52,6 +52,7 @@ const EntityFilterSuggestionButtons: React.FC<Props> = ({
           data-testid="entity-suggestion-button"
           onClick={() => onSubmit(suggestion)}
           variant={suggestion.entID === currentID ? 'active' : 'outline'}
+          size="sm"
         >
           {suggestion.label}
         </Button>

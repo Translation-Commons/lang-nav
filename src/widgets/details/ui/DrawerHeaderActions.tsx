@@ -1,9 +1,8 @@
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpLeftSquareIcon, XIcon } from 'lucide-react';
+import { ArrowUpLeftSquareIcon, XIcon } from 'lucide-react';
 import React from 'react';
 
 import LangNavPageName from '@pages/LangNavPageName';
 
-import usePrevNextEntities from '@features/data/context/usePrevNextEntities';
 import PinButton from '@features/pagination/PinButton';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import usePageParams from '@features/params/usePageParams';
@@ -14,22 +13,14 @@ import { Button } from '@shared/ui/button';
 import { DrawerClose } from '@shared/ui/drawer';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card';
 
+import DrawerPrevNext from './DrawerPrevNext';
+
 const DrawerHeaderActions: React.FC<{ ent?: EntityData }> = ({ ent }) => {
-  const { entType, updatePageParams } = usePageParams();
-  const { prev, next } = usePrevNextEntities({ ent });
+  const { entType, pageName } = usePageParams();
 
   return (
     <div className="absolute top-2 right-3 flex gap-2 ">
-      {prev && (
-        <Button variant="ghost" onClick={() => updatePageParams({ entID: prev.ID })}>
-          <ArrowLeftIcon />
-        </Button>
-      )}
-      {next && (
-        <Button variant="ghost" onClick={() => updatePageParams({ entID: next.ID })}>
-          <ArrowRightIcon />
-        </Button>
-      )}
+      {pageName === LangNavPageName.Explore && <DrawerPrevNext ent={ent} />}
       {ent && (
         <HoverCard>
           <HoverCardTrigger

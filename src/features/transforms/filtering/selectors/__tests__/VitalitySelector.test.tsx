@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 import Field from '@features/transforms/fields/Field';
@@ -9,11 +10,17 @@ import Field from '@features/transforms/fields/Field';
 import { getLanguageISOStatusLabel } from '@entities/language/vitality/VitalityStrings';
 import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
 
+import { Button } from '@shared/ui/button';
+
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 import FilterSelector from '../FilterSelector';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
+// return a simple button without the bells and whistles
+vi.mock('@features/params/InternalLinkButton', () => ({
+  default: vi.fn(),
+}));
 
 describe('VitalitySelector', () => {
   let updatePageParams: (params: Partial<PageParams>) => void;
@@ -23,6 +30,11 @@ describe('VitalitySelector', () => {
     const mockUsePageParams = createMockUsePageParams(overrides);
     (usePageParams as Mock).mockReturnValue(mockUsePageParams);
     updatePageParams = mockUsePageParams.updatePageParams;
+    (InternalLinkButton as Mock).mockImplementation(({ children, params, variant }) => (
+      <Button role="option" onClick={() => updatePageParams(params)} variant={variant ?? 'default'}>
+        {children}
+      </Button>
+    ));
   };
 
   beforeEach(() => {

@@ -20,6 +20,12 @@ import FilterSelector from '../FilterSelector';
 vi.mock('@features/params/usePageParams', () => ({
   default: vi.fn(),
 }));
+// return a simple button without the bells and whistles
+vi.mock('@features/params/InternalLinkButton', () => ({
+  default: ({ children }: { children: React.ReactNode }) => (
+    <button role="option">{children}</button>
+  ),
+}));
 
 vi.mock('react-router-dom', () => ({
   Navigate: vi.fn(),
@@ -29,9 +35,6 @@ vi.mock('react-router-dom', () => ({
 }));
 vi.mock('@features/data/context/useDataContext', () => ({
   useDataContext: vi.fn(),
-}));
-vi.mock('@features/layers/hovercard/useHoverCard', () => ({
-  default: () => ({ hideHoverCard: vi.fn() }),
 }));
 
 describe('FilterSelector', () => {

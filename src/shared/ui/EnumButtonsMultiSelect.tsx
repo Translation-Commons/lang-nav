@@ -1,9 +1,8 @@
 import { Key, useCallback } from 'react';
 
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
-
-import { Button } from '@shared/ui/button';
 
 type Props<T> = {
   options: T[];
@@ -12,45 +11,43 @@ type Props<T> = {
 };
 
 const EnumButtonsMultiSelect = <T extends Key>({ options, paramKey, getLabel }: Props<T>) => {
-  const { [paramKey]: paramValue, updatePageParams } = usePageParams();
+  const { [paramKey]: paramValue } = usePageParams();
 
-  const toggle = useCallback(
+  const getNewParams = useCallback(
     (option: T) => {
-      if ((paramValue as T[]).includes(option)) {
-        updatePageParams({
-          [paramKey]: (paramValue as T[]).filter((m) => m !== option),
-        });
-      } else {
-        updatePageParams({ [paramKey]: [...(paramValue as T[]), option] });
-      }
+      if (!(paramValue as T[]).includes(option))
+        return { [paramKey]: [...(paramValue as T[]), option] };
+
+      return { [paramKey]: (paramValue as T[]).filter((m) => m !== option) };
     },
-    [paramValue, paramKey, updatePageParams],
+    [paramValue, paramKey],
   );
 
   return (
     <div className="flex flex-wrap gap-1">
       {options.map((o) => (
-        <Button
+        <InternalLinkButton
           key={o}
-          onClick={() => toggle(o)}
+          params={getNewParams(o)}
           variant={(paramValue as T[]).includes(o) ? 'active' : 'outline'}
-          role="option"
+          keepOldParams={true}
+          showWindowIcon={false}
         >
           {getLabel ? getLabel(o) : String(o)}
-        </Button>
+        </InternalLinkButton>
       ))}
-      <Button
-        key="all"
-        onClick={() => updatePageParams({ [paramKey]: [] })}
+      <InternalLinkButton
+        params={{ [paramKey]: [] }}
         variant={
           (paramValue as T[]).length === 0 || (paramValue as T[]).length === options.length
             ? 'active'
             : 'outline'
         }
-        role="option"
+        keepOldParams={true}
+        showWindowIcon={false}
       >
         Any
-      </Button>
+      </InternalLinkButton>
     </div>
   );
 };
