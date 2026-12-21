@@ -1,8 +1,10 @@
 import React from 'react';
 
+import { numberToSigFigs } from '@shared/lib/numberUtils';
+import CountOfPeople from '@shared/ui/CountOfPeople';
+
 import { formatCount, formatShare } from '../digitalReach/coverageFormat';
 
-import { formatSpeakers } from './LossPanel';
 import { LossSummary } from './lossSummary';
 
 const LossHeadline: React.FC<{ summary: LossSummary; isToday: boolean }> = ({
@@ -33,7 +35,8 @@ const LossHeadline: React.FC<{ summary: LossSummary; isToday: boolean }> = ({
               vanish with them.{' '}
             </>
           )}
-          Yet together they have only {formatSpeakers(summary.speakersLost)} speakers,{' '}
+          Together they have <CountOfPeople count={numberToSigFigs(summary.speakersLost, 3)} />{' '}
+          speakers,{' '}
           <strong className="text-foreground">
             {formatShare(summary.speakersLost / summary.speakersTotal)}
           </strong>{' '}
