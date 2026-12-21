@@ -43,6 +43,7 @@ function renderHero() {
         <Route path="/intro" element={<IntroHeroSearch />} />
         <Route path="/explore" element={<LocationProbe />} />
         <Route path="/lucky" element={<LocationProbe />} />
+        <Route path="/details" element={<LocationProbe />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -74,7 +75,7 @@ describe('IntroHeroSearch', () => {
     await userEvent.type(screen.getByRole('combobox'), 'ind');
     await userEvent.click(await screen.findByRole('option', { name: 'Indonesian ind' }));
 
-    expect(await screen.findByRole('status')).toHaveTextContent('/explore?entID=ind');
+    expect(await screen.findByRole('status')).toHaveTextContent('/details?id=ind');
   });
 
   it('opens the locale table for a picked country', async () => {
@@ -83,9 +84,7 @@ describe('IntroHeroSearch', () => {
     await userEvent.type(screen.getByRole('combobox'), 'ind');
     await userEvent.click(await screen.findByRole('option', { name: 'Indonesia ID' }));
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      '/explore?entType=Locale&view=Table&territoryFilter=ID',
-    );
+    expect(await screen.findByRole('status')).toHaveTextContent('/details?id=ID&entType=Territory');
   });
 
   it('sends the typed text to the lucky search from the Search button', async () => {

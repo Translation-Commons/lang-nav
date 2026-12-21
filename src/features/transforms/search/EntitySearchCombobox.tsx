@@ -27,6 +27,7 @@ import useTrackSearch from './useTrackSearch';
 type Props = {
   getSuggestions: (query: string) => Promise<Suggestion[]>;
   onSelect: (value: Suggestion) => void;
+  onClear?: () => void;
   onQueryChange?: (query: string) => void;
   placeholder: string;
   ariaLabel?: string;
@@ -38,6 +39,7 @@ type Props = {
 const EntitySearchCombobox: React.FC<Props> = ({
   getSuggestions,
   onSelect,
+  onClear,
   onQueryChange,
   placeholder,
   ariaLabel,
@@ -62,10 +64,11 @@ const EntitySearchCombobox: React.FC<Props> = ({
         onSelect(value);
       } else {
         setSearchString('');
+        onClear?.();
         // onSelect({ entID: '', label: '', searchString: '' });
       }
     },
-    [trackSearch, onSelect],
+    [trackSearch, onSelect, onClear],
   );
 
   const onInputChange = useCallback(

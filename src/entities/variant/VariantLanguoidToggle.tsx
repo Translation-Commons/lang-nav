@@ -126,6 +126,7 @@ const LanguageSelector: React.FC<{
     <EntitySearchCombobox
       getSuggestions={getSuggestions}
       onSelect={submit}
+      onClear={() => submit({ entID: '', label: '', searchString: '' })}
       placeholder={'language name or code'}
       className="w-40"
     />

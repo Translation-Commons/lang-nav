@@ -7,13 +7,14 @@ import Hoverable from '@features/layers/hovercard/Hoverable';
 
 import { EntityData, EntityType } from '@entities/types/EntityTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { toTitleCase } from '@shared/lib/stringUtils';
 
 import TransformEnum from '../TransformEnum';
 
 import Field from './Field';
 import FieldCoverageRow from './FieldCoverageRow';
-import { getFieldGroupLabel, getFieldGroups, getFieldsInGroup } from './FieldGroup';
+import { FieldGroup, getFieldGroupLabel, getFieldsInGroup } from './FieldGroup';
 import getField from './getField';
 
 const FieldCoverageTable: React.FC = () => {
@@ -66,7 +67,7 @@ const FieldCoverageTable: React.FC = () => {
           </tr>
         </thead>
         <tbody>
-          {getFieldGroups().map((fieldGroup) => {
+          {getNumericEnumValues(FieldGroup).map((fieldGroup) => {
             const fields = getFieldsInGroup(fieldGroup);
             return (
               <React.Fragment key={fieldGroup}>
