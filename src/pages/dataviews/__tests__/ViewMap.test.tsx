@@ -45,7 +45,7 @@ vi.mock('@features/map/maplibre/MapLibreEntityMap', () => ({
   ),
 }));
 
-const TOGGLE_NAME = 'Try the new map (beta)';
+const TOGGLE_NAME = 'Use the new map (beta)';
 
 function renderView(showNewMap: boolean) {
   const setShowNewMap = vi.fn();
@@ -57,7 +57,7 @@ function renderView(showNewMap: boolean) {
 }
 
 describe('ViewMap beta toggle', () => {
-  it('shows the old map by default, with the toggle off', () => {
+  it('shows the old map when the toggle is off', () => {
     renderView(false);
     expect(screen.getByText('old map')).toBeInTheDocument();
     expect(screen.queryByText(/new map of/)).not.toBeInTheDocument();
@@ -124,15 +124,15 @@ describe('ViewMap beta toggle with storage blocked', () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it('starts on the old map and switches for the session', () => {
+  it('starts on the new map and switches to the old one for the session', () => {
     render(
       <StoredParamsProvider>
         <ViewMap />
       </StoredParamsProvider>,
     );
-    expect(screen.getByText('old map')).toBeInTheDocument();
+    expect(screen.getByText(/new map of/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('checkbox', { name: TOGGLE_NAME }));
-    expect(screen.getByText(/new map of/)).toBeInTheDocument();
+    expect(screen.getByText('old map')).toBeInTheDocument();
   });
 });

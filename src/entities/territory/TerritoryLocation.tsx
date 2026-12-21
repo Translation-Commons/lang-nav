@@ -3,8 +3,8 @@ import React from 'react';
 import DetailsField from '@widgets/details/ui/DetailsField';
 import DetailsSection from '@widgets/details/ui/DetailsSection';
 
-import EntityMap from '@features/map/EntityMap';
 import MapContainer from '@features/map/MapContainer';
+import EntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import LocalParamsProvider from '@features/params/LocalParamsProvider';
 
 import { EntityType } from '@entities/types/EntityTypes';

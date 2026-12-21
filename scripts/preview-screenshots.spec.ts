@@ -12,6 +12,8 @@ import { fileURLToPath } from 'url';
 
 import { expect, Locator, Page, test } from '@playwright/test';
 
+import { waitForMapsToDraw } from '../e2e/helpers';
+
 type Clip = { x: number; y: number };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -107,10 +109,8 @@ test('capture hierarchy.png — hierarchy/tree view', async ({ page }) => {
 
 test('capture map.png — territory map colored by number of languages', async ({ page }) => {
   await loadPage(page, 'view=Map&entType=Territory&colorBy=%23+of+Languages');
-  const mapImg = page.locator('img[alt="World map"]');
-  await mapImg.waitFor({ state: 'visible' });
-  // grandparent = the bordered map container div
-  const mapContainer = mapImg.locator('xpath=../..');
+  const mapContainer = page.locator('.MapZoomContainer').first();
+  await waitForMapsToDraw(page);
   const box = await getBox(mapContainer);
   await screenshotClip(page, 'map', { x: box.x - 5 + 300, y: box.y - 5 });
 });
