@@ -12,6 +12,7 @@ import ScalePopupCard from '@features/transforms/scales/ScalePopupCard';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
 import LanguageFocusTabs from '../features/params/LanguageFocusTabs';
+
 import EntityTypeTabs from './dataviews/EntityTypeTabs';
 
 const DataPageHeader: React.FC = () => {

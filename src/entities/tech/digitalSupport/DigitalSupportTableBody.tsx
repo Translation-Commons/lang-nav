@@ -31,7 +31,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
   return (
     <tbody>
       {ents.map((ent) => (
-        <tr key={ent.ID} className="odd:bg-muted even:bg-background">
+        <tr key={ent.ID} className="odd:bg-table-row even:bg-background">
           <td className="p-1 sticky left-0 w-16 bg-inherit z-5 text-muted-foreground font-mono text-xs">
             {ent.codeDisplay}
           </td>
@@ -92,7 +92,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
       ))}
       {ents.length === 0 &&
         Array.from({ length: limit }).map((_, index) => (
-          <tr key={`loading-${index}`} className="odd:bg-muted even:bg-background">
+          <tr key={`loading-${index}`} className="odd:bg-table-row even:bg-background">
             <td colSpan={5}>{index === 0 && (isPending ? 'Loading...' : 'No entities found')}</td>
             <td colSpan={visibleColumns.length} className="py-1">
               <Skeleton className="h-4 w-full" />

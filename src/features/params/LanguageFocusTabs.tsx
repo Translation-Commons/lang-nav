@@ -27,8 +27,6 @@ const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
   const { entType } = params;
   const getIsActive = useAreParamsCurrent();
 
-  if (![EntityType.Language, EntityType.Locale].includes(entType)) return;
-
   const paramsByFocus = Object.values(LanguageFocus).reduce(
     (acc, focus) => {
       acc[focus] = getParamsForLanguageFocus(focus);
@@ -36,24 +34,11 @@ const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
     },
     {} as Record<LanguageFocus, Partial<PageParams>>,
   );
-
   const activeFocus = Object.entries(paramsByFocus).find(([, params]) =>
     getIsActive(params),
   )?.[0] as LanguageFocus | undefined;
 
-  const countShown = Object.values(LanguageFocus)
-    .slice(0, ITEM_LIMIT - 1)
-    .some((focus) => activeFocus === focus)
-    ? ITEM_LIMIT
-    : ITEM_LIMIT - 1;
-  const [visibleOptions, hiddenOptions] = partition(
-    Object.values(LanguageFocus),
-    (focus) =>
-      activeFocus === focus ||
-      (Object.values(LanguageFocus).findIndex((v) => v === focus) ?? 10) < countShown,
-  );
-
-  // Compute the current focus if it is custom
+  // Compute the current focus if it is not one of the predefined focuses
   const customFocusParams = useMemo(() => {
     if (activeFocus) return undefined;
     const defaults = getDefaultParams(
@@ -73,6 +58,20 @@ const LanguageFocusTabs: React.FC<Props> = ({ label = 'Filter presets:' }) => {
       return customParams;
     }, {} as Partial<PageParams>);
   }, [activeFocus, params]);
+
+  if (![EntityType.Language, EntityType.Locale].includes(entType)) return;
+
+  const countShown = Object.values(LanguageFocus)
+    .slice(0, ITEM_LIMIT - 1)
+    .some((focus) => activeFocus === focus)
+    ? ITEM_LIMIT
+    : ITEM_LIMIT - 1;
+  const [visibleOptions, hiddenOptions] = partition(
+    Object.values(LanguageFocus),
+    (focus) =>
+      activeFocus === focus ||
+      (Object.values(LanguageFocus).findIndex((v) => v === focus) ?? 10) < countShown,
+  );
 
   return (
     <div className="flex flex-row gap-2 items-center text-xs ml-4">

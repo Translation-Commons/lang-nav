@@ -70,9 +70,9 @@ const DigitalSupportCellIcon: React.FC<Props> = ({ score }) => {
       // pie chart
       return (
         <Pie
-          fraction={score / 100}
+          fraction={(score ?? 0) / 100}
           size={visible.numbers ? 24 : 16}
-          color={applyColorGradient(score / 100)}
+          color={applyColorGradient((score || 0) / 100) ?? 'black'}
           label={visible.numbers ? score.toFixed(0) : ''}
         />
       );
