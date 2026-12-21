@@ -23,7 +23,7 @@ import type {
   WikipediaData,
 } from './digitalsupport/DigitalSupportTypes';
 import LanguageUse from './usage/LanguageUse';
-import type { LanguageISOStatus, UNESCOEndangerment } from './vitality/VitalityTypes';
+import type { LanguageISOStatus, RiskStatus } from './vitality/VitalityTypes';
 import type { LanguageModality } from './writing/LanguageModality';
 
 export type LanguageDictionary = Record<LanguageCode, LanguageData>;
@@ -80,8 +80,8 @@ export enum LanguageField {
 export type LanguageVitality = {
   meta?: number; // 0-9 based on other vitality scores
   iso?: LanguageISOStatus; // Derived
-  glottolog?: UNESCOEndangerment; // Derived
-  unesco?: UNESCOEndangerment; // Derived
+  glottolog?: RiskStatus; // Derived
+  unesco?: RiskStatus; // Derived
   // potential other vitality estimates go here
 };
 
@@ -161,10 +161,10 @@ export interface LanguageData extends EntityBase {
     retirementReason?: RetirementReason;
   };
   UNESCO: LanguageDataInSource & {
-    endangerment?: UNESCOEndangerment;
+    endangerment?: RiskStatus;
   };
   Glottolog: LanguageDataInSource & {
-    endangerment?: UNESCOEndangerment;
+    endangerment?: RiskStatus;
   };
   CLDR: LanguageDataInSource & {
     coverage?: CLDRCoverageData;

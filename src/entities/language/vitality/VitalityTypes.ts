@@ -21,11 +21,12 @@ export enum LanguageISOStatus {
   SpecialCode = -1, // S
 }
 
-export enum UNESCOEndangerment {
-  Safe = 9,
-  Vulnerable = 7,
-  DefinitelyEndangered = 5,
-  SeverelyEndangered = 3,
-  CriticallyEndangered = 1,
-  Extinct = -1,
+/** Endangerment ratings used by UNESCO and Glottolog. Higher is riskier. */
+export enum RiskStatus {
+  Safe = 0,
+  Vulnerable = 1,
+  Definitely = 2,
+  Severely = 3,
+  Critically = 4,
+  Extinct = 5,
 }

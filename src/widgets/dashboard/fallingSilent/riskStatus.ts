@@ -1,14 +1,4 @@
-import { UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
-
-/** Glottolog's endangerment ratings, from safest to already extinct. */
-export enum RiskStatus {
-  Safe = 0,
-  Vulnerable = 1,
-  Definitely = 2,
-  Severely = 3,
-  Critically = 4,
-  Extinct = 5,
-}
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
 
 export const RISK_STATUSES: RiskStatus[] = [
   RiskStatus.Safe,
@@ -27,25 +17,6 @@ export const RISK_STATUS_LABELS: Record<RiskStatus, string> = {
   [RiskStatus.Critically]: 'Critically endangered',
   [RiskStatus.Extinct]: 'Extinct (per Glottolog)',
 };
-
-export function toRiskStatus(endangerment: UNESCOEndangerment | undefined): RiskStatus | undefined {
-  switch (endangerment) {
-    case UNESCOEndangerment.Safe:
-      return RiskStatus.Safe;
-    case UNESCOEndangerment.Vulnerable:
-      return RiskStatus.Vulnerable;
-    case UNESCOEndangerment.DefinitelyEndangered:
-      return RiskStatus.Definitely;
-    case UNESCOEndangerment.SeverelyEndangered:
-      return RiskStatus.Severely;
-    case UNESCOEndangerment.CriticallyEndangered:
-      return RiskStatus.Critically;
-    case UNESCOEndangerment.Extinct:
-      return RiskStatus.Extinct;
-    default:
-      return undefined;
-  }
-}
 
 /** Languages rated at or above the threshold are lost. Today nothing is. */
 export const TODAY = 6;

@@ -6,7 +6,7 @@ import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
 import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -110,7 +110,7 @@ export type PageParams = {
   languageSource: LanguageSource;
   modalityFilter: LanguageModality[];
   languageUses: LanguageUse[];
-  endangermentFilter: UNESCOEndangerment[];
+  endangermentFilter: RiskStatus[];
   orgFilter: string;
   populationMax: number;
   populationMin: number;

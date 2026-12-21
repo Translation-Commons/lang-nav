@@ -1,5 +1,7 @@
 import { getCensusLanguageUse } from '@entities/census/getCensusLanguageUse';
 import { getRootLanguageFamilyForEntity } from '@entities/language/relations/LanguageFamilyUtils';
+import { getVitalityScore } from '@entities/language/vitality/LanguageVitalityComputation';
+import { VitalitySource } from '@entities/language/vitality/VitalityTypes';
 import {
   getCountOfCensuses,
   getCountOfKeyboards,
@@ -202,8 +204,11 @@ function getField(ent: EntityData | undefined, field: Field): string | number | 
     // Vitality
     case Field.VitalityMetascore:
       return getLanguageForEntity(ent)?.vitality?.meta;
-    case Field.Endangerment:
-      return getLanguageForEntity(ent)?.vitality?.unesco;
+    case Field.Endangerment: {
+      // A 0-9 score like the other vitality fields, so higher is safer when sorting and coloring
+      const lang = getLanguageForEntity(ent);
+      return lang && getVitalityScore(VitalitySource.UNESCO, lang);
+    }
     case Field.ISOStatus:
       return getLanguageForEntity(ent)?.vitality?.iso;
     case Field.Modality:

@@ -1,8 +1,10 @@
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { ThemeTokens } from '../../digitalReach/chart/chartTheme';
 import { formatCount } from '../../digitalReach/coverageFormat';
 import { FadingLanguage } from '../fallingSilentData';
 import { formatSpeakers } from '../LossPanel';
-import { isLost, RISK_STATUSES, RiskStatus } from '../riskStatus';
+import { isLost, RISK_STATUSES } from '../riskStatus';
 
 import {
   Dot,

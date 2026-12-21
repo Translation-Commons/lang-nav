@@ -8,7 +8,7 @@ import { getNormalSortDirection } from '@features/transforms/sorting/sort';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
-import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 
@@ -97,6 +97,7 @@ const NUMERIC_ENUM_BY_KEY: Record<string, Record<number, string>> = {
   territoryScopes: TerritoryScope as unknown as Record<number, string>,
   modalityFilter: LanguageModality as unknown as Record<number, string>,
   isoStatus: LanguageISOStatus as unknown as Record<number, string>,
+  endangermentFilter: RiskStatus as unknown as Record<number, string>,
   sortBehavior: { 1: 'asc', [-1]: 'desc' },
   reportID: ReportID as unknown as Record<number, string>,
 };
