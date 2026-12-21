@@ -22,7 +22,7 @@ const IntroHeroSearch: React.FC = () => {
   const isLoading = loadingStage < LoadingStage.HasCoreData;
 
   const onSelect = useCallback(
-    (value: Suggestion) => openDetailsPage({ cmpID: value.entID }),
+    (value: Suggestion) => openDetailsPage({ id: value.entID, entType: value.ent?.type }),
     [openDetailsPage],
   );
 

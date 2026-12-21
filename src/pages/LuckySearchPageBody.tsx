@@ -44,7 +44,7 @@ const LuckySearchPageBody: React.FC = () => {
     const directMatch = getLanguage(searchString);
     if (directMatch) {
       // Navigate to details page with the exact entity ID
-      navigate(`/details?cmpID=${directMatch.ID}`);
+      navigate(`/details?id=${directMatch.ID}`);
       return;
     }
 

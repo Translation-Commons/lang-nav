@@ -29,7 +29,7 @@ const DrawerHeaderActions: React.FC<{ ent?: EntityData }> = ({ ent }) => {
               <InternalLinkButton
                 variant="ghost"
                 page={LangNavPageName.Details}
-                params={{ cmpID: ent.ID, entType: ent.type }}
+                params={{ id: ent.ID, entType: ent.type }}
                 showWindowIcon={false}
                 size="icon"
               >

@@ -24,7 +24,7 @@ const SearchCombobox: React.FC<Props> = ({ getNewParams }) => {
       if (getNewParams) {
         updatePageParams(getNewParams(value));
       } else if (value.entID != null) {
-        navigate(`/details?cmpID=${value.entID}`);
+        navigate(`/details?id=${value.entID}`);
       }
     },
     [updatePageParams, getNewParams],
@@ -36,7 +36,7 @@ const SearchCombobox: React.FC<Props> = ({ getNewParams }) => {
       onSelect={onSelect}
       placeholder={'search ' + getEntityTypeLabelPlural(entType)}
       className="min-w-[300px]"
-      pageParameter={PageParamKey.cmpID}
+      pageParameter={PageParamKey.id}
     />
   );
 };

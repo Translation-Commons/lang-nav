@@ -46,7 +46,7 @@ export enum PageParamKey {
   chartX = 'chartX',
   chartY = 'chartY',
   cldrCoverage = 'cldrCoverage',
-  cmpID = 'cmpID',
+  // cmpID = 'cmpID', now 'id'
   colorBy = 'colorBy',
   colorGradient = 'colorGradient',
   columns = 'columns',
@@ -56,6 +56,7 @@ export enum PageParamKey {
   entID = 'entID',
   entType = 'entType',
   fieldFocus = 'fieldFocus',
+  id = 'id', // The entity focus of the page
   isoStatus = 'isoStatus',
   languageFamilyFilter = 'languageFamilyFilter',
   languageFilter = 'languageFilter',
@@ -87,10 +88,11 @@ export enum PageParamKey {
 }
 
 export type PageParams = {
-  cmpID: string;
+  id: string; // For page focus, esp. in details
+  entID?: string; // For popouts
+
   columns: TableIDToBinarizedColumnVisibility;
   limit: number; // < 1 means show all
-  entID?: string;
   entType: EntityType;
   page: number; // 1 indexed
   pinned: string[];
