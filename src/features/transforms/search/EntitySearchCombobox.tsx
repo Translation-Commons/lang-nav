@@ -1,3 +1,4 @@
+import { SearchIcon } from 'lucide-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useDataContext } from '@features/data/context/useDataContext';
@@ -17,6 +18,7 @@ import {
   ComboboxLabel,
   ComboboxList,
 } from '@shared/ui/combobox';
+import { InputGroupAddon } from '@shared/ui/input-group';
 
 import { getFilterEntityID, parseFilterEntityID } from '../filtering/FilterEntityID';
 
@@ -55,11 +57,12 @@ const EntitySearchCombobox: React.FC<Props> = ({
     (value: Suggestion | null) => {
       if (value) {
         trackSearch(value.searchString + value.entID, 'suggestion');
-        setSearchString((value.ent?.nameDisplay ?? '') + ' [' + value.entID + ']');
+        setSearchString(value.searchString);
+        // setSearchString((value.ent?.nameDisplay ?? '') + ' [' + value.entID + ']');
         onSelect(value);
       } else {
         setSearchString('');
-        onSelect({ entID: '', label: '', searchString: '' });
+        // onSelect({ entID: '', label: '', searchString: '' });
       }
     },
     [trackSearch, onSelect],
@@ -117,7 +120,12 @@ const EntitySearchCombobox: React.FC<Props> = ({
         showClear
         value={inputValue}
         onChange={(e) => onInputChange(e.target.value)}
-      />
+      >
+        <InputGroupAddon>
+          <SearchIcon />
+        </InputGroupAddon>
+      </ComboboxInput>
+
       <ComboboxContent>
         {emptyMessage && suggestions.length === 0 && <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>}
         <ComboboxList>

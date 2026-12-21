@@ -43,13 +43,13 @@ const LuckySearchPageBody: React.FC = () => {
 
     const directMatch = getLanguage(searchString);
     if (directMatch) {
-      // Navigate to explore page with the exact entity ID
-      navigate(`/explore?searchString=${encodeURIComponent(searchString)}&entID=${directMatch.ID}`);
+      // Navigate to details page with the exact entity ID
+      navigate(`/details?cmpID=${directMatch.ID}`);
       return;
     }
 
     if (filteredEntities.length > 0) {
-      // Navigate to explore page with the first filtered result
+      // Navigate to explore page with the first filtered result opened in the drawer
       navigate(
         `/explore?searchString=${encodeURIComponent(searchString)}&entID=${filteredEntities[0].ID}`,
       );

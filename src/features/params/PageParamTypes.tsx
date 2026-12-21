@@ -26,7 +26,7 @@ export enum View {
 }
 
 export enum SearchableField {
-  CodeOrNameAny = 'Code or Any Name',
+  CodeOrNameAny = 'Code or Name',
 
   Code = 'Code',
   CodeISO = 'ISO Code',
