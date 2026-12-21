@@ -1,5 +1,6 @@
 import React, { Suspense, useMemo } from 'react';
 
+import { WORLD_ASPECT_RATIO } from '@features/map/maplibre/dotmap/worldAspectRatio';
 import type { DotHover as MapHover } from '@features/map/maplibre/dotmap/WorldDotMap';
 import MapErrorBoundary from '@features/map/maplibre/MapErrorBoundary';
 
@@ -46,7 +47,10 @@ const LossMapCard: React.FC<Props> = ({
           summary={summary}
           colors={colors}
         />
-        <div className="relative aspect-[1.979] w-full overflow-hidden rounded-lg">
+        <div
+          className="relative w-full overflow-hidden rounded-lg"
+          style={{ aspectRatio: WORLD_ASPECT_RATIO }}
+        >
           <MapErrorBoundary>
             <Suspense>
               <FallingSilentMap
