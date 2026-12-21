@@ -11,6 +11,7 @@ import '@features/map/maplibre/style/setUpMapLibre';
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 import useMapThemeColors from '@features/map/maplibre/style/useMapThemeColors';
 import useMapErrors, { type MapName } from '@features/map/maplibre/useMapErrors';
+import { toMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 import markMapIdle from '@features/map/maplibre/view/markMapIdle';
 import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
 
@@ -41,6 +42,10 @@ type Props<P extends PointProperties> = {
  * A world map of points with zoom buttons, sized by its parent. MapLibre is large, so load this
  * with React.lazy inside a Suspense and a MapErrorBoundary.
  */
+// Flat map with country borders: the dots need a fixed world shape to sit in.
+const BASE_MAP_OPTIONS = { showBorders: true, showAsGlobe: false };
+const INITIAL_VIEW = { bounds: toMapLibreBounds(WORLD_BOUNDS) };
+
 function WorldDotMap<P extends PointProperties>({
   points,
   dotPaint,
@@ -53,7 +58,7 @@ function WorldDotMap<P extends PointProperties>({
   mapName = 'dashboard',
 }: Props<P>) {
   const themeColors = useMapThemeColors();
-  const mapStyle = useMemo(() => getBaseMapStyle(themeColors), [themeColors]);
+  const mapStyle = useMemo(() => getBaseMapStyle(themeColors, BASE_MAP_OPTIONS), [themeColors]);
   const locale = useMemo(() => ({ 'Map.Title': label }), [label]);
   const { onError, watchContext } = useMapErrors(mapName);
   const [map, setMap] = useState<MapLibreMapInstance>();
@@ -67,7 +72,7 @@ function WorldDotMap<P extends PointProperties>({
     <div className="relative size-full">
       <WorldDotMapZoomButtons map={map} />
       <MapLibreMap
-        initialViewState={{ bounds: WORLD_BOUNDS }}
+        initialViewState={INITIAL_VIEW}
         mapStyle={mapStyle}
         onLoad={(event) => {
           markMapIdle(event.target);

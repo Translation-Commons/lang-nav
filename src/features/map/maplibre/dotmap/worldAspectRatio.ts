@@ -5,7 +5,7 @@ function mercatorY(latitude: number): number {
   return Math.log(Math.tan(Math.PI / 4 + (latitude * Math.PI) / 360));
 }
 
-const [[west, south], [east, north]] = WORLD_BOUNDS;
+const { west, south, east, north } = WORLD_BOUNDS;
 
 /** Width over height of WORLD_BOUNDS on the map, so a box this shape fits the world exactly. */
 export const WORLD_ASPECT_RATIO =
