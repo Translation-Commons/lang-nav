@@ -122,10 +122,10 @@ Nepali Wikipedia	नेपाली विकिपिडिया (Nepālī vik
 Crimean Tatar Wikipedia	Qırımtatarca Vikipediya	Active	Crimean Tatar	Latn	crh	crh	29,714	65	crh.wikipedia.org
 Bavarian Wikipedia	Boarische Wikipedia	Active	Bavarian	Latn	bar	bar	27,230	70	bar.wikipedia.org
 Sicilian Wikipedia	Wikipedia ’n sicilianu	Active	Sicilian	Latn	scn	scn	26,307	56	scn.wikipedia.org
-Mongolian Wikipedia	Монгол Википедиа (Mongol Vikipyedia)	Active	Mongolian	Cyrl	mn	mon	27,742	184	mn.wikipedia.org
+Mongolian Wikipedia	Монгол Википедиа (Mongol Vikipyedia)	Active	Mongolian	Cyrl	mn	mon/khk	27,742	184	mn.wikipedia.org
 Bishnupriya Manipuri Wikipedia	বিষ্ণুপ্রিয়া মণিপুরী উইকিপিডিয়া (Bişnupriya mônipuri u'ikipiḍiẏā)	Active	Bishnupriya Manipuri	Beng	bpy	bpy	25,096	24	bpy.wikipedia.org
 Saraiki Wikipedia	سرائیکی ویٖکیٖپیڈیا (Sarā'īkī vikipīḍiyā)	Active	Saraiki	Arab	skr	lah/skr	24,645	19	skr.wikipedia.org
-Quechua Wikipedia	Qhichwa Wikipidiya	Active	Quechua (Southern Quechua)	Latn	qu	que/quec1389	24,551	42	qu.wikipedia.org
+Quechua Wikipedia	Qhichwa Wikipidiya	Active	Quechua (Southern Quechua)	Latn	qu	qu/que/quec1389	24,551	42	qu.wikipedia.org
 Sinhala Wikipedia	සිංහල විකිපීඩියා (Siṁhala wikipīḍiyā)	Active	Sinhala	Sinh	si	sin	25,586	144	si.wikipedia.org
 Navajo Wikipedia	Wikiibíídiiya Dinék'ehjí	Active	Navajo	Latn	nv	nav	22,667	19	nv.wikipedia.org
 Mingrelian Wikipedia	მარგალური ვიკიპედია (Margaluri vik’ip’edia)	Active	Mingrelian	Geor	xmf	xmf	22,389	30	xmf.wikipedia.org
@@ -682,9 +682,9 @@ Wikipedia Central Malay	Bengkulu	Incubator			pse	pse			incubator.wikimedia.org/w
 Wikipedia Puyuma	Pinuyumayan	Incubator			pyu	pyu			incubator.wikimedia.org/wiki/Wp/pyu
 Wikipedia Pazeh	Pazih	Incubator			pzh	pzh			incubator.wikimedia.org/wiki/Wp/pzh
 Wikipedia Kʼicheʼ	Kʼicheʼ	Incubator			quc	quc			incubator.wikimedia.org/wiki/Wp/quc
-Wikipedia Kichwa	Kichwa	Incubator			qug	qug			incubator.wikimedia.org/wiki/Wp/qug
-Wikipedia Ancash Quechua	Nunashimi	Incubator			qwh	qwh			incubator.wikimedia.org/wiki/Wp/qwh
-Wikipedia Puno Quechua	Punu	Incubator			qxp	qxp			incubator.wikimedia.org/wiki/Wp/qxp
+Wikipedia Kichwa	Kichwa	Incubator			qug	qu/qug			incubator.wikimedia.org/wiki/Wp/qug
+Wikipedia Ancash Quechua	Nunashimi	Incubator			qwh	qu/qwh			incubator.wikimedia.org/wiki/Wp/qwh
+Wikipedia Puno Quechua	Punu	Incubator			qxp	qu/qxp			incubator.wikimedia.org/wiki/Wp/qxp
 Wikipedia Qashqai	Qashqay /قشقايی ديلى	Incubator			qxq	qxq			incubator.wikimedia.org/wiki/Wp/qxq
 Wikipedia Rade	Klei Êđê	Incubator			rad	rad			incubator.wikimedia.org/wiki/Wp/rad
 Wikipedia Rajasthani	राजस्थानी	Incubator			raj	raj			incubator.wikimedia.org/wiki/Wp/raj
