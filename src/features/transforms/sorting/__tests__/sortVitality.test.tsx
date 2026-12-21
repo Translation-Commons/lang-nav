@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import computeRecursiveLanguageData from '@features/data/compute/computeRecursiveLanguageData';
 import Field from '@features/transforms/fields/Field';
+import { getFieldString } from '@features/transforms/fields/getFieldString';
+import { getMaximumValue } from '@features/transforms/fields/rangeUtils';
 
 import { getBaseLanguageData, LanguageCode, LanguageData } from '@entities/language/LanguageTypes';
-import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { TerritoryData, TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
@@ -114,5 +116,24 @@ describe('Vitality Sorting', () => {
       expect(sorted[1].codeDisplay).toBe('eo');
       expect(sorted[2].codeDisplay).toBe('la');
     });
+  });
+
+  it('sorts endangerment from safest to extinct', () => {
+    const langs = [RiskStatus.Extinct, RiskStatus.Safe, RiskStatus.Critically].map((status) => {
+      const lang = createLanguageWithVitality(RiskStatus[status], RiskStatus[status]);
+      lang.vitality = { unesco: status };
+      return lang;
+    });
+
+    const sorted = langs.sort(getSortFunctionParameterized(Field.Endangerment));
+
+    expect(sorted.map((l) => l.nameDisplay)).toEqual(['Safe', 'Critically', 'Extinct']);
+  });
+
+  it('labels and scales endangerment by its vitality score', () => {
+    const lang = createLanguageWithVitality('safe', 'Safe language');
+    lang.vitality = { unesco: RiskStatus.Safe };
+    expect(getFieldString(lang, Field.Endangerment)).toBe('Safe');
+    expect(getMaximumValue([lang], Field.Endangerment)).toBe(9);
   });
 });

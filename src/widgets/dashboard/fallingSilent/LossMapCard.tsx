@@ -4,13 +4,15 @@ import { WORLD_ASPECT_RATIO } from '@features/map/maplibre/dotmap/worldAspectRat
 import type { DotHover as MapHover } from '@features/map/maplibre/dotmap/WorldDotMap';
 import MapErrorBoundary from '@features/map/maplibre/MapErrorBoundary';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { formatCount } from '../digitalReach/coverageFormat';
 
 import { FadingLanguage } from './fallingSilentData';
 import LossPanel from './LossPanel';
 import { getStatusCounts, LossSummary } from './lossSummary';
 import LossTimeline from './LossTimeline';
-import { RISK_STATUS_LABELS, RISK_STATUSES, RiskStatus } from './riskStatus';
+import { RISK_STATUS_LABELS, RISK_STATUSES } from './riskStatus';
 
 // MapLibre is large, so it only downloads once this dashboard is opened.
 const FallingSilentMap = React.lazy(() => import('./map/FallingSilentMap'));

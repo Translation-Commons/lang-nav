@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { useThemeTokens } from '../digitalReach/chart/chartTheme';
 import { useDevicePixelRatio, useElementWidth } from '../digitalReach/chart/useCanvasSize';
 import { formatCount } from '../digitalReach/coverageFormat';
@@ -7,7 +9,7 @@ import { formatCount } from '../digitalReach/coverageFormat';
 import { FadingLanguage } from './fallingSilentData';
 import LanguageTooltip from './LanguageTooltip';
 import { getMedianSpeakers } from './lossSummary';
-import { RISK_STATUS_LABELS, RISK_STATUSES, RiskStatus } from './riskStatus';
+import { RISK_STATUS_LABELS, RISK_STATUSES } from './riskStatus';
 import { drawSwarm } from './swarm/drawSwarm';
 import { Dot, HEIGHT, HOVER_RADIUS_PX, LABEL_WIDTH, layoutSwarm } from './swarm/swarmLayout';
 

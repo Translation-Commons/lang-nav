@@ -3,11 +3,12 @@ import TableValueType from '@features/table/TableValueType';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
+import { vitalityScoreToRiskStatus } from '@entities/language/vitality/LanguageVitalityComputation';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
 } from '@entities/language/vitality/VitalityStrings';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityData } from '@entities/types/EntityTypes';
@@ -51,7 +52,7 @@ function getFieldEnumLabel(value: string | number | undefined, field: Field): st
     case Field.ISOStatus:
       return getLanguageISOStatusLabel(value as LanguageISOStatus);
     case Field.Endangerment:
-      return getEndangermentLabel(value as UNESCOEndangerment);
+      return getEndangermentLabel(vitalityScoreToRiskStatus(value as number));
     case Field.LanguageScope:
       return getLanguageScopeLabel(value as LanguageScope);
     case Field.Modality:

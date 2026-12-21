@@ -3,11 +3,12 @@ import TableValueType from '@features/table/TableValueType';
 
 import { LanguageScope } from '@entities/language/LanguageTypes';
 import { AllLanguageUses } from '@entities/language/usage/LanguageUse';
+import { VITALITY_SCORE_BY_RISK_STATUS } from '@entities/language/vitality/LanguageVitalityComputation';
 import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
 } from '@entities/language/vitality/VitalityStrings';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
@@ -82,16 +83,16 @@ function getTickMarks(
     case Field.Endangerment:
       return pickDistributedTicksFromRange(
         [
-          UNESCOEndangerment.Safe,
-          UNESCOEndangerment.Vulnerable,
-          UNESCOEndangerment.DefinitelyEndangered,
-          UNESCOEndangerment.SeverelyEndangered,
-          UNESCOEndangerment.CriticallyEndangered,
-          UNESCOEndangerment.Extinct,
+          RiskStatus.Safe,
+          RiskStatus.Vulnerable,
+          RiskStatus.Definitely,
+          RiskStatus.Severely,
+          RiskStatus.Critically,
+          RiskStatus.Extinct,
         ],
         numberOfTicks,
       ).map((value) => ({
-        position: getNormalizedValue(value),
+        position: getNormalizedValue(VITALITY_SCORE_BY_RISK_STATUS[value]),
         label: getEndangermentLabel(value),
       }));
     case Field.ISOStatus:

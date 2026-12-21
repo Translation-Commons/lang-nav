@@ -2,10 +2,7 @@ import { useRef } from 'react';
 
 import type { LanguageScope } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import type {
-  LanguageISOStatus,
-  UNESCOEndangerment,
-} from '@entities/language/vitality/VitalityTypes';
+import type { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import type { LanguageModality } from '@entities/language/writing/LanguageModality';
 import type { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import type { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -17,7 +14,7 @@ type GetNextParamArrays = (
   defaults: PageParams,
 ) => {
   cldrCoverage: CLDRCoverageLevel[];
-  endangermentFilter: UNESCOEndangerment[];
+  endangermentFilter: RiskStatus[];
   isoStatus: LanguageISOStatus[];
   modalityFilter: LanguageModality[];
   languageUses: LanguageUse[];

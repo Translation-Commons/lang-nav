@@ -4,8 +4,9 @@ import React, { useMemo } from 'react';
 import { colorByProperty, zoomedRadius } from '@features/map/maplibre/dotmap/dotPaint';
 import WorldDotMap, { DotHover, DotUnderlay } from '@features/map/maplibre/dotmap/WorldDotMap';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { FadingLanguage } from '../fallingSilentData';
-import { RiskStatus } from '../riskStatus';
 
 type Props = {
   langs: FadingLanguage[];

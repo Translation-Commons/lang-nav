@@ -7,7 +7,8 @@ import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
 import { LanguageSource } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { vitalityScoreToRiskStatus } from '@entities/language/vitality/LanguageVitalityComputation';
+import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { EntityType } from '@entities/types/EntityTypes';
@@ -95,7 +96,11 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
         params.isoStatus = parseNumericEnumArray(value, LanguageISOStatus);
         break;
       case PageParamKey.endangermentFilter:
-        params.endangermentFilter = parseNumericEnumArray(value, UNESCOEndangerment);
+        // The URL uses vitality scores (9 for safe to -1 for extinct), see getNewURLSearchParams
+        params.endangermentFilter = value
+          .split(',')
+          .map((s) => vitalityScoreToRiskStatus(parseInt(s, 10)))
+          .filter((s) => s != null);
         break;
       case PageParamKey.cldrCoverage:
         params.cldrCoverage = parseNumericEnumArray(value, CLDRCoverageLevel);

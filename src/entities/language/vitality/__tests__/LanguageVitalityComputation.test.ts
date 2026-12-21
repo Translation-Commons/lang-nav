@@ -8,7 +8,7 @@ import {
 
 import { getVitalityMetascore } from '../LanguageVitalityComputation';
 import { parseLanguageISOStatus } from '../VitalityParsing';
-import { LanguageISOStatus } from '../VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '../VitalityTypes';
 
 describe('parseLanguageISOStatus', () => {
   it('returns 9 for Living', () => {
@@ -46,6 +46,21 @@ describe('computeVitalityMetascore', () => {
     const lang = generateLanguage({ iso: LanguageISOStatus.Living }); // 9
     const result = getVitalityMetascore(lang);
     expect(result).toBe(9);
+  });
+
+  it.each([
+    [RiskStatus.Safe, 9],
+    [RiskStatus.Vulnerable, 7],
+    [RiskStatus.Definitely, 5],
+    [RiskStatus.Severely, 3],
+    [RiskStatus.Critically, 1],
+    [RiskStatus.Extinct, -1],
+  ])('converts risk status %i to %i on the vitality scale', (status, score) => {
+    expect(getVitalityMetascore(generateLanguage({ unesco: status }))).toBe(score);
+    expect(getVitalityMetascore(generateLanguage({ glottolog: status }))).toBe(score);
+    expect(
+      getVitalityMetascore(generateLanguage({ iso: LanguageISOStatus.Living, unesco: status })),
+    ).toBe((9 + score) / 2);
   });
 
   it('returns undefined when no vitality data exists', () => {

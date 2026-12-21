@@ -9,7 +9,7 @@ import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
 } from '@entities/language/vitality/VitalityStrings';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -79,7 +79,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="endangermentFilter"
-          options={Object.values(UNESCOEndangerment).filter((v) => typeof v === 'number')}
+          options={Object.values(RiskStatus).filter((v) => typeof v === 'number')}
           getLabel={(o) => getEndangermentLabel(o) ?? ''}
         />
       );

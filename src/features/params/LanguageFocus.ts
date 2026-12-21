@@ -2,7 +2,7 @@ import Field from '@features/transforms/fields/Field';
 
 import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import { UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import PopulationFocus from '@entities/types/PopulationFocus';
 
@@ -59,10 +59,10 @@ export function getParamsForLanguageFocus(focus: LanguageFocus): Partial<PagePar
         languageScopes: [LanguageScope.Language],
         languageUses: [],
         endangermentFilter: [
-          UNESCOEndangerment.Vulnerable,
-          UNESCOEndangerment.DefinitelyEndangered,
-          UNESCOEndangerment.SeverelyEndangered,
-          UNESCOEndangerment.CriticallyEndangered,
+          RiskStatus.Vulnerable,
+          RiskStatus.Definitely,
+          RiskStatus.Severely,
+          RiskStatus.Critically,
         ],
         fieldFocus: Field.Endangerment,
       };

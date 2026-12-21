@@ -1,6 +1,7 @@
 import { LanguageScope } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { VITALITY_SCORE_BY_RISK_STATUS } from '@entities/language/vitality/LanguageVitalityComputation';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -115,7 +116,7 @@ export function getMaximumValue(ents: EntityData[], field?: Field): number {
     case Field.ISOStatus:
       return LanguageISOStatus.Living; // 9;
     case Field.Endangerment:
-      return UNESCOEndangerment.Safe; // 9
+      return VITALITY_SCORE_BY_RISK_STATUS[RiskStatus.Safe]; // 9
     case Field.LanguageScope:
       return LanguageScope.BroadGrouping; // Larger value = broader scope
     case Field.Latitude:
