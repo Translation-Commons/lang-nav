@@ -2,8 +2,6 @@ import { ChevronDownIcon, SquareCheckIcon, SquareIcon, SquareMinusIcon } from 'l
 import React from 'react';
 
 import ColorGradientSelector from '@features/transforms/coloring/ColorGradientSelector';
-import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
-import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
 import { cn } from '@shared/lib/utils';
 import { Button } from '@shared/ui/button';
@@ -47,12 +45,10 @@ const DigitalSupportOptions: React.FC = () => {
       </CardHeader>
       <CardContent
         className={cn(
-          'flex flex-col gap-1 items-start max-w-60 truncate transition-[max-height]',
+          'flex flex-col gap-1 items-start max-w-60 truncate transition-[max-height] text-wrap',
           showOptions ? 'max-h-120' : 'max-h-0',
         )}
       >
-        <FiltersPopover label="Language filters" enableShowInSidebarButton={false} />
-        <SortPopupCard showActive={false} />
         <Button variant="ghost" onClick={() => toggleVisible('ai')}>
           {visible.ai ? <SquareCheckIcon /> : <SquareIcon />}
           Include AI products
@@ -95,18 +91,6 @@ const DigitalSupportOptions: React.FC = () => {
         <Button variant="ghost" onClick={() => toggleVisible('numbers')}>
           {visible.numbers ? <SquareCheckIcon /> : <SquareIcon />}
           Show numbers
-        </Button>
-        <Button variant="ghost" onClick={() => toggleVisible('pop')}>
-          {visible.pop ? <SquareCheckIcon /> : <SquareIcon />}
-          Show population est.
-        </Button>
-        <Button variant="ghost" onClick={() => toggleVisible('literacy')}>
-          {visible.literacy ? <SquareCheckIcon /> : <SquareIcon />}
-          Show literacy est.
-        </Button>
-        <Button variant="ghost" onClick={() => toggleVisible('use')}>
-          {visible.use ? <SquareCheckIcon /> : <SquareIcon />}
-          Show language use
         </Button>
         <Separator />
         <div className="flex items-center gap-2">

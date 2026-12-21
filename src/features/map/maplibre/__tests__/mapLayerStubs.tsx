@@ -1,9 +1,18 @@
-import type { Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from 'maplibre-gl';
+import type {
+  Map as MapLibreMap,
+  MapLayerMouseEvent,
+  MapMouseEvent,
+  StyleSpecification,
+} from 'maplibre-gl';
 import React from 'react';
+
+import { BORDERS_LAYER_ID } from '@features/map/maplibre/mapLayerIds';
 
 type LayerStubProps = {
   id: string;
+  type?: string;
   source?: string;
+  beforeId?: string;
   paint?: object;
   layout?: object;
   filter?: unknown;
@@ -44,10 +53,12 @@ export const mapLayerStubs = {
     );
     return <div data-source-id={id}>{layers}</div>;
   },
-  Layer: ({ id, source, paint, layout, filter }: LayerStubProps) => (
+  Layer: ({ id, type, source, beforeId, paint, layout, filter }: LayerStubProps) => (
     <div
       data-layer-id={id}
-      data-source={source}
+      data-type={JSON.stringify(type)}
+      data-source={JSON.stringify(source)}
+      data-before-id={JSON.stringify(beforeId)}
       data-paint={JSON.stringify(paint)}
       data-layout={JSON.stringify(layout)}
       data-filter={JSON.stringify(filter)}
@@ -66,4 +77,10 @@ export function getRenderedLayerIds(container: HTMLElement): string[] {
   return [...container.querySelectorAll('[data-layer-id]')].map(
     (layer) => layer.getAttribute('data-layer-id') ?? '',
   );
+}
+
+// The base style's borders layer, as the stubbed map was last given it.
+export function getRenderedBordersLayer() {
+  const style = renderedMap.props?.mapStyle as StyleSpecification | undefined;
+  return style?.layers.find(({ id }) => id === BORDERS_LAYER_ID);
 }

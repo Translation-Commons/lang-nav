@@ -14,7 +14,7 @@ type Props = {
 const DigitalSupportTable: React.FC<Props> = ({ ents, isPending }) => {
   const { visibleColumns } = useDigitalSupportContext();
   return (
-    <table>
+    <table className="mt-1">
       <colgroup>
         <col id="col-code" className="sticky left-0 w-16 bg-background z-15" />
         <col id="col-name" />

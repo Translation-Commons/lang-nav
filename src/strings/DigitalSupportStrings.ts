@@ -60,7 +60,7 @@ export function getDigitalSupportCategoryLabel(cat: DigitalSupportCategory): str
     case DigitalSupportCategory.Keyboards:
       return 'Keyboards';
     case DigitalSupportCategory.AssistiveTools:
-      return 'Assistive Tools';
+      return 'Spellcheckers, Input Tools';
     case DigitalSupportCategory.Documentation:
       return 'Documentation';
     case DigitalSupportCategory.CurrencyAndDates:
@@ -78,7 +78,38 @@ export function getDigitalSupportCategoryLabel(cat: DigitalSupportCategory): str
     // case DigitalSupportCategory.PopularSoftware:
     //   return 'Popular Software';
     case DigitalSupportCategory.AIKnowledgeTools:
-      return 'AI Knowledge Tools';
+      return 'AI Assistants';
+    default:
+      enforceExhaustiveSwitch(cat);
+  }
+}
+
+export function getDigitalSupportCategoryShortLabel(cat: DigitalSupportCategory): string {
+  switch (cat) {
+    case DigitalSupportCategory.Display:
+      return 'Disp';
+    case DigitalSupportCategory.Keyboards:
+      return 'KBs';
+    case DigitalSupportCategory.AssistiveTools:
+      return 'Input Tools';
+    case DigitalSupportCategory.Documentation:
+      return 'Docs';
+    case DigitalSupportCategory.CurrencyAndDates:
+      return '#s';
+    case DigitalSupportCategory.MachineTranslation:
+      return 'MT';
+    // case DigitalSupportCategory.Speech:
+    //   return 'TTS';
+    // case DigitalSupportCategory.Recommendation:
+    //   return 'Rec';
+    case DigitalSupportCategory.OperatingSystems:
+      return 'OS';
+    case DigitalSupportCategory.SocialMedia:
+      return 'Socials';
+    // case DigitalSupportCategory.PopularSoftware:
+    //   return 'Apps';
+    case DigitalSupportCategory.AIKnowledgeTools:
+      return 'AI Tools';
     default:
       enforceExhaustiveSwitch(cat);
   }

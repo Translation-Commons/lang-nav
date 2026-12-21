@@ -71,8 +71,8 @@ const LayerComponents: React.FC = () => {
           secondary to the main content and can be temporarily hidden. Right now the only available
           panel is the entity details.
           <div>
-            <InternalLinkButton params={{ entID: '1' }} newWindow={true}>
-              Open data page with a right-hand panel open
+            <InternalLinkButton params={{ entID: '1' }}>
+              Open the right-hand panel
             </InternalLinkButton>
           </div>
         </DocsCard>

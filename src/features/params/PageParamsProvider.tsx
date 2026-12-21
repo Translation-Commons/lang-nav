@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
 
@@ -66,6 +66,7 @@ const PageParamsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       updatePageParams,
       languageCodeFormat,
       paramsLevel: 'global',
+      pageName,
     };
   }, [urlPageParams, updatePageParams, localStorageParams, pageName]);
 

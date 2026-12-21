@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, ReactNode } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import InternalLink from '@features/params/InternalLink';
 
@@ -62,7 +62,7 @@ const DocsCard: React.FC<PropsWithChildren<Props>> = ({
   }
 
   return (
-    <InternalLink className="no-underline hover:no-underline" page={page}>
+    <InternalLink className="no-underline hover:no-underline" page={page!}>
       {card}
     </InternalLink>
   );

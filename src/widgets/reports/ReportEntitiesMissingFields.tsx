@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
-import HoverableButton from '@features/layers/hovercard/HoverableButton';
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
-import InternalLink from '@features/params/InternalLink';
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import usePageParams from '@features/params/usePageParams';
 import Field from '@features/transforms/fields/Field';
 import { getApplicableFields } from '@features/transforms/fields/FieldApplicability';
@@ -91,11 +90,9 @@ const ReportEntitiesMissingFields: React.FC = () => {
             ))}
         </tbody>
       </table>
-      <InternalLink page={LangNavPageName.DataCoverage}>
-        <HoverableButton style={{ margin: '0.5em', width: 'fit-content', cursor: 'pointer' }}>
-          Go to full data coverage report
-        </HoverableButton>
-      </InternalLink>
+      <InternalLinkButton page={LangNavPageName.DataCoverage}>
+        Go to full data coverage report
+      </InternalLinkButton>
     </>
   );
 };

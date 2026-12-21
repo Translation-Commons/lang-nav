@@ -7,13 +7,14 @@ import MapContentLayers from '@features/map/maplibre/MapContentLayers';
 import '@features/map/maplibre/style/setUpMapLibre';
 import { getBaseMapStyle } from '@features/map/maplibre/style/getBaseMapStyle';
 import useMapErrors, { type MapName } from '@features/map/maplibre/useMapErrors';
+import { toMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 import markMapIdle from '@features/map/maplibre/view/markMapIdle';
 import type { MapPointer } from '@features/map/maplibre/view/useMapPointer';
 import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
 
 // Screen readers announce the canvas by this name.
 const MAP_LABELS = { 'Map.Title': 'World map' };
-const INITIAL_VIEW = { bounds: WORLD_BOUNDS };
+const INITIAL_VIEW = { bounds: toMapLibreBounds(WORLD_BOUNDS) };
 const NO_TILT_OR_ATTRIBUTION = {
   dragRotate: false,
   pitchWithRotate: false,
@@ -21,7 +22,11 @@ const NO_TILT_OR_ATTRIBUTION = {
   attributionControl: false,
 } as const;
 
-type Props = { mapName: MapName; onLoad: (map: MapLibreMapInstance) => void } & MapPointer &
+type Props = {
+  mapName: MapName;
+  onLoad: (map: MapLibreMapInstance) => void;
+  showAsGlobe: boolean;
+} & MapPointer &
   React.ComponentProps<typeof MapContentLayers>;
 
 const MapCanvas: React.FC<Props> = ({
@@ -32,11 +37,17 @@ const MapCanvas: React.FC<Props> = ({
   minOrder,
   pinnedIds,
   pinnedTerritoryIds,
+  showBorders,
+  showAsGlobe,
+  countryNames,
   ...pointer
 }) => {
   // A new style object makes react-map-gl diff and restyle the map, so only build one when the
-  // theme changes.
-  const mapStyle = useMemo(() => getBaseMapStyle(colors), [colors]);
+  // theme, the borders or the projection change.
+  const mapStyle = useMemo(
+    () => getBaseMapStyle(colors, { showBorders, showAsGlobe }),
+    [colors, showBorders, showAsGlobe],
+  );
   const { onError, watchContext } = useMapErrors(mapName);
 
   return (
@@ -60,6 +71,8 @@ const MapCanvas: React.FC<Props> = ({
         minOrder={minOrder}
         pinnedIds={pinnedIds}
         pinnedTerritoryIds={pinnedTerritoryIds}
+        showBorders={showBorders}
+        countryNames={countryNames}
       />
     </MapLibreMap>
   );

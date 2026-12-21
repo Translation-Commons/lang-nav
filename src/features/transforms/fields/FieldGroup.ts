@@ -107,5 +107,20 @@ export function getFieldsInGroup(fieldGroup: FieldGroup): Field[] {
 }
 
 export function getFieldGroupLabel(fieldGroup: FieldGroup): string {
-  return FieldGroup[fieldGroup];
+  switch (fieldGroup) {
+    case FieldGroup.Identity:
+      return 'Identity';
+    case FieldGroup.Status:
+      return 'Status';
+    case FieldGroup.Relation:
+      return 'Relation';
+    case FieldGroup.CountOf:
+      return 'Count of';
+    case FieldGroup.Quantity:
+      return 'Quantity';
+    case FieldGroup.Population:
+      return 'Population';
+    case FieldGroup.Other:
+      return 'Other';
+  }
 }

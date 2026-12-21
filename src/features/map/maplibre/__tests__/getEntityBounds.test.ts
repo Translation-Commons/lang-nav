@@ -19,10 +19,7 @@ describe('getEntityBounds', () => {
       makeTerritory('B', { latitude: -5, longitude: 30 }),
       makeTerritory('C'),
     ]);
-    expect(bounds).toEqual([
-      [-20, -5],
-      [30, 10],
-    ]);
+    expect(bounds).toEqual({ west: -20, south: -5, east: 30, north: 10 });
   });
 
   it('adds room around large countries so they are not cut off', () => {
@@ -30,24 +27,23 @@ describe('getEntityBounds', () => {
       makeTerritory('BR', { latitude: -10, longitude: -55, landArea: 8_500_000 }),
     ]);
     const margin = 8_500_000 ** 0.5 / 100;
-    expect(bounds).toEqual([
-      [-55 - margin, -10 - margin],
-      [-55 + margin, -10 + margin],
-    ]);
+    expect(bounds).toEqual({
+      west: -55 - margin,
+      south: -10 - margin,
+      east: -55 + margin,
+      north: -10 + margin,
+    });
   });
 
   it('stays within the latitudes the map can show', () => {
     const bounds = getEntityBounds([
       makeTerritory('AQ', { latitude: -80, longitude: 0.5, landArea: 14_000_000 }),
     ]);
-    expect(bounds?.[0][1]).toBe(-85);
+    expect(bounds?.south).toBe(-85);
   });
 
   it('keeps south below north when every place is beyond the latitudes the map can show', () => {
     const bounds = getEntityBounds([makeTerritory('XX', { latitude: 87, longitude: 10 })]);
-    expect(bounds).toEqual([
-      [10, 85],
-      [10, 85],
-    ]);
+    expect(bounds).toEqual({ west: 10, south: 85, east: 10, north: 85 });
   });
 });

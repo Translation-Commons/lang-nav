@@ -1,5 +1,6 @@
-import { ChevronLeftIcon, ExpandIcon } from 'lucide-react';
-import React, { ReactNode } from 'react';
+import React from 'react';
+
+import Field from '@features/transforms/fields/Field';
 
 import { sumBy } from '@shared/lib/setUtils';
 import { cn } from '@shared/lib/utils';
@@ -8,6 +9,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-
 
 import {
   getDigitalSupportCategoryLabel,
+  getDigitalSupportCategoryShortLabel,
   getDigitalSupportFactorLabel,
 } from '@strings/DigitalSupportStrings';
 
@@ -15,9 +17,12 @@ import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
 import DigitalSupportFactorButtons from './DigitalSupportFactorButtons';
 import { getDigitalSupportFactorDescription } from './DigitalSupportFactorDescription';
 import DigitalSupportFactorSource from './DigitalSupportFactorSource';
-import { DigitalSupportCategoryIcon, DigitalSupportFactorIcon } from './DigitalSupportIcons';
+import { DigitalSupportFactorIcon } from './DigitalSupportIcons';
 import { getColumnWidth } from './DigitalSupportTableBody';
+import DigitalSupportTableDemographicHeadCell from './DigitalSupportTableHeadLangCol';
+import DigitalSupportTableHeadLanguageOptions from './DigitalSupportTableHeadLanguageOptions';
 import {
+  AllDigitalSupportTiers,
   DigitalSupportCategory,
   DigitalSupportCategoryFactors,
   DigitalSupportColumn,
@@ -34,70 +39,51 @@ const DigitalSupportTableHeader: React.FC = () => {
   const { openTiers, toggleTier, visibleColumns, visible } = useDigitalSupportContext();
 
   return (
-    <thead className="sticky top-0 bg-background z-10">
+    <thead className="sticky top-0 z-10">
       <tr>
-        <th colSpan={5} className="bg-transparent">
-          <div className="h-full w-fit">Language</div>
-        </th>
-        {Object.values(DigitalSupportTier)
-          .filter((v) => typeof v === 'number')
-          .map((tier) => (
-            <TierHeader key={tier} tier={tier} />
-          ))}
+        <th colSpan={5} className="bg-transparent" />
+        {AllDigitalSupportTiers.map((tier) => (
+          <TierHeader key={tier} tier={tier} />
+        ))}
       </tr>
       <tr>
-        <th className="pr-1 sticky left-0 bg-background z-15">Code</th>
-        <th className="px-1">Name</th>
-        <th className="px-1" title="Population">
-          <div className={cn('transition-all truncate', visible.pop ? 'max-w-20' : 'max-w-0')}>
-            Pop
-          </div>
-        </th>
-        <th className="px-1" title="Percent of people that write in the language">
-          <div className={cn('transition-all truncate', visible.literacy ? 'max-w-20' : 'max-w-0')}>
-            Writing
-          </div>
-        </th>
-        <th className="px-1" title="The primary modern use of the language">
-          <div className={cn('transition-all truncate', visible.use ? 'max-w-20' : 'max-w-0')}>
-            Use
-          </div>
-        </th>
-        {Object.values(DigitalSupportTier)
-          .filter((v) => typeof v === 'number')
-          .flatMap((tier) => [
-            <th key={`${tier}-cat-head`} className={'text-sm font-medium text-nowrap'}>
-              <div
-                className={cn(
-                  'transition-all truncate duration-1000',
-                  openTiers.includes(tier) ? 'w-0' : 'w-30',
-                )}
-              >
-                <Button variant="ghost" onClick={() => toggleTier(tier)}>
-                  All {DigitalSupportTierCategories[tier].length} categories
-                </Button>
-              </div>
-            </th>,
-            ...DigitalSupportTierCategories[tier].map((cat) => (
-              <CategoryHeader key={cat} tier={tier} cat={cat} />
-            )),
-          ])}
+        <DigitalSupportTableHeadLanguageOptions />
+        {AllDigitalSupportTiers.flatMap((tier) => [
+          <th key={`${tier}-cat-head`} className="text-sm font-medium text-nowrap bg-background">
+            <div
+              className={cn(
+                'transition-all truncate duration-1000',
+                openTiers.includes(tier) ? 'w-0' : 'w-30',
+              )}
+            >
+              <Button variant="ghost" onClick={() => toggleTier(tier)}>
+                All {DigitalSupportTierCategories[tier].length} categories
+              </Button>
+            </div>
+          </th>,
+          ...DigitalSupportTierCategories[tier].map((cat) => (
+            <CategoryHeader key={cat} tier={tier} cat={cat} />
+          )),
+        ])}
       </tr>
-      <tr>
-        <th className="sticky left-0 bg-background z-15"></th>
-        <th />
-        <th />
-        <th>
-          <div
-            className={cn(
-              'transition-all truncate mx-auto',
-              visible.literacy ? 'max-w-8' : 'max-w-0',
-            )}
-          >
-            {openTiers.length > 0 ? '%' : ''}
-          </div>
-        </th>
-        <th />
+      <tr className="border-b-2">
+        <DigitalSupportTableDemographicHeadCell field={Field.Code} label="Code" visible={true} />
+        <DigitalSupportTableDemographicHeadCell field={Field.Name} label="Name" visible={true} />
+        <DigitalSupportTableDemographicHeadCell
+          field={Field.Population}
+          label="Pop."
+          visible={visible.pop}
+        />
+        <DigitalSupportTableDemographicHeadCell
+          field={Field.Literacy}
+          label="Lit."
+          visible={visible.literacy}
+        />
+        <DigitalSupportTableDemographicHeadCell
+          field={Field.LanguageUse}
+          label="Role"
+          visible={visible.use}
+        />
         {visibleColumns.map((column, index) => (
           <FactorHeader key={index} {...column} />
         ))}
@@ -109,25 +95,21 @@ const DigitalSupportTableHeader: React.FC = () => {
 const TierHeader: React.FC<{
   tier: DigitalSupportTier;
 }> = ({ tier }) => {
-  const { openTiers, toggleTier } = useDigitalSupportContext();
-  const isExpanded = openTiers.includes(tier);
+  const { toggleTier } = useDigitalSupportContext();
 
   const colSpan =
     sumBy(DigitalSupportTierCategories[tier], getFactorCount) +
     DigitalSupportTierCategories[tier].length +
     1;
   return (
-    <th colSpan={colSpan} className="border-l-2">
-      <div className="px-1 flex items-center flex-row gap-1">
+    <th colSpan={colSpan} className="border-l-2 bg-background">
+      <div className="mx-1 flex items-center flex-row gap-1 border-t-2">
         <Button
           variant="ghost"
           onClick={() => toggleTier(tier)}
           className="w-full font-bold text-md"
         >
           {DigitalSupportTier[tier]}
-          <ChevronLeftIcon
-            className={cn('transition-transform', isExpanded && 'rotate-[-90deg]')}
-          />
         </Button>
       </div>
     </th>
@@ -138,25 +120,25 @@ const CategoryHeader: React.FC<{
   tier: DigitalSupportTier;
   cat: DigitalSupportCategory;
 }> = ({ tier, cat }) => {
-  const { openTiers, openCats, toggleCat, visible, cellDesign } = useDigitalSupportContext();
+  const { openTiers, openCats, toggleCat, visible } = useDigitalSupportContext();
   const tierIsOpen = openTiers.includes(tier) && (!isCategoryAI(cat) || visible.ai);
   const isExpanded = tierIsOpen && openCats.includes(cat);
 
   return (
-    <th colSpan={getFactorCount(cat) + 1} className={cn('font-medium')}>
+    <th
+      colSpan={getFactorCount(cat) + 1}
+      className={cn('font-medium bg-background transition-px', tierIsOpen ? 'px-1' : 'px-0')}
+    >
       <div
         className={cn(
-          'w-full text-xs flex flex-row items-center truncate transition-all duration-1000 @container mx-auto',
-          tierIsOpen
-            ? isExpanded
-              ? 'max-w-40'
-              : getColumnWidth(cellDesign, visible.numbers, tierIsOpen, cat)
-            : 'w-0',
+          'w-full border-t-2 text-xs flex flex-row items-center transition-all duration-1000 @container mx-auto',
+          tierIsOpen ? 'max-w-40' : 'max-w-0 truncate',
         )}
       >
         <HoverCard>
           <HoverCardTrigger
-            delay={200}
+            delay={100}
+            closeDelay={10}
             render={
               <Button
                 className="w-full"
@@ -164,16 +146,11 @@ const CategoryHeader: React.FC<{
                 variant="ghost"
                 aria-label={getDigitalSupportCategoryLabel(cat) + ', click to toggle category'}
               >
-                <DigitalSupportCategoryIcon cat={cat} />
-                <div className="hidden @min-[120px]:block shrink truncate">
-                  {getDigitalSupportCategoryLabel(cat)}
+                <div className="overflow text-[8px] text-wrap">
+                  {tierIsOpen && isExpanded
+                    ? getDigitalSupportCategoryLabel(cat)
+                    : getDigitalSupportCategoryShortLabel(cat)}
                 </div>
-                <ChevronLeftIcon
-                  className={cn(
-                    'transition-transform @max-[40px]:hidden',
-                    isExpanded && 'rotate-[-90deg]',
-                  )}
-                />
               </Button>
             }
           />
@@ -191,70 +168,73 @@ const FactorHeader: React.FC<DigitalSupportColumn> = ({ tier, cat, factor, showD
   const { openTiers, toggleCat, visible, cellDesign } = useDigitalSupportContext();
   const tierIsOpen = openTiers.includes(tier);
 
-  let contents: ReactNode = '';
+  let ariaLabel = '';
+  let label = <></>;
+  let hoverContent = <></>;
 
   if (cat == null) return <th></th>;
   else if (factor == null) {
     const factorCount = getFactorCount(cat);
-    contents = (
-      <HoverCard>
-        <HoverCardTrigger
-          className="px-1 flex truncate gap-1 cursor-help"
-          aria-label={`Click to show all ${getDigitalSupportCategoryLabel(cat)} factors`}
-          render={
-            <Button variant="ghost" onClick={() => toggleCat(cat)}>
-              {cellDesign === CellDesign.Pie && <ExpandIcon />}
-              {visible.numbers && cellDesign != CellDesign.Pie && factorCount > 1 && 'All '}
-              {factorCount}
-              {cellDesign != CellDesign.Pie && (factorCount > 1 ? ' factors' : ' factor')}
-            </Button>
-          }
-        />
-        <HoverCardContent className="max-w-40">
-          Click to show all {getFactorCount(cat)} {getDigitalSupportCategoryLabel(cat)} factors in
-          the category.
-        </HoverCardContent>
-      </HoverCard>
+    ariaLabel = `Click to show all ${getDigitalSupportCategoryLabel(cat)} factors`;
+    label = (
+      <>
+        {visible.numbers && cellDesign != CellDesign.Pie && factorCount > 1 && 'All '}
+        {factorCount}
+        {cellDesign != CellDesign.Pie && (factorCount > 1 ? ' factors' : ' factor')}
+      </>
+    );
+    hoverContent = (
+      <div className="flex flex-col gap-2">
+        <strong>{getDigitalSupportCategoryLabel(cat)}</strong>
+        Has {getFactorCount(cat)} contributing factors.
+        <Button variant="secondary" onClick={() => toggleCat(cat)}>
+          Show all factors
+        </Button>
+      </div>
     );
   } else {
-    contents = (
-      <HoverCard>
-        <HoverCardTrigger
-          className="px-1 flex items-center gap-1 cursor-help"
-          aria-label={getDigitalSupportFactorLabel(factor)}
-          title="" // Already covered by the hover card content
-        >
-          <DigitalSupportFactorIcon factor={factor} />
-        </HoverCardTrigger>
-        <HoverCardContent className="w-fit max-w-60">
-          <div className="flex flex-col gap-2">
-            <strong>{getDigitalSupportFactorLabel(factor)}</strong>
-            {getDigitalSupportFactorDescription(factor)}
-            <DigitalSupportFactorButtons factor={factor} />
-            <DigitalSupportFactorSource factor={factor} />
-          </div>
-        </HoverCardContent>
-      </HoverCard>
+    ariaLabel = getDigitalSupportFactorLabel(factor);
+    label = <DigitalSupportFactorIcon factor={factor} />;
+    hoverContent = (
+      <div className="flex flex-col gap-2">
+        <strong>{getDigitalSupportFactorLabel(factor)}</strong>
+        {getDigitalSupportFactorDescription(factor)}
+        <DigitalSupportFactorButtons factor={factor} />
+        <div>
+          Source: <DigitalSupportFactorSource factor={factor} />
+        </div>
+      </div>
     );
   }
 
   return (
-    <th>
-      <div
-        className={cn(
-          'text-xs font-medium truncate transition-all duration-1000 justify-items-center mx-auto',
-          getColumnWidth(cellDesign, visible.numbers, showData, cat, factor),
-          tierIsOpen ? 'max-h-8' : 'max-h-0',
-        )}
-        title={
-          factor == null
-            ? `Click to show all ${getFactorCount(cat)} factors`
-            : getDigitalSupportFactorLabel(factor)
+    <HoverCard>
+      <HoverCardTrigger
+        aria-label={ariaLabel}
+        title="" // Already covered by the hover card content
+        delay={100}
+        closeDelay={10}
+        render={
+          <th className="hover:bg-accent">
+            <div
+              className={cn(
+                'text-xs font-medium truncate transition-all duration-1000 justify-items-center mx-auto',
+                getColumnWidth(cellDesign, visible.numbers, showData, cat, factor),
+                tierIsOpen ? 'max-h-8' : 'max-h-0',
+              )}
+              title={
+                factor == null
+                  ? `Click to show all ${getFactorCount(cat)} factors`
+                  : getDigitalSupportFactorLabel(factor)
+              }
+            >
+              {label}
+            </div>
+          </th>
         }
-      >
-        {contents}
-      </div>
-    </th>
+      />
+      <HoverCardContent className="w-fit max-w-60">{hoverContent}</HoverCardContent>
+    </HoverCard>
   );
 };
 

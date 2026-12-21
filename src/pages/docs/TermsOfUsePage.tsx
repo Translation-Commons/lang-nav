@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import CreativeCommonsLicense from '@widgets/CreativeCommonsLicense';
 import DocsCard from '@widgets/docs/DocsCard';

@@ -107,10 +107,11 @@ describe('MapLibreEntityMap clicking', () => {
 });
 
 describe('MapLibreEntityMap pins', () => {
-  // Locale pins are locale IDs, but the country shapes are keyed by country code.
+  // Outlines only show with borders on. Locale pins are locale IDs, but the country shapes are
+  // keyed by country code.
   it('outlines the country of a pinned locale', async () => {
     const { container } = await renderMap(
-      { entType: EntityType.Locale, pinned: ['fra_FR'] },
+      { entType: EntityType.Locale, pinned: ['fra_FR'], showMapBorders: true },
       { allowSidebar: true },
       [frenchInFrance],
     );
@@ -125,9 +126,11 @@ describe('MapLibreEntityMap pins', () => {
   });
 
   it('ignores pins on a map without a card list', async () => {
-    const { container } = await renderMap({ entType: EntityType.Territory, pinned: ['FR'] }, {}, [
-      france,
-    ]);
+    const { container } = await renderMap(
+      { entType: EntityType.Territory, pinned: ['FR'], showMapBorders: true },
+      {},
+      [france],
+    );
     const outline = container.querySelector(`[data-layer-id="${TERRITORY_HIGHLIGHT_LAYER_ID}"]`);
     expect(outline?.getAttribute('data-paint')).not.toContain('"FR"');
     expect(screen.queryByText('pinned cards')).not.toBeInTheDocument();

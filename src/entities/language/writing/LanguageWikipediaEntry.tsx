@@ -15,6 +15,7 @@ const LanguageWikipediaIdentityRow: React.FC<{
   isoCode?: string;
 }> = ({ isoCode }) => {
   const resolvedPage = useWikipediaRedirectTitle(isoCode);
+  if (!isoCode) return null;
   return (
     <IdentityRow
       sourceLabel="Wikipedia"

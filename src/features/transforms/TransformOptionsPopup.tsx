@@ -13,6 +13,7 @@ type Props = {
   // Read out after the name, such as the field chosen now.
   title?: string;
   options: Record<string, ReactNode>;
+  buttonSize?: 'icon-sm' | 'icon-lg';
 };
 
 const TransformOptionsPopup: React.FC<Props> = ({
@@ -22,6 +23,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
   compactLabel,
   title,
   options,
+  buttonSize,
 }) => {
   return (
     <Popover>
@@ -31,7 +33,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
             <Button
               aria-label={compactLabel}
               title={title ?? compactLabel}
-              size="icon-lg"
+              size={buttonSize ?? 'icon-lg'}
               className="cursor-pointer"
               variant={isActive ? 'default' : 'secondary'}
             >
@@ -40,6 +42,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
           ) : (
             <Button
               className="py-2 max-w-60 rounded-md flex items-center gap-2 cursor-pointer"
+              size={buttonSize}
               variant={isActive ? 'default' : 'outline'}
             >
               {label}

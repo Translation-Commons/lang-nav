@@ -206,7 +206,7 @@ export function getFieldDescription(field: Field, entType: EntityType): string |
     case Field.LanguageUse:
       if (entType === EntityType.Census)
         return 'The way people use the language if provided by the census source. The Mode, Acquisition Order, and/or Domain (e.g. "Speaks, L1, Home").';
-      return 'The primary way people commonly use the language';
+      return 'The primary way people use the language in a modern context. See [Explore]/[Tools]/[Language Usage] for more details.';
 
     case Field.Indigeneity:
       return 'Whether the language is considered indigenous to the territory. Multiple criteria may apply (eg. creoles, local recognition, historical presence).';

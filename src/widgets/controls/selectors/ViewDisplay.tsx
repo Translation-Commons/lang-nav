@@ -4,6 +4,7 @@ import {
   PlayingCardsFanIcon,
   ScatterChartIcon,
   SheetIcon,
+  TableIcon,
   ToolCaseIcon,
 } from 'lucide-react';
 import React from 'react';
@@ -20,6 +21,8 @@ export function getViewIcon(view: View): React.ReactNode {
       return <MapIcon />;
     case View.Table:
       return <SheetIcon />;
+    case View.Compare:
+      return <TableIcon />;
     case View.Reports:
       return <ToolCaseIcon />;
     case View.Chart:
@@ -37,6 +40,8 @@ export function getViewLabel(view: View): string {
       return 'Map';
     case View.Table:
       return 'Table';
+    case View.Compare:
+      return 'Compare';
     case View.Reports:
       return 'Tools';
     case View.Chart:

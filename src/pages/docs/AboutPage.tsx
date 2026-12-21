@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { LangNavPageName } from '@app/PageRoutes';
+import LangNavPageName from '@pages/LangNavPageName';
 
 import DocsCard from '@widgets/docs/DocsCard';
 import DocsCardGrid from '@widgets/docs/DocsCardGrid';

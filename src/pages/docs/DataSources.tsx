@@ -1,5 +1,7 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import DocsCard from '@widgets/docs/DocsCard';
 import DocsPageContainer from '@widgets/docs/DocsPageContainer';
 import DocsSection from '@widgets/docs/DocsSection';
@@ -74,15 +76,24 @@ const DataSourcesPage: React.FC = () => {
           their respective original database (ISO, Glottolog, CLDR). When an entity has multiple
           identities, it has been manually matched by the Language Navigator team to a single
           entity. For instance, English is represented in CLDR by the ISO 639-1 code{' '}
-          <InternalLink params={{ languageSource: LanguageSource.CLDR, entID: 'eng' }}>
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.CLDR, entID: 'eng' }}
+          >
             en
           </InternalLink>
           , the ISO 639-3 code{' '}
-          <InternalLink params={{ languageSource: LanguageSource.ISO, entID: 'eng' }}>
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.ISO, entID: 'eng' }}
+          >
             eng
           </InternalLink>
           , and the Glottocode{' '}
-          <InternalLink params={{ languageSource: LanguageSource.Glottolog, entID: 'eng' }}>
+          <InternalLink
+            page={LangNavPageName.Explore}
+            params={{ languageSource: LanguageSource.Glottolog, entID: 'eng' }}
+          >
             stan1293
           </InternalLink>
           .

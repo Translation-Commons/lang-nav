@@ -1,5 +1,7 @@
 import React from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import { View } from '@features/params/PageParamTypes';
 import Field from '@features/transforms/fields/Field';
@@ -24,7 +26,10 @@ const DigitalSupportFactorButtons: React.FC<{ factor: DigitalSupportFactor }> = 
 
   if (factor === DigitalSupportFactor.Gboard || factor === DigitalSupportFactor.Keyman)
     return (
-      <InternalLinkButton params={{ entType: EntityType.Keyboard, view: View.Table }}>
+      <InternalLinkButton
+        page={LangNavPageName.Explore}
+        params={{ entType: EntityType.Keyboard, view: View.Table }}
+      >
         See all keyboards
       </InternalLinkButton>
     );
