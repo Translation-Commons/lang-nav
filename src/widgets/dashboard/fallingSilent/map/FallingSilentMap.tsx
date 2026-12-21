@@ -58,7 +58,7 @@ const FallingSilentMap: React.FC<Props> = ({ langs, threshold, colors, ...rest }
         'circle-radius': zoomedRadius(['case', ['==', status, RiskStatus.Safe], 1.7, 2.2]),
         'circle-opacity': ['case', isLost, 0, ['==', status, RiskStatus.Safe], 0.6, 0.85],
         'circle-stroke-color': statusColor,
-        'circle-stroke-width': ['case', isLost, 0.8, 0],
+        'circle-stroke-width': ['case', isLost, 0.5, 0],
         'circle-stroke-opacity': 0.35,
         // Slow enough to watch the lights go out.
         'circle-opacity-transition': { duration: 900 },
