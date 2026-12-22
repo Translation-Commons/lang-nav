@@ -23,7 +23,7 @@ export type MapStubProps = React.PropsWithChildren<{
   initialViewState: object;
   interactiveLayerIds: string[];
   onLoad: (event: { target: MapLibreMap }) => void;
-  onError: (event: { target: MapLibreMap | null; error: Error }) => void;
+  onError: (event: { target: MapLibreMap | null; error: Error; sourceId?: string }) => void;
   onMouseMove: (event: MapLayerMouseEvent) => void;
   onMouseOut: (event: MapMouseEvent) => void;
   onClick: (event: MapMouseEvent) => void;

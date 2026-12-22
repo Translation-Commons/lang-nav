@@ -17,6 +17,7 @@ const maplibre = vi.hoisted(() => {
     }),
     removeProjection: vi.fn((name: string) => registered.delete(name)),
     importScriptInWorkers: vi.fn(async (url: string) => void url),
+    setWorkerUrl: vi.fn(),
   };
 });
 vi.mock('maplibre-gl', () => maplibre);
@@ -35,6 +36,17 @@ describe('registerRobinsonProjection', () => {
     warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
   afterEach(() => warn.mockRestore());
+
+  // Registration can run before any map exists, and the handler's import starts MapLibre's
+  // workers. Without the bundled worker's URL they load from where MapLibre's file used to be.
+  it('points MapLibre at its bundled worker before starting the workers', async () => {
+    const { registerRobinsonProjection } = await loadRegister();
+    await registerRobinsonProjection(11);
+    expect(maplibre.setWorkerUrl).toHaveBeenCalledTimes(1);
+    expect(maplibre.setWorkerUrl.mock.invocationCallOrder[0]).toBeLessThan(
+      maplibre.importScriptInWorkers.mock.invocationCallOrder[0],
+    );
+  });
 
   it('loads the worker handler, then registers the CRS and reports success', async () => {
     const { registerRobinsonProjection } = await loadRegister();
@@ -72,7 +84,7 @@ describe('registerRobinsonProjection', () => {
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith(
       '[map]',
-      expect.stringMatching(/Robinson/),
+      expect.stringMatching(/Robinson.*maps draw flat/),
       expect.any(Error),
     );
   });
@@ -84,7 +96,7 @@ describe('registerRobinsonProjection', () => {
     expect(maplibre.addProjection).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(
       '[map]',
-      expect.stringMatching(/Robinson/),
+      expect.stringMatching(/Robinson.*maps draw flat/),
       expect.any(Error),
     );
   });

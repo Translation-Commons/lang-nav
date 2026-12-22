@@ -9,7 +9,9 @@ type FakeMapOptions = {
   // What the countries source holds once loaded; without it the map has no such source.
   countryShapes?: Promise<unknown>;
   // The projection the style is on; a test switches it the way a style diff would.
-  projection?: 'mercator' | 'globe';
+  projection?: 'mercator' | 'globe' | 'custom:robinson';
+  // Where a lng/lat lands on the canvas; by default the whole world stretched over it.
+  project?: (lngLat: [number, number]) => { x: number; y: number };
 };
 
 type Handler = (event?: unknown) => void;
@@ -30,6 +32,7 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     maxZoom: 22,
     isMoving: false,
     projection: options.projection ?? 'mercator',
+    maxBounds: null as unknown,
     // What getBounds reports: [[west, south], [east, north]].
     view: [
       [-180, -85],
@@ -42,6 +45,15 @@ export function createFakeMap(options: FakeMapOptions = {}) {
     getContainer: () => container,
     getProjection: () => ({ type: state.projection }),
     getCanvas: () => canvas,
+    project: vi.fn(
+      options.project ??
+        (([longitude, latitude]: [number, number]) => ({
+          x: ((longitude + 180) / 360) * width,
+          y: ((90 - latitude) / 180) * height,
+        })),
+    ),
+    getMaxBounds: () => state.maxBounds,
+    setMaxBounds: vi.fn((bounds: unknown) => (state.maxBounds = bounds)),
     cameraForBounds: vi.fn(() =>
       worldZoom === undefined ? undefined : { center: [11, 10], zoom: worldZoom },
     ),

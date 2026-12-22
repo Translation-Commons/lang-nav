@@ -35,6 +35,7 @@ export function renderMapCanvas(overrides: Partial<MapCanvasProps> = {}) {
     pinnedIds: [],
     pinnedTerritoryIds: [],
     onLoad: vi.fn(),
+    onRobinsonFailed: vi.fn(),
     onMouseMove: vi.fn(),
     onMouseOut: vi.fn(),
     onClick: vi.fn(),

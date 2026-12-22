@@ -76,6 +76,21 @@ describe('getMinOrderInView', () => {
   });
 });
 
+// Robinson's meridians curve, so its lng/lat box reaches past the screen's corners.
+describe('getMinOrderInView with a check for the screen', () => {
+  it('passes over dots inside the box but off the screen', () => {
+    const offScreen = new Set([8]);
+    const isOnScreen = ([longitude]: number[]) => !offScreen.has(longitude);
+    const minOrder = getMinOrderInView(dots, africa, 2, isOnScreen);
+    const shown = dots.features.filter((dot) => dot.properties.order >= minOrder);
+    // Nigeria (8°E) is off the screen, so Kenya and Ghana take the two places in Africa.
+    expect(shown.map((dot) => dot.properties.id)).toEqual(expect.arrayContaining(['KE', 'GH']));
+    expect(minOrder).toBe(
+      dots.features.find((dot) => dot.properties.id === 'GH')!.properties.order,
+    );
+  });
+});
+
 // On a globe, getBounds is the centre plus or minus how far the map can see, so west can be
 // below -180 or east above 180. Once a pole is on screen it covers every longitude.
 describe('getMinOrderInView with globe-shaped bounds', () => {

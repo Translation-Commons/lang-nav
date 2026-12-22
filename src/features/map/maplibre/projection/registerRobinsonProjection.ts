@@ -9,6 +9,8 @@ import {
   ROBINSON_TILE_MATRIX_SET,
 } from '@features/map/maplibre/projection/robinsonProjection';
 import handlerUrl from '@features/map/maplibre/projection/robinsonWorkerHandler?worker&url';
+// Registering starts MapLibre's workers, which may happen before any map has set them up.
+import '@features/map/maplibre/style/setUpMapLibre';
 
 // MapLibre imports a URL ending in .mjs straight into the workers. Any other URL it fetches and,
 // seeing `import`, runs from a blob URL, where Vite's dev imports (`/node_modules/...`) can't
@@ -38,7 +40,7 @@ export async function registerRobinsonProjection(centralLongitude: number): Prom
     });
     return true;
   } catch (error) {
-    console.warn('[map]', 'Robinson projection unavailable, maps keep their projection', error);
+    console.warn('[map]', 'Robinson projection unavailable, maps draw flat instead', error);
     return false;
   }
 }

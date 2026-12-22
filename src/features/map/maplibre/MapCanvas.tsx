@@ -1,5 +1,5 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-import type { Map as MapLibreMapInstance } from 'maplibre-gl';
+import type { ErrorEvent, Map as MapLibreMapInstance } from 'maplibre-gl';
 import React, { useMemo } from 'react';
 import MapLibreMap from 'react-map-gl/maplibre';
 
@@ -23,10 +23,17 @@ const NO_TILT_OR_ATTRIBUTION = {
   attributionControl: false,
 } as const;
 
+// A worker that can't build Robinson fails every tile, and MapLibre reports each one with the
+// source it belongs to. The map would never finish loading, with the land misplaced and no dots.
+function isFailedTile(event: Pick<ErrorEvent, 'target'>): boolean {
+  return Boolean(event.target) && 'sourceId' in event;
+}
+
 type Props = {
   mapName: MapName;
   onLoad: (map: MapLibreMapInstance) => void;
   projection: MapProjection;
+  onRobinsonFailed: (error: unknown) => void;
 } & MapPointer &
   React.ComponentProps<typeof MapContentLayers>;
 
@@ -40,6 +47,7 @@ const MapCanvas: React.FC<Props> = ({
   pinnedTerritoryIds,
   showBorders,
   projection,
+  onRobinsonFailed,
   countryNames,
   ...pointer
 }) => {
@@ -60,7 +68,10 @@ const MapCanvas: React.FC<Props> = ({
         watchContext(event.target);
         onLoad(event.target);
       }}
-      onError={onError}
+      onError={(event) => {
+        if (projection === 'robinson' && isFailedTile(event)) return onRobinsonFailed(event.error);
+        onError(event);
+      }}
       locale={MAP_LABELS}
       interactiveLayerIds={content.interactiveLayerIds}
       {...pointer}
