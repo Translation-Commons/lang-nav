@@ -22,7 +22,7 @@ describe('MapCanvas drawing', () => {
   it('draws the base map style for the theme colours', () => {
     renderMapCanvas();
     expect(renderedMap.props?.mapStyle).toEqual(
-      getBaseMapStyle(colors, { showBorders: false, showAsGlobe: false }),
+      getBaseMapStyle(colors, { showBorders: false, projection: 'flat' }),
     );
   });
 
@@ -87,7 +87,7 @@ describe('MapCanvas theme switch', () => {
       </MapErrorBoundary>,
     );
     expect(renderedMap.props?.mapStyle).toEqual(
-      getBaseMapStyle(darkColors, { showBorders: true, showAsGlobe: false }),
+      getBaseMapStyle(darkColors, { showBorders: true, projection: 'flat' }),
     );
     const paintOf = (layerId: string) =>
       container.querySelector(`[data-layer-id="${layerId}"]`)?.getAttribute('data-paint');
@@ -112,7 +112,7 @@ describe('MapCanvas globe', () => {
     expect(renderedMap.props?.mapStyle).toMatchObject({ projection: { type: 'mercator' } });
     rerender(
       <MapErrorBoundary>
-        <MapCanvas {...props} showAsGlobe />
+        <MapCanvas {...props} projection="globe" />
       </MapErrorBoundary>,
     );
     expect(renderedMap.props?.mapStyle).toMatchObject({ projection: { type: 'globe' } });

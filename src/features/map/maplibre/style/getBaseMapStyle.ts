@@ -6,17 +6,19 @@ import {
   LAND_LAYER_ID,
   OVERLAYS_START_LAYER_ID,
 } from '@features/map/maplibre/mapLayerIds';
+import { getProjectionType } from '@features/map/maplibre/style/getProjectionType';
 import type { MapThemeColors } from '@features/map/maplibre/style/useMapThemeColors';
+import type { MapProjection } from '@features/params/useStoredMapSettings';
 
 // Everything is drawn from one countries file we host ourselves, so there's no tile server or
 // API key.
 export function getBaseMapStyle(
   colors: MapThemeColors,
-  { showBorders, showAsGlobe }: { showBorders: boolean; showAsGlobe: boolean },
+  { showBorders, projection }: { showBorders: boolean; projection: MapProjection },
 ): StyleSpecification {
   return {
     version: 8,
-    projection: { type: showAsGlobe ? 'globe' : 'mercator' },
+    projection: { type: getProjectionType(projection) },
     sources: {
       [COUNTRIES_SOURCE_ID]: {
         type: 'geojson',

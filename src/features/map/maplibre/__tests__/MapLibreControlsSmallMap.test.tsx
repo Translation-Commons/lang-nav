@@ -36,7 +36,7 @@ describe('MapLibreControls map options on a small map', () => {
     await waitFor(() => expect(globe).toHaveFocus());
     expect(globe).toHaveAttribute('aria-pressed', 'false');
     await user.click(globe);
-    expect(setMapSettings).toHaveBeenCalledWith({ showAsGlobe: true });
+    expect(setMapSettings).toHaveBeenCalledWith({ projection: 'globe' });
     await user.click(screen.getByRole('button', { name: 'Country borders' }));
     expect(setMapSettings).toHaveBeenCalledWith({ showBorders: true });
   });
@@ -106,7 +106,7 @@ describe('MapLibreControls map options on a small map', () => {
   // ring is the same blue as a toggle that is on.
   it('rings a focused toggle with a gap, so focus shows on a toggle that is on', async () => {
     const user = userEvent.setup();
-    renderControls({ isSmall: true, mapSettings: { showAsGlobe: true } });
+    renderControls({ isSmall: true, mapSettings: { projection: 'globe' } });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     expect(await screen.findByRole('dialog', { name: 'Map options' })).toHaveClass(
       '[&_button]:focus-visible:ring-ring',

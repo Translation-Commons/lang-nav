@@ -62,7 +62,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
             'MapZoomContainer relative aspect-[1.979] w-full overflow-hidden',
             // MapLibre leaves the space around the globe clear, and the sea is the page colour, so
             // this tint is what shows the globe's edge.
-            mapSettings.showAsGlobe && 'bg-accent',
+            mapSettings.projection === 'globe' && 'bg-accent',
           )}
         >
           <MapErrorBoundary>
@@ -78,7 +78,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
                 content={content}
                 minOrder={minOrder}
                 showBorders={mapSettings.showBorders}
-                showAsGlobe={mapSettings.showAsGlobe}
+                projection={mapSettings.projection}
                 countryNames={countryNames}
                 onLoad={onLoad}
                 {...interaction}

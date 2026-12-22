@@ -1,22 +1,24 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { getProjectionType } from '@features/map/maplibre/style/getProjectionType';
 import fitToEntities from '@features/map/maplibre/view/fitToEntities';
 import type { GeoBounds } from '@features/map/maplibre/view/geoBounds';
 import useKeepViewOnResize from '@features/map/maplibre/view/useKeepViewOnResize';
 import useZoomButtons, { BUTTON_ANIMATION_MS } from '@features/map/maplibre/view/useZoomButtons';
-import { applyZoomLimits, isGlobe, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
+import { applyZoomLimits, showWholeWorld } from '@features/map/maplibre/view/zoomLimits';
+import type { MapProjection } from '@features/params/useStoredMapSettings';
 
 const FIT_ANIMATION_MS = 400;
 const WORLD_VIEW = 'world';
 
-function getViewKey(entityBounds: GeoBounds | undefined, showAsGlobe: boolean): string {
+function getViewKey(entityBounds: GeoBounds | undefined, projection: MapProjection): string {
   const bounds = entityBounds
     ? [entityBounds.west, entityBounds.south, entityBounds.east, entityBounds.north]
         .map((value) => value.toFixed(2))
         .join()
     : WORLD_VIEW;
-  return `${showAsGlobe ? 'globe' : 'flat'}:${bounds}`;
+  return `${projection}:${bounds}`;
 }
 
 // Instant until the entities have been framed once, so the map doesn't visibly fly from the world
@@ -27,7 +29,7 @@ function frameView(map: MapLibreMap, entityBounds: GeoBounds | undefined, isFirs
   fitToEntities(map, entityBounds, isFirstFit ? 0 : FIT_ANIMATION_MS);
 }
 
-function useMapCamera(entityBounds: GeoBounds | undefined, showAsGlobe: boolean) {
+function useMapCamera(entityBounds: GeoBounds | undefined, projection: MapProjection) {
   const [map, setMap] = useState<MapLibreMap>();
   const [hasSize, setHasSize] = useState(false);
   useKeepViewOnResize(
@@ -46,12 +48,12 @@ function useMapCamera(entityBounds: GeoBounds | undefined, showAsGlobe: boolean)
   const hasFittedRef = useRef(false);
   useEffect(() => {
     if (!map || !hasSize) return;
-    const view = getViewKey(entityBounds, showAsGlobe);
+    const view = getViewKey(entityBounds, projection);
     if (lastViewRef.current === view) return;
     // The projection changes with the restyled map, a moment after the setting, and both the
     // world's size and the framing depend on it.
     const frameOnceProjected = () => {
-      if (isGlobe(map) !== showAsGlobe) return;
+      if ((map.getProjection()?.type ?? 'mercator') !== getProjectionType(projection)) return;
       map.off('styledata', frameOnceProjected);
       lastViewRef.current = view;
       frameView(map, entityBounds, !hasFittedRef.current);
@@ -62,7 +64,7 @@ function useMapCamera(entityBounds: GeoBounds | undefined, showAsGlobe: boolean)
     return () => {
       map.off('styledata', frameOnceProjected);
     };
-  }, [map, hasSize, entityBounds, showAsGlobe]);
+  }, [map, hasSize, entityBounds, projection]);
 
   return { map, onLoad, buttons: useZoomButtons(map) };
 }

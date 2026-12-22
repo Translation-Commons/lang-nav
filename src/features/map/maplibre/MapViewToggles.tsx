@@ -19,8 +19,9 @@ function useMapViewToggles(allowCountryNames: boolean): MapViewToggle[] {
   return [
     {
       label: 'Globe',
-      isOn: mapSettings.showAsGlobe,
-      onToggle: () => setMapSettings({ showAsGlobe: !mapSettings.showAsGlobe }),
+      isOn: mapSettings.projection === 'globe',
+      onToggle: () =>
+        setMapSettings({ projection: mapSettings.projection === 'globe' ? 'flat' : 'globe' }),
       icon: <GlobeIcon />,
     },
     {

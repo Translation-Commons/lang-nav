@@ -18,7 +18,7 @@ describe('useMapCamera switching to the globe', () => {
   it('waits for the globe before framing the entities again', () => {
     const fake = createFakeMap({ height: 500 });
     const hook = renderCamera(fake, africa);
-    hook.update({ showAsGlobe: true });
+    hook.update({ projection: 'globe' });
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
 
     fake.state.projection = 'globe';
@@ -33,13 +33,13 @@ describe('useMapCamera switching to the globe', () => {
 
   it('frames at once when the map loads already on the globe', () => {
     const fake = createFakeMap({ projection: 'globe' });
-    renderCamera(fake, africa, true);
+    renderCamera(fake, africa, 'globe');
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
   });
 
   it('shows the whole globe when no entity has coordinates', () => {
     const fake = createFakeMap({ height: 500, projection: 'globe' });
-    renderCamera(fake, undefined, true);
+    renderCamera(fake, undefined, 'globe');
     expect(fake.mocks.easeTo).toHaveBeenCalledWith(
       expect.objectContaining({ center: [11, 15], duration: 0 }),
     );
@@ -48,16 +48,16 @@ describe('useMapCamera switching to the globe', () => {
   it('stops waiting when switched back before the globe arrives', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
-    hook.update({ showAsGlobe: true });
-    hook.update({ showAsGlobe: false });
+    hook.update({ projection: 'globe' });
+    hook.update({ projection: 'flat' });
     expect(fake.listenerCount('styledata')).toBe(0);
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(1);
   });
 
   it('frames the flat map again when switched back from the globe', () => {
     const fake = createFakeMap({ projection: 'globe' });
-    const hook = renderCamera(fake, africa, true);
-    hook.update({ showAsGlobe: false });
+    const hook = renderCamera(fake, africa, 'globe');
+    hook.update({ projection: 'flat' });
     fake.state.projection = 'mercator';
     act(() => fake.fire('styledata'));
     expect(fake.mocks.fitBounds).toHaveBeenCalledTimes(2);
@@ -66,7 +66,7 @@ describe('useMapCamera switching to the globe', () => {
   it('stops listening once unmounted', () => {
     const fake = createFakeMap();
     const hook = renderCamera(fake, africa);
-    hook.update({ showAsGlobe: true });
+    hook.update({ projection: 'globe' });
     hook.unmount();
     expect(fake.listenerCount('styledata')).toBe(0);
   });

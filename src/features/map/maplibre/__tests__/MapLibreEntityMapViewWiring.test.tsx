@@ -74,7 +74,7 @@ describe('MapLibreEntityMap borders wiring', () => {
 describe('MapLibreEntityMap globe wiring', () => {
   it('draws a globe from the stored setting', async () => {
     await renderMap([makeLanguage('fra', place)], {
-      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, projection: 'globe' },
     });
     expect((renderedMap.props?.mapStyle as { projection?: object }).projection).toEqual({
       type: 'globe',
@@ -84,7 +84,7 @@ describe('MapLibreEntityMap globe wiring', () => {
   // MapLibre leaves the space around the globe clear, and the sea is the page colour.
   it('tints the space around the globe, so its edge shows', async () => {
     const { container } = await renderMap([makeLanguage('fra', place)], {
-      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, projection: 'globe' },
     });
     expect(container.querySelector('.MapZoomContainer')).toHaveClass('bg-accent');
   });
@@ -96,7 +96,7 @@ describe('MapLibreEntityMap globe wiring', () => {
 
   it('frames the entities only once the map is on the globe', async () => {
     await renderMap([makeLanguage('fra', place)], {
-      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, projection: 'globe' },
     });
     const fake = createFakeMap();
     act(() => renderedMap.props?.onLoad({ target: fake.map }));

@@ -30,7 +30,7 @@ export function renderMapCanvas(overrides: Partial<MapCanvasProps> = {}) {
     content: languageContent,
     minOrder: 0,
     showBorders: false,
-    showAsGlobe: false,
+    projection: 'flat' as const,
     countryNames: null,
     pinnedIds: [],
     pinnedTerritoryIds: [],

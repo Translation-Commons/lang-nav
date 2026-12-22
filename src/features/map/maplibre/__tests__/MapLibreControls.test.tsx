@@ -98,17 +98,17 @@ describe('MapLibreControls', () => {
 // A fixed name with aria-pressed, so a screen reader says "Globe, pressed", not a contradiction.
 describe('MapLibreControls map toggles', () => {
   it.each([
-    ['Country borders', 'showBorders', false],
-    ['Country borders', 'showBorders', true],
-    ['Globe', 'showAsGlobe', false],
-    ['Globe', 'showAsGlobe', true],
-  ] as const)('"%s" with %s %s shows its state and flips it', (name, setting, isOn) => {
-    const { setMapSettings } = renderControls({ mapSettings: { [setting]: isOn } });
+    ['Country borders', { showBorders: false }, false, { showBorders: true }],
+    ['Country borders', { showBorders: true }, true, { showBorders: false }],
+    ['Globe', { projection: 'flat' }, false, { projection: 'globe' }],
+    ['Globe', { projection: 'globe' }, true, { projection: 'flat' }],
+  ] as const)('"%s" with %o shows its state and flips it', (name, mapSettings, isOn, update) => {
+    const { setMapSettings } = renderControls({ mapSettings });
     const button = screen.getByRole('button', { name });
     expect(button).toHaveAttribute('aria-pressed', String(isOn));
     expect(button).toHaveAttribute('title', name);
     fireEvent.click(button);
-    expect(setMapSettings).toHaveBeenCalledWith({ [setting]: !isOn });
+    expect(setMapSettings).toHaveBeenCalledWith(update);
   });
 
   it.each([true, false])('"Country names" shown %s says so and flips it', (showCountryNames) => {

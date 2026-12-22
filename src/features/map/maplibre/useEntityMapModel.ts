@@ -44,7 +44,7 @@ function useEntityMapModel(entities: EntityData[], maxWidth: number, mapName: Ma
   const drawableEntities = useDrawableEntities(entities, entType);
   const coloringFunctions = useColors({ ents: drawableEntities });
   const entityBounds = useMemo(() => getEntityBounds(drawableEntities), [drawableEntities]);
-  const camera = useMapCamera(entityBounds, mapSettings.showAsGlobe);
+  const camera = useMapCamera(entityBounds, mapSettings.projection);
   const content = useMapContent({
     drawableEntities,
     coloringFunctions,

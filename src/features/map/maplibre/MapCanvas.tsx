@@ -11,6 +11,7 @@ import { toMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 import markMapIdle from '@features/map/maplibre/view/markMapIdle';
 import type { MapPointer } from '@features/map/maplibre/view/useMapPointer';
 import { WORLD_BOUNDS } from '@features/map/maplibre/view/zoomLimits';
+import type { MapProjection } from '@features/params/useStoredMapSettings';
 
 // Screen readers announce the canvas by this name.
 const MAP_LABELS = { 'Map.Title': 'World map' };
@@ -25,7 +26,7 @@ const NO_TILT_OR_ATTRIBUTION = {
 type Props = {
   mapName: MapName;
   onLoad: (map: MapLibreMapInstance) => void;
-  showAsGlobe: boolean;
+  projection: MapProjection;
 } & MapPointer &
   React.ComponentProps<typeof MapContentLayers>;
 
@@ -38,15 +39,15 @@ const MapCanvas: React.FC<Props> = ({
   pinnedIds,
   pinnedTerritoryIds,
   showBorders,
-  showAsGlobe,
+  projection,
   countryNames,
   ...pointer
 }) => {
   // A new style object makes react-map-gl diff and restyle the map, so only build one when the
   // theme, the borders or the projection change.
   const mapStyle = useMemo(
-    () => getBaseMapStyle(colors, { showBorders, showAsGlobe }),
-    [colors, showBorders, showAsGlobe],
+    () => getBaseMapStyle(colors, { showBorders, projection }),
+    [colors, showBorders, projection],
   );
   const { onError, watchContext } = useMapErrors(mapName);
 

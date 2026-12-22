@@ -58,7 +58,7 @@ describe('useLocalStorageParams map settings after a switch', () => {
 
   it.each([
     ['showBorders', true],
-    ['showAsGlobe', true],
+    ['projection', 'robinson'],
     ['showCountryNames', false],
   ] as const)('returns the new map setting %s straight away', (setting, value) => {
     const { result } = renderHook(() => useLocalStorageParams());
