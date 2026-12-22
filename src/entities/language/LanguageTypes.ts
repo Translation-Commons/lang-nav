@@ -132,6 +132,7 @@ export interface LanguageData extends EntityBase {
   books?: number; // booksPublishedAnnually
   booksEst?: number; // estimated books published annually
   techSupport?: TechSupportData[];
+  asjpLexicalDistances?: Map<string, ASJPLexicalDistance>;
 
   latitude?: number;
   longitude?: number;
@@ -211,4 +212,10 @@ type LanguageDataInSource = {
   parentLanguage?: LanguageData;
   childLanguages?: LanguageData[];
   notes?: React.ReactNode;
+};
+
+export type ASJPLexicalDistance = {
+  first: LanguageData;
+  second: LanguageData;
+  distance: number;
 };
