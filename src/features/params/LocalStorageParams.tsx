@@ -4,6 +4,7 @@ import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
 
 import { PageBrightnessParams, usePageBrightness } from '@shared/hooks/usePageBrightness';
 
+import useStoredMapSettings, { MapSettings } from './useStoredMapSettings';
 import useStoredParams from './useStoredParams';
 
 export enum LocaleSeparator {
@@ -16,16 +17,12 @@ export type LocalStorageParams = {
   brightness: PageBrightnessParams;
   languageCodeFormat: LanguageCodeFormat;
   showNewMap: boolean;
-  showMapBorders: boolean;
-  showMapAsGlobe: boolean;
-  showMapCountryNames: boolean;
+  mapSettings: MapSettings;
 
   setLocaleSeparator: (value: LocaleSeparator) => void;
   setLanguageCodeFormat: (value: LanguageCodeFormat) => void;
   setShowNewMap: (value: boolean) => void;
-  setShowMapBorders: (value: boolean) => void;
-  setShowMapAsGlobe: (value: boolean) => void;
-  setShowMapCountryNames: (value: boolean) => void;
+  setMapSettings: (update: Partial<MapSettings>) => void;
 };
 
 /** These parameters are saved in local storage and persist between sessions */
@@ -45,22 +42,7 @@ const useLocalStorageParams = (): LocalStorageParams => {
     true,
     'local',
   );
-  // Off by default: languages cross borders, so the map shouldn't box them in by country.
-  const { value: showMapBorders, setValue: setShowMapBorders } = useStoredParams<boolean>(
-    'showMapBorders',
-    false,
-    'local',
-  );
-  const { value: showMapAsGlobe, setValue: setShowMapAsGlobe } = useStoredParams<boolean>(
-    'showMapAsGlobe',
-    false,
-    'local',
-  );
-  const { value: showMapCountryNames, setValue: setShowMapCountryNames } = useStoredParams<boolean>(
-    'showMapCountryNames',
-    true,
-    'local',
-  );
+  const { mapSettings, setMapSettings } = useStoredMapSettings();
 
   const params = useMemo(
     () => ({
@@ -71,12 +53,8 @@ const useLocalStorageParams = (): LocalStorageParams => {
       setLanguageCodeFormat,
       showNewMap,
       setShowNewMap,
-      showMapBorders,
-      setShowMapBorders,
-      showMapAsGlobe,
-      setShowMapAsGlobe,
-      showMapCountryNames,
-      setShowMapCountryNames,
+      mapSettings,
+      setMapSettings,
     }),
     [
       localeSeparator,
@@ -86,12 +64,8 @@ const useLocalStorageParams = (): LocalStorageParams => {
       setLanguageCodeFormat,
       showNewMap,
       setShowNewMap,
-      showMapBorders,
-      setShowMapBorders,
-      showMapAsGlobe,
-      setShowMapAsGlobe,
-      showMapCountryNames,
-      setShowMapCountryNames,
+      mapSettings,
+      setMapSettings,
     ],
   );
 

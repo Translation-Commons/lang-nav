@@ -7,6 +7,7 @@ import { COUNTRY_NAMES_SOURCE_ID } from '@features/map/maplibre/mapLayerIds';
 import MapLibreEntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import usePageParams from '@features/params/usePageParams';
+import { DEFAULT_MAP_SETTINGS } from '@features/params/useStoredMapSettings';
 
 import { EntityData } from '@entities/types/EntityTypes';
 
@@ -58,7 +59,9 @@ async function renderMap(
 
 describe('MapLibreEntityMap borders wiring', () => {
   it('draws the borders from the stored setting', async () => {
-    await renderMap([makeLanguage('fra', place)], { showMapBorders: true });
+    await renderMap([makeLanguage('fra', place)], {
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, showBorders: true },
+    });
     expect(getRenderedBordersLayer()?.layout).toEqual({ visibility: 'visible' });
   });
 
@@ -70,7 +73,9 @@ describe('MapLibreEntityMap borders wiring', () => {
 
 describe('MapLibreEntityMap globe wiring', () => {
   it('draws a globe from the stored setting', async () => {
-    await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    await renderMap([makeLanguage('fra', place)], {
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+    });
     expect((renderedMap.props?.mapStyle as { projection?: object }).projection).toEqual({
       type: 'globe',
     });
@@ -78,7 +83,9 @@ describe('MapLibreEntityMap globe wiring', () => {
 
   // MapLibre leaves the space around the globe clear, and the sea is the page colour.
   it('tints the space around the globe, so its edge shows', async () => {
-    const { container } = await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    const { container } = await renderMap([makeLanguage('fra', place)], {
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+    });
     expect(container.querySelector('.MapZoomContainer')).toHaveClass('bg-accent');
   });
 
@@ -88,7 +95,9 @@ describe('MapLibreEntityMap globe wiring', () => {
   });
 
   it('frames the entities only once the map is on the globe', async () => {
-    await renderMap([makeLanguage('fra', place)], { showMapAsGlobe: true });
+    await renderMap([makeLanguage('fra', place)], {
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, showAsGlobe: true },
+    });
     const fake = createFakeMap();
     act(() => renderedMap.props?.onLoad({ target: fake.map }));
     expect(fake.mocks.fitBounds).not.toHaveBeenCalled();
@@ -163,7 +172,7 @@ describe('MapLibreEntityMap country names wiring', () => {
     dataContext.territories = [makeTerritory('FR', place)];
     await renderMap(
       [makeLanguage('fra', place)],
-      { showMapCountryNames: false },
+      { mapSettings: { ...DEFAULT_MAP_SETTINGS, showCountryNames: false } },
       { allowCountryNames: true },
     );
     expect(getNamedCountries()).toBeUndefined();

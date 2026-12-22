@@ -98,26 +98,26 @@ describe('MapLibreControls', () => {
 // A fixed name with aria-pressed, so a screen reader says "Globe, pressed", not a contradiction.
 describe('MapLibreControls map toggles', () => {
   it.each([
-    ['Country borders', { showMapBorders: false }, 'false', 'setShowMapBorders', true],
-    ['Country borders', { showMapBorders: true }, 'true', 'setShowMapBorders', false],
-    ['Globe', { showMapAsGlobe: false }, 'false', 'setShowMapAsGlobe', true],
-    ['Globe', { showMapAsGlobe: true }, 'true', 'setShowMapAsGlobe', false],
-  ] as const)('"%s" with %o shows its state and flips it', (name, params, pressed, setter, on) => {
-    const { setters } = renderControls({ params });
+    ['Country borders', 'showBorders', false],
+    ['Country borders', 'showBorders', true],
+    ['Globe', 'showAsGlobe', false],
+    ['Globe', 'showAsGlobe', true],
+  ] as const)('"%s" with %s %s shows its state and flips it', (name, setting, isOn) => {
+    const { setMapSettings } = renderControls({ mapSettings: { [setting]: isOn } });
     const button = screen.getByRole('button', { name });
-    expect(button).toHaveAttribute('aria-pressed', pressed);
+    expect(button).toHaveAttribute('aria-pressed', String(isOn));
     expect(button).toHaveAttribute('title', name);
     fireEvent.click(button);
-    expect(setters[setter]).toHaveBeenCalledWith(on);
+    expect(setMapSettings).toHaveBeenCalledWith({ [setting]: !isOn });
   });
 
-  it.each([true, false])('"Country names" shown %s says so and flips it', (showMapCountryNames) => {
-    const { setters } = renderControls({ params: { showMapCountryNames } });
+  it.each([true, false])('"Country names" shown %s says so and flips it', (showCountryNames) => {
+    const { setMapSettings } = renderControls({ mapSettings: { showCountryNames } });
     const button = screen.getByRole('button', { name: 'Country names' });
-    expect(button).toHaveAttribute('aria-pressed', String(showMapCountryNames));
+    expect(button).toHaveAttribute('aria-pressed', String(showCountryNames));
     expect(button).toHaveAttribute('title', 'Country names');
     fireEvent.click(button);
-    expect(setters.setShowMapCountryNames).toHaveBeenCalledWith(!showMapCountryNames);
+    expect(setMapSettings).toHaveBeenCalledWith({ showCountryNames: !showCountryNames });
   });
 
   it.each([

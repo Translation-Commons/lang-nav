@@ -57,11 +57,12 @@ What the map shows comes from the URL: the objects (`objectType`, `searchString`
 `colorBy`, `scaleBy` and the selected entity (`entID`). The camera isn't in the URL: it refits to
 the results on load, so the same URL at the same window size gives the same view.
 
-Three settings are stored in `localStorage` instead, so ask for them along with the URL:
-`showMapBorders`, `showMapAsGlobe` and `showMapCountryNames` (each `true` or `false`). Colours follow
-the theme (`page-brightness`), so check light and dark.
+Three settings are stored in `localStorage` instead, so ask for them along with the URL: the
+`mapSettings` key holds `showBorders`, `showAsGlobe` and `showCountryNames` (each `true` or
+`false`), for example `{"showBorders":true,"showAsGlobe":false,"showCountryNames":true}`. Colours
+follow the theme (`page-brightness`), so check light and dark.
 
-To try a reported view, open the URL in a fresh profile, set those three keys in DevTools →
+To try a reported view, open the URL in a fresh profile, set `mapSettings` in DevTools →
 Application → Local Storage, and reload. A bug found this way can usually be written as a failing
 unit test against the pure functions in this folder (`getDrawableEntities`, `getEntityPosition`,
 `getDroppedEntities` and the `style/`, `view/` and `labels/` helpers).
