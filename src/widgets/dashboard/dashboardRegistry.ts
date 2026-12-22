@@ -34,6 +34,13 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
         component: React.lazy(() => import('./digitalReach/DigitalReachStory')),
         sections: [{ id: LEFT_OUT_SECTION_ID, title: 'Who is left out' }],
       },
+      {
+        id: 'scorecard',
+        title: 'Scorecard',
+        description: 'Searchable table showing language and scores for each technology.',
+        component: React.lazy(() => import('./digitalScorecard/DigitalSupportScorecard')),
+        sections: [],
+      },
     ],
   },
   {

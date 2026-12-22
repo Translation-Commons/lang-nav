@@ -9,6 +9,7 @@ import {
 import DashboardSidebar, { DASHBOARD_PARAM } from '@widgets/dashboard/DashboardSidebar';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityDetailsDrawer'));
 
 // Uses ?board= instead of a nested path: data loaders fetch relative URLs that break when nested.
 const DashboardPage: React.FC = () => {
@@ -46,6 +47,7 @@ const DashboardPage: React.FC = () => {
         </div>
         <ContainErrorsAndSuspense>
           <DashboardContent />
+          <EntityDetailsDrawer />
         </ContainErrorsAndSuspense>
       </main>
     </div>

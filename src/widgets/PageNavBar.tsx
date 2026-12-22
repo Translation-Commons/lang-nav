@@ -31,7 +31,7 @@ const PageNavBar: React.FC = () => {
       <div className="hidden items-center gap-0.5 sm:flex">
         <NavBarLink page={LangNavPageName.Explore}>Explore</NavBarLink>
         <NavBarLink page={LangNavPageName.Digital}>Digital Support</NavBarLink>
-        <NavBarLink page={LangNavPageName.Dashboard}>Dashboard</NavBarLink>
+        <NavBarLink page={LangNavPageName.Dashboard}>Vitality</NavBarLink>
         <NavBarToolsMenu />
         <NavBarLink page={LangNavPageName.About}>About</NavBarLink>
       </div>

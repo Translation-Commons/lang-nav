@@ -4,10 +4,10 @@ import React from 'react';
 import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
 import SortPopupCard from '@features/transforms/sorting/SortPopupCard';
 
+import { useDigitalSupportContext } from '@entities/tech/digitalSupport/DigitalSupportContext';
+
 import { Button } from '@shared/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
-
-import { useDigitalSupportContext } from './DigitalSupportContext';
 
 const DigitalSupportTableHeader: React.FC = () => {
   const { toggleVisible, visible } = useDigitalSupportContext();

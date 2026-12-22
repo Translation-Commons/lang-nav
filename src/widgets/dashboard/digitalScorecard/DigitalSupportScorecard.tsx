@@ -5,9 +5,9 @@ import LanguageFocusTabs from '@features/params/LanguageFocusTabs';
 import useFilteredEntities from '@features/transforms/filtering/useFilteredEntities';
 
 import { LanguageData } from '@entities/language/LanguageTypes';
+import { DigitalSupportProvider } from '@entities/tech/digitalSupport/DigitalSupportContext';
+import DigitalSupportOptions from '@entities/tech/digitalSupport/DigitalSupportOptions';
 
-import { DigitalSupportProvider } from './DigitalSupportContext';
-import DigitalSupportOptions from './DigitalSupportOptions';
 import DigitalSupportTable from './DigitalSupportTable';
 
 const DigitalSupportScorecard = () => {
