@@ -10,15 +10,35 @@ type ButtonText =
   | { showLabelOnButton?: true; ariaLabel?: string }
   | { showLabelOnButton: false; ariaLabel: string };
 
-type Props = ButtonText & {
-  description?: ReactNode;
-  isActive?: boolean;
-  icon: ReactNode;
-  // What is chosen now, such as the field the entries are coloured by.
-  label: string;
-  options: Record<string, ReactNode>;
-  buttonSize?: 'icon-sm' | 'icon-lg';
-};
+// Most popups list labelled options; one with its own layout passes it as children instead.
+type Content =
+  | { options: Record<string, ReactNode>; children?: never }
+  | { options?: never; children: ReactNode };
+
+type Props = ButtonText &
+  Content & {
+    description?: ReactNode;
+    isActive?: boolean;
+    icon: ReactNode;
+    // What is chosen now, such as the field the entries are coloured by.
+    label: string;
+    buttonSize?: 'icon-sm' | 'icon-lg';
+  };
+
+const PopupContent: React.FC<{ options?: Record<string, ReactNode>; children?: ReactNode }> = ({
+  options,
+  children,
+}) =>
+  options ? (
+    Object.entries(options).map(([label, component]) => (
+      <React.Fragment key={label}>
+        <div className="text-right">{label}</div>
+        {component}
+      </React.Fragment>
+    ))
+  ) : (
+    <div className="col-span-2">{children}</div>
+  );
 
 const TransformOptionsPopup: React.FC<Props> = ({
   description,
@@ -28,6 +48,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
   ariaLabel,
   showLabelOnButton = true,
   options,
+  children,
   buttonSize,
 }) => {
   return (
@@ -62,12 +83,7 @@ const TransformOptionsPopup: React.FC<Props> = ({
         className="grid grid-cols-2 gap-2 items-center"
       >
         {description && <div className="col-span-2">{description}</div>}
-        {Object.entries(options).map(([label, component]) => (
-          <React.Fragment key={label}>
-            <div className="text-right">{label}</div>
-            {component}
-          </React.Fragment>
-        ))}
+        <PopupContent options={options}>{children}</PopupContent>
       </PopoverContent>
     </Popover>
   );
