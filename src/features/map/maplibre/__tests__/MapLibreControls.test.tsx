@@ -31,7 +31,7 @@ describe('MapLibreControls', () => {
       'Zoom in',
       'Zoom out',
       'Reset view',
-      'Globe',
+      'Projection',
       'Country borders',
       'Country names',
       'Label entries by',
@@ -47,7 +47,7 @@ describe('MapLibreControls', () => {
       'Reset view',
     ]);
     expect(getButtonNames(screen.getByRole('group', { name: 'What the map shows' }))).toEqual([
-      'Globe',
+      'Projection',
       'Country borders',
       'Country names',
     ]);
@@ -95,13 +95,11 @@ describe('MapLibreControls', () => {
   });
 });
 
-// A fixed name with aria-pressed, so a screen reader says "Globe, pressed", not a contradiction.
+// A fixed name with aria-pressed, so a screen reader says "Country borders, pressed", not a contradiction.
 describe('MapLibreControls map toggles', () => {
   it.each([
     ['Country borders', { showBorders: false }, false, { showBorders: true }],
     ['Country borders', { showBorders: true }, true, { showBorders: false }],
-    ['Globe', { projection: 'flat' }, false, { projection: 'globe' }],
-    ['Globe', { projection: 'globe' }, true, { projection: 'flat' }],
   ] as const)('"%s" with %o shows its state and flips it', (name, mapSettings, isOn, update) => {
     const { setMapSettings } = renderControls({ mapSettings });
     const button = screen.getByRole('button', { name });
@@ -130,7 +128,7 @@ describe('MapLibreControls map toggles', () => {
   ])('leaves out "Country names" on %s', (_, allowCountryNames, params) => {
     renderControls({ allowCountryNames, params });
     expect(getButtonNames(screen.getByRole('group', { name: 'What the map shows' }))).toEqual([
-      'Globe',
+      'Projection',
       'Country borders',
     ]);
   });

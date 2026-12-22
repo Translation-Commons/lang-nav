@@ -71,6 +71,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
               {...camera.buttons}
               isSmall={container.width < SMALL_MAP_WIDTH_PX}
               allowCountryNames={allowCountryNames}
+              projection={projection}
             />
             <Suspense>
               {projection.drawn && (

@@ -15,24 +15,23 @@ function useDrawnProjection(mapName: MapName) {
   const [drawn, setDrawn] = useState<MapProjection | undefined>(
     chosen === 'robinson' ? undefined : chosen,
   );
+  // A failure draws flat while the choice stays Robinson, so it mustn't read as still loading.
+  const [hasRobinsonFailed, setHasRobinsonFailed] = useState(false);
   // Choosing Robinson again after a failure tries it again.
   const [robinsonAttempt, setRobinsonAttempt] = useState(0);
   if (chosen !== 'robinson' && drawn !== chosen) setDrawn(chosen);
+  if (chosen !== 'robinson' && hasRobinsonFailed) setHasRobinsonFailed(false);
 
-  useEffect(() => {
-    if (chosen !== 'robinson') return;
-    let isCurrent = true;
-    loadRobinsonProjection().then((isRegistered) => {
-      if (isCurrent) setDrawn(isRegistered ? 'robinson' : 'flat');
-    });
-    return () => {
-      isCurrent = false;
-    };
-  }, [chosen, robinsonAttempt]);
+  const settleRobinson = useCallback((isRegistered: boolean) => {
+    setDrawn(isRegistered ? 'robinson' : 'flat');
+    setHasRobinsonFailed(!isRegistered);
+  }, []);
+  useRobinsonRegistration(chosen === 'robinson', robinsonAttempt, settleRobinson);
 
   const choose = useCallback(
     (projection: MapProjection) => {
       if (projection === 'robinson') setRobinsonAttempt((attempt) => attempt + 1);
+      setHasRobinsonFailed(false);
       setMapSettings({ projection });
     },
     [setMapSettings],
@@ -40,11 +39,30 @@ function useDrawnProjection(mapName: MapName) {
   const onRobinsonFailed = useCallback(
     (error: unknown) => {
       console.warn('[map]', mapName, 'Robinson failed while drawing, so the map is flat', error);
-      setDrawn('flat');
+      settleRobinson(false);
     },
-    [mapName],
+    [mapName, settleRobinson],
   );
-  return { drawn, choose, onRobinsonFailed };
+  const isRobinsonLoading = chosen === 'robinson' && drawn !== 'robinson' && !hasRobinsonFailed;
+  return { drawn, isRobinsonLoading, choose, onRobinsonFailed };
+}
+
+// A registration that finishes after the choice changed is dropped.
+function useRobinsonRegistration(
+  isChosen: boolean,
+  attempt: number,
+  settle: (isRegistered: boolean) => void,
+) {
+  useEffect(() => {
+    if (!isChosen) return;
+    let isCurrent = true;
+    loadRobinsonProjection().then((isRegistered) => {
+      if (isCurrent) settle(isRegistered);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [isChosen, attempt, settle]);
 }
 
 export default useDrawnProjection;
