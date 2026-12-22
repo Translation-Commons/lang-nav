@@ -48,16 +48,23 @@ describe('useLocalStorageParams showNewMap', () => {
 describe('useLocalStorageParams map settings after a switch', () => {
   beforeEach(() => localStorage.clear());
 
-  it.each([
-    ['showNewMap', 'setShowNewMap', false],
-    ['showMapBorders', 'setShowMapBorders', true],
-    ['showMapAsGlobe', 'setShowMapAsGlobe', true],
-    ['showMapCountryNames', 'setShowMapCountryNames', false],
-  ] as const)('returns the new %s straight away', (setting, setter, value) => {
+  it('returns the new showNewMap straight away', () => {
     const { result } = renderHook(() => useLocalStorageParams());
     const before = result.current;
-    act(() => result.current[setter](value));
-    expect(result.current[setting]).toBe(value);
+    act(() => result.current.setShowNewMap(false));
+    expect(result.current.showNewMap).toBe(false);
+    expect(result.current).not.toBe(before);
+  });
+
+  it.each([
+    ['showBorders', true],
+    ['showAsGlobe', true],
+    ['showCountryNames', false],
+  ] as const)('returns the new map setting %s straight away', (setting, value) => {
+    const { result } = renderHook(() => useLocalStorageParams());
+    const before = result.current;
+    act(() => result.current.setMapSettings({ [setting]: value }));
+    expect(result.current.mapSettings[setting]).toBe(value);
     expect(result.current).not.toBe(before);
   });
 });

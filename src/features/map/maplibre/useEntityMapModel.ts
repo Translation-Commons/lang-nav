@@ -38,13 +38,13 @@ function useDrawableEntities(entities: EntityData[], entType: EntityType) {
 }
 
 function useEntityMapModel(entities: EntityData[], maxWidth: number, mapName: MapName) {
-  const { entType, limit, showMapAsGlobe } = usePageParams();
+  const { entType, limit, mapSettings } = usePageParams();
   const colors = useMapThemeColors();
   const container = useContainerWidth();
   const drawableEntities = useDrawableEntities(entities, entType);
   const coloringFunctions = useColors({ ents: drawableEntities });
   const entityBounds = useMemo(() => getEntityBounds(drawableEntities), [drawableEntities]);
-  const camera = useMapCamera(entityBounds, showMapAsGlobe);
+  const camera = useMapCamera(entityBounds, mapSettings.showAsGlobe);
   const content = useMapContent({
     drawableEntities,
     coloringFunctions,

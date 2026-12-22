@@ -14,6 +14,7 @@ import {
 import MapLibreEntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import usePageParams from '@features/params/usePageParams';
+import { DEFAULT_MAP_SETTINGS } from '@features/params/useStoredMapSettings';
 import Field from '@features/transforms/fields/Field';
 
 import { EntityData, EntityType } from '@entities/types/EntityTypes';
@@ -111,7 +112,11 @@ describe('MapLibreEntityMap pins', () => {
   // keyed by country code.
   it('outlines the country of a pinned locale', async () => {
     const { container } = await renderMap(
-      { entType: EntityType.Locale, pinned: ['fra_FR'], showMapBorders: true },
+      {
+        entType: EntityType.Locale,
+        pinned: ['fra_FR'],
+        mapSettings: { ...DEFAULT_MAP_SETTINGS, showBorders: true },
+      },
       { allowSidebar: true },
       [frenchInFrance],
     );
@@ -127,7 +132,11 @@ describe('MapLibreEntityMap pins', () => {
 
   it('ignores pins on a map without a card list', async () => {
     const { container } = await renderMap(
-      { entType: EntityType.Territory, pinned: ['FR'], showMapBorders: true },
+      {
+        entType: EntityType.Territory,
+        pinned: ['FR'],
+        mapSettings: { ...DEFAULT_MAP_SETTINGS, showBorders: true },
+      },
       {},
       [france],
     );
