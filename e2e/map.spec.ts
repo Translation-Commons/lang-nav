@@ -17,6 +17,21 @@ function getMapControl(page: Page, name: string) {
   return page.locator('.EntityMap').getByRole('button', { name, exact: true });
 }
 
+async function chooseProjection(page: Page, name: 'Flat' | 'Robinson' | 'Globe') {
+  await getMapControl(page, 'Projection').click();
+  await page.getByRole('radio', { name: new RegExp(`^${name}`) }).click();
+  await page.keyboard.press('Escape');
+  await waitForMapsToDraw(page);
+}
+
+function collectConsole(page: Page, type: 'error' | 'warning') {
+  const messages: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === type) messages.push(message.text());
+  });
+  return messages;
+}
+
 test.describe('map', () => {
   test.beforeEach(async ({ page }) => {
     await seedDeclinedConsent(page);
@@ -49,17 +64,56 @@ test.describe('map', () => {
     await expect(getMapControl(page, 'Country borders')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('globe toggle switches projection', async ({ page }) => {
+  test('Robinson draws the map with its own country shapes, and stays chosen', async ({ page }) => {
     await openMap(page);
-    const errors: string[] = [];
-    page.on('console', (message) => {
-      if (message.type() === 'error') errors.push(message.text());
-    });
-    const globe = getMapControl(page, 'Globe');
-    await globe.click();
-    await expect(globe).toHaveAttribute('aria-pressed', 'true');
-    await waitForMapsToDraw(page);
+    const errors = collectConsole(page, 'error');
+    const canvas = page.locator('.maplibregl-canvas');
+    const flat = await canvas.screenshot();
+    const robinsonShapes = page.waitForResponse(/countries-robinson\.geojson/);
+    await chooseProjection(page, 'Robinson');
+    expect((await robinsonShapes).ok()).toBe(true);
+    await expect(getMapControl(page, 'Projection')).toHaveAttribute(
+      'title',
+      'Projection: Robinson',
+    );
+    // The page tint shows the edge of Robinson's world, as around the globe.
+    await expect(page.locator('.MapZoomContainer')).toHaveClass(/bg-accent/);
+    await expect(page.getByText('results in the map view')).toBeVisible();
+    expect(await canvas.screenshot()).not.toEqual(flat);
     expect(errors).toEqual([]);
+
+    await page.reload();
+    await waitForMapsToDraw(page);
+    await expect(getMapControl(page, 'Projection')).toHaveAttribute(
+      'title',
+      'Projection: Robinson',
+    );
+  });
+
+  test('switches from Robinson to flat and to globe', async ({ page }) => {
+    await openMap(page);
+    const errors = collectConsole(page, 'error');
+    await chooseProjection(page, 'Robinson');
+    await chooseProjection(page, 'Flat');
+    await expect(getMapControl(page, 'Projection')).toHaveAttribute('title', 'Projection: Flat');
+    await expect(page.locator('.MapZoomContainer')).not.toHaveClass(/bg-accent/);
+    await chooseProjection(page, 'Globe');
+    await expect(getMapControl(page, 'Projection')).toHaveAttribute('title', 'Projection: Globe');
+    await expect(page.locator('.MapZoomContainer')).toHaveClass(/bg-accent/);
+    expect(errors).toEqual([]);
+  });
+
+  test('draws flat, and says so, when Robinson cannot load', async ({ page }) => {
+    await page.route(/registerRobinsonProjection[^/]*\.js/, (route) => route.abort());
+    await openMap(page);
+    const warnings = collectConsole(page, 'warning');
+    await chooseProjection(page, 'Robinson');
+    await expect(getMapControl(page, 'Projection')).toHaveAttribute('title', 'Projection: Flat');
+    await expect(page.locator('.MapZoomContainer')).not.toHaveClass(/bg-accent/);
+    await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+    expect(
+      warnings.some((warning) => warning.startsWith('[map] Robinson projection could not load')),
+    ).toBe(true);
   });
 
   test('country names show and toggle off', async ({ page }) => {
