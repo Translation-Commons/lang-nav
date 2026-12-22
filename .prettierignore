@@ -6,3 +6,4 @@ test-coverage.md
 
 # One-line data file: formatting it puts every number on its own line and doubles its size
 public/data/naturalearth/countries.geojson
+public/data/naturalearth/countries-robinson.geojson

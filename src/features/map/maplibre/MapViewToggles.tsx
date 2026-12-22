@@ -1,8 +1,12 @@
-import { CaseSensitiveIcon, GlobeIcon, LayersIcon, SquareDashedIcon } from 'lucide-react';
+import { CaseSensitiveIcon, LayersIcon, SquareDashedIcon } from 'lucide-react';
 import React from 'react';
 
 import useCountryNamesToggle from '@features/map/maplibre/labels/useCountryNamesToggle';
 import MapControlButton, { MAP_CONTROL_FOCUS_RING } from '@features/map/maplibre/MapControlButton';
+import ProjectionChoices, {
+  ProjectionControl,
+  useShownProjection,
+} from '@features/map/maplibre/ProjectionChoices';
 import usePageParams from '@features/params/usePageParams';
 
 import { cn } from '@shared/lib/utils';
@@ -17,12 +21,6 @@ function useMapViewToggles(allowCountryNames: boolean): MapViewToggle[] {
   const { mapSettings, setMapSettings } = usePageParams();
   const countryNames = useCountryNamesToggle(allowCountryNames);
   return [
-    {
-      label: 'Globe',
-      isOn: mapSettings.showAsGlobe,
-      onToggle: () => setMapSettings({ showAsGlobe: !mapSettings.showAsGlobe }),
-      icon: <GlobeIcon />,
-    },
     {
       label: 'Country borders',
       isOn: mapSettings.showBorders,
@@ -49,10 +47,31 @@ export const MapViewToggles: React.FC<Props> = ({ allowCountryNames }) => {
   ));
 };
 
+type PopoverProps = Props & { projection: ProjectionControl };
+
+const MapToggleList: React.FC<{ toggles: MapViewToggle[] }> = ({ toggles }) => (
+  <div className="flex flex-col gap-1 border-l pl-1">
+    {toggles.map(({ label, isOn, onToggle, icon }) => (
+      <Button
+        key={label}
+        aria-pressed={isOn}
+        className="justify-start"
+        variant={isOn ? 'default' : 'ghost'}
+        onClick={onToggle}
+      >
+        {icon}
+        {label}
+      </Button>
+    ))}
+  </div>
+);
+
 // A small map has no room for every toggle in its column, so they open from one button instead,
-// with their names written out.
-export const MapOptionsPopover: React.FC<Props> = ({ allowCountryNames }) => {
+// with their names written out. The projections sit beside the toggles, as a column of both is
+// taller than the map.
+export const MapOptionsPopover: React.FC<PopoverProps> = ({ allowCountryNames, projection }) => {
   const toggles = useMapViewToggles(allowCountryNames);
+  const shown = useShownProjection(projection.drawn);
   return (
     <Popover>
       <PopoverTrigger
@@ -62,7 +81,7 @@ export const MapOptionsPopover: React.FC<Props> = ({ allowCountryNames }) => {
             title="Map options"
             size="icon-lg"
             // Folded away, the toggles would otherwise give no sign that one of them is on.
-            variant={toggles.some(({ isOn }) => isOn) ? 'default' : 'secondary'}
+            variant={shown !== 'flat' || toggles.some(({ isOn }) => isOn) ? 'default' : 'secondary'}
           >
             <LayersIcon />
           </Button>
@@ -71,20 +90,10 @@ export const MapOptionsPopover: React.FC<Props> = ({ allowCountryNames }) => {
       <PopoverContent
         side="left"
         aria-label="Map options"
-        className={cn('w-auto gap-1 p-1', MAP_CONTROL_FOCUS_RING)}
+        className={cn('w-auto flex-row gap-1 p-1', MAP_CONTROL_FOCUS_RING)}
       >
-        {toggles.map(({ label, isOn, onToggle, icon }) => (
-          <Button
-            key={label}
-            aria-pressed={isOn}
-            className="justify-start"
-            variant={isOn ? 'default' : 'ghost'}
-            onClick={onToggle}
-          >
-            {icon}
-            {label}
-          </Button>
-        ))}
+        <ProjectionChoices shown={shown} projection={projection} />
+        <MapToggleList toggles={toggles} />
       </PopoverContent>
     </Popover>
   );

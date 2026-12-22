@@ -43,7 +43,7 @@ type Props<P extends PointProperties> = {
  * with React.lazy inside a Suspense and a MapErrorBoundary.
  */
 // Flat map with country borders: the dots need a fixed world shape to sit in.
-const BASE_MAP_OPTIONS = { showBorders: true, showAsGlobe: false };
+const BASE_MAP_OPTIONS = { showBorders: true, projection: 'flat' } as const;
 const INITIAL_VIEW = { bounds: toMapLibreBounds(WORLD_BOUNDS) };
 
 function WorldDotMap<P extends PointProperties>({

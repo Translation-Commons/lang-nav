@@ -98,4 +98,27 @@ describe('TransformOptionsPopup', () => {
     expect(button).toHaveAttribute('title', 'Color by: Population');
     expect(button).toHaveClass('size-6', 'bg-primary');
   });
+
+  it('draws custom content across the popup in place of the options list', () => {
+    render(
+      <TransformOptionsPopup icon={<PaletteIcon />} label="Population" description="Pick one.">
+        <span>custom content</span>
+      </TransformOptionsPopup>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Population' }));
+    expect(screen.getByText('Pick one.')).toBeInTheDocument();
+    expect(screen.getByText('custom content').parentElement).toHaveClass('col-span-2');
+  });
+
+  // tsc -b enforces this, through the @ts-expect-error; the expect only keeps the value in use.
+  it('takes options or custom content, not both', () => {
+    // @ts-expect-error: a popup lists options or draws custom content, not both.
+    const both: React.ComponentProps<typeof TransformOptionsPopup> = {
+      icon: <PaletteIcon />,
+      label: 'Population',
+      options,
+      children: <span />,
+    };
+    expect(both.options).toBe(options);
+  });
 });

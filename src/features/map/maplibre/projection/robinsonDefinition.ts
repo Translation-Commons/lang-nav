@@ -6,6 +6,10 @@ const DEFINITION_PATTERN = new RegExp(`^${PREFIX}(-?\\d+(?:\\.\\d+)?)$`);
 
 // Kept here, apart from the MapLibre calls, so a map can name the projection without loading them.
 export const ROBINSON_PROJECTION_NAME = 'custom:robinson';
+// Like the old map, so the Pacific isn't split. The map's edge is the meridian opposite, -169°.
+export const ROBINSON_CENTRAL_LONGITUDE = 11;
+export const ROBINSON_WEST_EDGE = ROBINSON_CENTRAL_LONGITUDE - 180;
+export const ROBINSON_EAST_EDGE = ROBINSON_CENTRAL_LONGITUDE + 180;
 
 export function getRobinsonDefinition(centralLongitude: number): string {
   return `${PREFIX}${centralLongitude}`;

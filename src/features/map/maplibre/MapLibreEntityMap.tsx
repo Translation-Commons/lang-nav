@@ -49,6 +49,7 @@ const MapLibreEntityMap: React.FC<Props> = ({
     camera,
     content,
     minOrder,
+    projection,
     onLoad,
   } = useEntityMapModel(entities, maxWidth, mapName);
   const interaction = useMapInteraction({ content, drawableEntities, allowSidebar });
@@ -60,9 +61,9 @@ const MapLibreEntityMap: React.FC<Props> = ({
         <div
           className={cn(
             'MapZoomContainer relative aspect-[1.979] w-full overflow-hidden',
-            // MapLibre leaves the space around the globe clear, and the sea is the page colour, so
-            // this tint is what shows the globe's edge.
-            mapSettings.showAsGlobe && 'bg-accent',
+            // MapLibre leaves the space around the globe and Robinson's world clear, and the sea is
+            // the page colour, so this tint is what shows their edge.
+            (projection.drawn === 'globe' || projection.drawn === 'robinson') && 'bg-accent',
           )}
         >
           <MapErrorBoundary>
@@ -70,19 +71,23 @@ const MapLibreEntityMap: React.FC<Props> = ({
               {...camera.buttons}
               isSmall={container.width < SMALL_MAP_WIDTH_PX}
               allowCountryNames={allowCountryNames}
+              projection={projection}
             />
             <Suspense>
-              <MapCanvas
-                mapName={mapName}
-                colors={colors}
-                content={content}
-                minOrder={minOrder}
-                showBorders={mapSettings.showBorders}
-                showAsGlobe={mapSettings.showAsGlobe}
-                countryNames={countryNames}
-                onLoad={onLoad}
-                {...interaction}
-              />
+              {projection.drawn && (
+                <MapCanvas
+                  mapName={mapName}
+                  colors={colors}
+                  content={content}
+                  minOrder={minOrder}
+                  showBorders={mapSettings.showBorders}
+                  projection={projection.drawn}
+                  onRobinsonFailed={projection.onRobinsonFailed}
+                  countryNames={countryNames}
+                  onLoad={onLoad}
+                  {...interaction}
+                />
+              )}
             </Suspense>
           </MapErrorBoundary>
         </div>

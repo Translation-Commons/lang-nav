@@ -126,7 +126,7 @@ describe('useMapCamera on a map that got its size while loading', () => {
       get: () => (isLaidOut ? 800 : 0),
       configurable: true,
     });
-    const hook = renderHook(() => useMapCamera(africa, false));
+    const hook = renderHook(() => useMapCamera(africa, 'flat'));
     act(() => {
       hook.result.current.onLoad(fake.map);
       isLaidOut = true;
@@ -161,7 +161,7 @@ describe('useMapCamera buttons', () => {
   });
 
   it('does nothing before the map has loaded', () => {
-    const { result } = renderHook(() => useMapCamera(undefined, false));
+    const { result } = renderHook(() => useMapCamera(undefined, 'flat'));
     expect(() => {
       result.current.buttons.zoomIn();
       result.current.buttons.zoomOut();

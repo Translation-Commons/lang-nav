@@ -19,18 +19,21 @@ function isInView([longitude, latitude]: number[], view: GeoBounds): boolean {
 
 // The lowest `order` a dot needs to show so that at most `limit` dots are in view. Counting from
 // the most important, zooming in only adds dots: one that made the cut for a bigger area ranks at
-// least as high in a smaller one. 0 shows everything.
+// least as high in a smaller one. 0 shows everything. `isOnScreen` checks the dots inside the
+// view's box when the box is bigger than the screen.
 export function getMinOrderInView(
   dots: FeatureCollection<Point, DotProperties>,
   view: GeoBounds,
   limit: number,
+  isOnScreen: (coordinates: number[]) => boolean = () => true,
 ): number {
   if (limit < 1) return 0;
   let inView = 0;
   // Dots are in drawing order, least important first, so read them from the end.
   for (let index = dots.features.length - 1; index >= 0; index -= 1) {
     const dot = dots.features[index];
-    if (!isInView(dot.geometry.coordinates, view)) continue;
+    const { coordinates } = dot.geometry;
+    if (!isInView(coordinates, view) || !isOnScreen(coordinates)) continue;
     inView += 1;
     if (inView === limit) return dot.properties.order;
   }

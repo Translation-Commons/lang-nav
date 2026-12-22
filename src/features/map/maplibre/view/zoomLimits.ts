@@ -1,5 +1,10 @@
 import type { CameraOptions, Map as MapLibreMap } from 'maplibre-gl';
 
+import {
+  ROBINSON_EAST_EDGE,
+  ROBINSON_PROJECTION_NAME,
+  ROBINSON_WEST_EDGE,
+} from '@features/map/maplibre/projection/robinsonDefinition';
 import { type GeoBounds, toMapLibreBounds } from '@features/map/maplibre/view/geoBounds';
 
 // The inhabited world, centred 11° east like the old map so the Pacific isn't split.
@@ -15,9 +20,33 @@ const GLOBE_CENTER: [number, number] = [11, 15];
 // Leaves a little space around the globe, so it doesn't touch the top and bottom of the map.
 const GLOBE_HEIGHT_SHARE = 0.92;
 const TILE_SIZE_PX = 512;
+// Robinson keeps the view inside the world, or it can be dragged until half of it is empty.
+// MapLibre caps a latitude limit at ±85°, so the last few degrees by each pole stay just out of
+// view, and the map zooms out only as far as this fits.
+export const ROBINSON_MAX_BOUNDS = toMapLibreBounds({
+  west: ROBINSON_WEST_EDGE,
+  south: -85,
+  east: ROBINSON_EAST_EDGE,
+  north: 85,
+});
 
 export function isGlobe(map: MapLibreMap): boolean {
   return map.getProjection()?.type === 'globe';
+}
+
+export function isRobinson(map: MapLibreMap): boolean {
+  return map.getProjection()?.type === ROBINSON_PROJECTION_NAME;
+}
+
+function getMinZoomCamera(map: MapLibreMap): CameraOptions {
+  if (!isRobinson(map)) return getWorldCamera(map);
+  return map.cameraForBounds(ROBINSON_MAX_BOUNDS) ?? {};
+}
+
+function applyRobinsonLimit(map: MapLibreMap) {
+  const needsLimit = isRobinson(map);
+  if (needsLimit === (map.getMaxBounds() !== null)) return;
+  map.setMaxBounds(needsLimit ? ROBINSON_MAX_BOUNDS : null);
 }
 
 export function getWorldCamera(map: MapLibreMap): CameraOptions {
@@ -29,8 +58,9 @@ export function getWorldCamera(map: MapLibreMap): CameraOptions {
 
 // The whole world's zoom depends on the map's size, so this runs again on every resize.
 export function applyZoomLimits(map: MapLibreMap) {
+  applyRobinsonLimit(map);
   // A map with no size yet can't fit the world at any finite zoom.
-  const worldZoom = getWorldCamera(map).zoom ?? LOWEST_ZOOM;
+  const worldZoom = getMinZoomCamera(map).zoom ?? LOWEST_ZOOM;
   const minZoom = Number.isFinite(worldZoom) ? Math.max(LOWEST_ZOOM, worldZoom) : LOWEST_ZOOM;
   const maxZoom = minZoom + MAX_ZOOM_IN;
   // MapLibre refuses a minimum above the current maximum, so a range moving up sets its top first.

@@ -4,6 +4,8 @@ import React from 'react';
 import ZIndex from '@features/layers/ZIndex';
 import MapControlButton, { MAP_CONTROL_FOCUS_RING } from '@features/map/maplibre/MapControlButton';
 import { MapOptionsPopover, MapViewToggles } from '@features/map/maplibre/MapViewToggles';
+import type { ProjectionControl } from '@features/map/maplibre/ProjectionChoices';
+import ProjectionPicker from '@features/map/maplibre/ProjectionPicker';
 import ColorPopupCard from '@features/transforms/coloring/ColorPopupCard';
 import FieldFocusSelector from '@features/transforms/fields/FieldFocusSelector';
 
@@ -16,6 +18,7 @@ type Props = {
   // A narrow map, such as in the details panel, is too short for full-size buttons.
   isSmall: boolean;
   allowCountryNames: boolean;
+  projection: ProjectionControl;
 };
 
 type MoveProps = Pick<Props, 'zoomIn' | 'zoomOut' | 'resetView'>;
@@ -40,13 +43,24 @@ function getColumnClassName(isSmall: boolean) {
   );
 }
 
-const MapLibreControls: React.FC<Props> = ({ isSmall, allowCountryNames, ...moveHandlers }) => {
-  const MapToggles = isSmall ? MapOptionsPopover : MapViewToggles;
+const MapLibreControls: React.FC<Props> = ({
+  isSmall,
+  allowCountryNames,
+  projection,
+  ...moveHandlers
+}) => {
   return (
     <div className={getColumnClassName(isSmall)} style={{ zIndex: ZIndex.MapZoomControls }}>
       <MoveTheMapButtons {...moveHandlers} />
       <div role="group" aria-label="What the map shows" className="flex flex-col gap-1">
-        <MapToggles allowCountryNames={allowCountryNames} />
+        {isSmall ? (
+          <MapOptionsPopover allowCountryNames={allowCountryNames} projection={projection} />
+        ) : (
+          <>
+            <ProjectionPicker projection={projection} />
+            <MapViewToggles allowCountryNames={allowCountryNames} />
+          </>
+        )}
       </div>
       <div role="group" aria-label="What the dots show" className="flex flex-col gap-1">
         <FieldFocusSelector showLabelOnButton={false} />

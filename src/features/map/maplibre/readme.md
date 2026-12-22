@@ -58,8 +58,9 @@ What the map shows comes from the URL: the objects (`objectType`, `searchString`
 the results on load, so the same URL at the same window size gives the same view.
 
 Three settings are stored in `localStorage` instead, so ask for them along with the URL: the
-`mapSettings` key holds `showBorders`, `showAsGlobe` and `showCountryNames` (each `true` or
-`false`), for example `{"showBorders":true,"showAsGlobe":false,"showCountryNames":true}`. Colours
+`mapSettings` key holds `showBorders` and `showCountryNames` (each `true` or `false`) and
+`projection` (`"flat"`, `"robinson"` or `"globe"`), for example
+`{"showBorders":true,"projection":"flat","showCountryNames":true}`. Colours
 follow the theme (`page-brightness`), so check light and dark.
 
 To try a reported view, open the URL in a fresh profile, set `mapSettings` in DevTools →

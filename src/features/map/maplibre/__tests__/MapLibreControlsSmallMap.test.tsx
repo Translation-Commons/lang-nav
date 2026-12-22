@@ -27,18 +27,32 @@ describe('MapLibreControls map options on a small map', () => {
     expect(screen.queryByRole('button', { name: 'Country borders' })).not.toBeInTheDocument();
   });
 
-  it('opens the toggles with focus on the first one, and they still work', async () => {
+  it('opens with focus on the projection drawn, and the choices still work', async () => {
     const user = userEvent.setup();
-    const { setMapSettings } = renderControls({ isSmall: true });
+    const { setMapSettings, chooseProjection } = renderControls({ isSmall: true });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
 
-    const globe = await screen.findByRole('button', { name: 'Globe' });
-    await waitFor(() => expect(globe).toHaveFocus());
-    expect(globe).toHaveAttribute('aria-pressed', 'false');
-    await user.click(globe);
-    expect(setMapSettings).toHaveBeenCalledWith({ showAsGlobe: true });
+    const flat = await screen.findByRole('radio', { name: 'Flat' });
+    await waitFor(() => expect(flat).toHaveFocus());
+    expect(flat).toHaveAttribute('aria-checked', 'true');
+    await user.click(screen.getByRole('radio', { name: 'Globe' }));
+    expect(chooseProjection).toHaveBeenCalledWith('globe');
     await user.click(screen.getByRole('button', { name: 'Country borders' }));
     expect(setMapSettings).toHaveBeenCalledWith({ showBorders: true });
+  });
+
+  it('shows Robinson loading in the popup too', async () => {
+    const user = userEvent.setup();
+    renderControls({
+      isSmall: true,
+      mapSettings: { projection: 'robinson' },
+      drawnProjection: 'flat',
+      isRobinsonLoading: true,
+    });
+    await user.click(screen.getByRole('button', { name: 'Map options' }));
+    const group = await screen.findByRole('radiogroup', { name: 'Projection' });
+    expect(group).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('radio', { name: 'Robinson Loading...' })).toBeChecked();
   });
 
   it('adds "Country names" last in the popup, and it still works', async () => {
@@ -50,7 +64,6 @@ describe('MapLibreControls map options on a small map', () => {
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     const popup = await screen.findByRole('dialog', { name: 'Map options' });
     expect([...popup.querySelectorAll('button')].map((button) => button.textContent)).toEqual([
-      'Globe',
       'Country borders',
       'Country names',
     ]);
@@ -64,20 +77,24 @@ describe('MapLibreControls map options on a small map', () => {
     const user = userEvent.setup();
     renderControls({ isSmall: true, allowCountryNames: false });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
-    await screen.findByRole('button', { name: 'Globe' });
+    await screen.findByRole('radiogroup', { name: 'Projection' });
     expect(screen.queryByRole('button', { name: 'Country names' })).not.toBeInTheDocument();
   });
 
-  // The popup opens centred beside its button, whose middle is 102px down a 176px-tall map. 4px
-  // padding each side + 3 toggles of 28px + 2 gaps of 4px is 100px, so it spans 52px to 152px.
-  it('keeps the popup of three toggles short enough for a 176px-tall map', async () => {
+  // The popup opens centred beside its button, whose middle is 102px down a 176px-tall map. Side by
+  // side, the projections and the toggles are each at most 3 rows of 28px with 2 gaps of 4px, plus
+  // 4px padding each side: 100px, so it spans 52px to 152px.
+  it('puts the projections beside the toggles, short enough for a 176px-tall map', async () => {
     const user = userEvent.setup();
     renderControls({ isSmall: true });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     const popup = await screen.findByRole('dialog', { name: 'Map options' });
-    expect(popup).toHaveClass('gap-1', 'p-1');
+    expect(popup).toHaveClass('flex-row', 'gap-1', 'p-1');
+    const projections = screen.getAllByRole('radio');
+    expect(projections).toHaveLength(3);
+    projections.forEach((projection) => expect(projection).toHaveClass('h-7'));
     const toggles = [...popup.querySelectorAll('button')];
-    expect(toggles).toHaveLength(3);
+    expect(toggles).toHaveLength(2);
     toggles.forEach((toggle) => expect(toggle).toHaveClass('h-7'));
   });
 
@@ -106,7 +123,7 @@ describe('MapLibreControls map options on a small map', () => {
   // ring is the same blue as a toggle that is on.
   it('rings a focused toggle with a gap, so focus shows on a toggle that is on', async () => {
     const user = userEvent.setup();
-    renderControls({ isSmall: true, mapSettings: { showAsGlobe: true } });
+    renderControls({ isSmall: true, mapSettings: { projection: 'globe' } });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     expect(await screen.findByRole('dialog', { name: 'Map options' })).toHaveClass(
       '[&_button]:focus-visible:ring-ring',
@@ -128,6 +145,14 @@ describe('MapLibreControls map options on a small map', () => {
     renderControls({ isSmall: true, mapSettings: { showCountryNames: true } });
     expect(screen.getByRole('button', { name: 'Map options' })).toHaveClass('bg-primary');
   });
+
+  it.each(['robinson', 'globe'] as const)(
+    'turns the "Map options" button blue while the map is drawn in %s',
+    (projection) => {
+      renderControls({ isSmall: true, mapSettings: { projection, showCountryNames: false } });
+      expect(screen.getByRole('button', { name: 'Map options' })).toHaveClass('bg-primary');
+    },
+  );
 
   it('keeps the "Map options" button grey while every toggle in it is off', () => {
     renderControls({ isSmall: true, mapSettings: { showCountryNames: false } });

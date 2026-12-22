@@ -5,6 +5,7 @@ import { useDataContext } from '@features/data/context/useDataContext';
 import useDroppedEntityLog from '@features/map/maplibre/debug/useDroppedEntityLog';
 import useMapDebugging from '@features/map/maplibre/debug/useMapDebugging';
 import getDrawableEntities from '@features/map/maplibre/getDrawableEntities';
+import useDrawnProjection from '@features/map/maplibre/projection/useDrawnProjection';
 import useMapThemeColors from '@features/map/maplibre/style/useMapThemeColors';
 import useMapContent from '@features/map/maplibre/useMapContent';
 import type { MapName } from '@features/map/maplibre/useMapErrors';
@@ -38,13 +39,16 @@ function useDrawableEntities(entities: EntityData[], entType: EntityType) {
 }
 
 function useEntityMapModel(entities: EntityData[], maxWidth: number, mapName: MapName) {
-  const { entType, limit, mapSettings } = usePageParams();
+  const { entType, limit } = usePageParams();
+  const projection = useDrawnProjection(mapName);
   const colors = useMapThemeColors();
   const container = useContainerWidth();
   const drawableEntities = useDrawableEntities(entities, entType);
   const coloringFunctions = useColors({ ents: drawableEntities });
   const entityBounds = useMemo(() => getEntityBounds(drawableEntities), [drawableEntities]);
-  const camera = useMapCamera(entityBounds, mapSettings.showAsGlobe);
+  // Before the map's first draw there's no map for the camera to move, so the projection it's
+  // given then doesn't matter.
+  const camera = useMapCamera(entityBounds, projection.drawn ?? 'flat');
   const content = useMapContent({
     drawableEntities,
     coloringFunctions,
@@ -71,6 +75,7 @@ function useEntityMapModel(entities: EntityData[], maxWidth: number, mapName: Ma
     camera,
     content,
     minOrder,
+    projection,
     onLoad,
   };
 }

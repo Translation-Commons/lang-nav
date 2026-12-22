@@ -3,11 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import useLocalStorageParams from '@features/params/LocalStorageParams';
 
-// Each row: the setting, the key an earlier version stored it under, and its default.
+// Each row: the setting, its default, another value, the key an earlier version stored it under,
+// a value stored there, and what that value becomes.
 const MAP_SETTINGS = [
-  ['showBorders', 'showMapBorders', false],
-  ['showAsGlobe', 'showMapAsGlobe', false],
-  ['showCountryNames', 'showMapCountryNames', true],
+  ['showBorders', false, true, 'showMapBorders', true, true],
+  ['projection', 'flat', 'robinson', 'showMapAsGlobe', true, 'globe'],
+  ['showCountryNames', true, false, 'showMapCountryNames', false, false],
 ] as const;
 
 function loadPage() {
@@ -22,31 +23,28 @@ describe('useLocalStorageParams map settings', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => vi.restoreAllMocks());
 
-  it.each(MAP_SETTINGS)('gives a first visit the default %s', (setting, _oldKey, initial) => {
+  it.each(MAP_SETTINGS)('gives a first visit the default %s', (setting, initial) => {
     expect(loadPage().result.current.mapSettings[setting]).toBe(initial);
   });
 
-  it.each(MAP_SETTINGS)(
-    'remembers a switched %s on the next page load',
-    (setting, _oldKey, initial) => {
-      const first = loadPage();
-      act(() => first.result.current.setMapSettings({ [setting]: !initial }));
-      first.unmount();
+  it.each(MAP_SETTINGS)('remembers a switched %s on the next page load', (setting, _, switched) => {
+    const first = loadPage();
+    act(() => first.result.current.setMapSettings({ [setting]: switched }));
+    first.unmount();
 
-      expect(loadPage().result.current.mapSettings[setting]).toBe(!initial);
-    },
-  );
+    expect(loadPage().result.current.mapSettings[setting]).toBe(switched);
+  });
 
   // The stored settings write their value on every page load, so a load must not overwrite a
   // choice an earlier visit saved.
   it.each(MAP_SETTINGS)(
     'keeps the %s an earlier visit saved, across more page loads',
-    (setting, oldKey, initial) => {
-      localStorage.setItem(oldKey, JSON.stringify(!initial));
+    (setting, _initial, _switched, oldKey, oldValue, migrated) => {
+      localStorage.setItem(oldKey, JSON.stringify(oldValue));
       loadPage().unmount();
       loadPage().unmount();
 
-      expect(loadPage().result.current.mapSettings[setting]).toBe(!initial);
+      expect(loadPage().result.current.mapSettings[setting]).toBe(migrated);
     },
   );
 
@@ -54,7 +52,7 @@ describe('useLocalStorageParams map settings', () => {
   // in these tests its methods don't come from Storage.prototype.
   it.each(MAP_SETTINGS)(
     'gives the default %s and still switches it for the session when storage is blocked',
-    (setting, _oldKey, initial) => {
+    (setting, initial, switched) => {
       vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
         throw new Error('SecurityError');
       });
@@ -64,18 +62,18 @@ describe('useLocalStorageParams map settings', () => {
       const { result } = loadPage();
       expect(result.current.mapSettings[setting]).toBe(initial);
 
-      act(() => result.current.setMapSettings({ [setting]: !initial }));
-      expect(result.current.mapSettings[setting]).toBe(!initial);
+      act(() => result.current.setMapSettings({ [setting]: switched }));
+      expect(result.current.mapSettings[setting]).toBe(switched);
     },
   );
 
   it('switches one setting without touching the others', () => {
     const { result } = loadPage();
-    act(() => result.current.setMapSettings({ showAsGlobe: true }));
+    act(() => result.current.setMapSettings({ projection: 'robinson' }));
 
     expect(result.current.mapSettings).toEqual({
       showBorders: false,
-      showAsGlobe: true,
+      projection: 'robinson',
       showCountryNames: true,
     });
   });
@@ -92,7 +90,7 @@ describe('useLocalStorageParams map settings from an earlier version', () => {
 
     expect(readStoredMapSettings()).toEqual({
       showBorders: true,
-      showAsGlobe: true,
+      projection: 'globe',
       showCountryNames: false,
     });
     expect(localStorage.getItem('showMapBorders')).toBe('true');
@@ -115,7 +113,7 @@ describe('useLocalStorageParams map settings from an earlier version', () => {
 
     expect(loadPage().result.current.mapSettings).toEqual({
       showBorders: false,
-      showAsGlobe: false,
+      projection: 'flat',
       showCountryNames: true,
     });
   });
@@ -130,19 +128,19 @@ describe('useLocalStorageParams stored map settings object', () => {
 
     expect(loadPage().result.current.mapSettings).toEqual({
       showBorders: true,
-      showAsGlobe: false,
+      projection: 'flat',
       showCountryNames: true,
     });
   });
 
-  it.each(['null', '"globe"', '[true]', '{"showAsGlobe":"yes"}'])(
+  it.each(['null', '"globe"', '[true]', '{"projection":"mercator"}'])(
     'falls back to the defaults for a stored %s',
     (stored) => {
       localStorage.setItem('mapSettings', stored);
 
       expect(loadPage().result.current.mapSettings).toEqual({
         showBorders: false,
-        showAsGlobe: false,
+        projection: 'flat',
         showCountryNames: true,
       });
     },
@@ -151,7 +149,7 @@ describe('useLocalStorageParams stored map settings object', () => {
   it('picks up a switch made in another tab, filling in what that tab left out', () => {
     const { result } = loadPage();
     act(() => {
-      const newValue = JSON.stringify({ showAsGlobe: true });
+      const newValue = JSON.stringify({ projection: 'globe' });
       localStorage.setItem('mapSettings', newValue);
       // In these tests localStorage isn't jsdom's Storage, which the event's constructor insists on.
       const event = new StorageEvent('storage', { key: 'mapSettings', newValue });
@@ -161,7 +159,7 @@ describe('useLocalStorageParams stored map settings object', () => {
 
     expect(result.current.mapSettings).toEqual({
       showBorders: false,
-      showAsGlobe: true,
+      projection: 'globe',
       showCountryNames: true,
     });
   });
@@ -180,7 +178,7 @@ describe('useLocalStorageParams stored map settings object', () => {
 
     expect(readStoredMapSettings()).toEqual({
       showBorders: true,
-      showAsGlobe: false,
+      projection: 'flat',
       showCountryNames: false,
     });
   });
