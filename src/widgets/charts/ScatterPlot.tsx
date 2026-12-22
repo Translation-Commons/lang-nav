@@ -22,6 +22,7 @@ import useNormalizedValues, {
 
 import { EntityData } from '@entities/types/EntityTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { countOccurrences } from '@shared/lib/setUtils';
 import { convertAlphaToNumber } from '@shared/lib/stringUtils';
 import EnumDropdown from '@shared/ui/EnumDropdown';
@@ -183,7 +184,7 @@ function ScaleDropdown({ field, axis }: ScaleDropdownProps) {
   return (
     <EnumDropdown
       value={currentScale}
-      options={Object.values(AxisScale).filter((v) => typeof v === 'number')}
+      options={getNumericEnumValues(AxisScale)}
       onChange={onChange}
       getLabel={(s) => getAxisScaleLabel(s, 'short')}
       buttonClassname="min-w-10 w-12"

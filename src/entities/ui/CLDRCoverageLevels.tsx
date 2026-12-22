@@ -5,6 +5,8 @@ import { getLanguageForEntity } from '@features/transforms/fields/getEntityConne
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { EntityData } from '@entities/types/EntityTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 export function parseCoverageLevel(level: string): CLDRCoverageLevel {
   switch (level.toLowerCase()) {
     case 'core':
@@ -74,16 +76,14 @@ function getCoverageLevelExplanation(coverageLevel: CLDRCoverageLevel): string {
 export const CoverageLevelsExplanation: React.FC = () => {
   return (
     <ul>
-      {Object.values(CLDRCoverageLevel)
-        .filter((level) => typeof level === 'number')
-        .map((level) => (
-          <li key={level}>
-            <strong style={{ color: getCLDRCoverageColor(level) }}>
-              {getCoverageLevelName(level)}
-            </strong>
-            : {getCoverageLevelExplanation(level)}
-          </li>
-        ))}
+      {getNumericEnumValues(CLDRCoverageLevel).map((level) => (
+        <li key={level}>
+          <strong style={{ color: getCLDRCoverageColor(level) }}>
+            {getCoverageLevelName(level)}
+          </strong>
+          : {getCoverageLevelExplanation(level)}
+        </li>
+      ))}
     </ul>
   );
 };

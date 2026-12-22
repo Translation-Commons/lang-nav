@@ -13,9 +13,6 @@ import FilterBreakdown from '../FilterBreakdown';
 import { getMockLanguages } from './mockLanguagesForFilterTest.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
-vi.mock('@features/layers/hovercard/useHoverCard', () => ({
-  default: () => ({ hideHoverCard: vi.fn() }),
-}));
 // Provide the display names used by the filter labels.
 vi.mock('@features/data/context/useDataContext', () => ({
   useDataContext: () => ({

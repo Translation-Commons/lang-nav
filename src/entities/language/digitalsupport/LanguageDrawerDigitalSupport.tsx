@@ -38,7 +38,7 @@ const LanguageDrawerDigitalSupport: React.FC<Props> = ({ lang }) => {
       <div className="px-2 py-2">
         <InternalLinkButton
           page={LangNavPageName.Details}
-          params={{ cmpID: lang.ID, entType: EntityType.Language }}
+          params={{ id: lang.ID, entType: EntityType.Language }}
           hash={getDetailsSectionAnchorID(DIGITAL_SUPPORT_SECTION_TITLE)}
           variant="ghost"
         >

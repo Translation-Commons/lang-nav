@@ -12,6 +12,7 @@ import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { numberToSigFigs } from '@shared/lib/numberUtils';
 import { convertAlphaToNumber } from '@shared/lib/stringUtils';
 
@@ -108,18 +109,15 @@ function getTickMarks(
         label: getLanguageISOStatusLabel(value),
       }));
     case Field.LanguageScope:
-      return pickDistributedTicksFromRange(
-        Object.values(LanguageScope).filter((value) => typeof value === 'number'),
-        numberOfTicks,
-      ).map((value) => ({
-        position: getNormalizedValue(value),
-        label: getLanguageScopeLabel(value) ?? '',
-      }));
+      return pickDistributedTicksFromRange(getNumericEnumValues(LanguageScope), numberOfTicks).map(
+        (value) => ({
+          position: getNormalizedValue(value),
+          label: getLanguageScopeLabel(value) ?? '',
+        }),
+      );
     case Field.TerritoryScope:
       return pickDistributedTicksFromRange(
-        Object.values(TerritoryScope)
-          .filter((v) => typeof v === 'number')
-          .filter((v) => v <= maxValue),
+        getNumericEnumValues(TerritoryScope).filter((v) => v <= maxValue),
         numberOfTicks,
       ).map((value) => ({
         position: getNormalizedValue(value),

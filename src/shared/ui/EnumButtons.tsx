@@ -1,9 +1,8 @@
-import { Key, useCallback } from 'react';
+import { Key } from 'react';
 
+import InternalLinkButton from '@features/params/InternalLinkButton';
 import { PageParams } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
-
-import { Button } from '@shared/ui/button';
 
 type Props<T> = {
   options: T[];
@@ -12,26 +11,20 @@ type Props<T> = {
 };
 
 const EnumButtons = <T extends Key>({ options, paramKey, getLabel }: Props<T>) => {
-  const { [paramKey]: paramValue, updatePageParams } = usePageParams();
-
-  const click = useCallback(
-    (option: T) => {
-      updatePageParams({ [paramKey]: option });
-    },
-    [paramValue, paramKey, updatePageParams],
-  );
+  const { [paramKey]: paramValue } = usePageParams();
 
   return (
     <div className="flex flex-wrap gap-1">
       {options.map((o) => (
-        <Button
+        <InternalLinkButton
           key={o}
-          onClick={() => click(o)}
+          params={{ [paramKey]: o }}
           variant={paramValue === o ? 'active' : 'outline'}
-          role="option"
+          keepOldParams={true}
+          showWindowIcon={false}
         >
           {getLabel ? getLabel(o) : String(o)}
-        </Button>
+        </InternalLinkButton>
       ))}
     </div>
   );

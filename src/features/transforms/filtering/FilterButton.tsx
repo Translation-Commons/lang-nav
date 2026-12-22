@@ -15,6 +15,7 @@ import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { Button } from '@shared/ui/button';
 import EnumDropdownMultiSelect from '@shared/ui/EnumDropdownMultiselect';
 import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
@@ -66,7 +67,7 @@ function FilterButton({ field }: Props) {
             updatePageParams({ modalityFilter: newValue })
           }
           getLabel={(v) => getModalityLabel(v) ?? ''}
-          options={Object.values(LanguageModality).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(LanguageModality)}
           noneSelectedLabel="Any medium or unknown"
           allSelectedLabel="Any defined medium"
           limitWidth={false}
@@ -90,7 +91,7 @@ function FilterButton({ field }: Props) {
           value={languageScopes}
           onChange={(newValue: LanguageScope[]) => updatePageParams({ languageScopes: newValue })}
           getLabel={getLanguageScopeLabel}
-          options={Object.values(LanguageScope).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(LanguageScope)}
           noneSelectedLabel="Any language, language family, or dialect"
           allSelectedLabel="Any language, language family, or dialect"
           limitWidth={false}
@@ -102,7 +103,7 @@ function FilterButton({ field }: Props) {
           value={isoStatus}
           onChange={(newValue: LanguageISOStatus[]) => updatePageParams({ isoStatus: newValue })}
           getLabel={getLanguageISOStatusLabel}
-          options={Object.values(LanguageISOStatus).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(LanguageISOStatus)}
           noneSelectedLabel="Any ISO status"
           allSelectedLabel="Any ISO status"
           limitWidth={false}
@@ -116,7 +117,7 @@ function FilterButton({ field }: Props) {
             updatePageParams({ endangermentFilter: newValue })
           }
           getLabel={getEndangermentLabel}
-          options={Object.values(UNESCOEndangerment).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(UNESCOEndangerment)}
           noneSelectedLabel="Any endangerment level"
           allSelectedLabel="Any defined endangerment level"
           limitWidth={false}
@@ -128,7 +129,7 @@ function FilterButton({ field }: Props) {
           value={cldrCoverage}
           onChange={(newValue: CLDRCoverageLevel[]) => updatePageParams({ cldrCoverage: newValue })}
           getLabel={getCoverageLevelName}
-          options={Object.values(CLDRCoverageLevel).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(CLDRCoverageLevel)}
           noneSelectedLabel="Any CLDR coverage level"
           allSelectedLabel="Any CLDR coverage level"
           limitWidth={false}
@@ -140,7 +141,7 @@ function FilterButton({ field }: Props) {
           value={territoryScopes}
           onChange={(newValue: TerritoryScope[]) => updatePageParams({ territoryScopes: newValue })}
           getLabel={getTerritoryScopeLabel}
-          options={Object.values(TerritoryScope).filter((s) => typeof s === 'number')}
+          options={getNumericEnumValues(TerritoryScope)}
           noneSelectedLabel="Any territory"
           allSelectedLabel="Any territory"
           limitWidth={false}

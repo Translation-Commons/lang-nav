@@ -88,7 +88,7 @@ const HoverableEntity: React.FC<Props> = ({ ent, children, style }) => {
           <InternalLink
             className="text-muted-foreground!"
             page={LangNavPageName.Details}
-            params={{ cmpID: ent.ID, entType: ent.type }}
+            params={{ id: ent.ID, entType: ent.type }}
             newWindow={true}
           >
             or in a new window

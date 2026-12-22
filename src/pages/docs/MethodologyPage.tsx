@@ -6,6 +6,7 @@ import DocsSection from '@widgets/docs/DocsSection';
 import { LanguageScope } from '@entities/language/LanguageTypes';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 
 import { getLanguageScopeDescription, getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
 
@@ -29,18 +30,16 @@ const MethodologyPage: React.FC = () => {
           perspectives.
         </div>
         <div>
-          {Object.values(LanguageScope)
-            .filter((scope) => typeof scope === 'number')
-            .map((scope, i) => (
-              <div key={scope}>
-                <div>
-                  <strong>
-                    {i + 1}. {getLanguageScopeLabel(scope)}
-                  </strong>
-                </div>
-                <div className="ml-6">{getLanguageScopeDescription(scope)}</div>
+          {getNumericEnumValues(LanguageScope).map((scope, i) => (
+            <div key={scope}>
+              <div>
+                <strong>
+                  {i + 1}. {getLanguageScopeLabel(scope)}
+                </strong>
               </div>
-            ))}
+              <div className="ml-6">{getLanguageScopeDescription(scope)}</div>
+            </div>
+          ))}
         </div>
         <div>
           <em>

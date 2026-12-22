@@ -132,7 +132,7 @@ function clearContextDependentParams(
     if (newParams.limit == null) next.delete('limit');
     if (newParams.page == null) next.delete('page');
     if (newParams.colorBy == null) next.delete('colorBy');
-    if (newParams.cmpID == null) next.delete('cmpID');
+    if (newParams.id == null) next.delete('id');
     if (newParams.chartY == null) next.delete('chartY');
     if (newParams.chartX == null) next.delete('chartX');
   }
@@ -152,7 +152,7 @@ function clearContextDependentParams(
         next.set('writingSystemFilter', oldSearchString);
       }
     }
-    if (newParams.cmpID == null) next.delete('cmpID');
+    if (newParams.id == null) next.delete('id');
     if (newParams.chartY == null) next.delete('chartY');
     if (newParams.chartX == null) next.delete('chartX');
   }

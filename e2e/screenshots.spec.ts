@@ -121,7 +121,7 @@ test.describe('screenshot tests', () => {
 
   test('Details page: Details: Language', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./details?cmpID=zho');
+    await page.goto('./details?id=zho');
     await waitToFinishLoadingData(page);
     await expect(page).toHaveScreenshot('details-page-language.png');
   });

@@ -2,6 +2,7 @@ import React from 'react';
 
 import Hoverable from '@features/layers/hovercard/Hoverable';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { Badge } from '@shared/ui/badge';
 
 import { getLanguageScopeDescription, getLanguageScopeLabel } from '@strings/LanguageScopeStrings';
@@ -13,8 +14,7 @@ const LanguageScopeDisplay: React.FC<{ lang: LanguageData }> = ({ lang }) => {
 
   return (
     <div style={{ display: 'inline-flex', gap: '0.5em', flexWrap: 'wrap' }}>
-      {Object.values(LanguageScope)
-        .filter((s) => typeof s === 'number')
+      {getNumericEnumValues(LanguageScope)
         .filter((scope) => scopesBySource[scope]?.length > 0)
         .map((scope) => (
           <div key={scope} style={{ display: 'flex', gap: '0.25em' }}>

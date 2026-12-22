@@ -5,13 +5,10 @@ import LangNavPageName from '@pages/LangNavPageName';
 
 import LoadingStage from '@features/data/context/LoadingStage';
 import { useDataContext } from '@features/data/context/useDataContext';
-import { View } from '@features/params/PageParamTypes';
 import type { Suggestion } from '@features/params/Suggestion';
 import usePageParamNavigation from '@features/params/usePageParamNavigation';
 import EntitySearchCombobox from '@features/transforms/search/EntitySearchCombobox';
 import useIntroSearchSuggestions from '@features/transforms/search/useIntroSearchSuggestions';
-
-import { EntityType } from '@entities/types/EntityTypes';
 
 import { Button } from '@shared/ui/button';
 import { ButtonGroup } from '@shared/ui/button-group';
@@ -20,23 +17,13 @@ const IntroHeroSearch: React.FC = () => {
   const [query, setQuery] = useState('');
   const { loadingStage } = useDataContext();
   const getSuggestions = useIntroSearchSuggestions();
-  const openDataPage = usePageParamNavigation({});
+  const openDetailsPage = usePageParamNavigation({ page: LangNavPageName.Details });
   const openLuckySearch = usePageParamNavigation({ page: LangNavPageName.Lucky });
   const isLoading = loadingStage < LoadingStage.HasCoreData;
 
   const onSelect = useCallback(
-    (value: Suggestion) => {
-      if (value.ent?.type === EntityType.Territory) {
-        openDataPage({
-          entType: EntityType.Locale,
-          view: View.Table,
-          territoryFilter: value.entID,
-        });
-      } else {
-        openDataPage({ entType: EntityType.Language, entID: value.entID });
-      }
-    },
-    [openDataPage],
+    (value: Suggestion) => openDetailsPage({ id: value.entID, entType: value.ent?.type }),
+    [openDetailsPage],
   );
 
   return (

@@ -15,6 +15,7 @@ import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 import { getCoverageLevelName } from '@entities/ui/CLDRCoverageLevels';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import EnumButtonsMultiSelect from '@shared/ui/EnumButtonsMultiSelect';
 
 import { getModalityLabel } from '@strings/LanguageModalityStrings';
@@ -47,7 +48,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="modalityFilter"
-          options={Object.values(LanguageModality).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(LanguageModality)}
           getLabel={(o) => getModalityLabel(o) ?? ''}
         />
       );
@@ -63,7 +64,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="languageScopes"
-          options={Object.values(LanguageScope).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(LanguageScope)}
           getLabel={(o) => getLanguageScopeLabel(o) ?? ''}
         />
       );
@@ -71,7 +72,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="territoryScopes"
-          options={Object.values(TerritoryScope).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(TerritoryScope)}
           getLabel={(o) => getTerritoryScopeLabel(o) ?? ''}
         />
       );
@@ -79,7 +80,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="endangermentFilter"
-          options={Object.values(UNESCOEndangerment).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(UNESCOEndangerment)}
           getLabel={(o) => getEndangermentLabel(o) ?? ''}
         />
       );
@@ -87,7 +88,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="isoStatus"
-          options={Object.values(LanguageISOStatus).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(LanguageISOStatus)}
           getLabel={(o) => getLanguageISOStatusLabel(o) ?? ''}
         />
       );
@@ -95,7 +96,7 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return (
         <EnumButtonsMultiSelect
           paramKey="cldrCoverage"
-          options={Object.values(CLDRCoverageLevel).filter((v) => typeof v === 'number')}
+          options={getNumericEnumValues(CLDRCoverageLevel)}
           getLabel={(o) => getCoverageLevelName(o) ?? ''}
         />
       );
