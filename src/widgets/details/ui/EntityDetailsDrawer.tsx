@@ -10,6 +10,7 @@ import { EntityData, EntityType } from '@entities/types/EntityTypes';
 import EntityTitle from '@entities/ui/EntityTitle';
 import EntityTypeLabel from '@entities/ui/EntityTypeLabel';
 import VariantDrawer from '@entities/variant/VariantDrawer';
+import WritingSystemDetails from '@entities/writingsystem/WritingSystemDetails';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
 import {
@@ -107,6 +108,8 @@ const DrawerBodyContents: React.FC<{ ent?: EntityData }> = ({ ent }) => {
       return <TerritoryDrawerContents territory={ent} />;
     case EntityType.Variant:
       return <VariantDrawer variant={ent} />;
+    case EntityType.WritingSystem:
+      return <WritingSystemDetails writingSystem={ent} view="drawer" />;
     default:
       return <EntityDetailsBody entID={ent.ID} />;
   }

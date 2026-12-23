@@ -1,7 +1,6 @@
 import React from 'react';
 
 import DetailsField from '@widgets/details/ui/DetailsField';
-import DetailsSection from '@widgets/details/ui/DetailsSection';
 
 import ContextIcon from '@shared/ui/ContextIcon';
 import CountOfPeople from '@shared/ui/CountOfPeople';
@@ -16,7 +15,7 @@ const WritingSystemDetailsAttributes: React.FC<Props> = ({ writingSystem }) => {
   const { population, rightToLeft, sample, scope, unicodeVersion } = writingSystem;
 
   return (
-    <DetailsSection title="Attributes">
+    <>
       <DetailsField title="Scope">{scope}</DetailsField>
       {rightToLeft != null && (
         <DetailsField title="Direction">
@@ -53,7 +52,7 @@ const WritingSystemDetailsAttributes: React.FC<Props> = ({ writingSystem }) => {
           <CountOfPeople count={population} />
         </DetailsField>
       )}
-    </DetailsSection>
+    </>
   );
 };
 

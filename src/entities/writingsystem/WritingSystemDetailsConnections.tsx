@@ -1,7 +1,6 @@
 import React from 'react';
 
 import DetailsField from '@widgets/details/ui/DetailsField';
-import DetailsSection from '@widgets/details/ui/DetailsSection';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
 import { useSortFunction } from '@features/transforms/sorting/sort';
@@ -28,7 +27,7 @@ const WritingSystemDetailsConnections: React.FC<Props> = ({ writingSystem }) => 
   const sortFunction = useSortFunction();
 
   return (
-    <DetailsSection title="Connections">
+    <>
       {primaryLanguageCode != null && (
         <DetailsField title="Primary language">
           {primaryLanguage != null ? (
@@ -104,7 +103,7 @@ const WritingSystemDetailsConnections: React.FC<Props> = ({ writingSystem }) => 
           </CommaSeparated>
         </DetailsField>
       )}
-    </DetailsSection>
+    </>
   );
 };
 export default WritingSystemDetailsConnections;
