@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { DetailsFieldType } from '@widgets/details/DetailsTypes';
 import DetailsField from '@widgets/details/ui/DetailsField';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
@@ -8,6 +9,30 @@ import { useSortFunction } from '@features/transforms/sorting/sort';
 import CommaSeparated from '@shared/ui/CommaSeparated';
 
 import { WritingSystemData } from './WritingSystemTypes';
+
+export const WritingSystemConnectionsFields: DetailsFieldType<WritingSystemData>[] = [
+  {
+    label: 'Languages',
+    getContent: (ent) => {
+      const { primaryLanguage, primaryLanguageCode, languages } = ent;
+      if (primaryLanguage) return <HoverableEntityName ent={primaryLanguage} />;
+      if (primaryLanguageCode) return primaryLanguageCode;
+      if (languages && Object.values(languages).length > 0)
+        return <HoverableEntityName ent={Object.values(languages)[0]} />;
+      return null;
+    },
+    getExpandedContent: (ent) => (
+      <CommaSeparated>
+        {Object.values(ent.languages ?? [])
+          .sort(useSortFunction())
+          .map((lang) => (
+            <HoverableEntityName key={lang.ID} ent={lang} />
+          ))}
+      </CommaSeparated>
+    ),
+    getHasData: (ent) => !!ent.primaryLanguageCode || !!Object.values(ent.languages ?? []).length,
+  },
+];
 
 type Props = {
   writingSystem: WritingSystemData;

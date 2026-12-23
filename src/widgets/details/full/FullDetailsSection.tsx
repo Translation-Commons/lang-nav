@@ -6,9 +6,10 @@ import { EntityData } from '@entities/types/EntityTypes';
 
 import { Toggle } from '@shared/ui/toggle';
 
-import DetailsBlock from '../DetailsBlock';
+import { DetailsSectionType } from '../DetailsTypes';
+import DetailsField from '../ui/DetailsField';
 
-type Props<T extends EntityData> = DetailsBlock<T> & { ent: T };
+type Props<T extends EntityData> = DetailsSectionType<T> & { ent: T };
 
 /** The element ID of a section's heading, usable as a URL hash to open and scroll to it */
 export function getDetailsSectionAnchorID(title: string): string {
@@ -19,7 +20,8 @@ const FullDetailsSection = <T extends EntityData>({
   startCollapsed = false,
   isCollapsible = true,
   title,
-  content,
+  getContent,
+  fields,
   ent,
 }: Props<T>) => {
   const { hash } = useLocation();
@@ -66,7 +68,16 @@ const FullDetailsSection = <T extends EntityData>({
           )}
         </div>
       </div>
-      {isOpen && <div className="px-4 pb-4">{content(ent)}</div>}
+      {isOpen && getContent && <div className="px-4 pb-4">{getContent(ent)}</div>}
+      {isOpen && fields && (
+        <div className="px-4 pb-4">
+          {fields.map((field) => (
+            <DetailsField key={field.label} title={field.label}>
+              {field.getContent(ent)}
+            </DetailsField>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

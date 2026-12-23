@@ -1,19 +1,22 @@
-import DetailsBlock from '@widgets/details/DetailsBlock';
+import { DetailsSectionType } from '@widgets/details/DetailsTypes';
 import DrawerSection from '@widgets/details/drawer/DrawerSection';
 import FullDetailsSection from '@widgets/details/full/FullDetailsSection';
 
-import WritingSystemDetailsAttributes from './WritingSystemDetailsAttributes';
-import WritingSystemDetailsConnections from './WritingSystemDetailsConnections';
+import { WritingSystemAttributeFields } from './WritingSystemDetailsAttributes';
+import WritingSystemDetailsConnections, {
+  WritingSystemConnectionsFields,
+} from './WritingSystemDetailsConnections';
 import { WritingSystemData } from './WritingSystemTypes';
 
-const WRITING_SYSTEM_DETAILS_SECTIONS: DetailsBlock<WritingSystemData>[] = [
+const WRITING_SYSTEM_DETAILS_SECTIONS: DetailsSectionType<WritingSystemData>[] = [
   {
     title: 'Attributes',
-    content: (ws: WritingSystemData) => <WritingSystemDetailsAttributes writingSystem={ws} />,
+    fields: WritingSystemAttributeFields,
   },
   {
     title: 'Connections',
-    content: (ws: WritingSystemData) => <WritingSystemDetailsConnections writingSystem={ws} />,
+    fields: WritingSystemConnectionsFields,
+    getContent: (ws: WritingSystemData) => <WritingSystemDetailsConnections writingSystem={ws} />,
   },
 ];
 
