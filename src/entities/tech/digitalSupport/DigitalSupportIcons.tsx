@@ -7,6 +7,7 @@ import {
   LanguagesIcon,
   MonitorIcon,
   MonitorPcIcon,
+  SpeechIcon,
   SpellCheckIcon,
   UsersRoundCollaborationIcon,
 } from 'lucide-react';
@@ -34,6 +35,8 @@ export function DigitalSupportCategoryIcon({ cat }: { cat: DigitalSupportCategor
       return <HashIcon />;
     case DigitalSupportCategory.MachineTranslation:
       return <LanguagesIcon />;
+    case DigitalSupportCategory.Speech:
+      return <SpeechIcon />;
 
     // Interface
     case DigitalSupportCategory.OperatingSystems:
@@ -116,6 +119,19 @@ function getDigitalSupportFactorIconURL({ factor }: { factor: DigitalSupportFact
       return 'https://www.gstatic.com/translate/favicon.ico';
     case DigitalSupportFactor.MSTranslator:
       return 'https://www.microsoft.com/en-us/translator/wp-content/themes/ro-translator/img/banner-app-icon.png';
+
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return 'https://upload.wikimedia.org/wikipedia/commons/7/79/Speech_Recognition_%26_Synthesis_2019_logo.webp';
+    case DigitalSupportFactor.AzureSpeech:
+      return 'https://speech.azure.us/assets/speech-favicon.svg';
+    case DigitalSupportFactor.IBMWatson:
+      return 'https://avatars.githubusercontent.com/u/9221727?s=200&v=4';
+    case DigitalSupportFactor.CohereTranscribe:
+      return 'https://cohere.ai/favicon-32x32.png';
+    case DigitalSupportFactor.Vosk:
+      return 'https://alphacephei.com/img/vosk.png';
+    case DigitalSupportFactor.Khaya:
+      return 'https://framerusercontent.com/images/T12Iq0KcQqVcLHcCUcWA2pCvSiE.png';
 
     // Interfaces
     case DigitalSupportFactor.Win11:

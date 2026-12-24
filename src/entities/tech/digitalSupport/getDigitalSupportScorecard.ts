@@ -35,9 +35,12 @@ export function getDigitalSupportGroupScore(
     );
   }
   if (factor == null) {
+    // Max out at 400 points from the category's factors
     return (
-      sumBy(DigitalSupportCategoryFactors[cat], (f) => getDigitalSupportFactorScore(ent, f)) /
-      DigitalSupportCategoryFactors[cat].length
+      Math.min(
+        sumBy(DigitalSupportCategoryFactors[cat], (f) => getDigitalSupportFactorScore(ent, f)),
+        400,
+      ) / Math.min(DigitalSupportCategoryFactors[cat].length, 4)
     );
   }
   return getDigitalSupportFactorScore(ent, factor);
