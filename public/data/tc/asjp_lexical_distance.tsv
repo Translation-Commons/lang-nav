@@ -1,0 +1,14 @@
+#name	Kartvelian lexical distances (ASJP v17)
+#url	https://doi.org/10.17605/OSF.IO/CUFV7
+#documentName	pmiPipeline/pmiWorld.csv
+#author	Gerhard Jäger
+#citation	Jäger, G. (2018). Global-scale phylogenetic linguistic inference from lexical resources. Scientific Data 5, 180189. https://doi.org/10.1038/sdata.2018.189
+#license	CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+#notes	Complete Kartvelian subset of the published ASJP v17-based PMI distance matrix. ISO 639-3 endpoints from dataset.tab. Values unchanged; mirrored cells and diagonal omitted.
+ISO 639-3 A	ISO 639-3 B	PMI Lexical Distance
+kat	lzz	0.632959119744
+kat	xmf	0.584284527661
+kat	sva	0.741504699273
+lzz	xmf	0.272701891665
+lzz	sva	0.741759616037
+xmf	sva	0.727391369779
