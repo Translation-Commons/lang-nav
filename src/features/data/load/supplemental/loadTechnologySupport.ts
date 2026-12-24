@@ -236,6 +236,22 @@ function getLanguageCodes(languageCodePath: string): string[] {
     case 'lav':
     case 'lvs':
       return ['lav', 'lvs'];
+    case 'hrv':
+    case 'hr':
+    case 'sr':
+    case 'srp':
+    case 'cnr':
+    case 'bs':
+    case 'bos':
+      return ['hbs', languageCodePath];
+    case 'est':
+    case 'et':
+    case 'ekk':
+      return ['est', 'ekk'];
+    case 'mn':
+    case 'mon':
+    case 'khk':
+      return ['mon', 'khk'];
   }
   return languageCodePath.split('/');
 }
