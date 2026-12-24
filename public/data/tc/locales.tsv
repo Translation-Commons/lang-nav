@@ -635,7 +635,7 @@ mxc_ZW	Manyika (Zimbabwe)		CLDR	1,114,776
 urd_AF	Urdu (Afghanistan)	اردو	Study	1,100,700	
 mwk_ML	Kita Maninkakan (Mali)		CLDR	1,099,530	
 lav_LV	Latvian (Latvia)	Latviešu	CLDR	1,098,763	official
-ars_SA	Najdi Arabic (Saudi Arabia)		CLDR	1,096,332	
+ars_SA	Najdi Arabic (Saudi Arabia)			14,600,000	
 wtm_PK	Mewati (Pakistan)		Unverified Official	1,094,219	
 bak_RU	Bashkir (Russia)	башҡортса	Official	1,086,423	official_regional
 mfe_MU	Morisyen (Mauritius)	morisyin	Official	1,086,093	
@@ -8694,7 +8694,7 @@ acf_LC	Saint Lucian Creole French (St. Lucia)	kwéyòl
 acm_IQ	Mesopotamian Arabic (Iraq)	لهجة عراقية			
 acq_YE	Ta'izzi-Adeni Arabic (Yemen) (Yemen)			6760000	
 act_NL	Achterhoeks (Netherlands)	Achterhooks			
-acw_SA	Hijazi Arabic (Saudi Arabia)				
+acw_SA	Hijazi Arabic (Saudi Arabia)			10,000,000	
 acx_OM	Omani Arabic (Oman)	اللهجات العمانية			
 adf_OM	Dhofari Arabic (Oman)				
 aen_AM	Armenian Sign Language (Armenia)				
@@ -9584,7 +9584,7 @@ sqq_LA	Sou (Laos)
 sqr_IT	Siculo Arabic (Italy)	صقلية عربية			
 sqx_IL	Kufr Qassem Sign Language (Israel)				
 srp_Cyrl_RS	Serbian (Cyrillic) (Serbia, Cyrillic)	Српски			
-ssh_AE	Shihhi Arabic (United Arab Emirates)				
+ssh_AE	Shihhi Arabic (United Arab Emirates)			25,000	
 ssp_ES	Spanish Sign Language (Spain)	lengua de signos española		523000	recognized
 sth_IE	Shelta (Ireland)	Shelta			
 stj_BF	Matya Samo (Burkina Faso)				
@@ -11174,3 +11174,8 @@ zdj_Latn_KM	Ngazidja Comorian (Latin, Comoros)
 zgh_Latn_MA	Standard Moroccan Tamazight (Latin, Morocco)				
 zsm_Arab_MY	Standard Malay (Arabic, Malaysia)				
 mfe_IO	Chagossian (British Indian Ocean Territory)			500	
+ars_IQ	Najdi Arabic (Iraq)			1,700,000	
+ars_KW	Najdi Arabic (Kuwait)			428,000	
+acw_AE	Hijazi Arabic (United Arab Emirates)			451,000	
+ssh_OM	Shihhi Arabic (Oman)			22,500	
+afb_AE	Emirati Arabic (United Arab Emirates)			1500000	

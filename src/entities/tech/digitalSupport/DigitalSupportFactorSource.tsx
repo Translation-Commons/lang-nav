@@ -51,6 +51,19 @@ export function getDigitalSupportFactorSource(factor: DigitalSupportFactor): str
     case DigitalSupportFactor.MSTranslator:
       return 'https://learn.microsoft.com/en-us/azure/ai-services/translator/language-support';
 
+    case DigitalSupportFactor.AzureSpeech:
+      return 'https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=stt';
+    case DigitalSupportFactor.CohereTranscribe:
+      return 'https://docs.cohere.com/docs/transcribe';
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return 'https://en.wikipedia.org/wiki/Speech_Recognition_%26_Synthesis';
+    case DigitalSupportFactor.IBMWatson:
+      return 'https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-about#about';
+    case DigitalSupportFactor.Khaya:
+      return 'https://studio.khaya.ai/?tab=speech';
+    case DigitalSupportFactor.Vosk:
+      return 'https://github.com/alphacep/vosk-api/';
+
     // Interfaces
     case DigitalSupportFactor.Win11:
       return 'https://support.microsoft.com/en-US/Windows/Hardware/Input-Devices/language-packs-for-windows#windowsversion=windows_11';

@@ -68,6 +68,18 @@ const DigitalSupportFactorExplanation: React.FC<{
       return <TechSupport ent={ent} techShortName="GTranslate" />;
     case DigitalSupportFactor.MSTranslator:
       return <TechSupport ent={ent} techShortName="MS Translator" />;
+    case DigitalSupportFactor.AzureSpeech:
+      return <TechSupport ent={ent} techShortName="Azure Speech" />;
+    case DigitalSupportFactor.CohereTranscribe:
+      return <TechSupport ent={ent} techShortName="Cohere Transcribe" />;
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return <TechSupport ent={ent} techShortName="Google Speech Recognition" />;
+    case DigitalSupportFactor.IBMWatson:
+      return <TechSupport ent={ent} techShortName="IBM Watson" />;
+    case DigitalSupportFactor.Khaya:
+      return <TechSupport ent={ent} techShortName="Khaya" />;
+    case DigitalSupportFactor.Vosk:
+      return <TechSupport ent={ent} techShortName="Vosk" />;
 
     // Interfaces
     case DigitalSupportFactor.Android:

@@ -67,6 +67,12 @@ export function getDigitalSupportFactorStatus(
     case DigitalSupportFactor.ICU:
     case DigitalSupportFactor.GTranslate:
     case DigitalSupportFactor.MSTranslator:
+    case DigitalSupportFactor.AzureSpeech:
+    case DigitalSupportFactor.CohereTranscribe:
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+    case DigitalSupportFactor.IBMWatson:
+    case DigitalSupportFactor.Khaya:
+    case DigitalSupportFactor.Vosk:
     case DigitalSupportFactor.Win11:
     case DigitalSupportFactor.macOS:
     case DigitalSupportFactor.iOS:

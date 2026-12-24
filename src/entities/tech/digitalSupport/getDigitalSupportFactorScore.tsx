@@ -54,6 +54,19 @@ function getDigitalSupportFactorScore(ent: LanguageData, factor: DigitalSupportF
     case DigitalSupportFactor.MSTranslator:
       return getTechSupportScore(ent, 'MS Translator');
 
+    case DigitalSupportFactor.AzureSpeech:
+      return getTechSupportScore(ent, 'Azure Speech');
+    case DigitalSupportFactor.CohereTranscribe:
+      return getTechSupportScore(ent, 'Cohere Transcribe');
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return getTechSupportScore(ent, 'Google Speech Recognition');
+    case DigitalSupportFactor.IBMWatson:
+      return getTechSupportScore(ent, 'IBM Watson');
+    case DigitalSupportFactor.Khaya:
+      return getTechSupportScore(ent, 'Khaya');
+    case DigitalSupportFactor.Vosk:
+      return getTechSupportScore(ent, 'Vosk');
+
     // Interfaces
     case DigitalSupportFactor.Android:
       return getTechSupportScore(ent, 'Android');
