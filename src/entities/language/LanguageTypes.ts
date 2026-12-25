@@ -132,6 +132,8 @@ export interface LanguageData extends EntityBase {
   books?: number; // booksPublishedAnnually
   booksEst?: number; // estimated books published annually
   techSupport?: TechSupportData[];
+  // Both endpoints reference the same PHOIBLE observation.
+  phonemeInventoryComparisons?: Map<string, PhonemeInventoryComparison>;
 
   latitude?: number;
   longitude?: number;
@@ -211,4 +213,9 @@ type LanguageDataInSource = {
   parentLanguage?: LanguageData;
   childLanguages?: LanguageData[];
   notes?: React.ReactNode;
+};
+export type PhonemeInventoryComparison = {
+  first: LanguageData;
+  second: LanguageData;
+  jaccard: number;
 };

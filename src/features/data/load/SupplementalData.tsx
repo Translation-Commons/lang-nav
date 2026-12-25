@@ -21,6 +21,7 @@ import { loadLanguageNamesFrench } from './supplemental/loadLanguageNamesFrench'
 import { loadLanguageScopeOverrides } from './supplemental/loadLanguageScopeOverrides';
 import { loadLanguageUse } from './supplemental/loadLanguageUse';
 import { loadMetaPlatforms } from './supplemental/loadMetaPlatforms';
+import { loadPhonemeInventoryOverlap } from './supplemental/loadPhonemeInventoryOverlap';
 import { loadTechnologySupport } from './supplemental/loadTechnologySupport';
 import { loadTerritoryGDPLiteracy } from './supplemental/loadTerritoryGDPLiteracy';
 import { loadTerritoryNames } from './supplemental/loadTerritoryNames';
@@ -52,6 +53,7 @@ export async function loadSupplementalData(
     loadIndigeneity(dataContext.getLanguage),
     loadECRML(dataContext.getLanguage),
     loadTechnologySupport(dataContext),
+    loadPhonemeInventoryOverlap(dataContext.getLanguage),
     loadMetaPlatforms(dataContext),
     loadUDHR(dataContext.getLanguage),
     loadVariantAnnotations(dataContext.getVariant, dataContext.getLanguage),
