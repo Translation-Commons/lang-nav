@@ -35,8 +35,9 @@ const LanguageDetailsRelatedLanguages: React.FC<{ lang: LanguageData }> = ({ lan
         <>
           <h3>Phoneme inventories compared (PHOIBLE)</h3>
           <p className="text-xs mb-4">
-            These languages have phoneme inventories compared using PHOIBLE data. Inclusion means a
-            comparison is available, not necessarily high similarity or mutual intelligibility.
+            These languages have a Jaccard similarity comparison calculated from PHOIBLE phoneme
+            inventories. A card means a comparison is available, not that similarity is high or the
+            languages are mutually intelligible.
           </p>
           <MiniCardList ents={compared} labelSource="name and code" />
         </>
