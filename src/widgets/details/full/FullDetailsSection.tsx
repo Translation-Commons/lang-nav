@@ -45,7 +45,7 @@ const FullDetailsSection = <T extends EntityData>({
       <div
         role="heading"
         className={
-          'p-4 rounded-md flex flex-row justify-between scroll-mt-4' +
+          'p-4 rounded-xl flex flex-row justify-between scroll-mt-4' +
           (isCollapsible ? ' hover:bg-accent cursor-pointer' : '')
         }
         aria-level={2}
@@ -68,16 +68,19 @@ const FullDetailsSection = <T extends EntityData>({
           )}
         </div>
       </div>
-      {isOpen && getContent && <div className="px-4 pb-4">{getContent(ent)}</div>}
-      {isOpen && fields && (
-        <div className="px-4 pb-4">
-          {fields.map((field) => (
-            <DetailsField key={field.label} title={field.label}>
-              {field.getContent(ent)}
-            </DetailsField>
-          ))}
-        </div>
-      )}
+      <div className="flex flex-col gap-4 px-4 mb-4">
+        {isOpen && getContent && <div>{getContent(ent)}</div>}
+        {isOpen && fields && (
+          <div>
+            {fields.map((field) => (
+              <DetailsField key={field.label} title={field.label}>
+                {(field.getExpandedContent && field.getExpandedContent(ent)) ||
+                  field.getContent(ent)}
+              </DetailsField>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

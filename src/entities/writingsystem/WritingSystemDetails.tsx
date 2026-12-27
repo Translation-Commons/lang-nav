@@ -3,21 +3,12 @@ import DrawerSection from '@widgets/details/drawer/DrawerSection';
 import FullDetailsSection from '@widgets/details/full/FullDetailsSection';
 
 import { WritingSystemAttributeFields } from './WritingSystemDetailsAttributes';
-import WritingSystemDetailsConnections, {
-  WritingSystemConnectionsFields,
-} from './WritingSystemDetailsConnections';
+import { WritingSystemConnectionsFields } from './WritingSystemDetailsConnections';
 import { WritingSystemData } from './WritingSystemTypes';
 
 const WRITING_SYSTEM_DETAILS_SECTIONS: DetailsSectionType<WritingSystemData>[] = [
-  {
-    title: 'Attributes',
-    fields: WritingSystemAttributeFields,
-  },
-  {
-    title: 'Connections',
-    fields: WritingSystemConnectionsFields,
-    getContent: (ws: WritingSystemData) => <WritingSystemDetailsConnections writingSystem={ws} />,
-  },
+  { title: 'Attributes', fields: WritingSystemAttributeFields },
+  { title: 'Connections', fields: WritingSystemConnectionsFields },
 ];
 
 type Props = {

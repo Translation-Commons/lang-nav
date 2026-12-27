@@ -18,6 +18,10 @@ type Props = {
 };
 
 const EntityName: React.FC<Props> = ({ ent, labelSource = 'name' }) => {
+  return getEntityLabel(ent, labelSource);
+};
+
+export function getEntityLabel(ent?: EntityData, labelSource?: EntityNameLabelSource) {
   if (!ent) return null;
 
   if (ent.type === EntityType.Locale) {
@@ -41,6 +45,6 @@ const EntityName: React.FC<Props> = ({ ent, labelSource = 'name' }) => {
     default:
       return ent.nameDisplay;
   }
-};
+}
 
 export default EntityName;
