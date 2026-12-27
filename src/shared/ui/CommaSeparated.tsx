@@ -30,7 +30,7 @@ const CommaSeparated: React.FC<CommaSeparatedProps> = ({
             {index < childArray.length - 1 && separator}
           </React.Fragment>
         ))}{' '}
-      {countOverLimit > 1 && (
+      {limit && countOverLimit > 1 && (
         <Button
           className="px-1 py-0 h-5 font-normal"
           onClick={() => setExpanded((prev) => !prev)}

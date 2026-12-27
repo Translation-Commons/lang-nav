@@ -72,12 +72,19 @@ const FullDetailsSection = <T extends EntityData>({
         {isOpen && getContent && <div>{getContent(ent)}</div>}
         {isOpen && fields && (
           <div>
-            {fields.map((field) => (
-              <DetailsField key={field.label} title={field.label}>
-                {(field.getExpandedContent && field.getExpandedContent(ent)) ||
-                  field.getContent(ent)}
-              </DetailsField>
-            ))}
+            {fields.map(
+              (field) =>
+                (field.getHasData ? field.getHasData(ent) : !!field.getContent(ent)) && (
+                  <DetailsField
+                    key={field.label}
+                    title={field.label}
+                    description={field.description}
+                  >
+                    {(field.getExpandedContent && field.getExpandedContent(ent)) ||
+                      field.getContent(ent)}
+                  </DetailsField>
+                ),
+            )}
           </div>
         )}
       </div>

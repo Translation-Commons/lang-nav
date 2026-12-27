@@ -13,7 +13,10 @@ export const WritingSystemAttributeFields: DetailsFieldType<WritingSystemData>[]
   { label: 'Sample', getContent: (ws: WritingSystemData) => ws.sample },
   {
     label: 'Characters',
-    getContent: (ws: WritingSystemData) => Array.from(ws.characters ?? []).join('\u200B'),
+    getContent: (ws: WritingSystemData) => (
+      <div className="line-clamp-2">{Array.from(ws.characters ?? []).join('\u200B')}</div>
+    ),
+    getExpandedContent: (ws: WritingSystemData) => Array.from(ws.characters ?? []).join('\u200B'),
     getHasData: (ws: WritingSystemData) => (ws.characters?.size ?? 0) > 0,
   },
   {

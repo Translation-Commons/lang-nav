@@ -85,7 +85,7 @@ const DrawerField = <T extends EntityData>(props: Props<T>) => {
           </div>
         </dd>
       </div>
-      {hasData && isExpanded && expandedContent && (
+      {hasData && isExpanded && hasExpandedContent && (
         <ExpandedContentSection
           actions={getActions ? getActions(ent) : undefined}
           expandedContent={expandedContent}
