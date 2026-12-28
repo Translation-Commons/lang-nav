@@ -1,6 +1,6 @@
 import usePageParams from '@features/params/usePageParams';
 
-import { RiskStatus } from './riskStatus';
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
 
 // Cool for safe, warming to a hot pink for critically endangered, grey for already extinct.
 // Each theme gets its own set so the dots keep their contrast against the land.

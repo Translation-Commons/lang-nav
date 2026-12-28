@@ -4,6 +4,8 @@ import { stringifyColumnVisibilityBinaries } from '@features/table/useColumnVisi
 import Field from '@features/transforms/fields/Field';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
+import { VITALITY_SCORE_BY_RISK_STATUS } from '@entities/language/vitality/LanguageVitalityComputation';
+import type { RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 import PopulationFocus from '@entities/types/PopulationFocus';
 
@@ -65,6 +67,12 @@ function buildNextURLSearchParams(
       // Handle as array
       if (value.length === 0) {
         next.set(key, '[]'); // To differentiate empty array from an undefined array
+      } else if (key === PageParamKey.endangermentFilter) {
+        // Written as vitality scores so links from before RiskStatus was renumbered still work
+        next.set(
+          key,
+          (value as RiskStatus[]).map((s) => VITALITY_SCORE_BY_RISK_STATUS[s]).join(','),
+        );
       } else {
         next.set(key, value.join(','));
       }

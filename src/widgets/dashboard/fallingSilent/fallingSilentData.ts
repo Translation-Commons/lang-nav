@@ -2,10 +2,8 @@ import { sortByPopulation } from '@features/transforms/sorting/sort';
 
 import { LanguageData, LanguageScope } from '@entities/language/LanguageTypes';
 import { getLanguageRootLanguageFamily } from '@entities/language/relations/LanguageFamilyUtils';
-import { LanguageISOStatus } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { TerritoryData, TerritoryScope } from '@entities/territory/TerritoryTypes';
-
-import { RiskStatus, toRiskStatus } from './riskStatus';
 
 export const REGIONS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania'] as const;
 export type Region = (typeof REGIONS)[number];
@@ -35,7 +33,7 @@ export function getFadingLanguages(all: LanguageData[]): FadingLanguage[] {
   for (const lang of all) {
     if (lang.scope !== LanguageScope.Language) continue;
     if (lang.vitality?.iso !== LanguageISOStatus.Living) continue;
-    const status = toRiskStatus(lang.vitality?.glottolog);
+    const status = lang.vitality?.glottolog;
     if (status == null) continue;
     const lngLat = getLngLat(lang);
     if (!lngLat) continue;

@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { LanguageData, LanguageScope } from '@entities/language/LanguageTypes';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { getTestLanguage } from '@entities/tech/digitalSupport/__tests__/DigitalSupportTestLanguages';
 import { TerritoryData, TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 import { getFadingLanguages } from '../fallingSilentData';
 import { getLossSummary, getMedianSpeakers, getStatusCounts } from '../lossSummary';
-import { RiskStatus, TODAY } from '../riskStatus';
+import { TODAY } from '../riskStatus';
 
 function territory(ID: string, scope: TerritoryScope, parent?: TerritoryData): TerritoryData {
   return {
@@ -31,7 +31,7 @@ const family = getTestLanguage({ ID: 'fam', nameDisplay: 'Family A' });
 
 function lang(
   ID: string,
-  glottolog: UNESCOEndangerment | undefined,
+  glottolog: RiskStatus | undefined,
   overall: number,
   overrides: Partial<LanguageData> = {},
 ): LanguageData {
@@ -47,24 +47,24 @@ function lang(
   });
 }
 
-const safe = lang('safe', UNESCOEndangerment.Safe, 50_000);
-const critA = lang('critA', UNESCOEndangerment.CriticallyEndangered, 4, { parentLanguage: family });
-const critB = lang('critB', UNESCOEndangerment.CriticallyEndangered, 12, {
+const safe = lang('safe', RiskStatus.Safe, 50_000);
+const critA = lang('critA', RiskStatus.Critically, 4, { parentLanguage: family });
+const critB = lang('critB', RiskStatus.Critically, 12, {
   parentLanguage: family,
 });
-const isolate = lang('iso', UNESCOEndangerment.SeverelyEndangered, 2);
-const extinct = lang('ext', UNESCOEndangerment.Extinct, 0);
-const aleut = lang('aleut', UNESCOEndangerment.Vulnerable, 100, { longitude: -175 });
+const isolate = lang('iso', RiskStatus.Severely, 2);
+const extinct = lang('ext', RiskStatus.Extinct, 0);
+const aleut = lang('aleut', RiskStatus.Vulnerable, 100, { longitude: -175 });
 const all = [safe, critA, critB, isolate, extinct, aleut];
 
 describe('getFadingLanguages', () => {
   it('keeps only rated, living, placed individual languages', () => {
     const unrated = lang('unrated', undefined, 10);
-    const noCoords = lang('nocoords', UNESCOEndangerment.Safe, 10, { latitude: 0, longitude: 0 });
-    const historical = lang('hist', UNESCOEndangerment.Safe, 10, {
-      vitality: { iso: LanguageISOStatus.Historical, glottolog: UNESCOEndangerment.Safe },
+    const noCoords = lang('nocoords', RiskStatus.Safe, 10, { latitude: 0, longitude: 0 });
+    const historical = lang('hist', RiskStatus.Safe, 10, {
+      vitality: { iso: LanguageISOStatus.Historical, glottolog: RiskStatus.Safe },
     });
-    const dialect = lang('dial', UNESCOEndangerment.Safe, 10, { scope: LanguageScope.Dialect });
+    const dialect = lang('dial', RiskStatus.Safe, 10, { scope: LanguageScope.Dialect });
     const ids = getFadingLanguages([...all, unrated, noCoords, historical, dialect]).map(
       (l) => l.lang.ID,
     );
@@ -83,7 +83,7 @@ describe('getFadingLanguages', () => {
   });
 
   it('finds the UN continent from the main territory', () => {
-    const withLocale = lang('png', UNESCOEndangerment.Safe, 10, {
+    const withLocale = lang('png', RiskStatus.Safe, 10, {
       locales: [{ territory: png, pop: { speaking: {}, writing: {} } } as never],
     });
     expect(getFadingLanguages([withLocale])[0].region).toBe('Oceania');

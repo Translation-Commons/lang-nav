@@ -1,6 +1,6 @@
 import { LanguageScope, LanguageSource } from '@entities/language/LanguageTypes';
 import LanguageUse from '@entities/language/usage/LanguageUse';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -67,9 +67,7 @@ export function buildFilterByCLDRCoverage(cldrLevels: CLDRCoverageLevel[]): Filt
   };
 }
 
-export function buildFilterByEndangerment(
-  endangermentFilter: UNESCOEndangerment[],
-): FilterFunctionType {
+export function buildFilterByEndangerment(endangermentFilter: RiskStatus[]): FilterFunctionType {
   if (endangermentFilter.length === 0) return () => true;
 
   return (ent: EntityData): boolean => {

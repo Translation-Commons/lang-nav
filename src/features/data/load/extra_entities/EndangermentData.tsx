@@ -66,9 +66,9 @@ export async function addEndangermentData(
       lang[source].endangerment = parseEndangerment(status);
     } else {
       // If there already is data, often that means there are 2 different areas with the language present
-      // Rarely it may have different endangerment statuses in the 2 places, take the least endangered status
+      // Rarely it may have different endangerment statuses in the 2 places, take the most endangered status
       const newStatus = parseEndangerment(status);
-      if (newStatus != null && newStatus < lang[source].endangerment) {
+      if (newStatus != null && newStatus > lang[source].endangerment) {
         lang[source].endangerment = newStatus;
       }
     }

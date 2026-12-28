@@ -1,5 +1,7 @@
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { FadingLanguage, Region, REGIONS } from './fallingSilentData';
-import { isLost, RiskStatus } from './riskStatus';
+import { isLost } from './riskStatus';
 
 export type LossSummary = {
   total: number;

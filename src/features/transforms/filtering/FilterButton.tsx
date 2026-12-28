@@ -8,7 +8,7 @@ import {
   getEndangermentLabel,
   getLanguageISOStatusLabel,
 } from '@entities/language/vitality/VitalityStrings';
-import { LanguageISOStatus, UNESCOEndangerment } from '@entities/language/vitality/VitalityTypes';
+import { LanguageISOStatus, RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { LanguageModality } from '@entities/language/writing/LanguageModality';
 import { TerritoryScope } from '@entities/territory/TerritoryTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
@@ -111,13 +111,11 @@ function FilterButton({ field }: Props) {
       );
     case Field.Endangerment:
       return (
-        <EnumDropdownMultiSelect<UNESCOEndangerment>
+        <EnumDropdownMultiSelect<RiskStatus>
           value={endangermentFilter}
-          onChange={(newValue: UNESCOEndangerment[]) =>
-            updatePageParams({ endangermentFilter: newValue })
-          }
+          onChange={(newValue: RiskStatus[]) => updatePageParams({ endangermentFilter: newValue })}
           getLabel={getEndangermentLabel}
-          options={getNumericEnumValues(UNESCOEndangerment)}
+          options={getNumericEnumValues(RiskStatus)}
           noneSelectedLabel="Any endangerment level"
           allSelectedLabel="Any defined endangerment level"
           limitWidth={false}

@@ -1,12 +1,14 @@
 import { PauseIcon, PlayIcon, RotateCcwIcon } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { Button } from '@shared/ui/button';
 
 import LossHeadline from './LossHeadline';
 import LossStageStepper from './LossStageStepper';
 import { LossSummary } from './lossSummary';
-import { LOSS_STAGES, RiskStatus, TODAY } from './riskStatus';
+import { LOSS_STAGES, TODAY } from './riskStatus';
 
 // Long enough to read the headline and watch the map fade before the next stage.
 const STAGE_MS = 3000;

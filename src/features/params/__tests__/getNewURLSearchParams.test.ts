@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import LangNavPageName from '@pages/LangNavPageName';
 
 import { getNewURLSearchParams } from '@features/params/getNewURLSearchParams';
+import { getParamsFromURL } from '@features/params/getParamsFromURL';
 import { View } from '@features/params/PageParamTypes';
 import Field from '@features/transforms/fields/Field';
 import { SortBehavior } from '@features/transforms/sorting/SortTypes';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
 import { EntityType } from '@entities/types/EntityTypes';
 
 describe('getNewURLSearchParams', () => {
@@ -170,5 +172,13 @@ describe('getNewURLSearchParams', () => {
     expect(result.get('sortBy')).toBe(Field.VitalityMetascore);
     // User explicitly chose None; must not be overwritten by old primary
     expect(result.get('secondarySortBy')).toBeNull();
+  });
+
+  it('keeps the original endangermentFilter numbers in the URL', () => {
+    const endangermentFilter = [RiskStatus.Safe, RiskStatus.Vulnerable, RiskStatus.Extinct];
+    const result = getNewURLSearchParams(PAGE, { endangermentFilter });
+
+    expect(result.get('endangermentFilter')).toBe('9,7,-1');
+    expect(getParamsFromURL(result).endangermentFilter).toEqual(endangermentFilter);
   });
 });

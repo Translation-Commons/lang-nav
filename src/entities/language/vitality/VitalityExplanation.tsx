@@ -4,6 +4,7 @@ import Deemphasized from '@shared/ui/Deemphasized';
 
 import type { LanguageData } from '../LanguageTypes';
 
+import { getVitalityScore } from './LanguageVitalityComputation';
 import { getEndangermentLabel, getLanguageISOStatusLabel } from './VitalityStrings';
 import { VitalitySource } from './VitalityTypes';
 
@@ -19,7 +20,7 @@ const VitalityExplanation: React.FC<{ source: VitalitySource; lang: LanguageData
       return (
         <div>
           <div>UNESCO Endangerment: {getEndangermentLabel(unesco)}</div>
-          <div>Normalized to a score of {unesco} out of 9.</div>
+          <div>Normalized to a score of {getVitalityScore(source, lang)} out of 9.</div>
           {lang.UNESCO.endangerment == null && (
             <div>
               The endangerment is derived from languages contained by this one, not directly
@@ -33,7 +34,7 @@ const VitalityExplanation: React.FC<{ source: VitalitySource; lang: LanguageData
       return (
         <div>
           <div>Glottolog Endangerment: {getEndangermentLabel(glottolog)}</div>
-          <div>Normalized to a score of {glottolog} out of 9.</div>
+          <div>Normalized to a score of {getVitalityScore(source, lang)} out of 9.</div>
           {lang.Glottolog.endangerment == null && (
             <div>
               The endangerment is derived from languages contained by this one, not directly

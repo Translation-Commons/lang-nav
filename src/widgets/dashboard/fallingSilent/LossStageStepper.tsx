@@ -1,8 +1,10 @@
 import React from 'react';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { cn } from '@shared/lib/utils';
 
-import { LOSS_STAGES, RiskStatus, TODAY } from './riskStatus';
+import { LOSS_STAGES, TODAY } from './riskStatus';
 
 const LAST_STAGE = LOSS_STAGES.length - 1;
 

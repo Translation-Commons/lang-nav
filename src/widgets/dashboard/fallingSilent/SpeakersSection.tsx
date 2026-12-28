@@ -1,10 +1,11 @@
 import React from 'react';
 
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { formatCount } from '../digitalReach/coverageFormat';
 
 import { FadingLanguage } from './fallingSilentData';
 import { getMedianSpeakers } from './lossSummary';
-import { RiskStatus } from './riskStatus';
 import { SPEAKERS_SECTION_ID } from './sections';
 import SpeakerSwarm from './SpeakerSwarm';
 

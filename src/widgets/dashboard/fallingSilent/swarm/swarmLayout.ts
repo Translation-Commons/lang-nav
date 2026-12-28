@@ -1,6 +1,8 @@
+import { RiskStatus } from '@entities/language/vitality/VitalityTypes';
+
 import { FadingLanguage } from '../fallingSilentData';
 import { getMedianSpeakers } from '../lossSummary';
-import { RISK_STATUSES, RiskStatus } from '../riskStatus';
+import { RISK_STATUSES } from '../riskStatus';
 
 export const ROW_HEIGHT = 52;
 export const TOP = 6;

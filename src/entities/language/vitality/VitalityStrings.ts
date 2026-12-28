@@ -1,6 +1,6 @@
 import type { LanguageData } from '../LanguageTypes';
 
-import { LanguageISOStatus, UNESCOEndangerment, VitalitySource } from './VitalityTypes';
+import { LanguageISOStatus, RiskStatus, VitalitySource } from './VitalityTypes';
 
 export function getVitalityLabel(lang: LanguageData, source: VitalitySource): string | undefined {
   switch (source) {
@@ -34,48 +34,48 @@ export function getLanguageISOStatusLabel(vitality: LanguageISOStatus | undefine
   }
 }
 
-export function parseEndangerment(input: string): UNESCOEndangerment | undefined {
+export function parseEndangerment(input: string): RiskStatus | undefined {
   switch (input.toLowerCase().replace(' ', '')) {
     case 'safe':
-      return UNESCOEndangerment.Safe;
+      return RiskStatus.Safe;
     case 'vulnerable':
     case 'w':
     case 'white':
-      return UNESCOEndangerment.Vulnerable;
+      return RiskStatus.Vulnerable;
     case 'definitelyendangered':
     case 'y':
     case 'yellow':
-      return UNESCOEndangerment.DefinitelyEndangered;
+      return RiskStatus.Definitely;
     case 'severelyendangered':
     case 'o':
     case 'orange':
-      return UNESCOEndangerment.SeverelyEndangered;
+      return RiskStatus.Severely;
     case 'criticallyendangered':
     case 'r':
     case 'red':
-      return UNESCOEndangerment.CriticallyEndangered;
+      return RiskStatus.Critically;
     case 'extinct':
     case 'b':
     case 'black':
-      return UNESCOEndangerment.Extinct;
+      return RiskStatus.Extinct;
     default:
       return undefined;
   }
 }
 
-export function getEndangermentLabel(endangerment: UNESCOEndangerment | undefined): string {
+export function getEndangermentLabel(endangerment: RiskStatus | undefined): string {
   switch (endangerment) {
-    case UNESCOEndangerment.Safe:
+    case RiskStatus.Safe:
       return 'Safe';
-    case UNESCOEndangerment.Vulnerable:
+    case RiskStatus.Vulnerable:
       return 'Vulnerable';
-    case UNESCOEndangerment.DefinitelyEndangered:
+    case RiskStatus.Definitely:
       return 'Definitely Endangered';
-    case UNESCOEndangerment.SeverelyEndangered:
+    case RiskStatus.Severely:
       return 'Severely Endangered';
-    case UNESCOEndangerment.CriticallyEndangered:
+    case RiskStatus.Critically:
       return 'Critically Endangered';
-    case UNESCOEndangerment.Extinct:
+    case RiskStatus.Extinct:
       return 'Extinct';
     default:
       return 'Unknown';
