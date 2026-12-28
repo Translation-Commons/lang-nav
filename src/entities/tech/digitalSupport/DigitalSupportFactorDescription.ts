@@ -38,6 +38,19 @@ export function getDigitalSupportFactorDescription(factor: DigitalSupportFactor)
     case DigitalSupportFactor.MSTranslator:
       return '';
 
+    case DigitalSupportFactor.AzureSpeech:
+      return '';
+    case DigitalSupportFactor.CohereTranscribe:
+      return '';
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return '';
+    case DigitalSupportFactor.IBMWatson:
+      return '';
+    case DigitalSupportFactor.Khaya:
+      return '';
+    case DigitalSupportFactor.Vosk:
+      return '';
+
     // Interfaces
     case DigitalSupportFactor.Win11:
       return '';

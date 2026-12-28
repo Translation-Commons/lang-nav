@@ -1,3 +1,5 @@
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 enum LanguageUse {
   Standard = 7, // Used in official or formal contexts
   Institutional = 6, // Officially supported and frequently used, but not necessarily the primary language
@@ -14,8 +16,6 @@ enum LanguageUse {
   // Cultural, // Used in religious or cultural events, part of a revitalization movement but not widely used in everyday contexts
 }
 
-export const AllLanguageUses = Object.values(LanguageUse).filter(
-  (value) => typeof value === 'number',
-) as LanguageUse[];
+export const AllLanguageUses = getNumericEnumValues(LanguageUse);
 
 export default LanguageUse;

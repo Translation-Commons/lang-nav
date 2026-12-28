@@ -4,7 +4,7 @@ import LangNavPageName from '@pages/LangNavPageName';
 
 import MiniCardList from '@widgets/cardlists/MiniCardList';
 
-import EntityMap from '@features/map/EntityMap';
+import EntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import LocalParamsProvider from '@features/params/LocalParamsProvider';
 import { PageParams, View } from '@features/params/PageParamTypes';

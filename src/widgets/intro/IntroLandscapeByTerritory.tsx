@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import useCountries from '@features/data/context/useCountries';
-import EntityMap from '@features/map/EntityMap';
+import EntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import usePageParams from '@features/params/usePageParams';
 import Field from '@features/transforms/fields/Field';
 import EntitySearchCombobox from '@features/transforms/search/EntitySearchCombobox';

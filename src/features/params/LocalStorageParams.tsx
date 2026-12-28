@@ -38,10 +38,11 @@ const useLocalStorageParams = (): LocalStorageParams => {
   );
   const { value: languageCodeFormat, setValue: setLanguageCodeFormat } =
     useStoredParams<LanguageCodeFormat>('languageCodeFormat', LanguageCodeFormat.Unset, 'local');
-  // The MapLibre map's beta opt-in on the map view, until it replaces the old map.
+  // Unticking brings back the old Robinson map, until the new map can draw Robinson. Not the old
+  // 'showNewMap' key: every visit stored its old default of false there, chosen or not.
   const { value: showNewMap, setValue: setShowNewMap } = useStoredParams<boolean>(
-    'showNewMap',
-    false,
+    'showNewMapOnMapView',
+    true,
     'local',
   );
   // Off by default: languages cross borders, so the map shouldn't box them in by country.

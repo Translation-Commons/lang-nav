@@ -115,11 +115,11 @@ test.describe('screenshot tests', () => {
   });
 
   test('Languages in Territory Table', async ({ page }) => {
-    await snapshotTable(page, `cmpID=IN`, TableID.LanguagesInTerritory, 'details');
+    await snapshotTable(page, `id=IN`, TableID.LanguagesInTerritory, 'details');
   });
 
   test('Languages in Census Table', async ({ page }) => {
-    await snapshotTable(page, `cmpID=cldr.IN`, TableID.LanguagesInCensus, 'details');
+    await snapshotTable(page, `id=cldr.IN`, TableID.LanguagesInCensus, 'details');
   });
 
   test('Character Inventory', async ({ page }) => {

@@ -19,12 +19,8 @@ const SortPopupCard: React.FC<Props> = ({ showActive = true, buttonSize }) => {
   return (
     <TransformOptionsPopup
       buttonSize={buttonSize}
-      label={
-        <>
-          <ArrowDownUpIcon />
-          {showActive && <div className="truncate text-ellipsis">{sortBy}</div>}
-        </>
-      }
+      icon={<ArrowDownUpIcon />}
+      label={sortBy}
       options={{
         'Sort By': <FieldDropdown pageParam="sortBy" />,
         'Sort Direction': <SortDirectionSelector pageParam="sortBehavior" />,

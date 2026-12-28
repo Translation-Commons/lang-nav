@@ -10,6 +10,10 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
 vi.mock('@features/params/usePageParams', () => ({ default: vi.fn() }));
 
+function getPopupSide() {
+  return screen.getByText('Field Focus').closest('[data-side]')?.getAttribute('data-side');
+}
+
 function renderSelector(view: View, fieldFocus: Field, showLabelOnButton?: boolean) {
   (usePageParams as Mock).mockReturnValue(createMockUsePageParams({ view, fieldFocus }));
   return render(<FieldFocusSelector showLabelOnButton={showLabelOnButton} />);
@@ -19,10 +23,17 @@ describe('FieldFocusSelector in the toolbar', () => {
   it('shows the chosen field as text and explains labels on the map', () => {
     renderSelector(View.Map, Field.Name);
     const button = screen.getByRole('button', { name: 'Name' });
-    expect(button).toHaveClass('max-w-60');
+    expect(button).toHaveClass('max-w-60', 'bg-primary');
+    expect(button).not.toHaveAttribute('title');
     fireEvent.click(button);
     expect(screen.getByText('Locations will be labeled by this text.')).toBeInTheDocument();
-    expect(screen.getByText('Field Focus')).toBeInTheDocument();
+    expect(getPopupSide()).toBe('bottom');
+  });
+
+  it('is outlined with the field text hidden when no field is chosen', () => {
+    renderSelector(View.CardList, Field.None);
+    expect(screen.getByRole('button')).toHaveClass('border-border');
+    expect(screen.getByText(Field.None)).toHaveClass('hidden');
   });
 
   it('explains what the field does in other views', () => {
@@ -45,8 +56,9 @@ describe('FieldFocusSelector on the map', () => {
     const button = screen.getByRole('button', { name: 'Label entries by' });
     expect(button).toHaveTextContent('');
     expect(button).toHaveAttribute('title', 'Label entries by: Name');
+    expect(button).toHaveClass('size-8', 'bg-primary');
     fireEvent.click(button);
-    expect(screen.getByText('Field Focus')).toBeInTheDocument();
+    expect(getPopupSide()).toBe('left');
   });
 
   // The details panel's map shows outside the map view.

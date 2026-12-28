@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { PageParamKey, PageParams } from '@features/params/PageParamTypes';
 import type { Suggestion } from '@features/params/Suggestion';
@@ -16,9 +17,16 @@ type Props = {
 const SearchCombobox: React.FC<Props> = ({ getNewParams }) => {
   const { entType, updatePageParams } = usePageParams();
   const getSearchSuggestions = useSearchSuggestions();
+  const navigate = useNavigate();
 
   const onSelect = useCallback(
-    (value: Suggestion) => updatePageParams(getNewParams?.(value) ?? { cmpID: value.entID }),
+    (value: Suggestion) => {
+      if (getNewParams) {
+        updatePageParams(getNewParams(value));
+      } else if (value.entID != null) {
+        navigate(`/details?id=${value.entID}`);
+      }
+    },
     [updatePageParams, getNewParams],
   );
 
@@ -28,7 +36,7 @@ const SearchCombobox: React.FC<Props> = ({ getNewParams }) => {
       onSelect={onSelect}
       placeholder={'search ' + getEntityTypeLabelPlural(entType)}
       className="min-w-[300px]"
-      pageParameter={PageParamKey.entID}
+      pageParameter={PageParamKey.id}
     />
   );
 };

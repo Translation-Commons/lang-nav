@@ -5,6 +5,7 @@ import { useDataVizParams } from '@features/params/DataVizParamsProvider';
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import EnumDropdown from '@shared/ui/EnumDropdown';
 
 import Field from '../fields/Field';
@@ -15,8 +16,6 @@ import FieldDropdown from '../sorting/FieldDropdown';
 import TransformOptionsPopup from '../TransformOptionsPopup';
 
 import ColorGradientSelector from './ColorGradientSelector';
-
-const MAP_CONTROL_NAME = 'Color by';
 
 type Props = { showLabelOnButton?: boolean };
 
@@ -36,25 +35,17 @@ const ColorPopupCard: React.FC<Props> = ({ showLabelOnButton = true }) => {
   return (
     <TransformOptionsPopup
       isActive={colorBy != Field.None}
-      compactLabel={showLabelOnButton ? undefined : MAP_CONTROL_NAME}
-      title={showLabelOnButton ? undefined : `${MAP_CONTROL_NAME}: ${colorBy}`}
-      label={
-        <>
-          <PaletteIcon />
-          {showLabelOnButton && (
-            <div className={'truncate text-ellipsis' + (colorBy === Field.None ? ' hidden' : '')}>
-              {colorBy}
-            </div>
-          )}
-        </>
-      }
+      icon={<PaletteIcon />}
+      label={colorBy}
+      ariaLabel="Color by"
+      showLabelOnButton={showLabelOnButton}
       options={{
         'Color By': <FieldDropdown pageParam="colorBy" />,
         'Color Gradient': <ColorGradientSelector />,
         'Axis Scale': (
           <EnumDropdown
             value={currentScale}
-            options={Object.values(AxisScale).filter((v) => typeof v === 'number')}
+            options={getNumericEnumValues(AxisScale)}
             onChange={setScale ? (scale: AxisScale) => setScale(Axis.Color, scale) : () => {}}
             getLabel={(s) => getAxisScaleLabel(s)}
           />

@@ -24,7 +24,7 @@ export const createMockUsePageParams = (
     languageCodeFormat: LanguageCodeFormat.Unset,
     setLocaleSeparator: () => {},
     setLanguageCodeFormat: () => {},
-    showNewMap: false,
+    showNewMap: true,
     setShowNewMap: () => {},
     showMapBorders: false,
     setShowMapBorders: () => {},

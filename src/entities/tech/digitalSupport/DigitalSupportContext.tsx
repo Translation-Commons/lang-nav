@@ -1,5 +1,7 @@
 import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 import {
   AllDigitalSupportCategories,
   AllDigitalSupportTiers,
@@ -88,30 +90,28 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
   }, []);
 
   const visibleColumns: DigitalSupportColumn[] = useMemo(() => {
-    return Object.values(DigitalSupportTier)
-      .filter((v) => typeof v === 'number')
-      .flatMap((tier) => [
-        { tier, showData: !openTiers.includes(tier) },
-        ...DigitalSupportTierCategories[tier].flatMap((cat) => [
-          {
-            tier,
-            cat,
-            showData:
-              openTiers.includes(tier) &&
-              !openCats.includes(cat) &&
-              (!isCategoryAI(cat) || visible.ai),
-          },
-          ...DigitalSupportCategoryFactors[cat].map((factor) => ({
-            tier,
-            cat,
-            factor,
-            showData:
-              openTiers.includes(tier) &&
-              openCats.includes(cat) &&
-              (!isCategoryAI(cat) || visible.ai),
-          })),
-        ]),
-      ]);
+    return getNumericEnumValues(DigitalSupportTier).flatMap((tier) => [
+      { tier, showData: !openTiers.includes(tier) },
+      ...DigitalSupportTierCategories[tier].flatMap((cat) => [
+        {
+          tier,
+          cat,
+          showData:
+            openTiers.includes(tier) &&
+            !openCats.includes(cat) &&
+            (!isCategoryAI(cat) || visible.ai),
+        },
+        ...DigitalSupportCategoryFactors[cat].map((factor) => ({
+          tier,
+          cat,
+          factor,
+          showData:
+            openTiers.includes(tier) &&
+            openCats.includes(cat) &&
+            (!isCategoryAI(cat) || visible.ai),
+        })),
+      ]),
+    ]);
   }, [openTiers, openCats, visible.ai]);
 
   return (

@@ -100,6 +100,12 @@ export function getFullySupportedLanguage(): LanguageData {
       'ig4a',
       'igios',
       'Claude',
+      'Khaya',
+      'Vosk',
+      'IBM Watson',
+      'Cohere Transcribe',
+      'Azure Speech',
+      'Google Speech Recognition',
     ].map((name) => getTechSupport(name)),
   });
 }

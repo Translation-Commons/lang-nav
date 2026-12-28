@@ -7,30 +7,28 @@ describe('useLocalStorageParams showNewMap', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => vi.restoreAllMocks());
 
-  it('starts on the old map', () => {
+  it('starts on the new map', () => {
     const { result } = renderHook(() => useLocalStorageParams());
-    expect(result.current.showNewMap).toBe(false);
+    expect(result.current.showNewMap).toBe(true);
   });
 
-  it('remembers the choice across page loads', () => {
+  it('starts on the new map for people who visited while the old map was the default', () => {
+    localStorage.setItem('showNewMap', 'false');
+    const { result } = renderHook(() => useLocalStorageParams());
+    expect(result.current.showNewMap).toBe(true);
+  });
+
+  it('remembers going back to the old map across page loads', () => {
     const first = renderHook(() => useLocalStorageParams());
-    act(() => first.result.current.setShowNewMap(true));
-    expect(localStorage.getItem('showNewMap')).toBe('true');
+    act(() => first.result.current.setShowNewMap(false));
     first.unmount();
 
     const second = renderHook(() => useLocalStorageParams());
-    expect(second.result.current.showNewMap).toBe(true);
-  });
-
-  it('turns back off', () => {
-    localStorage.setItem('showNewMap', 'true');
-    const { result } = renderHook(() => useLocalStorageParams());
-    act(() => result.current.setShowNewMap(false));
-    expect(result.current.showNewMap).toBe(false);
+    expect(second.result.current.showNewMap).toBe(false);
   });
 
   // Private browsing can make every localStorage call throw.
-  it('defaults to off and still switches for the session when storage is blocked', () => {
+  it('defaults to on and still switches for the session when storage is blocked', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('SecurityError');
     });
@@ -38,10 +36,10 @@ describe('useLocalStorageParams showNewMap', () => {
       throw new Error('SecurityError');
     });
     const { result } = renderHook(() => useLocalStorageParams());
-    expect(result.current.showNewMap).toBe(false);
-
-    act(() => result.current.setShowNewMap(true));
     expect(result.current.showNewMap).toBe(true);
+
+    act(() => result.current.setShowNewMap(false));
+    expect(result.current.showNewMap).toBe(false);
   });
 });
 
@@ -119,6 +117,7 @@ describe('useLocalStorageParams map settings after a switch', () => {
   beforeEach(() => localStorage.clear());
 
   it.each([
+    ['showNewMap', 'setShowNewMap', false],
     ['showMapBorders', 'setShowMapBorders', true],
     ['showMapAsGlobe', 'setShowMapAsGlobe', true],
     ['showMapCountryNames', 'setShowMapCountryNames', false],

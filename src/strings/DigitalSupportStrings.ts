@@ -67,8 +67,8 @@ export function getDigitalSupportCategoryLabel(cat: DigitalSupportCategory): str
       return 'Currency & Dates';
     case DigitalSupportCategory.MachineTranslation:
       return 'Machine Translation';
-    // case DigitalSupportCategory.Speech:
-    //   return 'Speech';
+    case DigitalSupportCategory.Speech:
+      return 'Speech';
     // case DigitalSupportCategory.Recommendation:
     //   return 'Recommendation';
     case DigitalSupportCategory.OperatingSystems:
@@ -98,8 +98,8 @@ export function getDigitalSupportCategoryShortLabel(cat: DigitalSupportCategory)
       return '#s';
     case DigitalSupportCategory.MachineTranslation:
       return 'MT';
-    // case DigitalSupportCategory.Speech:
-    //   return 'TTS';
+    case DigitalSupportCategory.Speech:
+      return 'Speech';
     // case DigitalSupportCategory.Recommendation:
     //   return 'Rec';
     case DigitalSupportCategory.OperatingSystems:
@@ -144,6 +144,18 @@ export function getDigitalSupportFactorLabel(factor: DigitalSupportFactor): stri
       return 'Google Translate';
     case DigitalSupportFactor.MSTranslator:
       return 'Microsoft Translator';
+    case DigitalSupportFactor.AzureSpeech:
+      return 'Azure Speech';
+    case DigitalSupportFactor.CohereTranscribe:
+      return 'Cohere Transcribe';
+    case DigitalSupportFactor.GoogleSpeechRecognition:
+      return 'Google Speech Recognition & Synthesis';
+    case DigitalSupportFactor.IBMWatson:
+      return 'IBM Watson';
+    case DigitalSupportFactor.Khaya:
+      return 'Khaya AI';
+    case DigitalSupportFactor.Vosk:
+      return 'Vosk';
 
     case DigitalSupportFactor.Win11:
       return 'Windows 11';

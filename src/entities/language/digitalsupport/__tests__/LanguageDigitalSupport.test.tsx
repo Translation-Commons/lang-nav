@@ -66,7 +66,7 @@ describe('LanguageDrawerDigitalSupport', () => {
       .getAttribute('href');
     const url = new URL(href ?? '', 'https://langnav.org');
     expect(url.pathname).toBe('/details');
-    expect(url.searchParams.get('cmpID')).toBe(lang.ID);
+    expect(url.searchParams.get('id')).toBe(lang.ID);
     expect(url.hash).toBe('#details-Digital%20Support');
   });
 });

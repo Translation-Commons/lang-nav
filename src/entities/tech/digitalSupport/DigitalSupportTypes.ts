@@ -1,12 +1,12 @@
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 export enum DigitalSupportTier {
   Communication,
   Content,
   Interfaces,
 }
 
-export const AllDigitalSupportTiers = Object.values(DigitalSupportTier).filter(
-  (v) => typeof v === 'number',
-);
+export const AllDigitalSupportTiers = getNumericEnumValues(DigitalSupportTier);
 
 export enum DigitalSupportCategory {
   // Communication
@@ -18,7 +18,7 @@ export enum DigitalSupportCategory {
   Documentation,
   CurrencyAndDates,
   MachineTranslation,
-  // Speech,
+  Speech,
   // Recommendation,
 
   // Interfaces
@@ -28,9 +28,7 @@ export enum DigitalSupportCategory {
   AIKnowledgeTools,
 }
 
-export const AllDigitalSupportCategories = Object.values(DigitalSupportCategory).filter(
-  (v) => typeof v === 'number',
-);
+export const AllDigitalSupportCategories = getNumericEnumValues(DigitalSupportCategory);
 
 export enum DigitalSupportFactor {
   /** Communication */
@@ -61,6 +59,13 @@ export enum DigitalSupportFactor {
   MSTranslator,
 
   // Speech
+  GoogleSpeechRecognition,
+  AzureSpeech,
+  IBMWatson,
+  Vosk,
+  CohereTranscribe,
+  Khaya,
+
   // Recommendation
 
   /** Interfaces */
@@ -90,7 +95,7 @@ export const DigitalSupportTierCategories: Record<DigitalSupportTier, DigitalSup
     DigitalSupportCategory.Documentation,
     DigitalSupportCategory.CurrencyAndDates,
     DigitalSupportCategory.MachineTranslation,
-    // DigitalSupportCategory.Speech,
+    DigitalSupportCategory.Speech,
     // DigitalSupportCategory.Recommendation,
   ],
   [DigitalSupportTier.Interfaces]: [
@@ -124,7 +129,14 @@ export const DigitalSupportCategoryFactors: Record<DigitalSupportCategory, Digit
       DigitalSupportFactor.GTranslate,
       DigitalSupportFactor.MSTranslator,
     ],
-    // [DigitalSupportCategory.Speech]: [],
+    [DigitalSupportCategory.Speech]: [
+      DigitalSupportFactor.GoogleSpeechRecognition,
+      DigitalSupportFactor.AzureSpeech,
+      DigitalSupportFactor.IBMWatson,
+      DigitalSupportFactor.Vosk,
+      DigitalSupportFactor.CohereTranscribe,
+      DigitalSupportFactor.Khaya,
+    ],
     // [DigitalSupportCategory.Recommendation]: [],
 
     [DigitalSupportCategory.OperatingSystems]: [
@@ -165,6 +177,7 @@ export function isCategoryAI(cat: DigitalSupportCategory): boolean {
   switch (cat) {
     case DigitalSupportCategory.AssistiveTools:
     case DigitalSupportCategory.MachineTranslation:
+    case DigitalSupportCategory.Speech:
     case DigitalSupportCategory.AIKnowledgeTools:
       return true;
     default:

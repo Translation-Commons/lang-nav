@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { DigitalSupportStatus } from '@entities/language/digitalsupport/DigitalSupportTypes';
 import { CLDRCoverageLevel } from '@entities/types/CLDRTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
+
 import { DigitalSupportFactor } from '../DigitalSupportTypes';
 import getDigitalSupportFactorScore from '../getDigitalSupportFactorScore';
 import { getDigitalSupportFactorStatus } from '../getDigitalSupportFactorStatus';
@@ -13,10 +15,6 @@ import {
   getTestLanguage,
   getWritingSystem,
 } from './DigitalSupportTestLanguages';
-
-const AllFactors = Object.values(DigitalSupportFactor).filter(
-  (v): v is DigitalSupportFactor => typeof v === 'number',
-);
 
 function getCLDRLanguage(level: CLDRCoverageLevel) {
   return getTestLanguage({
@@ -34,7 +32,7 @@ function getCLDRLanguage(level: CLDRCoverageLevel) {
 describe('getDigitalSupportFactorStatus', () => {
   it('never reports a gap for a fully supported language', () => {
     const lang = getFullySupportedLanguage();
-    AllFactors.forEach((factor) => {
+    getNumericEnumValues(DigitalSupportFactor).forEach((factor) => {
       const { status } = getDigitalSupportFactorStatus(lang, factor);
       expect([DigitalSupportStatus.Supported, undefined]).toContain(status);
     });

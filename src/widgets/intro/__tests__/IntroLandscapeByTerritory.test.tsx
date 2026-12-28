@@ -27,7 +27,9 @@ vi.mock('@features/data/context/useDataContext', () => ({
   useDataContext: vi.fn(() => ({ territories: [brazil], getEntity: () => undefined })),
 }));
 vi.mock('@features/transforms/search/useTrackSearch', () => ({ default: () => vi.fn() }));
-vi.mock('@features/map/EntityMap', () => ({ default: () => <div data-testid="entity-map" /> }));
+vi.mock('@features/map/maplibre/MapLibreEntityMap', () => ({
+  default: () => <div data-testid="entity-map" />,
+}));
 vi.mock('../IntroLandscapeSidePanel', () => ({
   default: () => <div data-testid="side-panel" />,
 }));

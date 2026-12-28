@@ -42,7 +42,15 @@ function parseNumericEnumArray<T extends number>(
 export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams> {
   const params: Partial<PageParams> = {};
   urlParams.forEach((value, keyUntyped) => {
+    // Handle replaced parameters
+    switch (keyUntyped) {
+      case 'cmpID':
+        params.id = value;
+        return;
+    }
+
     const key = keyUntyped as PageParamKey;
+
     if (!Object.values(PageParamKey).includes(key)) return; // Ignore parameters with old names
 
     switch (key) {
@@ -176,7 +184,7 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
 
       // Freeform strings
       case PageParamKey.entID:
-      case PageParamKey.cmpID:
+      case PageParamKey.id:
       case PageParamKey.searchString:
       case PageParamKey.languageFilter:
       case PageParamKey.languageFamilyFilter:
@@ -185,6 +193,7 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
       case PageParamKey.orgFilter:
         params[key] = value; // Default to undefined if empty
         break;
+
       default:
         enforceExhaustiveSwitch(key);
     }

@@ -5,7 +5,7 @@ import LangNavPageName from '@pages/LangNavPageName';
 import { getEntityFullDescendants } from '@widgets/pathnav/getParentsAndDescendants';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
-import EntityMap from '@features/map/EntityMap';
+import EntityMap from '@features/map/maplibre/MapLibreEntityMap';
 import InternalLinkButton from '@features/params/InternalLinkButton';
 import { View } from '@features/params/PageParamTypes';
 import { getFilterEntityID } from '@features/transforms/filtering/FilterEntityID';

@@ -9,12 +9,12 @@ import { isFieldApplicable } from '@features/transforms/fields/FieldApplicabilit
 import {
   FieldGroup,
   getFieldGroupLabel,
-  getFieldGroups,
   getFieldsInGroup,
 } from '@features/transforms/fields/FieldGroup';
 
 import { EntityData, EntityType } from '@entities/types/EntityTypes';
 
+import { getNumericEnumValues } from '@shared/lib/enumUtils';
 import { cn } from '@shared/lib/utils';
 import { Button } from '@shared/ui/button';
 import ContextIcon from '@shared/ui/ContextIcon';
@@ -62,7 +62,7 @@ const CompareTable = () => {
         </tr>
       </thead>
       <tbody>
-        {getFieldGroups().map((group) => (
+        {getNumericEnumValues(FieldGroup).map((group) => (
           <FieldGroupRows key={group} group={group} entType={entType} ents={ents} />
         ))}
       </tbody>

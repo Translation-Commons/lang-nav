@@ -15,8 +15,8 @@ import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspens
 const EntityDetailsBody = React.lazy(() => import('@widgets/details/EntityDetailsBody'));
 
 const ViewDetails: React.FC = () => {
-  const { cmpID, entType } = usePageParams();
-  const ent = getEntityFromID(cmpID);
+  const { id, entType } = usePageParams();
+  const ent = getEntityFromID(id);
 
   if (!ent) return <EmptyDetails />;
 

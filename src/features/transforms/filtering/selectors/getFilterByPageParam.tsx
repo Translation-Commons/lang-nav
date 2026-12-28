@@ -66,7 +66,7 @@ export function getFilterFieldByPageParam(pageParameter: PageParamKey): Field {
       return Field.None;
 
     // Other page parameters -- not filters
-    case PageParamKey.cmpID:
+    case PageParamKey.id:
     case PageParamKey.entID:
     case PageParamKey.populationFocus:
     case PageParamKey.colorGradient:

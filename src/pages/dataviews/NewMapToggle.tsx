@@ -9,7 +9,7 @@ const NewMapToggle: React.FC = () => {
   return (
     <label className="flex cursor-pointer items-center gap-2 self-start text-sm">
       <Checkbox checked={showNewMap} onCheckedChange={(checked) => setShowNewMap(checked)} />
-      Try the new map (beta)
+      Use the new map (beta)
     </label>
   );
 };

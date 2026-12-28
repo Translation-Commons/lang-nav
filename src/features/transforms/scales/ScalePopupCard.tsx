@@ -25,14 +25,8 @@ const ScalePopupCard: React.FC = () => {
   return (
     <TransformOptionsPopup
       isActive={scaleBy != Field.None}
-      label={
-        <>
-          <ScalingIcon />
-          <div className={'truncate text-ellipsis' + (scaleBy === Field.None ? ' hidden' : '')}>
-            {scaleBy}
-          </div>
-        </>
-      }
+      icon={<ScalingIcon />}
+      label={scaleBy}
       options={options}
     />
   );

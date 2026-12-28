@@ -1,3 +1,4 @@
+import { SearchIcon } from 'lucide-react';
 import React from 'react';
 
 import LangNavPageName from '@pages/LangNavPageName';
@@ -6,12 +7,17 @@ import { FeedbackForm } from '@features/feedback/FeedbackForm';
 import InternalLink from '@features/params/InternalLink';
 import usePageParams from '@features/params/usePageParams';
 
+import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import { Button } from '@shared/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@shared/ui/popover';
 import { Separator } from '@shared/ui/separator';
 
 import NavBarLink from './controls/NavBarLink';
 import NavBarToolsMenu from './controls/NavBarToolsMenu';
 import NavMenuDrawer from './controls/NavMenuDrawer';
 import SettingsButton from './controls/SettingsButton';
+
+const SearchCombobox = React.lazy(() => import('@features/transforms/search/SearchCombobox'));
 
 const PageNavBar: React.FC = () => {
   return (
@@ -29,7 +35,26 @@ const PageNavBar: React.FC = () => {
         <NavBarToolsMenu />
         <NavBarLink page={LangNavPageName.About}>About</NavBarLink>
       </div>
+      <ContainErrorsAndSuspense>
+        <div className="mx-auto hidden w-full min-w-0 max-w-[380px] md:block truncate">
+          <SearchCombobox />
+        </div>
+      </ContainErrorsAndSuspense>
       <div className="ml-auto flex items-center gap-1">
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button variant="ghost" size="icon-lg" aria-label="Search" className="md:hidden">
+                <SearchIcon />
+              </Button>
+            }
+          />
+          <PopoverContent className="w-fit">
+            <ContainErrorsAndSuspense>
+              <SearchCombobox />
+            </ContainErrorsAndSuspense>
+          </PopoverContent>
+        </Popover>
         <FeedbackForm />
         <SettingsButton />
       </div>
