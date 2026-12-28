@@ -1,91 +1,109 @@
 import React from 'react';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
+import { useWhyDidYouUpdate } from '@shared/hooks/useWhyDidYouUpdate';
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
 import ReportID from './ReportID';
-import ReportSelector from './ReportSelector';
 
-const LanguageUsageReport = React.lazy(
-  () => import('@entities/language/usage/LanguageUsageReport'),
-);
-const LocaleIndigeneityReport = React.lazy(
-  () => import('@entities/locale/localstatus/LocaleIndigeneityReport'),
-);
-const ReportCensusCountries = React.lazy(() => import('./ReportCensusCountries'));
-const ReportCensusInputTool = React.lazy(() => import('./ReportCensusInputTool'));
-const ReportEntitiesMissingFields = React.lazy(() => import('./ReportEntitiesMissingFields'));
-const ReportLanguageDescendants = React.lazy(() => import('./ReportLanguageDescendants'));
-const ReportLanguagePaths = React.lazy(() => import('./ReportLanguagePaths'));
-const ReportLanguagePlurals = React.lazy(() => import('./ReportLanguagePlurals'));
-const ReportLanguageScopeIssues = React.lazy(() => import('./ReportLanguageScopeIssues'));
-const ReportLanguagesDubious = React.lazy(() => import('./ReportLanguagesDubious'));
-const ReportCharacterInventory = React.lazy(() => import('./ReportCharacterInventory'));
-const ReportLanguagesWithAmbiguousNames = React.lazy(
-  () => import('./ReportLanguagesWithAmbiguousNames'),
-);
-const ReportLocaleCitationCompleteness = React.lazy(
-  () => import('./ReportLocaleCitationCompleteness'),
-);
-const ReportLocalesPotential = React.lazy(() => import('./ReportLocalesPotential'));
-const ReportLocalesLanguagesWithout = React.lazy(() => import('./ReportLocalesLanguagesWithout'));
+const reportComponentCache = new Map<
+  ReportID | undefined,
+  React.LazyExoticComponent<React.ComponentType>
+>();
 
-const ReportWritingSystemsLanguagesWithout = React.lazy(
-  () => import('./ReportWritingSystemsLanguagesWithout'),
-);
-const ReportVariantsAnnotationTool = React.lazy(() => import('./ReportVariantsAnnotationTool'));
+function lazyReport(
+  reportID: ReportID | undefined,
+  load: () => Promise<{ default: React.ComponentType }>,
+): React.LazyExoticComponent<React.ComponentType> {
+  let component = reportComponentCache.get(reportID);
+  if (component == null) {
+    component = React.lazy(load);
+    reportComponentCache.set(reportID, component);
+  }
+  return component;
+}
 
 const Report: React.FC<{ reportID?: ReportID }> = ({ reportID }) => {
+  // When reportID changes we need to re-render the specific report component
+  // React.useEffect(() => {
+  //   // This effect runs whenever reportID changes, forcing a re-render of the specific report component
+  // }, [reportID]);
+  const SpecificReport = getReportComponent(reportID);
+  useWhyDidYouUpdate('Report', { reportID });
+  // TODO something is causing this to re-render unnecessarily
+
   return (
     <ContainErrorsAndSuspense>
-      <div className="text-sm">
-        {reportID ? <SpecificReport reportID={reportID} /> : <ReportSelector variant="Buttons" />}
-      </div>
+      <div className="text-sm">{<SpecificReport />}</div>
     </ContainErrorsAndSuspense>
   );
 };
 
-const SpecificReport: React.FC<{ reportID: ReportID }> = ({ reportID }) => {
+export function getReportComponent(
+  reportID?: ReportID,
+): React.LazyExoticComponent<React.ComponentType> {
+  if (reportID == null) return lazyReport(reportID, () => import('./ReportSelector'));
+
   switch (reportID) {
     case ReportID.None:
-      return <ReportSelector variant="Buttons" />;
+    case ReportID.LivingOverview: // Not yet implemented
+    case ReportID.LivingLanguagesBySpeakers: // Not yet implemented
+      return lazyReport(reportID, () => import('./ReportSelector'));
     case ReportID.CensusCountries:
-      return <ReportCensusCountries />;
+      return lazyReport(reportID, () => import('./ReportCensusCountries'));
     case ReportID.CensusInputTool:
-      return <ReportCensusInputTool />;
+      return lazyReport(reportID, () => import('./ReportCensusInputTool'));
     case ReportID.EntitiesMissingFields:
-      return <ReportEntitiesMissingFields />;
+      return lazyReport(reportID, () => import('./ReportEntitiesMissingFields'));
     case ReportID.LanguagePaths:
-      return <ReportLanguagePaths />;
+      return lazyReport(reportID, () => import('./ReportLanguagePaths'));
     case ReportID.LanguagePlurals:
-      return <ReportLanguagePlurals />;
+      return lazyReport(reportID, () => import('./ReportLanguagePlurals'));
     case ReportID.LanguageScopeIssues:
-      return <ReportLanguageScopeIssues />;
+      return lazyReport(reportID, () => import('./ReportLanguageScopeIssues'));
     case ReportID.LanguageDescendants:
-      return <ReportLanguageDescendants />;
+      return lazyReport(reportID, () => import('./ReportLanguageDescendants'));
     case ReportID.LanguagesWithAmbiguousNames:
-      return <ReportLanguagesWithAmbiguousNames />;
+      return lazyReport(reportID, () => import('./ReportLanguagesWithAmbiguousNames'));
     case ReportID.LanguagesDubious:
-      return <ReportLanguagesDubious />;
+      return lazyReport(reportID, () => import('./ReportLanguagesDubious'));
     case ReportID.LocaleCitationCompleteness:
-      return <ReportLocaleCitationCompleteness />;
+      return lazyReport(reportID, () => import('./ReportLocaleCitationCompleteness'));
     case ReportID.LocaleIndigeneity:
-      return <LocaleIndigeneityReport />;
+      return lazyReport(
+        reportID,
+        () => import('@entities/locale/localstatus/LocaleIndigeneityReport'),
+      );
     case ReportID.LocalesPotential:
-      return <ReportLocalesPotential />;
+      return lazyReport(reportID, () => import('./ReportLocalesPotential'));
     case ReportID.LocalesLanguagesWithout:
-      return <ReportLocalesLanguagesWithout />;
+      return lazyReport(reportID, () => import('./ReportLocalesLanguagesWithout'));
     case ReportID.WritingSystemsLanguagesWithout:
-      return <ReportWritingSystemsLanguagesWithout />;
+      return lazyReport(reportID, () => import('./ReportWritingSystemsLanguagesWithout'));
     case ReportID.VariantsAnnotationTool:
-      return <ReportVariantsAnnotationTool />;
+      return lazyReport(reportID, () => import('./ReportVariantsAnnotationTool'));
     case ReportID.CharacterInventory:
-      return <ReportCharacterInventory />;
+      return lazyReport(reportID, () => import('./ReportCharacterInventory'));
     case ReportID.LanguageUsage:
-      return <LanguageUsageReport />;
+      return lazyReport(reportID, () => import('@entities/language/usage/LanguageUsageReport'));
+    case ReportID.DigitalCoverage:
+      return lazyReport(
+        reportID,
+        () => import('@widgets/dashboard/digitalReach/DigitalReachStory'),
+      );
+    case ReportID.DigitalScorecard:
+      return lazyReport(
+        reportID,
+        () => import('@widgets/dashboard/digitalScorecard/DigitalSupportScorecard'),
+      );
+    case ReportID.VitalityFadingLights:
+      return lazyReport(
+        reportID,
+        () => import('@widgets/dashboard/fallingSilent/FallingSilentDashboard'),
+      );
     default:
       enforceExhaustiveSwitch(reportID);
   }
-};
+}
 
 export default Report;

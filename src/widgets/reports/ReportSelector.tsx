@@ -21,10 +21,10 @@ import ReportID from './ReportID';
 import ReportLabels from './ReportLabels';
 
 type Props = {
-  variant: 'Buttons' | 'Dropdown';
+  variant?: 'Buttons' | 'Dropdown';
 };
 
-const ReportSelector: React.FC<Props> = ({ variant }) => {
+const ReportSelector: React.FC<Props> = ({ variant = 'Buttons' }) => {
   const { view, entType, reportID } = usePageParams();
   const updatePage = usePageParamNavigation({ keepOldParams: true });
   const reportIDs = useMemo(

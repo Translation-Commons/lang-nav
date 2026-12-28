@@ -1,16 +1,16 @@
 import { HourglassIcon, LanguagesIcon, LucideIcon, MonitorSmartphoneIcon } from 'lucide-react';
-import React from 'react';
+
+import ReportID from '@widgets/reports/ReportID';
 
 import { LEFT_OUT_SECTION_ID } from './digitalReach/sections';
 import { SPEAKERS_SECTION_ID } from './fallingSilent/sections';
 
 export type DashboardEntry = {
-  id: string;
+  id: ReportID;
   title: string;
   description: string;
-  /** Missing for planned dashboards, which show as "Soon". */
-  component?: React.LazyExoticComponent<React.ComponentType>;
   sections?: { id: string; title: string }[];
+  workInProgress?: boolean;
 };
 
 export type DashboardDomain = {
@@ -27,18 +27,16 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     icon: MonitorSmartphoneIcon,
     dashboards: [
       {
-        id: 'coverage-vs-reach',
+        id: ReportID.DigitalCoverage,
         title: 'Coverage vs reach',
         description:
           'How many languages each tool supports, and how many speakers those languages have.',
-        component: React.lazy(() => import('./digitalReach/DigitalReachStory')),
         sections: [{ id: LEFT_OUT_SECTION_ID, title: 'Who is left out' }],
       },
       {
-        id: 'scorecard',
+        id: ReportID.DigitalScorecard,
         title: 'Scorecard',
         description: 'Searchable table showing language and scores for each technology.',
-        component: React.lazy(() => import('./digitalScorecard/DigitalSupportScorecard')),
         sections: [],
       },
     ],
@@ -49,11 +47,10 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     icon: HourglassIcon,
     dashboards: [
       {
-        id: 'falling-silent',
+        id: ReportID.VitalityFadingLights,
         title: 'Falling silent',
         description:
           'Every language as a light on the world map, and which would go out first if nothing is done.',
-        component: React.lazy(() => import('./fallingSilent/FallingSilentDashboard')),
         sections: [{ id: SPEAKERS_SECTION_ID, title: 'Speakers left' }],
       },
     ],
@@ -64,25 +61,27 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     icon: LanguagesIcon,
     dashboards: [
       {
-        id: 'living-overview',
+        id: ReportID.LivingOverview,
         title: 'Overview',
         description: 'A few languages hold most of the speakers. Most languages are small.',
+        workInProgress: true,
       },
       {
-        id: 'languages-by-speakers',
+        id: ReportID.LivingLanguagesBySpeakers,
         title: 'Languages by speakers',
         description: 'The largest languages as tiles sized by speakers.',
+        workInProgress: true,
       },
     ],
   },
 ];
 
 export function isDashboardAvailable(dashboard: DashboardEntry): boolean {
-  return dashboard.component != null;
+  return !dashboard.workInProgress;
 }
 
 export function findDashboard(
-  id: string | undefined,
+  id: ReportID | undefined,
 ): { domain: DashboardDomain; dashboard: DashboardEntry } | undefined {
   for (const domain of DASHBOARD_DOMAINS) {
     const dashboard = domain.dashboards.find((d) => d.id === id);

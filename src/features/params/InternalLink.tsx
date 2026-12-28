@@ -5,35 +5,43 @@ import LangNavPageName from '@pages/LangNavPageName';
 
 import { getNewURLSearchParams } from './getNewURLSearchParams';
 import { PageParams } from './PageParamTypes';
+import usePageParams from './usePageParams';
 
 type Props = React.PropsWithChildren<{
+  ariaCurrent?: boolean;
   className?: string;
-  page: LangNavPageName;
-  params?: Partial<PageParams>;
-  style?: React.CSSProperties;
   keepOldParams?: boolean;
   newWindow?: boolean;
+  page?: LangNavPageName;
+  params?: Partial<PageParams>;
+  style?: React.CSSProperties;
+  title?: string;
 }>;
 
 const InternalLink: React.FC<Props> = ({
+  ariaCurrent,
+  children,
   className,
+  keepOldParams = false, // Assuming internal link should reset old page parameters by default
+  newWindow,
   page,
   params,
-  children,
   style,
-  newWindow,
-  keepOldParams = false, // Assuming internal link should reset old page parameters by default
+  title,
 }) => {
   const [oldParams] = useSearchParams({});
+  const { pageName } = usePageParams();
+
   const paramsStr = params
-    ? '?' + getNewURLSearchParams(page, params, keepOldParams ? oldParams : undefined)
+    ? '?' + getNewURLSearchParams(page ?? pageName, params, keepOldParams ? oldParams : undefined)
     : '';
-  const to = ['/', page, paramsStr].join('');
+  const to = ['/', page ?? pageName, paramsStr].join('');
   return (
     <Link
+      aria-current={ariaCurrent}
       className={className}
       to={to}
-      title={to}
+      title={title ?? to}
       style={style}
       target={newWindow ? '_blank' : undefined}
       rel={newWindow ? 'noopener noreferrer' : undefined}

@@ -19,6 +19,12 @@ const ReportLabels: Record<ReportID, string> = {
   [ReportID.WritingSystemsLanguagesWithout]: 'Languages without Writing Systems',
   [ReportID.CharacterInventory]: 'Character Inventory',
   [ReportID.LanguageUsage]: 'Language Usage',
+
+  [ReportID.DigitalCoverage]: 'Digital Coverage v Reach',
+  [ReportID.DigitalScorecard]: 'Digital Support Scorecard',
+  [ReportID.VitalityFadingLights]: 'Languages Falling Silent',
+  [ReportID.LivingOverview]: 'Living Languages Overview',
+  [ReportID.LivingLanguagesBySpeakers]: 'Living Languages by Speakers',
 };
 
 export default ReportLabels;
