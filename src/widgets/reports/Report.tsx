@@ -1,7 +1,6 @@
 import React from 'react';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
-import { useWhyDidYouUpdate } from '@shared/hooks/useWhyDidYouUpdate';
 import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
 import ReportID from './ReportID';
@@ -24,13 +23,7 @@ function lazyReport(
 }
 
 const Report: React.FC<{ reportID?: ReportID }> = ({ reportID }) => {
-  // When reportID changes we need to re-render the specific report component
-  // React.useEffect(() => {
-  //   // This effect runs whenever reportID changes, forcing a re-render of the specific report component
-  // }, [reportID]);
   const SpecificReport = getReportComponent(reportID);
-  useWhyDidYouUpdate('Report', { reportID });
-  // TODO something is causing this to re-render unnecessarily
 
   return (
     <ContainErrorsAndSuspense>

@@ -133,11 +133,25 @@ test.describe('screenshot tests', () => {
     await expect(page).toHaveScreenshot('details-page-drawer-language.png');
   });
 
+  test('Digital Page Coverage', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./digital?reportID=18');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('digital-page-coverage.png');
+  });
+
   test('Digital Page Scorecard', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./digital');
+    await page.goto('./digital?reportID=19');
     await waitToFinishLoadingData(page);
     await expect(page).toHaveScreenshot('digital-page-scorecard.png');
+  });
+
+  test('Vitality Page Fading Lights', async ({ page }) => {
+    await seedDeclinedConsent(page);
+    await page.goto('./digital?reportID=20');
+    await waitToFinishLoadingData(page);
+    await expect(page).toHaveScreenshot('digital-page-fading.png');
   });
 
   test('decoder page', async ({ page }) => {

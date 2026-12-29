@@ -27,7 +27,7 @@ const LanguageFocusButton = ({ focus, params, side = 'bottom' }: Props) => {
     <HoverableInternalLink
       hoverContent={<Description focus={focus} params={params} />}
       key={focus}
-      keepOldParams={false}
+      keepOldParams={true}
       page={pageName}
       params={params}
       side={side}

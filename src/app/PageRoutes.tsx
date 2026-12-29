@@ -4,7 +4,6 @@ import DashboardPage from '@pages/DashboardPage';
 import DataPage from '@pages/DataPage';
 import DecoderPage from '@pages/DecoderPage';
 import DetailsPage from '@pages/DetailsPage';
-import DigitalPage from '@pages/DigitalPage';
 import AboutPage from '@pages/docs/AboutPage';
 import CodeStylePage from '@pages/docs/CodeStylePage';
 import DataCoveragePage from '@pages/docs/DataCoveragePage';
@@ -28,7 +27,8 @@ export default function PageRoutes() {
         <Route path="data" element={<DataPage />} /> {/* backwards compatible */}
         <Route path={LangNavPageName.Explore} element={<DataPage />} />
         <Route path={LangNavPageName.Details} element={<DetailsPage />} />
-        <Route path={LangNavPageName.Digital} element={<DigitalPage />} />
+        <Route path={LangNavPageName.Digital} element={<DashboardPage />} />
+        <Route path={LangNavPageName.Vitality} element={<DashboardPage />} />
         <Route path={LangNavPageName.Dashboard} element={<DashboardPage />} />
         <Route path={LangNavPageName.Lucky} element={<LuckySearchPage />} />
         <Route path={LangNavPageName.About} element={<AboutPage />} />

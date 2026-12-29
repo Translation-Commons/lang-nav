@@ -1,5 +1,7 @@
 import { HourglassIcon, LanguagesIcon, LucideIcon, MonitorSmartphoneIcon } from 'lucide-react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import ReportID from '@widgets/reports/ReportID';
 
 import { LEFT_OUT_SECTION_ID } from './digitalReach/sections';
@@ -14,7 +16,7 @@ export type DashboardEntry = {
 };
 
 export type DashboardDomain = {
-  id: string;
+  id: LangNavPageName;
   title: string;
   icon: LucideIcon;
   dashboards: DashboardEntry[];
@@ -22,7 +24,7 @@ export type DashboardDomain = {
 
 export const DASHBOARD_DOMAINS: DashboardDomain[] = [
   {
-    id: 'digital-support',
+    id: LangNavPageName.Digital,
     title: 'Digital Support',
     icon: MonitorSmartphoneIcon,
     dashboards: [
@@ -42,7 +44,7 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     ],
   },
   {
-    id: 'endangered-languages',
+    id: LangNavPageName.Vitality,
     title: 'Endangered Languages',
     icon: HourglassIcon,
     dashboards: [
@@ -56,7 +58,7 @@ export const DASHBOARD_DOMAINS: DashboardDomain[] = [
     ],
   },
   {
-    id: 'living-languages',
+    id: LangNavPageName.Dashboard,
     title: 'Living Languages',
     icon: LanguagesIcon,
     dashboards: [

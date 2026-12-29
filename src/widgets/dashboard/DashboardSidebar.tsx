@@ -1,6 +1,8 @@
 import { ChevronDownIcon } from 'lucide-react';
 import React, { useId } from 'react';
 
+import LangNavPageName from '@pages/LangNavPageName';
+
 import InternalLink from '@features/params/InternalLink';
 import usePageParams from '@features/params/usePageParams';
 
@@ -51,7 +53,7 @@ const DashboardNav: React.FC = () => {
             <ul className="flex flex-col">
               {domain.dashboards.map((dashboard) => (
                 <li key={dashboard.id}>
-                  <DashboardLink dashboard={dashboard} />
+                  <DashboardLink page={domain.id} dashboard={dashboard} />
                   {dashboard.id === reportID && dashboard.sections && (
                     <ul className="flex flex-col">
                       {dashboard.sections.map((section) => (
@@ -71,7 +73,10 @@ const DashboardNav: React.FC = () => {
   );
 };
 
-const DashboardLink: React.FC<{ dashboard: DashboardEntry }> = ({ dashboard }) => {
+const DashboardLink: React.FC<{ page: LangNavPageName; dashboard: DashboardEntry }> = ({
+  page,
+  dashboard,
+}) => {
   const { reportID: currentReportID } = usePageParams();
   const itemClass =
     'flex items-baseline justify-between gap-2 border-l-2 py-1.5 pr-2 pl-3 text-sm transition-colors';
@@ -91,6 +96,7 @@ const DashboardLink: React.FC<{ dashboard: DashboardEntry }> = ({ dashboard }) =
 
   return (
     <InternalLink
+      page={page}
       params={{ reportID: dashboard.id }}
       aria-current={currentReportID === dashboard.id ? 'page' : undefined}
       title={dashboard.description}
@@ -101,6 +107,7 @@ const DashboardLink: React.FC<{ dashboard: DashboardEntry }> = ({ dashboard }) =
           ? 'border-foreground font-medium text-foreground'
           : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',
       )}
+      keepOldParams={true}
     >
       {dashboard.title}
     </InternalLink>

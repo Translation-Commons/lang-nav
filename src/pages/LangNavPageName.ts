@@ -4,6 +4,7 @@ enum LangNavPageName {
   Lucky = 'lucky',
   Decoder = 'decoder',
   Digital = 'digital',
+  Vitality = 'vitality',
   Dashboard = 'dashboard',
   Details = 'details',
 

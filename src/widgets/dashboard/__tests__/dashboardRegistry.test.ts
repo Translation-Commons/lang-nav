@@ -17,7 +17,7 @@ describe('dashboardRegistry', () => {
 
   it('finds a dashboard with its domain', () => {
     const found = findDashboard(ReportID.DigitalCoverage);
-    expect(found?.domain.id).toBe('digital-support');
+    expect(found?.domain.id).toBe('digital');
     expect(found && isDashboardAvailable(found.dashboard)).toBe(true);
   });
 

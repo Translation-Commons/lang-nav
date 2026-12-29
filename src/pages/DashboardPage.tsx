@@ -1,10 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
-import {
-  findDashboard,
-  getDefaultDashboard,
-  isDashboardAvailable,
-} from '@widgets/dashboard/dashboardRegistry';
+import { DASHBOARD_DOMAINS } from '@widgets/dashboard/dashboardRegistry';
 import DashboardSidebar from '@widgets/dashboard/DashboardSidebar';
 import Report from '@widgets/reports/Report';
 
@@ -13,17 +9,16 @@ import usePageParams from '@features/params/usePageParams';
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
 const EntityDetailsDrawer = React.lazy(() => import('@widgets/details/ui/EntityDetailsDrawer'));
 
-// Uses ?reportID= instead of a nested path: data loaders fetch relative URLs that break when nested.
 const DashboardPage: React.FC = () => {
-  const { reportID } = usePageParams();
-  const requested = findDashboard(reportID);
-  const found =
-    requested && isDashboardAvailable(requested.dashboard)
-      ? requested
-      : findDashboard(getDefaultDashboard()?.id);
-
-  if (!found) return null;
-  const { domain, dashboard } = found;
+  const { reportID, pageName, updatePageParams } = usePageParams();
+  const domain = DASHBOARD_DOMAINS.find((d) => d.id === pageName) ?? DASHBOARD_DOMAINS[0];
+  const dashboard = domain.dashboards.find((d) => d.id === reportID) ?? domain.dashboards[0];
+  useEffect(() => {
+    // This effect runs whenever reportID or pageName changes
+    if (!domain.dashboards.some((d) => d.id === reportID)) {
+      updatePageParams({ reportID: domain.dashboards[0].id });
+    }
+  }, [reportID, pageName]);
 
   return (
     <div className="flex min-h-full flex-col md:flex-row">
