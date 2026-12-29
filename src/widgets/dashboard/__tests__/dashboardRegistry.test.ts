@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import ReportID from '@widgets/reports/ReportID';
+
 import {
   DASHBOARD_DOMAINS,
   findDashboard,
@@ -14,13 +16,12 @@ describe('dashboardRegistry', () => {
   });
 
   it('finds a dashboard with its domain', () => {
-    const found = findDashboard('coverage-vs-reach');
-    expect(found?.domain.id).toBe('digital-support');
+    const found = findDashboard(ReportID.DigitalCoverage);
+    expect(found?.domain.id).toBe('digital');
     expect(found && isDashboardAvailable(found.dashboard)).toBe(true);
   });
 
   it('returns undefined for unknown ids', () => {
-    expect(findDashboard('nope')).toBeUndefined();
     expect(findDashboard(undefined)).toBeUndefined();
   });
 

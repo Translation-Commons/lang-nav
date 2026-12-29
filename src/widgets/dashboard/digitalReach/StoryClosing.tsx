@@ -3,6 +3,8 @@ import React from 'react';
 
 import LangNavPageName from '@pages/LangNavPageName';
 
+import ReportID from '@widgets/reports/ReportID';
+
 import InternalLink from '@features/params/InternalLink';
 
 const StoryClosing: React.FC = () => (
@@ -14,6 +16,7 @@ const StoryClosing: React.FC = () => (
     </p>
     <InternalLink
       page={LangNavPageName.Digital}
+      params={{ reportID: ReportID.DigitalScorecard }}
       className="flex items-center gap-1.5 self-start text-sm font-medium"
     >
       Open the scorecard

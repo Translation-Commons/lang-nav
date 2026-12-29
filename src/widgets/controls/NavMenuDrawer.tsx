@@ -50,8 +50,8 @@ const NavMenuDrawer: React.FC = () => {
           <PageLink page={LangNavPageName.Digital} onNavigate={close}>
             Digital Support
           </PageLink>
-          <PageLink page={LangNavPageName.Dashboard} onNavigate={close}>
-            Dashboard
+          <PageLink page={LangNavPageName.Vitality} onNavigate={close}>
+            Vitality
           </PageLink>
           <ToolsGroup onNavigate={close} />
           <PageLink page={LangNavPageName.About} onNavigate={close}>

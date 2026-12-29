@@ -43,7 +43,7 @@ export function getLoadingStageLabel(stage: LoadingStage): string {
     case LoadingStage.RecomputingAlgorithms:
       return 'updating population counts and names';
     case LoadingStage.AlgorithmsFinished:
-      return 'algorithms finished';
+      return 'filtering & sorting entities';
     case LoadingStage.FilterComplete:
       return 'filtering complete';
     default:

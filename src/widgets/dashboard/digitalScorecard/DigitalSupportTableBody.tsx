@@ -9,14 +9,19 @@ import { LanguagePopulationEstimate } from '@entities/language/population/Langua
 import LanguageUse from '@entities/language/usage/LanguageUse';
 import LanguageUseButton from '@entities/language/usage/LanguageUseButton';
 import { getEntityLiteracy } from '@entities/lib/getEntityMiscFields';
+import DigitalSupportCellIcon from '@entities/tech/digitalSupport/DigitalSupportCellIcon';
+import {
+  CellDesign,
+  useDigitalSupportContext,
+} from '@entities/tech/digitalSupport/DigitalSupportContext';
+import DigitalSupportHoverableCell from '@entities/tech/digitalSupport/DigitalSupportHoverableCell';
+import {
+  DigitalSupportCategory,
+  DigitalSupportFactor,
+} from '@entities/tech/digitalSupport/DigitalSupportTypes';
 
 import { cn } from '@shared/lib/utils';
 import { Skeleton } from '@shared/ui/skeleton';
-
-import DigitalSupportCellIcon from './DigitalSupportCellIcon';
-import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
-import DigitalSupportHoverableCell from './DigitalSupportHoverableCell';
-import { DigitalSupportCategory, DigitalSupportFactor } from './DigitalSupportTypes';
 
 type Props = {
   ents: LanguageData[];

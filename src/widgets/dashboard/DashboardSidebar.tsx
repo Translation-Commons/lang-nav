@@ -1,23 +1,21 @@
 import { ChevronDownIcon } from 'lucide-react';
 import React, { useId } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
 
 import LangNavPageName from '@pages/LangNavPageName';
+
+import InternalLink from '@features/params/InternalLink';
+import usePageParams from '@features/params/usePageParams';
 
 import { cn } from '@shared/lib/utils';
 
 import { DASHBOARD_DOMAINS, DashboardEntry, isDashboardAvailable } from './dashboardRegistry';
 
-export const DASHBOARD_PARAM = 'board';
-
-type Props = { activeId?: string };
-
-const DashboardSidebar: React.FC<Props> = ({ activeId }) => {
+const DashboardSidebar: React.FC = () => {
   return (
     <>
       <aside aria-label="Dashboards" className="hidden w-56 shrink-0 border-r md:block">
         <div className="sticky top-0 max-h-dvh overflow-y-auto px-3 py-8">
-          <DashboardNav activeId={activeId} />
+          <DashboardNav />
         </div>
       </aside>
       <details className="group border-b px-4 py-2 md:hidden">
@@ -26,15 +24,17 @@ const DashboardSidebar: React.FC<Props> = ({ activeId }) => {
           <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" />
         </summary>
         <div className="pt-3 pb-2">
-          <DashboardNav activeId={activeId} />
+          <DashboardNav />
         </div>
       </details>
     </>
   );
 };
 
-const DashboardNav: React.FC<Props> = ({ activeId }) => {
+const DashboardNav: React.FC = () => {
   // Rendered twice (desktop and phone), so ids need a unique prefix.
+  const { reportID } = usePageParams();
+
   const idPrefix = useId();
   return (
     <nav className="flex flex-col gap-7">
@@ -53,8 +53,8 @@ const DashboardNav: React.FC<Props> = ({ activeId }) => {
             <ul className="flex flex-col">
               {domain.dashboards.map((dashboard) => (
                 <li key={dashboard.id}>
-                  <DashboardLink dashboard={dashboard} isActive={dashboard.id === activeId} />
-                  {dashboard.id === activeId && dashboard.sections && (
+                  <DashboardLink page={domain.id} dashboard={dashboard} />
+                  {dashboard.id === reportID && dashboard.sections && (
                     <ul className="flex flex-col">
                       {dashboard.sections.map((section) => (
                         <li key={section.id}>
@@ -73,11 +73,11 @@ const DashboardNav: React.FC<Props> = ({ activeId }) => {
   );
 };
 
-const DashboardLink: React.FC<{ dashboard: DashboardEntry; isActive: boolean }> = ({
+const DashboardLink: React.FC<{ page: LangNavPageName; dashboard: DashboardEntry }> = ({
+  page,
   dashboard,
-  isActive,
 }) => {
-  const [searchParams] = useSearchParams();
+  const { reportID: currentReportID } = usePageParams();
   const itemClass =
     'flex items-baseline justify-between gap-2 border-l-2 py-1.5 pr-2 pl-3 text-sm transition-colors';
 
@@ -94,24 +94,23 @@ const DashboardLink: React.FC<{ dashboard: DashboardEntry; isActive: boolean }> 
     );
   }
 
-  const next = new URLSearchParams(searchParams);
-  next.set(DASHBOARD_PARAM, dashboard.id);
-
   return (
-    <Link
-      to={{ pathname: `/${LangNavPageName.Dashboard}`, search: next.toString() }}
-      aria-current={isActive ? 'page' : undefined}
+    <InternalLink
+      page={page}
+      params={{ reportID: dashboard.id }}
+      ariaCurrent={currentReportID === dashboard.id}
       title={dashboard.description}
       className={cn(
         itemClass,
         'no-underline hover:no-underline',
-        isActive
+        currentReportID === dashboard.id
           ? 'border-foreground font-medium text-foreground'
           : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',
       )}
+      keepOldParams={true}
     >
       {dashboard.title}
-    </Link>
+    </InternalLink>
   );
 };
 

@@ -6,8 +6,6 @@ import { useSortFunction } from '@features/transforms/sorting/sort';
 
 import { EntityData } from '@entities/types/EntityTypes';
 
-import { useWhyDidYouUpdate } from '@shared/hooks/useWhyDidYouUpdate';
-
 import Field from '../fields/Field';
 import useFilterBySubstring from '../search/useFilterBySubstring';
 
@@ -104,15 +102,6 @@ const useFilteredEntities = <T extends EntityData>({
     items: allEntities,
     predicate: filterFunction,
     compare: sortFunction,
-  });
-  useWhyDidYouUpdate('useFilteredEntities', {
-    useScope,
-    useSubstring,
-    useConnections,
-    useVitality,
-    usePopulation,
-    useLanguageSource,
-    inputEnts,
   });
 
   return { filteredEntities, allEntities, isPending };

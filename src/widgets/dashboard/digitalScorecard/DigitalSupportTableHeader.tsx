@@ -2,6 +2,24 @@ import React from 'react';
 
 import Field from '@features/transforms/fields/Field';
 
+import {
+  CellDesign,
+  useDigitalSupportContext,
+} from '@entities/tech/digitalSupport/DigitalSupportContext';
+import DigitalSupportFactorButtons from '@entities/tech/digitalSupport/DigitalSupportFactorButtons';
+import { getDigitalSupportFactorDescription } from '@entities/tech/digitalSupport/DigitalSupportFactorDescription';
+import DigitalSupportFactorSource from '@entities/tech/digitalSupport/DigitalSupportFactorSource';
+import { DigitalSupportFactorIcon } from '@entities/tech/digitalSupport/DigitalSupportIcons';
+import {
+  AllDigitalSupportTiers,
+  DigitalSupportCategory,
+  DigitalSupportCategoryFactors,
+  DigitalSupportColumn,
+  DigitalSupportTier,
+  DigitalSupportTierCategories,
+  isCategoryAI,
+} from '@entities/tech/digitalSupport/DigitalSupportTypes';
+
 import { sumBy } from '@shared/lib/setUtils';
 import { cn } from '@shared/lib/utils';
 import { Button } from '@shared/ui/button';
@@ -13,23 +31,9 @@ import {
   getDigitalSupportFactorLabel,
 } from '@strings/DigitalSupportStrings';
 
-import { CellDesign, useDigitalSupportContext } from './DigitalSupportContext';
-import DigitalSupportFactorButtons from './DigitalSupportFactorButtons';
-import { getDigitalSupportFactorDescription } from './DigitalSupportFactorDescription';
-import DigitalSupportFactorSource from './DigitalSupportFactorSource';
-import { DigitalSupportFactorIcon } from './DigitalSupportIcons';
 import { getColumnWidth } from './DigitalSupportTableBody';
 import DigitalSupportTableDemographicHeadCell from './DigitalSupportTableHeadLangCol';
 import DigitalSupportTableHeadLanguageOptions from './DigitalSupportTableHeadLanguageOptions';
-import {
-  AllDigitalSupportTiers,
-  DigitalSupportCategory,
-  DigitalSupportCategoryFactors,
-  DigitalSupportColumn,
-  DigitalSupportTier,
-  DigitalSupportTierCategories,
-  isCategoryAI,
-} from './DigitalSupportTypes';
 
 const getFactorCount = (cat: DigitalSupportCategory) => {
   return DigitalSupportCategoryFactors[cat].length || 1;

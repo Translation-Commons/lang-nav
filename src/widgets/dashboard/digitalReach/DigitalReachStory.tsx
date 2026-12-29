@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 
-import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
 import LocalParamsProvider from '@features/params/LocalParamsProvider';
 import { PageParams } from '@features/params/PageParamTypes';
 import FiltersPopover from '@features/transforms/filtering/FiltersPopover';
@@ -34,7 +33,7 @@ const DigitalReachStory: React.FC = () => (
 );
 
 const CoverageStory: React.FC = () => {
-  const { data, coverageLanguages, isLoading } = useCoverageStoryData();
+  const { data, coverageLanguages } = useCoverageStoryData();
   const unsupported = useMemo(() => getUnsupportedSummary(data), [data]);
   const filtersPopover = (
     <FiltersPopover
@@ -45,7 +44,6 @@ const CoverageStory: React.FC = () => {
   );
 
   if (data.languages.length === 0) {
-    if (isLoading) return <LoadingStageDisplay />;
     return (
       <div className="flex flex-col items-start gap-4 py-12">
         <p className="text-base text-muted-foreground">No languages match these filters.</p>

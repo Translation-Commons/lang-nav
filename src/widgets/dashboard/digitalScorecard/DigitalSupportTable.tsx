@@ -1,8 +1,8 @@
 import React from 'react';
 
 import { LanguageData } from '@entities/language/LanguageTypes';
+import { useDigitalSupportContext } from '@entities/tech/digitalSupport/DigitalSupportContext';
 
-import { useDigitalSupportContext } from './DigitalSupportContext';
 import DigitalSupportTableBody from './DigitalSupportTableBody';
 import DigitalSupportTableHeader from './DigitalSupportTableHeader';
 

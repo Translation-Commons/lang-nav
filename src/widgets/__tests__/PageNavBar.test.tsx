@@ -93,7 +93,7 @@ describe('PageNavBar', () => {
     const menu = within(await screen.findByRole('dialog', { name: 'Menu' }));
     expect(menu.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/explore');
     expect(menu.getByRole('link', { name: 'Digital Support' })).toHaveAttribute('href', '/digital');
-    expect(menu.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
+    expect(menu.getByRole('link', { name: 'Vitality' })).toHaveAttribute('href', '/vitality');
     expect(menu.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(menu.getByRole('link', { name: 'Language Decoder' })).toHaveAttribute(
       'href',
@@ -106,7 +106,7 @@ describe('PageNavBar', () => {
     expect(menu.getAllByRole('link').map((link) => link.textContent)).toEqual([
       'Explore',
       'Digital Support',
-      'Dashboard',
+      'Vitality',
       'Language Decoder',
       'Census Validation',
       'Plural Forms',
