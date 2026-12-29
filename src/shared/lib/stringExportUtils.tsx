@@ -1,8 +1,13 @@
 import React from 'react';
 import ReactDOMServer from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 
 export function reactNodeToString(node: React.ReactNode): string {
-  return ReactDOMServer.renderToStaticMarkup(<>{node}</>).replace(/<[^>]+>/g, '');
+  return ReactDOMServer.renderToStaticMarkup(
+    <MemoryRouter>
+      <>{node}</>
+    </MemoryRouter>,
+  ).replace(/<[^>]+>/g, '');
 }
 
 /** Escape a value for inclusion in a CSV cell. */
