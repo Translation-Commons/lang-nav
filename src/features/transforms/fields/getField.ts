@@ -57,6 +57,7 @@ function getField(ent: EntityData | undefined, field: Field): string | number | 
   if (!ent) return undefined;
   switch (field) {
     case Field.None:
+    case Field.Selected: // Temporary
       return undefined;
     case Field.Code:
       return ent.codeDisplay;

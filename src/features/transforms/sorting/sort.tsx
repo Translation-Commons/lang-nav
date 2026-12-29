@@ -159,6 +159,7 @@ export function getNormalSortDirection(sortBy: Field): SortDirection {
     case Field.LanguageFormedHere:
     case Field.HistoricPresence:
     case Field.BooksPublished:
+    case Field.Selected:
       return SortDirection.Descending; // High to Low, most recent to least
     default:
       enforceExhaustiveSwitch(sortBy);

@@ -79,6 +79,7 @@ enum Field {
   Date = 'Date',
   Description = 'Description',
   Characters = 'Characters',
+  Selected = 'Selected',
 }
 
 export default Field;

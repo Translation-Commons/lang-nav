@@ -154,6 +154,8 @@ export function getFieldLabel(field: Field, entType: EntityType): string {
       return 'Description';
     case Field.Characters:
       return 'Characters';
+    case Field.Selected:
+      return 'Selected';
 
     case Field.None:
       return 'None';
@@ -404,6 +406,8 @@ export function getFieldDescription(field: Field, entType: EntityType): string |
       if (entType === EntityType.WritingSystem)
         return 'The characters used in this writing system -- not all characters may be shown.';
       return 'The characters this is written with.';
+    case Field.Selected:
+      return 'This entity is selected in the current view';
     case Field.None:
       return 'Not used.';
 
