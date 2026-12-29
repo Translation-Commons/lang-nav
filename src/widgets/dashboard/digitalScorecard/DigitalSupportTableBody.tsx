@@ -1,6 +1,7 @@
 import React from 'react';
 
 import HoverableEntityName from '@features/layers/hovercard/HoverableEntityName';
+import PinButton from '@features/pagination/PinButton';
 import usePageParams from '@features/params/usePageParams';
 import { getPopulationFocusForField } from '@features/transforms/fields/getFieldForPopulationFocus';
 
@@ -43,6 +44,16 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
           <td className="pr-1">
             <div className="w-32 truncate overflow-hidden">
               <HoverableEntityName ent={ent} />
+            </div>
+          </td>
+          <td className="text-center">
+            <div
+              className={cn(
+                'transition-all truncate mx-auto',
+                visible.pin ? 'max-w-20 mr-1 w-full' : 'max-w-0 mr-0',
+              )}
+            >
+              <PinButton ent={ent} />
             </div>
           </td>
           <td className="text-right">

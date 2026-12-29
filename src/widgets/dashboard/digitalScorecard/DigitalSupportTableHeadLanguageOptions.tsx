@@ -13,7 +13,7 @@ const DigitalSupportTableHeader: React.FC = () => {
   const { toggleVisible, visible } = useDigitalSupportContext();
 
   return (
-    <th colSpan={5} className="bg-transparent">
+    <th colSpan={6} className="bg-transparent">
       <div className="h-full w-fit px-1 mx-auto flex flex-row items-center gap-2">
         <div>Language</div>
         <FiltersPopover label="" enableShowInSidebarButton={false} buttonSize="icon-sm" />
@@ -42,6 +42,10 @@ const DigitalSupportTableHeader: React.FC = () => {
             <Button variant="ghost" onClick={() => toggleVisible('use')}>
               {visible.use ? <SquareCheckIcon /> : <SquareIcon />}
               Show modern language role
+            </Button>
+            <Button variant="ghost" onClick={() => toggleVisible('pin')}>
+              {visible.pin ? <SquareCheckIcon /> : <SquareIcon />}
+              Show row pinning buttons
             </Button>
           </PopoverContent>
         </Popover>
