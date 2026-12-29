@@ -53,6 +53,7 @@ export function getFilterFieldByPageParam(pageParameter: PageParamKey): Field {
 
     // Not filters (yet!)
     case PageParamKey.pinned:
+    case PageParamKey.pinnedOnly:
       return Field.None;
 
     // Data visualization dimensions -- not filters

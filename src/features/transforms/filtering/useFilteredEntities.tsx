@@ -54,7 +54,7 @@ const useFilteredEntities = <T extends EntityData>({
     });
   }, [inputEnts, pageEntities]);
 
-  const { pinned } = usePageParams();
+  const { pinned, pinnedOnly } = usePageParams();
   // TODO use useFilters for all of these
   const filters = useFilters();
   const filterByScope = useScopeFilter();
@@ -74,7 +74,8 @@ const useFilteredEntities = <T extends EntityData>({
     (ent: T) =>
       // Pinned entities always remain visible regardless of the active filters.
       pinned.includes(ent.ID) ||
-      ((!useScope || filterByScope(ent)) &&
+      (!pinnedOnly &&
+        (!useScope || filterByScope(ent)) &&
         (!useSubstring || filterBySubstring(ent)) &&
         (!useConnections || filterByConnections(ent)) &&
         (!useVitality || filterByVitality(ent)) &&
@@ -84,6 +85,7 @@ const useFilteredEntities = <T extends EntityData>({
         filterByCLDRCoverage(ent)),
     [
       pinned,
+      pinnedOnly,
       filterByScope,
       filterBySubstring,
       filterByConnections,

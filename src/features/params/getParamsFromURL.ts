@@ -182,6 +182,10 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
         params.pinned = value.split(',').filter(Boolean);
         break;
 
+      case PageParamKey.pinnedOnly:
+        params.pinnedOnly = value === 'true' || value === '';
+        break;
+
       // Freeform strings
       case PageParamKey.entID:
       case PageParamKey.id:

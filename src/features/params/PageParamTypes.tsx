@@ -68,6 +68,7 @@ export enum PageParamKey {
   orgFilter = 'orgFilter',
   page = 'page',
   pinned = 'pinned',
+  pinnedOnly = 'pinnedOnly',
   populationFocus = 'populationFocus',
   populationMax = 'populationMax',
   populationMin = 'populationMin',
@@ -121,6 +122,7 @@ export type PageParams = {
   territoryFilter: string;
   territoryScopes: TerritoryScope[];
   writingSystemFilter: string;
+  pinnedOnly: boolean;
 
   // Field Displays
   sortBy: Field;

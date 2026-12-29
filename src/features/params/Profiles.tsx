@@ -65,6 +65,7 @@ const GLOBAL_DEFAULTS: PageParams = {
   orgFilter: '',
   page: 1,
   pinned: [],
+  pinnedOnly: false,
   populationFocus: PopulationFocus.Overall,
   populationMax: POPULATION_MAX, // higher than the world population
   populationMin: -1, // allow undefined population as well as definite 0s
