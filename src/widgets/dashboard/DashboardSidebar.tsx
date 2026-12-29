@@ -98,7 +98,7 @@ const DashboardLink: React.FC<{ page: LangNavPageName; dashboard: DashboardEntry
     <InternalLink
       page={page}
       params={{ reportID: dashboard.id }}
-      aria-current={currentReportID === dashboard.id ? 'page' : undefined}
+      ariaCurrent={currentReportID === dashboard.id}
       title={dashboard.description}
       className={cn(
         itemClass,

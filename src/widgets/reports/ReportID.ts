@@ -1,5 +1,6 @@
 // ID should be entity type (usually plural) followed by specific information, even if it is ungrammatical.
-// Names can change but the numeric values, since the numeric values are used in the URL params and should not change.
+// Names can change but keep the numeric values consistent, since the numbers are used in the URL params and people
+// may have bookmarks to old ones.
 enum ReportID {
   None = 0, // number = 0, so it will be treated as falsy in conditional checks
   CensusCountries = 1,

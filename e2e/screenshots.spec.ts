@@ -149,7 +149,7 @@ test.describe('screenshot tests', () => {
 
   test('Vitality Page Fading Lights', async ({ page }) => {
     await seedDeclinedConsent(page);
-    await page.goto('./digital?reportID=20');
+    await page.goto('./vitality?reportID=20');
     await waitToFinishLoadingData(page);
     await expect(page).toHaveScreenshot('digital-page-fading.png');
   });

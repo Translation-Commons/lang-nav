@@ -4,6 +4,7 @@ import { DASHBOARD_DOMAINS } from '@widgets/dashboard/dashboardRegistry';
 import DashboardSidebar from '@widgets/dashboard/DashboardSidebar';
 import Report from '@widgets/reports/Report';
 
+import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
 import usePageParams from '@features/params/usePageParams';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
@@ -29,6 +30,7 @@ const DashboardPage: React.FC = () => {
         </div>
         <ContainErrorsAndSuspense>
           <Report reportID={reportID} />
+          <LoadingStageDisplay />
           <EntityDetailsDrawer />
         </ContainErrorsAndSuspense>
       </main>

@@ -1,7 +1,6 @@
 import React from 'react';
 
 import ContainErrorsAndSuspense from '@shared/containers/ContainErrorsAndSuspense';
-import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 
 import ReportID from './ReportID';
 
@@ -38,10 +37,6 @@ export function getReportComponent(
   if (reportID == null) return lazyReport(reportID, () => import('./ReportSelector'));
 
   switch (reportID) {
-    case ReportID.None:
-    case ReportID.LivingOverview: // Not yet implemented
-    case ReportID.LivingLanguagesBySpeakers: // Not yet implemented
-      return lazyReport(reportID, () => import('./ReportSelector'));
     case ReportID.CensusCountries:
       return lazyReport(reportID, () => import('./ReportCensusCountries'));
     case ReportID.CensusInputTool:
@@ -94,8 +89,11 @@ export function getReportComponent(
         reportID,
         () => import('@widgets/dashboard/fallingSilent/FallingSilentDashboard'),
       );
+    case ReportID.None:
+    case ReportID.LivingOverview: // Not yet implemented
+    case ReportID.LivingLanguagesBySpeakers: // Not yet implemented
     default:
-      enforceExhaustiveSwitch(reportID);
+      return lazyReport(reportID, () => import('./ReportSelector'));
   }
 }
 

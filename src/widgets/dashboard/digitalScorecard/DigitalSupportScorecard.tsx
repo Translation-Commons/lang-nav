@@ -1,4 +1,3 @@
-import LoadingStageDisplay from '@features/data/context/LoadingStageDisplay';
 import usePagination from '@features/pagination/usePagination';
 import VisibleItemsMeter from '@features/pagination/VisibleItemsMeter';
 import LanguageFocusTabs from '@features/params/LanguageFocusTabs';
@@ -31,7 +30,6 @@ const DigitalSupportScorecard = () => {
           <DigitalSupportOptions />
         </div>
       </DigitalSupportProvider>
-      <LoadingStageDisplay />
     </div>
   );
 };
