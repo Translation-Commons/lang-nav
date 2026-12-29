@@ -22,13 +22,15 @@ const CommaSeparated: React.FC<CommaSeparatedProps> = ({
 
   return (
     <span>
-      {childArray.slice(0, !expanded && limit ? limit : undefined).map((child, index) => (
-        <React.Fragment key={index}>
-          {child}
-          {index < childArray.length - 1 && separator}
-        </React.Fragment>
-      ))}{' '}
-      {limit != null && childArray.length > limit && (
+      {childArray
+        .slice(0, !expanded && limit && countOverLimit > 1 ? limit : undefined)
+        .map((child, index) => (
+          <React.Fragment key={index}>
+            {child}
+            {index < childArray.length - 1 && separator}
+          </React.Fragment>
+        ))}{' '}
+      {limit && countOverLimit > 1 && (
         <Button
           className="px-1 py-0 h-5 font-normal"
           onClick={() => setExpanded((prev) => !prev)}
