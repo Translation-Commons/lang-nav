@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import useEntities from '@features/data/context/useEntities';
+import { SelectionBehavior } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
@@ -50,7 +51,7 @@ const useFilteredEntities = <T extends EntityData>({
     });
   }, [inputEnts, pageEntities]);
 
-  const { pinnedOnly } = usePageParams();
+  const { selectionBehavior } = usePageParams();
   const filters = useFilters();
   const filterByScope = useCallback(
     (ent: T) =>
@@ -111,8 +112,8 @@ const useFilteredEntities = <T extends EntityData>({
   );
 
   const selectedEntities = useMemo(
-    () => allEntities.filter(filterBySelection),
-    [allEntities, filterBySelection],
+    () => allEntities.filter(filterBySelection).sort(sortFunction),
+    [allEntities, filterBySelection, sortFunction],
   );
   const { items: filteredEntities, isPending } = useAsyncFilterSort({
     items: allEntities,
@@ -120,15 +121,20 @@ const useFilteredEntities = <T extends EntityData>({
     compare: sortFunction,
   });
 
-  const pinnedFirstThenSorted = useMemo(
-    () =>
-      pinnedOnly
-        ? selectedEntities
-        : [...selectedEntities, ...filteredEntities.filter((e) => !filterBySelection(e))],
-    [filteredEntities, selectedEntities, sortFunction, pinnedOnly],
-  );
+  const filteredSortedSelected = useMemo(() => {
+    switch (selectionBehavior) {
+      case SelectionBehavior.SortFirst:
+        return [...selectedEntities, ...filteredEntities.filter((e) => !filterBySelection(e))];
+      case SelectionBehavior.OnlyAnnotations:
+        return filteredEntities;
+      case SelectionBehavior.FilterOnly:
+        return selectedEntities;
+      case SelectionBehavior.FilterOut:
+        return filteredEntities.filter((e) => !filterBySelection(e));
+    }
+  }, [filteredEntities, selectedEntities, sortFunction, selectionBehavior]);
 
-  return { filteredEntities: pinnedFirstThenSorted, allEntities, isPending };
+  return { filteredEntities: filteredSortedSelected, allEntities, isPending };
 };
 
 export default useFilteredEntities;

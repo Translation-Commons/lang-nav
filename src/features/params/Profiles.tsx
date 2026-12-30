@@ -25,7 +25,7 @@ import PopulationFocus from '@entities/types/PopulationFocus';
 
 import { getNumericEnumValues } from '@shared/lib/enumUtils';
 
-import { PageParams, SearchableField, View } from './PageParamTypes';
+import { PageParams, SearchableField, SelectionBehavior, View } from './PageParamTypes';
 
 export enum ProfileType {
   LanguageEthusiast = 'Language Enthusiast', // Default
@@ -65,7 +65,6 @@ const GLOBAL_DEFAULTS: PageParams = {
   orgFilter: '',
   page: 1,
   pinned: [],
-  pinnedOnly: false,
   populationFocus: PopulationFocus.Overall,
   populationMax: POPULATION_MAX, // higher than the world population
   populationMin: -1, // allow undefined population as well as definite 0s
@@ -76,6 +75,7 @@ const GLOBAL_DEFAULTS: PageParams = {
   searchBy: SearchableField.CodeOrNameAny,
   searchString: '',
   secondarySortBy: Field.None,
+  selectionBehavior: SelectionBehavior.SortFirst,
   sortBehavior: SortBehavior.Normal,
   secondarySortBehavior: SortBehavior.Normal,
   sortBy: Field.Population,

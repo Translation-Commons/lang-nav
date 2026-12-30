@@ -17,7 +17,7 @@ const COMMON_FIELDS: Field[] = [
 ];
 
 // Fields that are in development and not yet available for use in transforms but there may be placeholder values
-export const FIELDS_IN_DEVELOPMENT: Field[] = [Field.SourceType, Field.Indigeneity];
+export const FIELDS_IN_DEVELOPMENT: Field[] = [Field.SourceType, Field.Indigeneity, Field.Selected];
 
 /**
  * These fields are technically available for entities but are redundant with others so

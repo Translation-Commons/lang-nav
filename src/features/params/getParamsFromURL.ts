@@ -19,7 +19,13 @@ import enforceExhaustiveSwitch from '@shared/lib/enforceExhaustiveness';
 import { parseLanguageScope } from '@strings/LanguageScopeStrings';
 import { parseTerritoryScope } from '@strings/TerritoryScopeStrings';
 
-import { PageParamKey, PageParams, SearchableField, View } from './PageParamTypes';
+import {
+  PageParamKey,
+  PageParams,
+  SearchableField,
+  SelectionBehavior,
+  View,
+} from './PageParamTypes';
 import { ProfileType } from './Profiles';
 
 // Helper function to parse numeric enum arrays from URL strings
@@ -138,6 +144,10 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
       case PageParamKey.secondarySortBehavior:
         params.secondarySortBehavior = value === '-1' ? SortBehavior.Reverse : SortBehavior.Normal;
         break;
+      case PageParamKey.selectionBehavior:
+        params.selectionBehavior =
+          parseNumericEnumArray(value, SelectionBehavior)[0] ?? SelectionBehavior.SortFirst;
+        break;
       case PageParamKey.colorGradient:
         // Only if it is a valid gradient
         if (Object.values(ColorGradient).includes(parseInt(value))) {
@@ -180,10 +190,6 @@ export function getParamsFromURL(urlParams: URLSearchParams): Partial<PageParams
       //These are string arrays
       case PageParamKey.pinned:
         params.pinned = value.split(',').filter(Boolean);
-        break;
-
-      case PageParamKey.pinnedOnly:
-        params.pinnedOnly = value === 'true' || value === '';
         break;
 
       // Freeform strings

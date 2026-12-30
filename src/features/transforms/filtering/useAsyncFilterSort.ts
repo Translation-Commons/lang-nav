@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 
-let nextRunId = 1;
-
 type Options<T> = {
   items: readonly T[];
   predicate: (item: T) => boolean;
@@ -35,7 +33,6 @@ function useAsyncFilterSort<T>({
   }, [inputItems]);
 
   useEffect(() => {
-    const runId = nextRunId++;
     let cancelled = false;
     // setIsPending(true);
     setError(undefined);

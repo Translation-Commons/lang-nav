@@ -40,6 +40,14 @@ export enum SearchableField {
   NameGlottolog = 'Glottolog Name',
 }
 
+export enum SelectionBehavior {
+  // No 0 to avoid falsy values
+  OnlyAnnotations = 1, // No filtering or sorting
+  SortFirst = 2, // Sort selected first
+  FilterOnly = 3, // Filter to only selected
+  FilterOut = 4, // Exclude selected items
+}
+
 export type TableIDToBinarizedColumnVisibility = { [key: number]: bigint };
 
 export enum PageParamKey {
@@ -68,7 +76,6 @@ export enum PageParamKey {
   orgFilter = 'orgFilter',
   page = 'page',
   pinned = 'pinned',
-  pinnedOnly = 'pinnedOnly',
   populationFocus = 'populationFocus',
   populationMax = 'populationMax',
   populationMin = 'populationMin',
@@ -80,6 +87,7 @@ export enum PageParamKey {
   searchString = 'searchString',
   secondarySortBy = 'secondarySortBy',
   secondarySortBehavior = 'secondarySortBehavior',
+  selectionBehavior = 'selectionBehavior',
   sortBehavior = 'sortBehavior',
   sortBy = 'sortBy',
   territoryFilter = 'territoryFilter',
@@ -122,7 +130,7 @@ export type PageParams = {
   territoryFilter: string;
   territoryScopes: TerritoryScope[];
   writingSystemFilter: string;
-  pinnedOnly: boolean;
+  selectionBehavior: SelectionBehavior;
 
   // Field Displays
   sortBy: Field;

@@ -7,7 +7,7 @@ import LocaleSeparatorSelector from './selectors/LocaleSeparatorSelector';
 import PageBrightnessSelector from './selectors/PageBrightnessSelector';
 import PopulationFocusSelector from './selectors/PopulationFocusSelector';
 import ProfileSelector from './selectors/ProfileSelector';
-import SortPinsButton from './selectors/SortPinsButton';
+import SelectionOptions from './selectors/SelectionOptions';
 
 const Settings = (): React.ReactNode => {
   return (
@@ -16,7 +16,7 @@ const Settings = (): React.ReactNode => {
       <LanguageCodeFormatSelector />
       <LocaleSeparatorSelector />
       <ProfileSelector />
-      <SortPinsButton />
+      <SelectionOptions />
       <SearchBySelector />
       <PageBrightnessSelector />
     </div>
