@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+let nextRunId = 1;
+
 type Options<T> = {
   items: readonly T[];
   predicate: (item: T) => boolean;
@@ -27,8 +29,15 @@ function useAsyncFilterSort<T>({
   const [error, setError] = useState<unknown>(undefined);
 
   useEffect(() => {
-    let cancelled = false;
+    // Only setting isPending to true when inputItems change, without triggering the full effect run.
+    // Since isPending changes how everything renders, the page is more stable this way.
     setIsPending(true);
+  }, [inputItems]);
+
+  useEffect(() => {
+    const runId = nextRunId++;
+    let cancelled = false;
+    // setIsPending(true);
     setError(undefined);
 
     const run = async () => {
@@ -76,7 +85,8 @@ function useAsyncFilterSort<T>({
         }
 
         if (!cancelled) {
-          setItems(source);
+          // Only update the items if the order is different
+          setItems((prev) => (source.every((item, idx) => prev[idx] === item) ? prev : source));
           setIsPending(false);
         }
       } catch (runError) {

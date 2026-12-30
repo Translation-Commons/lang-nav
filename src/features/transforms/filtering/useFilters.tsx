@@ -194,6 +194,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
     }),
     [
       filterByName,
+      filterBySelected,
       filterByLanguageScope,
       filterByTerritoryScope,
       filterByModality,
