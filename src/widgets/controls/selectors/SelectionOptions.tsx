@@ -3,14 +3,12 @@ import React, { useCallback } from 'react';
 import { useDataContext } from '@features/data/context/useDataContext';
 import { SelectionBehavior } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
+import SelectionBehaviorSelector from '@features/transforms/filtering/selectors/SelectionBehaviorSelector';
 import { sortByPopulation } from '@features/transforms/sorting/sort';
 
 import { EntityType } from '@entities/types/EntityTypes';
 
-import { getNumericEnumValues } from '@shared/lib/enumUtils';
-import { toSentenceCase } from '@shared/lib/stringUtils';
 import { Button } from '@shared/ui/button';
-import EnumDropdown from '@shared/ui/EnumDropdown';
 
 const SelectionOptions: React.FC = () => {
   const { pinned, updatePageParams, selectionBehavior, entType } = usePageParams();
@@ -40,12 +38,7 @@ const SelectionOptions: React.FC = () => {
   return (
     <>
       <div className="text-right">Selection</div>
-      <EnumDropdown
-        value={selectionBehavior}
-        onChange={(value) => updatePageParams({ selectionBehavior: value })}
-        options={getNumericEnumValues(SelectionBehavior)}
-        getLabel={(value) => toSentenceCase(SelectionBehavior[value])}
-      />
+      <SelectionBehaviorSelector />
       {entType === EntityType.Language ? (
         <Button aria-label="Validate selected entities" onClick={onValidateClick} variant="outline">
           Validate selection ids
