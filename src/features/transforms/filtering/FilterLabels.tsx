@@ -46,10 +46,16 @@ export function useFilterLabels(): Record<FilterField, string> {
       [Field.Name]: getNameFilterLabel(params),
       [Field.DigitalSupport]: getDigitalSupportFilterLabel(params),
       [Field.CLDRCoverage]: getCLDRCoverageFilterLabel(params),
+      [Field.Selected]: getSelectedFilterLabel(params),
     }),
     [params, getEntity],
   );
   return filterLabels;
+}
+
+function getSelectedFilterLabel({ pinned }: PageParamsContextState): string {
+  if (pinned.length === 0) return 'none selected';
+  return `selected (${pinned.join(', ')})`;
 }
 
 function getModalityFilterLabel({ modalityFilter }: PageParamsContextState): string {
@@ -237,6 +243,8 @@ export function getFilterTitle(field: FilterField, entType?: EntityType): string
       return 'Endangerment (UNESCO)';
     case Field.CLDRCoverage:
       return 'CLDR Coverage';
+    case Field.Selected:
+      return 'Selected';
     default:
       enforceExhaustiveSwitch(field);
   }

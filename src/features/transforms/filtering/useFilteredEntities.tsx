@@ -54,7 +54,7 @@ const useFilteredEntities = <T extends EntityData>({
     });
   }, [inputEnts, pageEntities]);
 
-  const { pinned, pinnedOnly } = usePageParams();
+  const { pinnedOnly } = usePageParams();
   // TODO use useFilters for all of these
   const filters = useFilters();
   const filterByScope = useScopeFilter();
@@ -67,13 +67,14 @@ const useFilteredEntities = <T extends EntityData>({
     : alwaysTrueFilter;
   const filterByDigitalSupport = filters[Field.DigitalSupport];
   const filterByCLDRCoverage = filters[Field.CLDRCoverage];
+  const filterBySelection = filters[Field.Selected];
 
   const sortFunction = useSortFunction();
 
   const filterFunction = useCallback(
     (ent: T) =>
       // Pinned entities always remain visible regardless of the active filters.
-      pinned.includes(ent.ID) ||
+      filterBySelection(ent) ||
       (!pinnedOnly &&
         (!useScope || filterByScope(ent)) &&
         (!useSubstring || filterBySubstring(ent)) &&
@@ -84,7 +85,7 @@ const useFilteredEntities = <T extends EntityData>({
         filterByDigitalSupport(ent) &&
         filterByCLDRCoverage(ent)),
     [
-      pinned,
+      filterBySelection,
       pinnedOnly,
       filterByScope,
       filterBySubstring,

@@ -45,6 +45,8 @@ function isFilterActive(field: FilterField, params: PageParams) {
       return params.endangermentFilter.length > 0;
     case Field.CLDRCoverage:
       return params.cldrCoverage.length > 0;
+    case Field.Selected:
+      return params.pinned.length > 0;
     default:
       enforceExhaustiveSwitch(field);
   }
