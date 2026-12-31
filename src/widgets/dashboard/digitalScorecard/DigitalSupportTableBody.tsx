@@ -109,7 +109,7 @@ const DigitalSupportTableBody: React.FC<Props> = ({ ents, isPending }) => {
       {ents.length === 0 &&
         Array.from({ length: limit }).map((_, index) => (
           <tr key={`loading-${index}`} className="odd:bg-table-row even:bg-background">
-            <td colSpan={5}>{index === 0 && (isPending ? 'Loading...' : 'No entities found')}</td>
+            <td colSpan={6}>{index === 0 && (isPending ? 'Loading...' : 'No entities found')}</td>
             <td colSpan={visibleColumns.length} className="py-1">
               <Skeleton className="h-4 w-full" />
             </td>

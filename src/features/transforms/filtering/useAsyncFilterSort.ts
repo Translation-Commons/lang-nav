@@ -83,7 +83,11 @@ function useAsyncFilterSort<T>({
 
         if (!cancelled) {
           // Only update the items if the order is different
-          setItems((prev) => (source.every((item, idx) => prev[idx] === item) ? prev : source));
+          setItems((prev) =>
+            source.length === prev.length && source.every((item, idx) => prev[idx] === item)
+              ? prev
+              : source,
+          );
           setIsPending(false);
         }
       } catch (runError) {
