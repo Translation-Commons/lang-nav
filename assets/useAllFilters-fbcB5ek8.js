@@ -1,1 +1,0 @@
-import{r}from"./vendor-react-CJcgjjTN.js";import{ba as i,aM as l}from"./index-b-ruCMFK.js";const c=()=>{const e=i(),t=r.useMemo(()=>l(),[]);return r.useMemo(()=>s=>t.every(o=>e[o](s)),[e,t])};export{c as u};
