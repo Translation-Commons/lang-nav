@@ -6,6 +6,7 @@ import { LocaleSeparator } from '@features/params/LocalStorageParams';
 import { PageParamsContextState } from '@features/params/PageParamsContext';
 import { PageParams, View } from '@features/params/PageParamTypes';
 import { getDefaultParams } from '@features/params/Profiles';
+import { DEFAULT_MAP_SETTINGS } from '@features/params/useStoredMapSettings';
 import Field from '@features/transforms/fields/Field';
 
 import { LanguageCodeFormat } from '@entities/language/LanguageTypes';
@@ -26,12 +27,8 @@ export const createMockUsePageParams = (
     setLanguageCodeFormat: () => {},
     showNewMap: true,
     setShowNewMap: () => {},
-    showMapBorders: false,
-    setShowMapBorders: () => {},
-    showMapAsGlobe: false,
-    setShowMapAsGlobe: () => {},
-    showMapCountryNames: true,
-    setShowMapCountryNames: () => {},
+    mapSettings: DEFAULT_MAP_SETTINGS,
+    setMapSettings: () => {},
     ...overrides,
   };
 };

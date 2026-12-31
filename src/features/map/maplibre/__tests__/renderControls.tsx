@@ -5,6 +5,7 @@ import MapLibreControls from '@features/map/maplibre/MapLibreControls';
 import type { PageParamsContextState } from '@features/params/PageParamsContext';
 import { View } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
+import { DEFAULT_MAP_SETTINGS, MapSettings } from '@features/params/useStoredMapSettings';
 
 import { createMockUsePageParams } from '@tests/MockPageParams.test';
 
@@ -12,25 +13,28 @@ import { createMockUsePageParams } from '@tests/MockPageParams.test';
 export function renderControls({
   isSmall = false,
   allowCountryNames = true,
+  mapSettings = {},
   params = {},
 }: {
   isSmall?: boolean;
   allowCountryNames?: boolean;
+  mapSettings?: Partial<MapSettings>;
   params?: Partial<PageParamsContextState>;
 } = {}) {
-  const setters = {
-    setShowMapBorders: vi.fn(),
-    setShowMapAsGlobe: vi.fn(),
-    setShowMapCountryNames: vi.fn(),
-  };
+  const setMapSettings = vi.fn();
   (usePageParams as Mock).mockReturnValue(
-    createMockUsePageParams({ view: View.Map, ...setters, ...params }),
+    createMockUsePageParams({
+      view: View.Map,
+      mapSettings: { ...DEFAULT_MAP_SETTINGS, ...mapSettings },
+      setMapSettings,
+      ...params,
+    }),
   );
   const handlers = { zoomIn: vi.fn(), zoomOut: vi.fn(), resetView: vi.fn() };
   const { container } = render(
     <MapLibreControls {...handlers} isSmall={isSmall} allowCountryNames={allowCountryNames} />,
   );
-  return { handlers, setters, column: container.firstElementChild as HTMLElement };
+  return { handlers, setMapSettings, column: container.firstElementChild as HTMLElement };
 }
 
 export function getButtonNames(element: HTMLElement) {

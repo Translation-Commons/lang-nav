@@ -14,19 +14,19 @@ type MapViewToggle = { label: string; isOn: boolean; onToggle: () => void; icon:
 type Props = { allowCountryNames: boolean };
 
 function useMapViewToggles(allowCountryNames: boolean): MapViewToggle[] {
-  const { showMapBorders, setShowMapBorders, showMapAsGlobe, setShowMapAsGlobe } = usePageParams();
+  const { mapSettings, setMapSettings } = usePageParams();
   const countryNames = useCountryNamesToggle(allowCountryNames);
   return [
     {
       label: 'Globe',
-      isOn: showMapAsGlobe,
-      onToggle: () => setShowMapAsGlobe(!showMapAsGlobe),
+      isOn: mapSettings.showAsGlobe,
+      onToggle: () => setMapSettings({ showAsGlobe: !mapSettings.showAsGlobe }),
       icon: <GlobeIcon />,
     },
     {
       label: 'Country borders',
-      isOn: showMapBorders,
-      onToggle: () => setShowMapBorders(!showMapBorders),
+      isOn: mapSettings.showBorders,
+      onToggle: () => setMapSettings({ showBorders: !mapSettings.showBorders }),
       icon: <SquareDashedIcon />,
     },
     ...(countryNames.isAvailable

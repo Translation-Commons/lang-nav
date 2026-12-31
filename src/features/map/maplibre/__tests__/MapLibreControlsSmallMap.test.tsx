@@ -29,23 +29,23 @@ describe('MapLibreControls map options on a small map', () => {
 
   it('opens the toggles with focus on the first one, and they still work', async () => {
     const user = userEvent.setup();
-    const { setters } = renderControls({ isSmall: true });
+    const { setMapSettings } = renderControls({ isSmall: true });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
 
     const globe = await screen.findByRole('button', { name: 'Globe' });
     await waitFor(() => expect(globe).toHaveFocus());
     expect(globe).toHaveAttribute('aria-pressed', 'false');
     await user.click(globe);
-    expect(setters.setShowMapAsGlobe).toHaveBeenCalledWith(true);
+    expect(setMapSettings).toHaveBeenCalledWith({ showAsGlobe: true });
     await user.click(screen.getByRole('button', { name: 'Country borders' }));
-    expect(setters.setShowMapBorders).toHaveBeenCalledWith(true);
+    expect(setMapSettings).toHaveBeenCalledWith({ showBorders: true });
   });
 
   it('adds "Country names" last in the popup, and it still works', async () => {
     const user = userEvent.setup();
-    const { setters } = renderControls({
+    const { setMapSettings } = renderControls({
       isSmall: true,
-      params: { showMapCountryNames: false },
+      mapSettings: { showCountryNames: false },
     });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     const popup = await screen.findByRole('dialog', { name: 'Map options' });
@@ -57,7 +57,7 @@ describe('MapLibreControls map options on a small map', () => {
     const countryNames = screen.getByRole('button', { name: 'Country names' });
     expect(countryNames).toHaveAttribute('aria-pressed', 'false');
     await user.click(countryNames);
-    expect(setters.setShowMapCountryNames).toHaveBeenCalledWith(true);
+    expect(setMapSettings).toHaveBeenCalledWith({ showCountryNames: true });
   });
 
   it('leaves out "Country names" from the popup on a map that cannot show them', async () => {
@@ -106,7 +106,7 @@ describe('MapLibreControls map options on a small map', () => {
   // ring is the same blue as a toggle that is on.
   it('rings a focused toggle with a gap, so focus shows on a toggle that is on', async () => {
     const user = userEvent.setup();
-    renderControls({ isSmall: true, params: { showMapAsGlobe: true } });
+    renderControls({ isSmall: true, mapSettings: { showAsGlobe: true } });
     await user.click(screen.getByRole('button', { name: 'Map options' }));
     expect(await screen.findByRole('dialog', { name: 'Map options' })).toHaveClass(
       '[&_button]:focus-visible:ring-ring',
@@ -119,18 +119,18 @@ describe('MapLibreControls map options on a small map', () => {
   it('turns the "Map options" button blue while a toggle in it is on', () => {
     renderControls({
       isSmall: true,
-      params: { showMapBorders: true, showMapCountryNames: false },
+      mapSettings: { showBorders: true, showCountryNames: false },
     });
     expect(screen.getByRole('button', { name: 'Map options' })).toHaveClass('bg-primary');
   });
 
   it('turns the "Map options" button blue while the country names are on', () => {
-    renderControls({ isSmall: true, params: { showMapCountryNames: true } });
+    renderControls({ isSmall: true, mapSettings: { showCountryNames: true } });
     expect(screen.getByRole('button', { name: 'Map options' })).toHaveClass('bg-primary');
   });
 
   it('keeps the "Map options" button grey while every toggle in it is off', () => {
-    renderControls({ isSmall: true, params: { showMapCountryNames: false } });
+    renderControls({ isSmall: true, mapSettings: { showCountryNames: false } });
     expect(screen.getByRole('button', { name: 'Map options' })).toHaveClass('bg-secondary');
   });
 });
