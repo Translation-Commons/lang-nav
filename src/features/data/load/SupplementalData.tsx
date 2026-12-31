@@ -11,6 +11,7 @@ import {
   loadUnescoEndangerment,
 } from './extra_entities/EndangermentData';
 import { loadCensusData } from './extra_entities/loadCensusData';
+import { loadASJPLexicalDistance } from './supplemental/loadASJPLexicalDistance';
 import { loadBooksPublished } from './supplemental/loadBooksPublished';
 import { loadCountryCoordinates } from './supplemental/loadCountryCoordinates';
 import { loadECRML } from './supplemental/loadECRML';
@@ -52,6 +53,7 @@ export async function loadSupplementalData(
     loadIndigeneity(dataContext.getLanguage),
     loadECRML(dataContext.getLanguage),
     loadTechnologySupport(dataContext),
+    loadASJPLexicalDistance(dataContext.getLanguage),
     loadMetaPlatforms(dataContext),
     loadUDHR(dataContext.getLanguage),
     loadVariantAnnotations(dataContext.getVariant, dataContext.getLanguage),

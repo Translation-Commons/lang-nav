@@ -51,6 +51,20 @@ const DataSourcesPage: React.FC = () => {
           <ExternalLink href="http://glottolog.org/">Glottolog</ExternalLink>, Accessed on
           2024-10-29.)
         </DocsCard>
+        <DocsCard title="ASJP lexical distances">
+          LangNav shows Kartvelian word-list comparisons from Jäger, G. (2018).{' '}
+          <ExternalLink href="https://doi.org/10.1038/sdata.2018.189">
+            Global-scale phylogenetic linguistic inference from lexical resources
+          </ExternalLink>
+          . Scientific Data 5, 180189. The distances were calculated from ASJP v17 word lists and
+          are available in the{' '}
+          <ExternalLink href="https://doi.org/10.17605/OSF.IO/CUFV7">
+            study&apos;s data deposit
+          </ExternalLink>{' '}
+          under{' '}
+          <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>
+          .
+        </DocsCard>
         <DocsCard title="United Nations: UNESCO, UNStats, and UNData">
           <ExternalLink href="https://www.unesco.org/">
             United Nations Educational, Scientific and Cultural Organization (UNESCO)
