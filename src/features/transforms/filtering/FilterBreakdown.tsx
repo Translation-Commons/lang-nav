@@ -39,6 +39,7 @@ const filterOrder: FilterField[] = [
   Field.CLDRCoverage,
   Field.Organization,
   Field.Name,
+  Field.Selected,
 ];
 
 type FieldFilterCounts = {

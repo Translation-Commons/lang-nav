@@ -28,6 +28,7 @@ import LanguageFamilyFilterSelector from './LanguageFamilyFilterSelector';
 import LanguageFilterSelector from './LanguageFilterSelector';
 import OrganizationFilterSelector from './OrganizationFilterSelector';
 import PopulationFilterSelector from './PopulationFilterSelector';
+import SelectionBehaviorSelector from './SelectionBehaviorSelector';
 import SubstringFilterSelector from './SubstringFilterSelector';
 import TerritoryFilterSelector from './TerritoryFilterSelector';
 import WritingSystemFilterSelector from './WritingSystemFilterSelector';
@@ -110,6 +111,8 @@ const FilterSelector: React.FC<Props> = ({ field }) => {
       return <DigitalSupportFilterSelector />;
     case Field.Organization:
       return <OrganizationFilterSelector />;
+    case Field.Selected:
+      return <SelectionBehaviorSelector />;
     default:
       return null;
   }

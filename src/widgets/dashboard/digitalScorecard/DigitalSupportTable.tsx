@@ -18,6 +18,7 @@ const DigitalSupportTable: React.FC<Props> = ({ ents, isPending }) => {
       <colgroup>
         <col id="col-code" className="sticky left-0 w-16 bg-background z-15" />
         <col id="col-name" />
+        <col id="col-pin" />
         <col id="col-population" />
         <col id="col-literacy" />
         <col id="col-languse" />

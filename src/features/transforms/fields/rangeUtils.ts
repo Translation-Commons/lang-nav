@@ -54,6 +54,7 @@ export function getMinimumValue(ents: EntityData[], field?: Field, populationMin
     case Field.Depth:
     case Field.None:
     case Field.BooksPublished:
+    case Field.Selected:
       return 0;
     case Field.UnicodeVersion:
       return 1.1;
@@ -101,6 +102,7 @@ export function getMaximumValue(ents: EntityData[], field?: Field): number {
   if (field == null) return 1; // default max for when no field is selected
   switch (field) {
     case Field.None:
+    case Field.Selected:
     case Field.LanguageFormedHere:
     case Field.HistoricPresence:
       return 1;

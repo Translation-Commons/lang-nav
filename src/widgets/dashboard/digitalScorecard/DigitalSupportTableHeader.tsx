@@ -45,7 +45,7 @@ const DigitalSupportTableHeader: React.FC = () => {
   return (
     <thead className="sticky top-0 z-10">
       <tr>
-        <th colSpan={5} className="bg-transparent" />
+        <th colSpan={6} className="bg-transparent" />
         {AllDigitalSupportTiers.map((tier) => (
           <TierHeader key={tier} tier={tier} />
         ))}
@@ -73,6 +73,16 @@ const DigitalSupportTableHeader: React.FC = () => {
       <tr className="border-b-2">
         <DigitalSupportTableDemographicHeadCell field={Field.Code} label="Code" visible={true} />
         <DigitalSupportTableDemographicHeadCell field={Field.Name} label="Name" visible={true} />
+        <th className="bg-background hover:bg-accent">
+          <div
+            className={cn(
+              'transition-all truncate',
+              visible.pin ? 'max-w-20 mx-1' : 'max-w-0 mx-0',
+            )}
+          >
+            Pinned
+          </div>
+        </th>
         <DigitalSupportTableDemographicHeadCell
           field={Field.Population}
           label="Pop."

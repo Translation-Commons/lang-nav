@@ -3,11 +3,11 @@ import React from 'react';
 import LanguageCodeFormatSelector from '@features/transforms/filtering/selectors/LanguageCodeFormatSelector';
 import SearchBySelector from '@features/transforms/search/SearchBySelector';
 
-import ClearAllPinsButton from './selectors/ClearAllPinsButton';
 import LocaleSeparatorSelector from './selectors/LocaleSeparatorSelector';
 import PageBrightnessSelector from './selectors/PageBrightnessSelector';
 import PopulationFocusSelector from './selectors/PopulationFocusSelector';
 import ProfileSelector from './selectors/ProfileSelector';
+import SelectionOptions from './selectors/SelectionOptions';
 
 const Settings = (): React.ReactNode => {
   return (
@@ -16,7 +16,7 @@ const Settings = (): React.ReactNode => {
       <LanguageCodeFormatSelector />
       <LocaleSeparatorSelector />
       <ProfileSelector />
-      <ClearAllPinsButton />
+      <SelectionOptions />
       <SearchBySelector />
       <PageBrightnessSelector />
     </div>

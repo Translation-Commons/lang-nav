@@ -48,6 +48,8 @@ function getRemoveFilterParams(field: Field): Partial<PageParams> {
       return { digitalSupportMax: undefined, digitalSupportMin: undefined };
     case Field.CLDRCoverage:
       return { cldrCoverage: [] };
+    case Field.Selected:
+      return { pinned: [] };
     default:
       return {};
   }

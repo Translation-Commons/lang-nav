@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import usePageParams from '@features/params/usePageParams';
 
+import { EntityData } from '@entities/types/EntityTypes';
+
 import Field from '../fields/Field';
 import getSubstringFilterOnQuery from '../search/getSubstringFilterOnQuery';
 
@@ -47,6 +49,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
     digitalSupportMax,
     digitalSupportMin,
     orgFilter,
+    pinned,
     searchBy,
     searchString,
     territoryFilter,
@@ -58,6 +61,8 @@ function useFilters(): Record<Field, FilterFunctionType> {
     () => getSubstringFilterOnQuery(searchString, searchBy),
     [searchString, searchBy],
   );
+  const filterBySelected = useMemo(() => (ent: EntityData) => pinned.includes(ent.ID), [pinned]);
+
   const filterByLanguageScope = useMemo(
     () => buildFilterByLanguageScope(languageScopes),
     [languageScopes],
@@ -113,6 +118,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
   const filters: Record<Field, FilterFunctionType> = useMemo(
     () => ({
       [Field.Name]: filterByName,
+      [Field.Selected]: filterBySelected,
 
       [Field.LanguageScope]: filterByLanguageScope,
       [Field.TerritoryScope]: filterByTerritoryScope,
@@ -188,6 +194,7 @@ function useFilters(): Record<Field, FilterFunctionType> {
     }),
     [
       filterByName,
+      filterBySelected,
       filterByLanguageScope,
       filterByTerritoryScope,
       filterByModality,

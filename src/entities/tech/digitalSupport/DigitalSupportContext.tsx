@@ -21,7 +21,7 @@ export enum CellDesign {
   Meter = 'Meter',
 }
 
-type DIGITAL_SUPPORT_VISIBLE_TOGGLE = 'numbers' | 'ai' | 'pop' | 'literacy' | 'use';
+type DIGITAL_SUPPORT_VISIBLE_TOGGLE = 'numbers' | 'ai' | 'pop' | 'literacy' | 'use' | 'pin';
 
 type DigitalSupportContextType = {
   openTiers: DigitalSupportTier[];
@@ -61,6 +61,7 @@ const DigitalSupportContext = React.createContext<DigitalSupportContextType>({
     pop: false,
     literacy: false,
     use: true,
+    pin: false,
   },
   toggleVisible: () => {},
 });
@@ -75,6 +76,7 @@ export const DigitalSupportProvider: React.FC<PropsWithChildren> = ({ children }
     pop: false,
     literacy: false,
     use: true,
+    pin: false,
   });
 
   const toggleTier = useCallback((tier: DigitalSupportTier) => {

@@ -29,6 +29,7 @@ import {
   NotebookTextIcon,
   PencilLineIcon,
   PercentIcon,
+  PinIcon,
   RulerDimensionLineIcon,
   RulerIcon,
   ScrollTextIcon,
@@ -166,6 +167,8 @@ export function getFieldIcon(field: Field): LucideIcon {
       return CalendarIcon;
     case Field.Characters:
       return PencilLineIcon;
+    case Field.Selected:
+      return PinIcon;
     case Field.None:
       return CircleDashedIcon;
 

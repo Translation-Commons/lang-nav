@@ -48,6 +48,7 @@ function getColorGradientForField(colorBy: Field): ColorGradient {
     case Field.PercentOfOverallLanguageSpeakers:
     case Field.PercentOfTerritoryPopulation:
     case Field.PopulationPercentInBiggestDescendantLanguage:
+    case Field.Selected:
       // Preferred color schema for ordinals
       // Low values are light blue, high values are dark blue
       return ColorGradient.SequentialBlue;

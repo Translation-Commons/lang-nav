@@ -8,7 +8,13 @@ import Transform from '../TransformEnum';
 import Field from './Field';
 
 // Common fields available across most entity types
-const COMMON_FIELDS: Field[] = [Field.None, Field.Code, Field.Name, Field.Population];
+const COMMON_FIELDS: Field[] = [
+  Field.None,
+  Field.Code,
+  Field.Name,
+  Field.Population,
+  Field.Selected,
+];
 
 // Fields that are in development and not yet available for use in transforms but there may be placeholder values
 export const FIELDS_IN_DEVELOPMENT: Field[] = [Field.SourceType, Field.Indigeneity];
@@ -424,6 +430,7 @@ export type FilterField = Extract<
   | Field.Population
   | Field.DigitalSupport
   | Field.CLDRCoverage
+  | Field.Selected
 >;
 
 // Ordered by preferred UI grouping: search string, then connections, then statuses, then population
@@ -446,6 +453,7 @@ export function getFilterFields(): FilterField[] {
     Field.Population,
     Field.DigitalSupport,
     Field.CLDRCoverage,
+    Field.Selected,
   ];
 }
 

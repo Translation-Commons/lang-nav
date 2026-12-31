@@ -155,6 +155,7 @@ function FilterButton({ field }: Props) {
     case Field.LanguageFamily:
     case Field.Organization:
     case Field.TerritoryList:
+    case Field.Selected:
       return <FilterToggle field={field} />;
     default:
       enforceExhaustiveSwitch(field);

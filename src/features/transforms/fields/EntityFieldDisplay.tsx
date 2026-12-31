@@ -264,6 +264,7 @@ const EntityFieldDisplay: React.FC<Props> = ({ ent, field }) => {
       return fieldValue;
 
     case Field.None:
+    case Field.Selected: // Temporary
       return undefined;
 
     default:

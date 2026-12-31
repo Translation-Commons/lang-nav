@@ -1,16 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import useEntities from '@features/data/context/useEntities';
+import { SelectionBehavior } from '@features/params/PageParamTypes';
 import usePageParams from '@features/params/usePageParams';
 import { useSortFunction } from '@features/transforms/sorting/sort';
 
 import { EntityData } from '@entities/types/EntityTypes';
 
 import Field from '../fields/Field';
-import useFilterBySubstring from '../search/useFilterBySubstring';
 
-import { useFilterByVitality, useScopeFilter } from './filter';
-import { useFilterByConnections } from './filterByConnections';
 import useAsyncFilterSort from './useAsyncFilterSort';
 import useFilters from './useFilters';
 
@@ -44,7 +42,6 @@ const useFilteredEntities = <T extends EntityData>({
   const [allEntities, setAllEntities] = useState<T[]>(inputEnts ?? pageEntities);
   // Keep allEntities stable if inputEnts or pageEntities change.
   useMemo(() => {
-    // setAllEntities;
     setAllEntities((prev) => {
       const next = inputEnts ?? pageEntities;
       if (prev.length !== next.length || !prev.every((ent, idx) => ent.ID === next[idx].ID)) {
@@ -54,36 +51,51 @@ const useFilteredEntities = <T extends EntityData>({
     });
   }, [inputEnts, pageEntities]);
 
-  const { pinned } = usePageParams();
-  // TODO use useFilters for all of these
+  const { selectionBehavior } = usePageParams();
   const filters = useFilters();
-  const filterByScope = useScopeFilter();
-  const filterBySubstring = useFilterBySubstring();
-  const filterByConnections = useFilterByConnections();
-  const filterByVitality = useFilterByVitality();
+  const filterByScope = useCallback(
+    (ent: T) =>
+      filters[Field.TerritoryScope](ent) &&
+      filters[Field.LanguageScope](ent) &&
+      filters[Field.Modality](ent) &&
+      filters[Field.LanguageUse](ent),
+    [filters],
+  );
+  const filterBySubstring = filters[Field.Name];
+  const filterByConnections = useCallback(
+    (ent: T) =>
+      filters[Field.TerritoryList](ent) &&
+      filters[Field.WritingSystem](ent) &&
+      filters[Field.LanguageList](ent) &&
+      filters[Field.LanguageFamily](ent) &&
+      filters[Field.Organization](ent),
+    [filters],
+  );
+  const filterByVitality = useCallback(
+    (ent: T) => filters[Field.ISOStatus](ent) && filters[Field.Endangerment](ent),
+    [filters],
+  );
   const filterByPopulation = usePopulation ? filters.Population : alwaysTrueFilter;
   const filterByLanguageSource = useLanguageSource
     ? filters[Field.SourceForLanguage]
     : alwaysTrueFilter;
   const filterByDigitalSupport = filters[Field.DigitalSupport];
   const filterByCLDRCoverage = filters[Field.CLDRCoverage];
+  const filterBySelection = filters[Field.Selected];
 
   const sortFunction = useSortFunction();
 
   const filterFunction = useCallback(
     (ent: T) =>
-      // Pinned entities always remain visible regardless of the active filters.
-      pinned.includes(ent.ID) ||
-      ((!useScope || filterByScope(ent)) &&
-        (!useSubstring || filterBySubstring(ent)) &&
-        (!useConnections || filterByConnections(ent)) &&
-        (!useVitality || filterByVitality(ent)) &&
-        filterByPopulation(ent) &&
-        filterByLanguageSource(ent) &&
-        filterByDigitalSupport(ent) &&
-        filterByCLDRCoverage(ent)),
+      (!useScope || filterByScope(ent)) &&
+      (!useSubstring || filterBySubstring(ent)) &&
+      (!useConnections || filterByConnections(ent)) &&
+      (!useVitality || filterByVitality(ent)) &&
+      filterByPopulation(ent) &&
+      filterByLanguageSource(ent) &&
+      filterByDigitalSupport(ent) &&
+      filterByCLDRCoverage(ent),
     [
-      pinned,
       filterByScope,
       filterBySubstring,
       filterByConnections,
@@ -98,13 +110,31 @@ const useFilteredEntities = <T extends EntityData>({
       useVitality,
     ],
   );
+
+  const selectedEntities = useMemo(
+    () => allEntities.filter(filterBySelection).sort(sortFunction),
+    [allEntities, filterBySelection, sortFunction],
+  );
   const { items: filteredEntities, isPending } = useAsyncFilterSort({
     items: allEntities,
     predicate: filterFunction,
     compare: sortFunction,
   });
 
-  return { filteredEntities, allEntities, isPending };
+  const filteredSortedSelected = useMemo(() => {
+    switch (selectionBehavior) {
+      case SelectionBehavior.SortFirst:
+        return [...selectedEntities, ...filteredEntities.filter((e) => !filterBySelection(e))];
+      case SelectionBehavior.OnlyAnnotations:
+        return filteredEntities;
+      case SelectionBehavior.FilterOnly:
+        return selectedEntities;
+      case SelectionBehavior.FilterOut:
+        return filteredEntities.filter((e) => !filterBySelection(e));
+    }
+  }, [filteredEntities, selectedEntities, sortFunction, selectionBehavior]);
+
+  return { filteredEntities: filteredSortedSelected, allEntities, isPending };
 };
 
 export default useFilteredEntities;

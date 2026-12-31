@@ -92,6 +92,7 @@ export function getFieldGroup(field: Field): FieldGroup {
     case Field.None:
     case Field.Description:
     case Field.Characters:
+    case Field.Selected:
       return FieldGroup.Other;
     default:
       enforceExhaustiveSwitch(field);
